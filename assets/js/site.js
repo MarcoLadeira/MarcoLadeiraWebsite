@@ -14,15 +14,6 @@ function initMasthead() {
   new IntersectionObserver(([e]) => head.toggleAttribute("data-scrolled", !e.isIntersecting)).observe(sentinel);
 }
 
-/* ---------- Homepage: the masthead wordmark appears once the big name has scrolled away ---------- */
-function initHeroHandoff() {
-  const name = document.querySelector(".hero__name");
-  if (!name || !("IntersectionObserver" in window)) return document.body.setAttribute("data-past-hero", "");
-  new IntersectionObserver(([e]) => document.body.toggleAttribute("data-past-hero", !e.isIntersecting), {
-    rootMargin: "-64px 0px 0px 0px",
-  }).observe(name);
-}
-
 /* ---------- Mobile menu: disclosure with Escape, focus return and no trap ---------- */
 function initMenu() {
   const toggle = document.querySelector("[data-menu-toggle]");
@@ -75,6 +66,7 @@ function initMenu() {
 /* ---------- Reveals: once, only below the fold, never hiding content without JS ---------- */
 function initReveals() {
   const items = [...document.querySelectorAll("[data-reveal]")];
+  document.querySelectorAll('[data-reveal="list"]').forEach((list) => [...list.children].forEach((c, i) => c.style.setProperty("--i", String(Math.min(i, 8)))));
   const showAll = () => items.forEach((el) => el.classList.add("is-in"));
   if (!("IntersectionObserver" in window) || reduceMotion.matches) return showAll();
   let batch = 0;
@@ -184,7 +176,7 @@ function initToc() {
 
 // Each feature is independent: one failing must not take the others, or the content, down with it.
 let failed = false;
-for (const init of [initReveals, initMasthead, initHeroHandoff, initMenu, initCopy, initClips, initToc]) {
+for (const init of [initReveals, initMasthead, initMenu, initCopy, initClips, initToc]) {
   try {
     init();
   } catch (err) {
@@ -194,6 +186,5 @@ for (const init of [initReveals, initMasthead, initHeroHandoff, initMenu, initCo
 }
 if (failed) {
   document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
-  document.body.setAttribute("data-past-hero", "");
 }
 root.setAttribute("data-ready", "");

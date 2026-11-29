@@ -26,12 +26,12 @@ export function srcFor(key, min = 1200) {
  * @param {boolean} [o.eager]
  * @param {string} [o.className]
  */
-export function img(key, { alt, sizes = "100vw", eager = false, className = "" } = {}) {
-  if (!alt) throw new Error(`Missing alt text for ${key}`);
+export function img(key, { alt, sizes = "100vw", eager = false, className = "", decorative = false } = {}) {
+  if (!alt && !decorative) throw new Error(`Missing alt text for ${key}`);
   const m = mediaInfo(key);
   const largest = m.variants[m.variants.length - 1];
   const srcset = m.variants.map((v) => `${url(v.src)} ${v.w}w`).join(", ");
-  return html`<img class="${className}" src="${url(srcFor(key))}" srcset="${srcset}" sizes="${sizes}" width="${largest.w}" height="${largest.h}" alt="${alt}" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async">`;
+  return html`<img class="${className}" src="${url(srcFor(key))}" srcset="${srcset}" sizes="${sizes}" width="${largest.w}" height="${largest.h}" alt="${decorative ? "" : alt}" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async">`;
 }
 
 /** A framed screenshot with an optional caption. frame: "window" | "phone" | "photo" */

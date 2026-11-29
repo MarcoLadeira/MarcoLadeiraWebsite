@@ -20,8 +20,8 @@ const teamLine = {
 };
 
 const projects = [
-  ["Vesta", "AI coding workspace · private alpha", "2026", "Sole developer, AI-assisted: a desktop app and CLI (Python, PySide6, JavaScript) with cost-aware model routing, a live activity log, cancellation that ends the whole process tree, and spending limits."],
-  ["ONE Oddlings", "browser puzzle game · in development", "2026", "Sole developer, AI-assisted (TypeScript, React, Vite). Built a seeded board generator with an independent verifier (60,000 boards checked, zero failures), on-device adaptive difficulty, daily runs and streaks."],
+  ["Vesta", "AI coding workspace · private alpha", "2026", "Sole developer of a desktop app and CLI (Python, PySide6, JavaScript) with cost-aware model routing, a live activity log, cancellation that ends the whole process tree, and spending limits."],
+  ["ONE Oddlings", "browser puzzle game · in development", "2026", "Sole developer (TypeScript, React, Vite). Built a seeded board generator with an independent verifier (60,000 boards checked, zero failures), on-device adaptive difficulty, daily runs and streaks."],
   ["SaveThePlanet", "Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Team Lead of a four-person team. A prototype that replays curtailment forecasts on historical EirGrid data and plans charging for a simulated EV fleet, with every figure labelled by source."],
 ];
 

@@ -4,6 +4,11 @@
   "h": 1520,
   "variants": [
    {
+    "w": 320,
+    "h": 203,
+    "src": "assets/img/vesta/running-320-0f6a4fce11.webp"
+   },
+   {
     "w": 720,
     "h": 456,
     "src": "assets/img/vesta/running-720-1c5b4d5bba.webp"
@@ -135,6 +140,11 @@
   "h": 1800,
   "variants": [
    {
+    "w": 320,
+    "h": 200,
+    "src": "assets/img/oddlings/run-320-d900ae36cc.webp"
+   },
+   {
     "w": 720,
     "h": 450,
     "src": "assets/img/oddlings/run-720-6fbad72ed5.webp"
@@ -235,10 +245,58 @@
    }
   ]
  },
+ "vesta/recording-poster": {
+  "w": 1200,
+  "h": 760,
+  "variants": [
+   {
+    "w": 1200,
+    "h": 760,
+    "src": "assets/img/vesta/recording-poster-1200-e767728715.webp"
+   }
+  ]
+ },
+ "vesta/detail-log": {
+  "w": 1168,
+  "h": 492,
+  "variants": [
+   {
+    "w": 584,
+    "h": 246,
+    "src": "assets/img/vesta/detail-log-584-25d303cf56.webp"
+   },
+   {
+    "w": 1168,
+    "h": 492,
+    "src": "assets/img/vesta/detail-log-1168-153ae96d29.webp"
+   }
+  ]
+ },
+ "vesta/detail-panel": {
+  "w": 624,
+  "h": 500,
+  "variants": [
+   {
+    "w": 312,
+    "h": 250,
+    "src": "assets/img/vesta/detail-panel-312-2034815126.webp"
+   },
+   {
+    "w": 624,
+    "h": 500,
+    "src": "assets/img/vesta/detail-panel-624-4b50b6e7e1.webp"
+   }
+  ]
+ },
  "savetheplanet/forecast": {
   "w": 1440,
   "h": 900,
   "variants": [
+   {
+    "w": 320,
+    "h": 200,
+    "src": "assets/img/savetheplanet/forecast-320-ec5f23b2a8.webp"
+   },
    {
     "w": 720,
     "h": 450,
@@ -317,6 +375,22 @@
     "w": 460,
     "h": 460,
     "src": "assets/img/marco/portrait-460-1e0b1430f2.webp"
+   }
+  ]
+ },
+ "marco/portrait-tall": {
+  "w": 368,
+  "h": 460,
+  "variants": [
+   {
+    "w": 240,
+    "h": 300,
+    "src": "assets/img/marco/portrait-tall-240-e756602c03.webp"
+   },
+   {
+    "w": 368,
+    "h": 460,
+    "src": "assets/img/marco/portrait-tall-368-3c56bc81d8.webp"
    }
   ]
  }

@@ -1,6 +1,6 @@
 // Career, education and training. Dates are only as precise as the verified source allows.
 // See docs/CONTENT-FACT-CHECK.md for where each line comes from.
-// Deliberately absent: performance ratings, user counts, internal systems or team names, clients.
+// Deliberately absent: user counts, internal systems or team names, clients, metrics.
 //
 // Employment titles, promotion history and team assignments are separate on purpose:
 // the title changed once (Sep 2026); the team changed twice; neither caused the other.
@@ -12,6 +12,13 @@ export const fenergo = {
   start: "2025-09",
   about:
     "Fenergo makes client lifecycle management software that banks and other financial institutions use for onboarding, KYC and anti-money-laundering work.",
+  // Outcomes Marco has confirmed (phase 3 brief, 29 Nov 2026) and that are public on his profile.
+  outcomes: [
+    { figure: "Three", label: "engineering teams in my first year, from platform services to full-stack product work" },
+    { figure: "Beta", label: "an enterprise AI application, built by three engineers" },
+    { figure: "Associate", label: "promoted from Graduate in September 2026, a year after joining" },
+    { figure: "Exceeding", label: "my performance review rating" },
+  ],
   titles: [
     { title: "Graduate Software Engineer", period: "Sep 2025 – Sep 2026", start: "2025-09" },
     { title: "Associate Software Engineer", period: "Sep 2026 – present", start: "2026-09", current: true },
@@ -21,7 +28,7 @@ export const fenergo = {
     {
       id: "platform",
       name: "Platform engineering",
-      when: "Sep 2025 – early 2026",
+      when: "Sep 2025 – Jan 2026",
       status: "past",
       short: "Event-driven C# and .NET services for the core client lifecycle platform.",
       summary:
@@ -31,7 +38,7 @@ export const fenergo = {
     {
       id: "ai",
       name: "AI initiative",
-      when: "2026, a few months",
+      when: "Jan 2026, for a few months",
       status: "complete",
       short: "A temporary, CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
       summary:

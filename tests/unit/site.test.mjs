@@ -138,8 +138,11 @@ test("structured data parses and describes the current role", () => {
 
 test("images have alt text and intrinsic size; video is muted, has controls and never autoplays by attribute", () => {
   for (const p of content) {
+    // Decorative images (alt="") are only allowed inside an aria-hidden wrapper, next to text that names the link.
+    const decorative = [...p.html.matchAll(/aria-hidden="true">\s*<img\b[^>]*>/g)].map((m) => m[0].slice(m[0].indexOf("<img")));
     for (const [tag] of p.html.matchAll(/<img\b[^>]*>/g)) {
-      assert.match(tag, /\salt="[^"]{8,}"/, `${p.rel}: ${tag.slice(0, 80)}`);
+      if (!decorative.includes(tag)) assert.match(tag, /\salt="[^"]{8,}"/, `${p.rel}: ${tag.slice(0, 80)}`);
+      else assert.match(tag, /\salt=""/, p.rel);
       assert.match(tag, /\swidth="\d+"/, p.rel);
       assert.match(tag, /\sheight="\d+"/, p.rel);
     }
@@ -245,11 +248,13 @@ test("project statuses are explicit and honest", () => {
   assert.doesNotMatch(stp, /Microsoft (employee|partner|endorse|invest)/i, "no Microsoft relationship implied");
 });
 
-test("homepage copy stays lean (≈40% less than the 832-word baseline)", () => {
+// Phase 3 asked for a homepage a recruiter can read without leaving it (Fenergo outcomes, three showcases),
+// so the cap moved from 560 to 650 words. It still guards against padding.
+test("homepage copy stays lean (no more than 650 words in <main>)", () => {
   const html = page("index.html").html;
   const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
   const words = text(main).split(" ").filter(Boolean).length;
-  assert.ok(words <= 560, `homepage has ${words} words`);
+  assert.ok(words <= 650, `homepage has ${words} words`);
 });
 
 test("sitemap lists only real, indexable pages under the base path", () => {
