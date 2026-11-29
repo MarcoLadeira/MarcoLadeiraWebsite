@@ -1,121 +1,105 @@
-import { html, raw, md } from "../lib/html.mjs";
+import { html, raw } from "../lib/html.mjs";
 import { layout, personJsonLd } from "../lib/layout.mjs";
-import { site, url } from "../data/site.mjs";
-import { flagship, archive } from "../data/projects.mjs";
-import { roles, education } from "../data/experience.mjs";
-import { schematic } from "../components/schematic.mjs";
-import { featureVisual, statusPill } from "../components/work.mjs";
+import { site, url, absUrl } from "../data/site.mjs";
+import { projects, archive } from "../data/projects.mjs";
+import { projectRow } from "../components/work.mjs";
+import { progression } from "../components/progression.mjs";
+import { capabilityGrid } from "../components/capabilities.mjs";
+import { emailBlock } from "../components/contact.mjs";
+import { img } from "../components/media.mjs";
 import { icon } from "../components/icons.mjs";
-import { contactBlock } from "../components/contact.mjs";
-import { capabilityRows } from "../components/capabilities.mjs";
+
+const sectionHead = (n, label, id, tag = "p") =>
+  html`${raw(`<${tag} class="section__label" id="${id}">`)}<span class="section__num" aria-hidden="true">${n}</span>${label}${raw(`</${tag}>`)}`;
 
 export function home() {
   const body = html`
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero__grid">
-    <p class="eyebrow hero__eyebrow" data-reveal>
-      <span>Software engineer</span>
-      <span class="hero__sep" aria-hidden="true">/</span>
-      <span>Dublin, Ireland</span>
-    </p>
-    <h1 class="hero__title" id="hero-title" data-split>
-      <span class="hero__name">Marco Ladeira<span class="visually-hidden">: </span></span>
-      <span class="line"><span>Software that</span></span>
-      <span class="line"><span>shows its <em>working.</em></span></span>
-    </h1>
-    <div class="hero__intro" data-reveal>
-      <p class="lead">I'm Marco, an <strong>Associate Software Engineer at <a href="${site.employerUrl}" rel="noopener">Fenergo</a></strong>, where I help build enterprise AI for financial-services compliance. In my own time I build products — an AI coding workspace and a puzzle game — and I like every one of them to prove what it claims.</p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="${url("work/")}">See the work ${raw(icon("arrow-right"))}</a>
-        <a class="btn" href="${url(site.cv)}" download>${raw(icon("download"))} Download CV</a>
+<section class="hero" aria-labelledby="hero-name">
+  <div class="wrap">
+    <h1 class="hero__name" id="hero-name"><span class="hero__word">Marco</span> <span class="hero__word">Ladeira</span></h1>
+    <div class="hero__grid">
+      <figure class="hero__portrait" data-reveal="media">${img("marco/portrait", { alt: "Marco Ladeira, in a white shirt and black tie", sizes: "(min-width: 900px) 280px, 132px", eager: true })}</figure>
+      <div class="hero__intro">
+        <p class="hero__lead"><strong>Associate Software Engineer at <a href="${site.employerUrl}" rel="noopener">Fenergo</a>, in Dublin.</strong> <span>Since joining as a graduate in 2025, I've worked in three engineering teams, from event-driven C# and .NET services to an enterprise AI application we took to beta. Outside work, I design and build my own products.</span></p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#work">See the work ${raw(icon("arrow-right"))}</a>
+          <a class="button" href="${url(site.cv)}" download>${raw(icon("download"))} Download CV</a>
+        </div>
       </div>
-      <p class="hero__meta">At Fenergo since September 2025 · BSc (Hons) Software Development, DkIT, 2025</p>
       <ul class="hero__links" aria-label="Elsewhere">
+        <li><a href="mailto:${site.email}">Email</a></li>
         <li><a href="${site.linkedin}" rel="me noopener">LinkedIn ${raw(icon("arrow-ne"))}</a></li>
         <li><a href="${site.github}" rel="me noopener">GitHub ${raw(icon("arrow-ne"))}</a></li>
-        <li><a href="mailto:${site.email}">Email</a></li>
       </ul>
     </div>
   </div>
-  <div class="wrap hero__schematic" data-reveal>
-    <p class="hero__note"><span>Fig. 1</span><span>Four pieces of work and the skills each one shows.</span></p>
-    ${schematic()}
+</section>
+
+<section class="section" aria-labelledby="xp-label">
+  <div class="wrap section__grid">
+    <header class="section__side">
+      ${sectionHead("01", "Experience", "xp-label")}
+      <h2 class="section__title">Engineering at Fenergo</h2>
+      <p class="section__text">Fenergo builds client lifecycle software for banks and other financial institutions. I joined as a Graduate Software Engineer and was promoted to Associate in September 2026.</p>
+      <p><a class="link" href="${url("work/fenergo/")}">Engineering at Fenergo ${raw(icon("arrow-right"))}</a></p>
+    </header>
+    <div class="section__main" data-reveal>${progression({ compact: true })}</div>
   </div>
 </section>
 
-<section class="section work-index" aria-labelledby="work-title">
+<section class="section" id="work" aria-labelledby="work-label">
   <div class="wrap">
     <header class="section__head">
-      <p class="eyebrow" data-reveal>Selected work</p>
-      <h2 class="section__title" id="work-title" data-reveal>One professional project, two products of my own and a team I led.</h2>
-      <p class="section__lede" data-reveal>Each has a full case study: the problem, my role, the architecture, the hard parts and what I'd do differently.</p>
+      ${sectionHead("02", "Selected work", "work-label")}
+      <h2 class="section__title section__title--wide">Products I've designed and built, and a team I led</h2>
     </header>
-    ${flagship.map(
-      (p, i) => html`<article class="feature feature--${p.accent}" aria-labelledby="f-${p.slug}">
-      <div class="feature__text" data-reveal>
-        <p class="feature__meta"><span class="feature__num">0${i + 1}</span><span>${p.kind}</span><span>${p.year}</span></p>
-        <h3 class="feature__name" id="f-${p.slug}"><a href="${url(`work/${p.slug}/`)}">${p.name}</a></h3>
-        <p class="feature__lede">${p.card}</p>
-        <dl class="proof">
-          ${p.proof.map(([n, l]) => html`<div><dt>${l}</dt><dd>${n}</dd></div>`)}
-        </dl>
-        <p class="feature__role"><span class="visually-hidden">Role: </span>${p.role}</p>
-        <p class="feature__foot">${statusPill(p)}<a class="link-arrow" href="${url(`work/${p.slug}/`)}" aria-describedby="f-${p.slug}">Case study ${raw(icon("arrow-right"))}</a></p>
-      </div>
-      <div class="feature__visual" data-reveal="rise">
-        ${featureVisual(p)}
-      </div>
-    </article>`
-    )}
+    <div class="projects">
+      ${projects.map((p, i) => projectRow(p, i))}
+    </div>
     <div class="also" data-reveal>
-      <h3 class="also__title">Earlier work</h3>
+      <p class="also__title">Earlier</p>
       <ul class="also__list">
-        ${archive.map(
-          (a) => html`<li><span class="also__name">${a.name}</span><span class="also__kind">${a.kind} · ${a.year}</span>${a.links.map(
-            ([l, h]) => html`<a href="${h}" rel="noopener">${l} ${raw(icon("arrow-ne"))}<span class="visually-hidden"> for ${a.name}</span></a>`
-          )}</li>`
-        )}
+        ${archive.map((a) => html`<li><a href="${a.links[0][1]}" rel="noopener"><span class="also__name">${a.name}</span><span class="also__kind">${a.kind} · ${a.year}</span>${raw(icon("arrow-ne"))}</a></li>`)}
       </ul>
-      <a class="link-arrow" href="${url("work/")}">All work ${raw(icon("arrow-right"))}</a>
+      <a class="link" href="${url("work/")}">All work ${raw(icon("arrow-right"))}</a>
     </div>
   </div>
 </section>
 
-<section class="section capabilities" aria-labelledby="cap-title">
+<section class="section" aria-labelledby="caps-label">
   <div class="wrap">
     <header class="section__head">
-      <p class="eyebrow" data-reveal>Capabilities</p>
-      <h2 class="section__title" id="cap-title" data-reveal>What I do, and where you can see it.</h2>
+      ${sectionHead("03", "What I work on", "caps-label", "h2")}
     </header>
-    ${capabilityRows()}
+    ${capabilityGrid()}
   </div>
 </section>
 
-<section class="section path" aria-labelledby="path-title">
-  <div class="wrap path__grid">
-    <header class="section__head section__head--side">
-      <p class="eyebrow" data-reveal>Experience</p>
-      <h2 class="section__title" id="path-title" data-reveal>Career so far</h2>
-      <p data-reveal><a class="link-arrow" href="${url("experience/")}">Full experience ${raw(icon("arrow-right"))}</a></p>
+<section class="section" aria-labelledby="about-label">
+  <div class="wrap section__grid">
+    <header class="section__side">
+      ${sectionHead("04", "About", "about-label", "h2")}
     </header>
-    <ol class="trail">
-      ${roles.map(
-        (r) => html`<li class="trail__item trail__item--work" data-reveal>
-        <p class="trail__when">${r.period}</p>
-        <div><p class="trail__what"><strong>${r.title}</strong> · ${r.org}</p><p class="trail__note">${r.summary}</p></div>
-      </li>`
-      )}
-      ${education.map(
-        (e) => html`<li class="trail__item trail__item--edu" data-reveal>
-        <p class="trail__when">${e.period}</p>
-        <div><p class="trail__what"><strong>${e.title}</strong> · ${e.org}</p><p class="trail__note">${e.detail}</p></div>
-      </li>`
-      )}
-    </ol>
+    <div class="section__main about-teaser">
+      <p class="about-teaser__text" data-reveal>Before I studied computing, I spent a year on fine art and graphic design. I still think about software as something people look at and use, not just something that runs. That's why I build products end to end: the rules nobody sees, and the details everyone notices.</p>
+      <p data-reveal><a class="link" href="${url("about/")}">More about me ${raw(icon("arrow-right"))}</a></p>
+    </div>
   </div>
 </section>
 
-${contactBlock({ heading: "Let's <em>talk.</em>" })}
+<section class="section closer" aria-labelledby="contact-label">
+  <div class="wrap">
+    ${sectionHead("05", "Contact", "contact-label")}
+    <h2 class="closer__title">Let's talk.</h2>
+    <p class="closer__text">I'm happy to talk about engineering, AI systems, developer tools or games. Email is the quickest way to reach me.</p>
+    ${emailBlock()}
+    <ul class="closer__links">
+      <li><a class="button" href="${site.linkedin}" rel="me noopener">LinkedIn ${raw(icon("arrow-ne"))}</a></li>
+      <li><a class="button" href="${site.github}" rel="me noopener">GitHub ${raw(icon("arrow-ne"))}</a></li>
+      <li><a class="button" href="${url(site.cv)}" download>${raw(icon("download"))} CV (PDF)</a></li>
+    </ul>
+  </div>
+</section>
 `;
 
   return layout({
@@ -124,6 +108,6 @@ ${contactBlock({ heading: "Let's <em>talk.</em>" })}
     description: site.description,
     body,
     bodyClass: "page-home",
-    jsonLd: [personJsonLd(), { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: "https://marcoladeira.github.io/MarcoLadeiraWebsite/" }],
+    jsonLd: [personJsonLd(), { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: absUrl("") }],
   });
 }

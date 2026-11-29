@@ -5,10 +5,10 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from "node
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { site, absUrl } from "./data/site.mjs";
-import { flagship } from "./data/projects.mjs";
+import { projects } from "./data/projects.mjs";
 import { essays, notes } from "./data/writing.mjs";
 import { home } from "./pages/home.mjs";
-import { workIndex, caseStudy } from "./pages/work.mjs";
+import { workIndex, caseStudy, fenergoPage } from "./pages/work.mjs";
 import { experience, about, contact } from "./pages/profile.mjs";
 import { writingIndex, updatesIndex, article } from "./pages/writing.mjs";
 import { lab } from "./pages/lab.mjs";
@@ -35,7 +35,8 @@ const page = (path, render, { priority = 0.6, index = true } = {}) => {
 
 page("", home, { priority: 1 });
 page("work/", workIndex, { priority: 0.9 });
-flagship.forEach((p, i) => page(`work/${p.slug}/`, () => caseStudy(p, i), { priority: 0.8 }));
+page("work/fenergo/", fenergoPage, { priority: 0.8 });
+projects.forEach((p, i) => page(`work/${p.slug}/`, () => caseStudy(p, i), { priority: 0.8 }));
 page("experience/", experience, { priority: 0.9 });
 page("about/", about, { priority: 0.7 });
 page("contact/", contact, { priority: 0.7 });
@@ -93,8 +94,8 @@ out(
       start_url: site.base,
       scope: site.base,
       display: "browser",
-      background_color: "#f2efe7",
-      theme_color: "#15140f",
+      background_color: "#0b0b0c",
+      theme_color: "#0b0b0c",
       icons: [
         { src: `${site.base}icon-192.png`, sizes: "192x192", type: "image/png" },
         { src: `${site.base}icon-512.png`, sizes: "512x512", type: "image/png" },
@@ -109,9 +110,9 @@ out(
 // Sources for rendered assets (CV PDF, social images). Printed by scripts/render-assets.py.
 const GEN = ".generated/";
 out(`${GEN}cv.html`, cvHtml());
-out(`${GEN}og-default.html`, ogHtml({ eyebrow: "Software engineer · Dublin", title: "Software that shows its <em>working.</em>", sub: "Associate Software Engineer at Fenergo. Builder of Vesta and ONE Oddlings." }));
-const ogAccent = { fenergo: "#15140f", vesta: "#3b6fd8", oddlings: "#d99a00", savetheplanet: "#1f7a55" };
-flagship.forEach((p, i) => out(`${GEN}og-${p.slug}.html`, ogHtml({ eyebrow: "Case study", title: p.name, sub: p.card, accent: ogAccent[p.slug], on: i })));
+out(`${GEN}og-default.html`, ogHtml({ kicker: "Dublin, Ireland", title: "Associate Software Engineer at Fenergo", sub: "Enterprise software, full-stack development and AI systems, plus products of my own." }));
+out(`${GEN}og-fenergo.html`, ogHtml({ kicker: "Experience", title: "Engineering at Fenergo", sub: "Graduate to Associate Software Engineer, across three engineering teams." }));
+projects.forEach((p) => out(`${GEN}og-${p.slug}.html`, ogHtml({ kicker: p.kind === "Independent product" ? "Independent product" : "Team lead", title: p.name, sub: p.card })));
 
 // Remove files a previous build generated that this build no longer produces
 // (e.g. a renamed case study), so stale pages can't stay published.

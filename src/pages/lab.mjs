@@ -15,14 +15,14 @@ export function lab() {
   const body = html`
 <section class="page-head">
   <div class="wrap">
-    <p class="eyebrow" data-reveal>Lab · Experiment 01</p>
-    <h1 class="page-head__title" data-split><span class="line"><span>Capacity Lab</span></span></h1>
-    <p class="page-head__lede" data-reveal>Back-of-the-envelope system sizing, with the maths showing. Give it traffic and per-node assumptions; it sizes each tier, shows where load lands, and lets you break things to see what fails first.</p>
-    <p class="lab-disclaimer" data-reveal><strong>What this is not:</strong> it doesn't design systems from a sentence, and it isn't a benchmark. It's the first hour of a design review, made interactive. Every formula is listed at the bottom and every default can be changed.</p>
+    <p class="crumb"><a href="${url("writing/")}">Writing</a> <span aria-hidden="true">/</span> Lab</p>
+    <h1 class="page-head__title">Capacity Lab</h1>
+    <p class="page-head__lede">A small experiment: back-of-the-envelope system sizing with the maths showing. Give it traffic and per-node assumptions, and it sizes each tier, shows where the load lands and lets you break things to see what fails first.</p>
+    <p class="page-head__note">It doesn't design systems and it isn't a benchmark. Think of it as the first hour of a design review, made interactive. Every formula is listed at the bottom, and every default can be changed.</p>
   </div>
 </section>
 
-<section class="section section--tight lab" aria-label="Capacity Lab">
+<section class="section section--first lab" aria-label="Capacity Lab">
   <div class="wrap lab__grid">
     <form class="lab__controls" data-lab-form novalidate>
       <fieldset class="lab__failures">
@@ -38,7 +38,7 @@ export function lab() {
           <select id="preset" name="preset">
             ${Object.entries(PRESETS).map(([k, v]) => html`<option value="${k}"${raw(k === "social-feed" ? " selected" : "")}>${v.label}</option>`)}
           </select>
-          <p class="field__hint">Illustrative figures to start from — not real company data.</p>
+          <p class="field__hint">Illustrative figures to start from, not real company data.</p>
         </div>
         ${field("dau", "Daily active users", preset.dau, { min: 1, max: 5e9, step: 1 })}
         ${field("rpu", "Requests per user per day", preset.rpu, { min: 1, max: 100000 })}
@@ -92,24 +92,24 @@ export function lab() {
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="section">
   <div class="wrap wrap--narrow prose">
     <h2>The maths</h2>
     <ol class="formulas">
       <li><code>average rps = daily users × requests per user ÷ 86,400</code></li>
       <li><code>peak rps = average rps × peak-to-average</code>, split into reads and writes by the read share</li>
-      <li><code>app instances = ⌈peak rps ÷ (instance rps × target utilisation)⌉ + 1</code> — the +1 is a spare so losing one is survivable</li>
+      <li><code>app instances = ⌈peak rps ÷ (instance rps × target utilisation)⌉ + 1</code>: the +1 is a spare, so losing one is survivable</li>
       <li><code>database reads = peak reads × (1 − cache hit rate)</code>; replicas are sized at the normal hit rate, so a cold cache shows how far over they'd go</li>
       <li><code>shards = ⌈peak writes ÷ (primary writes/s × target utilisation)⌉</code></li>
       <li><code>queued writes = peak writes × failover pause</code>; they drain at the primaries' spare capacity</li>
       <li><code>storage per year = daily writes × write size × 365 × copies</code>; egress uses average, not peak, traffic</li>
     </ol>
-    <p>Real systems are messier: hot keys, uneven shards, connection limits, garbage-collection pauses and cross-region latency all bite before the averages say they should. The point of the lab is to make the first-order shape of a design visible — and to show why a cold cache is a database problem.</p>
+    <p>Real systems are messier: hot keys, uneven shards, connection limits, garbage-collection pauses and cross-region latency all bite before the averages say they should. The point of the lab is to make the first-order shape of a design visible, and to show why a cold cache is a database problem.</p>
   </div>
 </section>`;
   return layout({
     path: "lab/",
-    section: "lab/",
+    section: "writing/",
     title: "Capacity Lab",
     description: "An interactive back-of-the-envelope capacity calculator: size app, cache and database tiers from traffic assumptions, then simulate a cold cache, a lost node or a database failover.",
     body,

@@ -11,35 +11,35 @@
     <link>https://marcoladeira.github.io/MarcoLadeiraWebsite/writing/hybrid-workflow-cli-mcp-agents/</link>
     <guid>https://marcoladeira.github.io/MarcoLadeiraWebsite/writing/hybrid-workflow-cli-mcp-agents/</guid>
     <pubDate>Wed, 18 Mar 2026 09:00:00 GMT</pubDate>
-    <description>Not CLI versus MCP versus agents: knowing what each is good at, and composing them on purpose.</description>
+    <description>Not CLI versus MCP versus agents. It&#39;s about knowing what each is good at and combining them on purpose.</description>
   </item>
   <item>
-    <title>AWS ML Specialty and where my AI focus is heading</title>
+    <title>AWS ML exam prep, and where my AI focus is heading</title>
     <link>https://marcoladeira.github.io/MarcoLadeiraWebsite/updates/aws-ml-specialty-and-current-ai-focus/</link>
     <guid>https://marcoladeira.github.io/MarcoLadeiraWebsite/updates/aws-ml-specialty-and-current-ai-focus/</guid>
     <pubDate>Sat, 14 Mar 2026 09:00:00 GMT</pubDate>
-    <description>What the certification sharpened: model integration, evaluation and the trade-offs of production ML.</description>
+    <description>What preparing for the AWS Machine Learning Specialty sharpened: model integration, evaluation and the trade-offs of production ML.</description>
   </item>
   <item>
-    <title>Selected for Fenergo&#39;s first AI initiative</title>
+    <title>Joining an AI initiative at Fenergo</title>
     <link>https://marcoladeira.github.io/MarcoLadeiraWebsite/updates/fenergo-ai-initiative/</link>
     <guid>https://marcoladeira.github.io/MarcoLadeiraWebsite/updates/fenergo-ai-initiative/</guid>
     <pubDate>Mon, 12 Jan 2026 09:00:00 GMT</pubDate>
-    <description>Moving from the core platform to bring practical AI tooling into enterprise financial software.</description>
+    <description>Moving from platform work to a small team bringing practical AI into enterprise financial software.</description>
   </item>
   <item>
     <title>Software engineering is moving toward systems judgment</title>
     <link>https://marcoladeira.github.io/MarcoLadeiraWebsite/writing/software-engineering-in-the-age-of-ai/</link>
     <guid>https://marcoladeira.github.io/MarcoLadeiraWebsite/writing/software-engineering-in-the-age-of-ai/</guid>
     <pubDate>Wed, 24 Dec 2025 09:00:00 GMT</pubDate>
-    <description>AI isn&#39;t removing the need for engineers. It&#39;s moving the centre of gravity toward intent, interfaces and reliable boundaries.</description>
+    <description>AI isn&#39;t removing the need for engineers. It&#39;s shifting the work toward intent, interfaces and reliable boundaries.</description>
   </item>
   <item>
     <title>First months at Fenergo</title>
     <link>https://marcoladeira.github.io/MarcoLadeiraWebsite/updates/first-months-at-fenergo/</link>
     <guid>https://marcoladeira.github.io/MarcoLadeiraWebsite/updates/first-months-at-fenergo/</guid>
     <pubDate>Fri, 31 Oct 2025 09:00:00 GMT</pubDate>
-    <description>A fast education in event-driven backends: CQRS, optimistic concurrency, idempotency, EventStoreDB and DynamoDB.</description>
+    <description>A fast education in event-driven back ends: CQRS, optimistic concurrency, idempotency, EventStoreDB and DynamoDB.</description>
   </item>
 </channel>
 </rss>
