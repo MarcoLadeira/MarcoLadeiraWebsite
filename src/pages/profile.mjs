@@ -36,10 +36,10 @@ ${pageHead("Experience", "Graduate to Associate Software Engineer at Fenergo acr
       </header>
       <div class="section__main">
         <p class="section__text section__text--main">${fenergo.place}, since September 2025. Graduate Software Engineer, then Associate Software Engineer from September 2026, across three engineering teams.</p>
-        <p><a class="link" href="${url("work/fenergo/")}">Engineering at Fenergo ${raw(icon("arrow-right"))}</a></p>
+        <p class="section__more"><a class="link" href="${url("work/fenergo/")}">Read the Fenergo case study ${raw(icon("arrow-right"))}</a></p>
+        <div class="xp__prog">${progression({ headingLevel: 3 })}</div>
       </div>
     </div>
-    ${progression({ headingLevel: 3 })}
   </div>
 </section>
 

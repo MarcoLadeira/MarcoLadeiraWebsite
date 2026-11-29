@@ -13,22 +13,23 @@ import { icon } from "./icons.mjs";
  * or "hero" (case-study header, full content width).
  */
 export function stage(p, { size = "feature", eager = false } = {}) {
-  const s = p.stage;
-  const full = size === "hero" ? "(min-width: 1500px) 1380px, 94vw" : "(min-width: 1500px) 900px, (min-width: 900px) 62vw, 94vw";
+  // A case study can open on its own pair of images (stage.hero) so it doesn't repeat the homepage.
+  const s = size === "hero" && p.stage.hero ? { ...p.stage, ...p.stage.hero } : p.stage;
+  const full = size === "hero" ? "(min-width: 1500px) 1380px, 94vw" : "(min-width: 1500px) 820px, (min-width: 960px) 52vw, 90vw";
   switch (s.kind) {
     case "window":
-      return html`<div class="stage stage--window stage--lift" data-reveal="media">
+      return html`<div class="stage stage--window${size === "hero" ? "" : " stage--lift"}" data-reveal="media">
   <div class="stage__window">${img(s.main, { alt: s.alt, sizes: full, eager })}</div>
 </div>`;
     case "play":
       return html`<div class="stage stage--play" data-reveal="media">
-  <div class="stage__desk">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1100px, 76vw" : "(min-width: 900px) 46vw, 86vw", eager })}</div>
-  <div class="stage__phone">${img(s.phone, { alt: s.phoneAlt, sizes: size === "hero" ? "(min-width: 900px) 280px, 30vw" : "(min-width: 900px) 13vw, 1px", eager })}</div>
+  <div class="stage__desk">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1100px, (min-width: 700px) 72vw, 88vw" : "(min-width: 960px) 40vw, (min-width: 700px) 70vw, 88vw", eager })}</div>
+  <div class="stage__phone">${img(s.phone, { alt: s.phoneAlt, sizes: size === "hero" ? "(min-width: 1500px) 290px, 20vw" : "(min-width: 960px) 12vw, 20vw" })}</div>
 </div>`;
     case "duo":
       return html`<div class="stage stage--duo" data-reveal="media">
-  <div class="stage__window">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1000px, (min-width: 900px) 70vw, 94vw" : "(min-width: 900px) 52vw, 94vw", eager })}</div>
-  <figure class="stage__photo">${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 900px) 340px, 70vw", eager })}<figcaption class="caption">${s.photoCaption}</figcaption></figure>
+  <div class="stage__window">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1160px, (min-width: 700px) 80vw, 94vw" : "(min-width: 960px) 47vw, (min-width: 700px) 76vw, 94vw", eager })}</div>
+  <figure class="stage__photo">${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 700px) 30vw, 336px" })}<figcaption class="caption">${s.photoCaption}</figcaption></figure>
 </div>`;
     default:
       return "";
@@ -54,14 +55,14 @@ export function projectRow(p, i, { headingLevel = 3, eager = false } = {}) {
 }
 
 /** A compact index row for the work page: title, what it is, role, year and a thumbnail. */
-export function indexRow({ href, name, kind, sub, role, year, status, thumb, thumbAlt }) {
+export function indexRow({ href, name, kind, sub, role, year, status, thumb, thumbAlt, tile }) {
   return html`<li class="index__row">
   <a class="index__link" href="${url(href)}">
     <span class="index__name">${name}</span>
     <span class="index__kind">${kind}<span class="visually-hidden">, </span><span class="index__sub">${sub}</span></span>
     <span class="index__role">${role}</span>
     <span class="index__year">${year}<span class="visually-hidden">, </span><span class="index__sub">${status}</span></span>
-    ${thumb ? html`<span class="index__thumb">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span class="index__thumb index__thumb--text" aria-hidden="true">${raw(icon("arrow-right"))}</span>`}
+    ${thumb ? html`<span class="index__thumb">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span class="index__thumb index__thumb--text"><span>${tile}</span>${raw(icon("arrow-right"))}</span>`}
   </a>
 </li>`;
 }
