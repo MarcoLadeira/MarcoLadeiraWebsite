@@ -1,131 +1,106 @@
 {
  "vesta/running": {
-  "w": 2880,
-  "h": 1800,
+  "w": 2400,
+  "h": 1520,
   "variants": [
    {
     "w": 720,
-    "h": 450,
-    "src": "assets/img/vesta/running-720-d5117378d2.webp"
+    "h": 456,
+    "src": "assets/img/vesta/running-720-1c5b4d5bba.webp"
    },
    {
     "w": 1200,
-    "h": 750,
-    "src": "assets/img/vesta/running-1200-0c246a310b.webp"
+    "h": 760,
+    "src": "assets/img/vesta/running-1200-a402907e35.webp"
    },
    {
     "w": 1800,
-    "h": 1125,
-    "src": "assets/img/vesta/running-1800-1a11270eac.webp"
+    "h": 1140,
+    "src": "assets/img/vesta/running-1800-9ca548e36b.webp"
    },
    {
     "w": 2400,
-    "h": 1500,
-    "src": "assets/img/vesta/running-2400-5e1e74f9b6.webp"
+    "h": 1520,
+    "src": "assets/img/vesta/running-2400-fc32521be7.webp"
    }
   ]
  },
  "vesta/models": {
-  "w": 2880,
-  "h": 1800,
+  "w": 707,
+  "h": 761,
   "variants": [
    {
-    "w": 720,
-    "h": 450,
-    "src": "assets/img/vesta/models-720-24c1146b8c.webp"
+    "w": 360,
+    "h": 387,
+    "src": "assets/img/vesta/models-360-2b01da1008.webp"
    },
    {
-    "w": 1200,
-    "h": 750,
-    "src": "assets/img/vesta/models-1200-2d552b5451.webp"
-   },
-   {
-    "w": 1800,
-    "h": 1125,
-    "src": "assets/img/vesta/models-1800-25bce5126e.webp"
-   },
-   {
-    "w": 2400,
-    "h": 1500,
-    "src": "assets/img/vesta/models-2400-5995e6faea.webp"
+    "w": 707,
+    "h": 761,
+    "src": "assets/img/vesta/models-707-115952901c.webp"
    }
   ]
  },
  "vesta/finished": {
-  "w": 2880,
-  "h": 1800,
+  "w": 1670,
+  "h": 1404,
   "variants": [
    {
     "w": 720,
-    "h": 450,
-    "src": "assets/img/vesta/finished-720-338a2f937e.webp"
+    "h": 605,
+    "src": "assets/img/vesta/finished-720-3af364941d.webp"
    },
    {
     "w": 1200,
-    "h": 750,
-    "src": "assets/img/vesta/finished-1200-973b24995d.webp"
+    "h": 1009,
+    "src": "assets/img/vesta/finished-1200-74b2034bfe.webp"
    },
    {
-    "w": 1800,
-    "h": 1125,
-    "src": "assets/img/vesta/finished-1800-0fc024b858.webp"
-   },
-   {
-    "w": 2400,
-    "h": 1500,
-    "src": "assets/img/vesta/finished-2400-d042f92232.webp"
+    "w": 1670,
+    "h": 1404,
+    "src": "assets/img/vesta/finished-1670-1608bff5f6.webp"
    }
   ]
  },
  "vesta/usage": {
-  "w": 2880,
-  "h": 1800,
+  "w": 1900,
+  "h": 1188,
   "variants": [
    {
     "w": 720,
     "h": 450,
-    "src": "assets/img/vesta/usage-720-23d23b0e3c.webp"
+    "src": "assets/img/vesta/usage-720-0f0189e9ba.webp"
    },
    {
     "w": 1200,
     "h": 750,
-    "src": "assets/img/vesta/usage-1200-678446ecd4.webp"
+    "src": "assets/img/vesta/usage-1200-5ac4d9b101.webp"
    },
    {
-    "w": 1800,
-    "h": 1125,
-    "src": "assets/img/vesta/usage-1800-f938e95060.webp"
-   },
-   {
-    "w": 2400,
-    "h": 1500,
-    "src": "assets/img/vesta/usage-2400-f0e4cf0da4.webp"
+    "w": 1900,
+    "h": 1188,
+    "src": "assets/img/vesta/usage-1900-8f899e37ef.webp"
    }
   ]
  },
  "vesta/safety": {
-  "w": 2880,
-  "h": 1800,
+  "w": 1900,
+  "h": 1332,
   "variants": [
    {
     "w": 720,
-    "h": 450,
-    "src": "assets/img/vesta/safety-720-0953817921.webp"
+    "h": 505,
+    "src": "assets/img/vesta/safety-720-f6164c6696.webp"
    },
    {
     "w": 1200,
-    "h": 750,
-    "src": "assets/img/vesta/safety-1200-833bf1edb3.webp"
+    "h": 841,
+    "src": "assets/img/vesta/safety-1200-096be786f0.webp"
    },
    {
-    "w": 1800,
-    "h": 1125,
-    "src": "assets/img/vesta/safety-1800-79a87f5c20.webp"
-   },
-   {
-    "w": 2400,
-    "h": 1500,
-    "src": "assets/img/vesta/safety-2400-98b6925501.webp"
+    "w": 1900,
+    "h": 1332,
+    "src": "assets/img/vesta/safety-1900-6f26e1300f.webp"
    }
   ]
  },
@@ -152,6 +127,53 @@
     "w": 2400,
     "h": 1500,
     "src": "assets/img/oddlings/today-2400-3eb7664480.webp"
+   }
+  ]
+ },
+ "oddlings/run": {
+  "w": 2880,
+  "h": 1800,
+  "variants": [
+   {
+    "w": 720,
+    "h": 450,
+    "src": "assets/img/oddlings/run-720-6fbad72ed5.webp"
+   },
+   {
+    "w": 1200,
+    "h": 750,
+    "src": "assets/img/oddlings/run-1200-3ac8c5b683.webp"
+   },
+   {
+    "w": 1800,
+    "h": 1125,
+    "src": "assets/img/oddlings/run-1800-52fcf51dd0.webp"
+   },
+   {
+    "w": 2400,
+    "h": 1500,
+    "src": "assets/img/oddlings/run-2400-41dedc4ede.webp"
+   }
+  ]
+ },
+ "oddlings/today-phone": {
+  "w": 1170,
+  "h": 2532,
+  "variants": [
+   {
+    "w": 390,
+    "h": 844,
+    "src": "assets/img/oddlings/today-phone-390-8da3b258bc.webp"
+   },
+   {
+    "w": 780,
+    "h": 1688,
+    "src": "assets/img/oddlings/today-phone-780-53fe64ca92.webp"
+   },
+   {
+    "w": 1170,
+    "h": 2532,
+    "src": "assets/img/oddlings/today-phone-1170-8a38e4d330.webp"
    }
   ]
  },

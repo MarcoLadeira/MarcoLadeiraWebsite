@@ -17,18 +17,18 @@ export function stage(p, { size = "feature", eager = false } = {}) {
   const full = size === "hero" ? "(min-width: 1500px) 1380px, 94vw" : "(min-width: 1500px) 900px, (min-width: 900px) 62vw, 94vw";
   switch (s.kind) {
     case "window":
-      return html`<div class="stage stage--window" data-reveal="media">
+      return html`<div class="stage stage--window stage--lift" data-reveal="media">
   <div class="stage__window">${img(s.main, { alt: s.alt, sizes: full, eager })}</div>
 </div>`;
     case "play":
       return html`<div class="stage stage--play" data-reveal="media">
-  <div class="stage__desk">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1100px, 76vw" : "(min-width: 900px) 50vw, 78vw", eager })}</div>
-  <div class="stage__phone">${img(s.phone, { alt: s.phoneAlt, sizes: size === "hero" ? "(min-width: 900px) 300px, 30vw" : "(min-width: 900px) 15vw, 28vw" })}</div>
+  <div class="stage__desk">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1100px, 76vw" : "(min-width: 900px) 46vw, 86vw", eager })}</div>
+  <div class="stage__phone">${img(s.phone, { alt: s.phoneAlt, sizes: size === "hero" ? "(min-width: 900px) 280px, 30vw" : "(min-width: 900px) 13vw, 1px", eager })}</div>
 </div>`;
     case "duo":
       return html`<div class="stage stage--duo" data-reveal="media">
   <div class="stage__window">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1000px, (min-width: 900px) 70vw, 94vw" : "(min-width: 900px) 52vw, 94vw", eager })}</div>
-  <figure class="stage__photo">${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 900px) 360px, 60vw" })}<figcaption class="caption">${s.photoCaption}</figcaption></figure>
+  <figure class="stage__photo">${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 900px) 340px, 70vw", eager })}<figcaption class="caption">${s.photoCaption}</figcaption></figure>
 </div>`;
     default:
       return "";
@@ -39,14 +39,29 @@ export function stage(p, { size = "feature", eager = false } = {}) {
 export function projectRow(p, i, { headingLevel = 3, eager = false } = {}) {
   const H = `h${headingLevel}`;
   return html`<article class="project project--${p.slug}" aria-labelledby="p-${p.slug}">
-  <div class="project__media">${stage(p, { eager })}</div>
   <div class="project__text">
-    <p class="project__index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</p>
+    <p class="project__meta"><span class="project__index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>${p.category}</p>
     ${raw(`<${H} class="project__name" id="p-${p.slug}">`)}<a class="project__link" href="${url(`work/${p.slug}/`)}">${p.name}</a>${raw(`</${H}>`)}
-    <p class="project__meta">${p.category} · <span class="status">${p.status}</span></p>
     <p class="project__card">${p.card}</p>
-    <p class="project__role">${p.role}</p>
+    <dl class="project__facts">
+      <div><dt>Role</dt><dd>${p.role}</dd></div>
+      <div><dt>Status</dt><dd>${p.status}</dd></div>
+    </dl>
     <p class="project__go" aria-hidden="true">Case study ${raw(icon("arrow-right"))}</p>
   </div>
+  <div class="project__media">${stage(p, { eager })}</div>
 </article>`;
+}
+
+/** A compact index row for the work page: title, what it is, role, year and a thumbnail. */
+export function indexRow({ href, name, kind, sub, role, year, status, thumb, thumbAlt }) {
+  return html`<li class="index__row">
+  <a class="index__link" href="${url(href)}">
+    <span class="index__name">${name}</span>
+    <span class="index__kind">${kind}<span class="visually-hidden">, </span><span class="index__sub">${sub}</span></span>
+    <span class="index__role">${role}</span>
+    <span class="index__year">${year}<span class="visually-hidden">, </span><span class="index__sub">${status}</span></span>
+    ${thumb ? html`<span class="index__thumb">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span class="index__thumb index__thumb--text" aria-hidden="true">${raw(icon("arrow-right"))}</span>`}
+  </a>
+</li>`;
 }

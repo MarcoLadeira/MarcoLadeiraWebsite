@@ -104,7 +104,7 @@ test("legacy URLs keep working and unknown URLs get a real 404", async ({ page }
   await expect(page).toHaveURL(/writing\/$/);
   const res = await page.goto("this-does-not-exist/");
   expect(res.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("isn't here");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/isn.t here/);
   await expect(page.getByRole("link", { name: "Work" }).first()).toBeVisible();
 });
 
@@ -217,4 +217,14 @@ test("copy email button announces success", async ({ page, context, isMobile, br
   await btn.click();
   await expect(page.locator("[data-copy-status]")).toHaveText("Email address copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("marcoladeirawork@gmail.com");
+});
+
+test("homepage masthead shows the wordmark only once the big name has scrolled away", async ({ page }) => {
+  await page.goto("");
+  const brand = page.locator(".masthead__brand");
+  await expect(brand).toBeHidden();
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  await expect(brand).toBeVisible();
+  await page.goto("work/");
+  await expect(page.locator(".masthead__brand")).toBeVisible();
 });

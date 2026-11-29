@@ -38,7 +38,7 @@ export const notes = [
     summary: "Moving from platform work to a small team bringing practical AI into enterprise financial software.",
     date: "2026-01-12",
     minutes: 1,
-    context: "This note was written in January 2026, as the work began. The initiative has since finished: the team delivered an enterprise AI application to beta, and I've moved to another team.",
+    context: "This note was written in January 2026, as the work began, and lightly edited on 29 November 2026 to remove internal detail. The initiative has since finished: the team delivered an enterprise AI application to beta, and I've moved to another team.",
   },
   {
     slug: "first-months-at-fenergo",

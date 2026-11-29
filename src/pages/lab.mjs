@@ -92,9 +92,10 @@ export function lab() {
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap wrap--narrow prose">
-    <h2>The maths</h2>
+<section class="section section--tight">
+  <div class="wrap section__grid">
+    <header class="section__side"><h2 class="section__label">The maths</h2></header>
+    <div class="section__main section__main--flush prose">
     <ol class="formulas">
       <li><code>average rps = daily users × requests per user ÷ 86,400</code></li>
       <li><code>peak rps = average rps × peak-to-average</code>, split into reads and writes by the read share</li>
@@ -105,6 +106,7 @@ export function lab() {
       <li><code>storage per year = daily writes × write size × 365 × copies</code>; egress uses average, not peak, traffic</li>
     </ol>
     <p>Real systems are messier: hot keys, uneven shards, connection limits, garbage-collection pauses and cross-region latency all bite before the averages say they should. The point of the lab is to make the first-order shape of a design visible, and to show why a cold cache is a database problem.</p>
+    </div>
   </div>
 </section>`;
   return layout({

@@ -47,7 +47,7 @@ export const projects = [
         id: "why",
         h: "Why I built it",
         body: [
-          "I use these tools every day. They're powerful, but they spend tokens you can't see, run actions you can't easily inspect, and send nearly every task to the most expensive model by default. I wanted three things together: a sensible route for each task, a clear view of what the agent is doing, and a Stop button that actually stops it.",
+          "I use these tools every day. They're powerful, but they spend tokens you can't see and run actions you can't easily inspect, and it's easy to send every small task to the most expensive model. I wanted three things together: a sensible route for each task, a clear view of what the agent is doing, and a Stop button that stops it.",
         ],
       },
       {
@@ -74,8 +74,8 @@ export const projects = [
       {
         t: "challenge",
         id: "routing",
-        h: "Routing by capability, not by list order",
-        body: "Auto mode first picked the first free model on the list and gave up at the first error. Now it scores the models you actually have against the task and tries the cheapest one that can do it. It falls back automatically on empty answers, rate limits or authentication failures. It only stops to ask when a call is paid, destructive or irreversible. Measuring routing quality at scale is still to do.",
+        h: "Routing by capability",
+        body: "Auto mode first picked the first free model on the list and gave up at the first error. Now it scores the models you have against the task and tries a cheaper capable one first. It falls back automatically on empty answers, rate limits or authentication failures. It only stops to ask when a call is paid, destructive or irreversible. Measuring routing quality at scale is still to do.",
       },
       {
         t: "decisions",
@@ -93,7 +93,7 @@ export const projects = [
         id: "engineering",
         h: "Engineering notes",
         body: [
-          "Tests cover more than one layer. The repository has about 7,900 pytest functions and about 1,350 Vitest and Playwright cases. These include visual-regression snapshots of the interface in several themes, at phone, tablet and desktop sizes. A mock Qt bridge lets the real front-end JavaScript run in Chromium without Qt, and that is how the screens on this page were rendered. Model runtimes are mocked, so no test spends money or makes a network call.",
+          "The repository has about 7,900 pytest functions and more than 1,300 Vitest and Playwright cases. These include visual-regression snapshots of the interface in several themes, at phone, tablet and desktop sizes. A mock Qt bridge lets the real front-end JavaScript run in Chromium without Qt, and that is how the screens on this page were rendered. Model runtimes are mocked, so no test spends money or makes a network call.",
           "How it's built: I design, direct and review the work. AI coding agents do much of the typing, and every change has to pass the test suites before it merges. Vesta partly exists to make that way of working cheaper and safer.",
         ],
       },
@@ -109,8 +109,8 @@ export const projects = [
         id: "lessons",
         h: "What I learned",
         items: [
-          "Being able to stop something is part of whether it works. Cancellation, timeouts and stale results need as much design as the happy path.",
-          "Write down what's true, not what you intend. Keeping measured facts separate from plans stopped me from believing my own roadmap.",
+          "Cancellation took longer to get right than the happy path: timeouts, child processes and late replies all needed their own design.",
+          "Vesta's design docs keep measured facts apart from plans. That habit stopped me from believing my own roadmap.",
         ],
       },
     ],
@@ -126,9 +126,9 @@ export const projects = [
     role: "Sole developer: game design, engineering and production",
     team: "Solo",
     stack: ["TypeScript", "React", "Vite", "CSS Modules", "Web Audio", "Vitest", "Playwright"],
-    card: "A five-minute puzzle game. Swap two characters to fix the pattern, and the next board drops in. Fair, generated boards and difficulty that adapts to you.",
+    card: "A five-minute puzzle game. Swap two characters to fix the pattern and the next board drops in. Every generated board is checked for fairness, and free runs get harder as you improve.",
     lede: "A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.",
-    stage: { kind: "play", main: "oddlings/today", phone: "oddlings/run-phone", alt: "ONE Oddlings' Today screen: the title 'Ready. Set. Fix!', a Start run button and today's daily ticket beside the cast of characters", phoneAlt: "A run on a phone: the goal 'Same shape across each row', the timer and a 3×3 board of characters" },
+    stage: { kind: "play", main: "oddlings/run", phone: "oddlings/today-phone", alt: "A ONE Oddlings run: a 3×3 board of shape characters, the goal card 'Row buddies: same shape across each row', the score and the five-minute timer", phoneAlt: "ONE Oddlings' Today screen at phone size: 'Ready. Set. Fix!', a Start run button and today's daily ticket" },
     blocks: [
       {
         t: "text",
@@ -155,7 +155,7 @@ export const projects = [
         t: "challenge",
         id: "fair",
         h: "Every board has to be fair",
-        body: "The generator builds a finished picture, then breaks it with one swap. That alone isn't enough, because a bug could still ship a board that can't be solved. A separate checker that shares no code with the generator reads each board as plain rows and columns and confirms at least one swap satisfies the goal on screen. Any swap that does is accepted, not only the generator's. The latest quality report generated 20,000 boards for each of three board schedules and checked all 60,000 of them, with zero failures.",
+        body: "The generator builds a finished picture, then breaks it with one swap. That alone isn't enough, because a bug could still ship a board that can't be solved. A separate checker that shares no code with the generator reads each board as plain rows and columns and confirms at least one swap satisfies the goal on screen. Any swap that does is accepted, including ones the generator didn't plan. The latest quality report generated 20,000 boards for each of three board schedules and checked all 60,000 of them, with zero failures.",
         code: {
           lang: "ts",
           label: "src/experiments/fix/arcade/verify.ts, excerpt",
@@ -178,28 +178,17 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         t: "challenge",
         id: "adaptive",
         h: "Difficulty that adapts, privately",
-        body: "Free runs adjust to the player using an on-device skill model in the style of Glicko. It keeps one ability estimate per kind of goal, each with its own uncertainty, and predicts the chance of a clean solve. Time spent, purchases, device and account never influence a choice. Daily runs never adapt, so everyone gets the same boards.",
+        body: "Free runs adjust to the player using an on-device skill model in the style of Glicko. It keeps one ability estimate per kind of goal, each with its own uncertainty, and predicts the chance of a clean solve. Time played, device and account never influence a choice. Daily runs never adapt, so everyone gets the same boards.",
       },
       {
         t: "media",
         id: "feel",
         h: "Feel",
         key: "oddlings/meet",
-        alt: "The 'Meet the Oddlings' page: six cheerful shape characters, with cards showing each one's poses",
+        alt: "The 'Meet the Oddlings' page: the cast of cheerful shape characters, with cards showing each one's poses",
         caption: "Meet the Oddlings. I made the character art with ChatGPT and cleaned and checked it with my own asset scripts. Each character has waiting, picked-up, oops and fixed-it poses.",
         body: [
           "Most of the game's feel comes from engineering. Pieces that already fit get a tick, so your eye goes to the rest. The time bar drains steadily, and each fix in a row plays a note a semitone higher. Sound is off until you turn it on, and reduced motion removes movement without hiding any information. You can swap by tapping twice, dragging or using the keyboard.",
-        ],
-      },
-      {
-        t: "decisions",
-        id: "decisions",
-        h: "Decisions and trade-offs",
-        rows: [
-          ["Board source", "Generated from seeds, plus an independent checker", "Hand-authored levels", "Endless boards and replayable links, at the cost of a second implementation of the rules."],
-          ["Adaptivity", "On-device skill estimates, free runs only", "Server-side tuning", "Private and explainable; dailies stay identical for everyone."],
-          ["Penalty", "Wrong swap restores the board, −15 s", "Lives and game over", "Keeps runs flowing for beginners while still rewarding accuracy."],
-          ["Links", "Seeded, versioned runs", "Saved board lists", "A friend's challenge link always rebuilds the exact boards it was shared with."],
         ],
       },
       {
@@ -239,7 +228,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
     role: "Product Owner and Team Lead of a four-person team",
     team: "Four people",
     stack: ["Python", "JavaScript", "Forecasting model (GridToEv)", "Constraint-based optimisation"],
-    card: "Led a four-person team at Hack the Climate 2026. We forecast renewable energy that's about to be wasted and turn it into better-timed EV charging, using real Irish grid data.",
+    card: "I led a team of four. We forecast renewable energy that's about to be wasted and turn it into better-timed EV charging, using real Irish grid data.",
     lede: "Can we forecast renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype built on real Irish grid data.",
     stage: { kind: "duo", main: "savetheplanet/forecast", photo: "savetheplanet/team", alt: "SaveThePlanet's Forecast screen: a replay of a past day comparing the model's predicted curtailment with what EirGrid observed", photoAlt: "Four team members working at laptops at Hack the Climate 2026", photoCaption: "Hack the Climate 2026, Dublin." },
     blocks: [
@@ -248,7 +237,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         id: "problem",
         h: "The problem",
         body: [
-          "Sometimes Ireland has to turn wind and solar generation down because the grid can't use the power at that moment. Meanwhile, electric cars charge whenever their drivers plug in. The interesting question isn't whether there's surplus. It's whether a specific charging site, with specific cars, can actually use that energy in time, and whether that beats ordinary smart charging.",
+          "Sometimes Ireland has to turn wind and solar generation down because the grid can't use the power at that moment. Meanwhile, electric cars charge whenever their drivers plug in. So the useful question is narrower than whether there's surplus: can a specific charging site, with specific cars, use that energy in time, and does that beat ordinary smart charging?",
         ],
       },
       {
@@ -278,7 +267,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         t: "provenance",
         id: "real",
         h: "What's real, and what isn't",
-        intro: "Every value on screen carries a label for where it came from. That made the pitch stronger, not weaker.",
+        intro: "Every value on screen carries a label for where it came from, and the judges' questions were about the data rather than whether it was real.",
         items: [
           ["Recorded", "EirGrid dispatch-down records, for example a full curtailment day in May 2026."],
           ["Predicted", "Historical replays of the team's GridToEv model, 30 and 60 minutes ahead. These are not live forecasts."],
@@ -298,8 +287,8 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
       {
         t: "challenge",
         id: "feasible",
-        h: "A good forecast is not a feasible charge",
-        body: "The optimiser checks every plan against hard limits: site power, charger counts and rates, and each car's arrival, departure and energy need. When a car can't be served, it says why, starting with the most fundamental reason. A forecast that looks tempting but that the fleet can't absorb is shown as exactly that. The replay also can't cheat. Offers lock 30 minutes before a window, are chosen from predictions only, and never mix the 30- and 60-minute forecasts. Tests enforce both rules.",
+        h: "Checking a plan is physically possible",
+        body: "The optimiser checks every plan against hard limits: site power, charger counts and rates, and each car's arrival, departure and energy need. When a car can't be served, it says why, starting with the most fundamental reason. A forecast that looks tempting but that the fleet can't absorb is shown as exactly that. The replay also can't cheat. Offers lock 30 minutes before a window, are chosen from predictions only, and never mix the 30- and 60-minute forecasts. Tests enforce these rules.",
         code: {
           lang: "python",
           label: "backend/optimizer.py, excerpt",
@@ -329,7 +318,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         t: "status",
         id: "status",
         h: "Status",
-        body: "Complete, as a hackathon prototype. A real pilot would need live data feeds, a partner charging site, metering and an independent emissions check. The public repository republishes the team's work.",
+        body: "Complete, as a hackathon prototype. A real pilot would need live data feeds, a partner charging site, metering and an independent emissions check. The public repository republishes the four-person team's work; the prototype's interface is titled Renewable Energy Planner.",
         links: [["Source on GitHub", "https://github.com/MarcoLadeira/SaveThePlanet"]],
       },
       {
@@ -337,8 +326,8 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         id: "lessons",
         h: "What I learned",
         items: [
-          "As a lead, the most valuable thing I made wasn't code. It was the shared product flow, which let four people build towards the same seven minutes.",
-          "Credibility comes from what you refuse to claim.",
+          "As a lead, the most useful thing I made was the shared product flow: it let four people build towards the same seven minutes.",
+          "Labelling every number as recorded, predicted or simulated took an evening and saved the pitch from every 'is this real?' question.",
         ],
       },
     ],

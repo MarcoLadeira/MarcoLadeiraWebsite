@@ -3,9 +3,9 @@ import { layout } from "../lib/layout.mjs";
 import { site, url, absUrl } from "../data/site.mjs";
 import { projects, archive } from "../data/projects.mjs";
 import { fenergo } from "../data/experience.mjs";
-import { stage, projectRow } from "../components/work.mjs";
+import { stage, indexRow } from "../components/work.mjs";
 import { progression } from "../components/progression.mjs";
-import { shot, clip, srcFor } from "../components/media.mjs";
+import { shot, clip, mediaInfo } from "../components/media.mjs";
 import { icon } from "../components/icons.mjs";
 
 /* ------------------------------------------------------------------ Work index */
@@ -15,30 +15,21 @@ export function workIndex() {
 <section class="page-head">
   <div class="wrap">
     <h1 class="page-head__title">Work</h1>
-    <p class="page-head__lede">Professional work at Fenergo, two products I'm building on my own, and a hackathon team I led. Each case study says exactly where the work stands today.</p>
+    <p class="page-head__lede">Professional work at Fenergo, two products I'm building on my own, and a hackathon team I led.</p>
   </div>
 </section>
 
-<section class="section section--first" aria-labelledby="pro">
+<section class="section section--first" aria-labelledby="index-title">
   <div class="wrap">
-    <h2 class="section__label" id="pro">Professional</h2>
-    <a class="fen-card" href="${url("work/fenergo/")}" data-reveal>
-      <span class="fen-card__name">Engineering at Fenergo</span>
-      <span class="fen-card__meta">${site.role} · since September 2025 · three engineering teams</span>
-      <span class="fen-card__text">From event-driven platform services, to a completed AI initiative that took an enterprise application to beta, to my current team.</span>
-      <span class="fen-card__go">Read more ${raw(icon("arrow-right"))}</span>
-    </a>
+    <h2 class="visually-hidden" id="index-title">All work</h2>
+    <ol class="index">
+      ${indexRow({ href: "work/fenergo/", name: "Engineering at Fenergo", kind: "Professional", sub: "Three engineering teams", role: site.role, year: "2025 – now", status: "Current" })}
+      ${projects.map((p) => indexRow({ href: `work/${p.slug}/`, name: p.name, kind: p.kind, sub: p.category, role: p.role, year: p.year, status: p.status, thumb: p.stage.main, thumbAlt: p.stage.alt }))}
+    </ol>
   </div>
 </section>
 
-<section class="section" aria-labelledby="own">
-  <div class="wrap">
-    <h2 class="section__label" id="own">Independent products and team leadership</h2>
-    <div class="projects">${projects.map((p, i) => projectRow(p, i))}</div>
-  </div>
-</section>
-
-<section class="section" id="earlier" aria-labelledby="earlier-title">
+<section class="section section--tight" id="earlier" aria-labelledby="earlier-title">
   <div class="wrap">
     <h2 class="section__label" id="earlier-title">Earlier work</h2>
     <ul class="archive">
@@ -74,10 +65,13 @@ function block(b, p) {
     case "features":
       return html`<section class="block block--features" id="${b.id}" aria-labelledby="h-${b.id}">${H2(b)}
   <div class="features">${b.items.map(
-    (f, i) => html`<div class="feature${i % 2 ? " feature--flip" : ""}">
-    ${shot(f.key, { alt: `${p.name}: ${f.title}`, sizes: "(min-width: 1100px) 760px, 94vw" })}
+    (f, i) => {
+      const narrow = mediaInfo(f.key).w / mediaInfo(f.key).h < 1.2;
+      return html`<div class="feature${i % 2 ? " feature--flip" : ""}${narrow ? " feature--narrow" : ""}">
+    ${shot(f.key, { alt: `${p.name}: ${f.title}`, sizes: narrow ? "(min-width: 700px) 360px, 90vw" : "(min-width: 1100px) 760px, 94vw" })}
     <div class="feature__text"><h3 class="feature__title">${f.title}</h3><p>${f.body}</p></div>
-  </div>`
+  </div>`;
+    }
   )}</div>
   ${b.note ? html`<p class="block__note">${b.note}</p>` : ""}
 </section>`;
@@ -96,7 +90,6 @@ function block(b, p) {
       return html`<section class="block block--notes" id="${b.id}" aria-labelledby="h-${b.id}">${H2(b)}<div class="prose prose--small">${b.body.map((x) => html`<p>${md(x)}</p>`)}</div></section>`;
     case "status":
       return html`<section class="block block--status" id="${b.id}" aria-labelledby="h-${b.id}">${H2(b)}
-  <p class="status-line"><span class="status">${p.statusLong}</span></p>
   <div class="prose"><p>${md(b.body)}</p></div>
   ${b.links.length ? html`<ul class="link-list">${b.links.map(([l, h]) => html`<li><a class="link" href="${h}" rel="noopener">${l} ${raw(icon("arrow-ne"))}</a></li>`)}</ul>` : ""}
 </section>`;
@@ -192,8 +185,8 @@ export function caseStudy(p, index) {
     description: p.lede,
     body,
     ogImage: `assets/img/og/${p.slug}.png`,
+    ogAlt: `${p.name}: ${p.category}, ${p.status.toLowerCase()}. Case study by ${site.name}.`,
     ogType: "article",
-    preload: [srcFor(p.stage.main, 1800)],
     scripts: hasDemo ? ["assets/js/verifier.js"] : [],
     jsonLd: [
       {
@@ -201,7 +194,9 @@ export function caseStudy(p, index) {
         "@type": "CreativeWork",
         name: p.name,
         description: p.lede,
-        author: { "@type": "Person", name: site.name, url: absUrl("") },
+        ...(p.team === "Solo"
+          ? { author: { "@type": "Person", name: site.name, url: absUrl("") } }
+          : { contributor: { "@type": "Person", name: site.name, url: absUrl(""), roleName: p.role } }),
         url: absUrl(`work/${p.slug}/`),
         keywords: p.stack.join(", "),
       },
@@ -239,44 +234,64 @@ export function fenergoPage() {
     </div>
   </header>
 
-  <div class="wrap case__body case__body--wide">
-    <section class="block block--wide" id="journey" aria-labelledby="h-journey">
-      <h2 class="block__title" id="h-journey">The journey so far</h2>
-      ${progression({ headingLevel: 3 })}
-      <p class="block__note">This is employer work, so this page describes my role and approach at the level that's public. It leaves out internal architecture, metrics, screenshots, team names and client details.</p>
-    </section>
+  <div class="wrap case__body">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc__title">On this page</p>
+      <ol>
+        <li><a href="#journey">Titles and teams</a></li>
+        <li><a href="#platform">Starting on the platform</a></li>
+        <li><a href="#ai-initiative">The AI initiative</a></li>
+        <li><a href="#now">Now</a></li>
+        <li><a href="#how">How I work here</a></li>
+      </ol>
+    </nav>
+    <div class="case__content">
+      <section class="block" id="journey" aria-labelledby="h-journey">
+        <h2 class="block__title" id="h-journey">Titles and teams</h2>
+        ${progression({ headingLevel: 3 })}
+        <p class="block__note">This is employer work, so this page describes my role and approach at the level that's public. It leaves out internal architecture, metrics, screenshots, team names and client details.</p>
+      </section>
 
-    <section class="block block--text" id="platform" aria-labelledby="h-platform">
-      <h2 class="block__title" id="h-platform">Starting on the platform</h2>
-      <div class="prose">
-        <p>My first team worked on back-end services for the core client lifecycle platform. The work was event-driven C# and .NET: CQRS, optimistic concurrency and idempotent processing, on EventStoreDB and DynamoDB. It taught me to think in terms of what has happened and what must never happen twice. That habit transfers directly to anything with retries and partial failure.</p>
-      </div>
-    </section>
+      <section class="block block--text" id="platform" aria-labelledby="h-platform">
+        <h2 class="block__title" id="h-platform">Starting on the platform</h2>
+        <div class="prose">
+          <p>My first team worked on back-end services for the core client lifecycle platform. The work was event-driven C#/.NET: CQRS, optimistic concurrency and idempotent processing, on EventStoreDB and DynamoDB. It taught me to think about what has already happened and what must never happen twice, which I now apply to anything with retries and partial failure.</p>
+        </div>
+      </section>
 
-    <section class="block block--text block--inset" id="ai-initiative" aria-labelledby="h-ai">
-      <p class="block__kicker">${ai.when} · completed</p>
-      <h2 class="block__title" id="h-ai">The AI initiative</h2>
-      <div class="prose">
-        <p>For a few months in 2026, I was one of three engineers on a temporary, CTO-led AI initiative. We built an enterprise AI application from an empty repository and delivered it to beta. With a team that small, everyone covered everything: requirements with product, technical design, full-stack implementation in C#/.NET and TypeScript/React, LLM integration, debugging, testing and release validation.</p>
-        <p>In this domain, a confident wrong answer is worse than no answer. So the work was mostly not about prompts. It was about permission-aware boundaries around the model, plain failure messages when the model is slow or unsure, and an interface that lets a person check an answer and overrule it. The assignment has ended, and I've since moved to a new team.</p>
-      </div>
-    </section>
+      <section class="block block--text" id="ai-initiative" aria-labelledby="h-ai">
+        <p class="block__kicker">${ai.when} · completed</p>
+        <h2 class="block__title" id="h-ai">The AI initiative</h2>
+        <div class="prose">
+          <p>For a few months in 2026, I was one of three engineers on a temporary, CTO-led AI initiative. We built an enterprise AI application from scratch and delivered it to beta. With a team that small, each of us worked across the whole lifecycle. My part included:</p>
+          <ul>
+            <li>turning ambiguous requirements into features, working with product;</li>
+            <li>full-stack implementation in C#/.NET and TypeScript/React, including LLM integration;</li>
+            <li>debugging, automated and manual testing, and validating releases.</li>
+          </ul>
+        </div>
+        <blockquote class="pull"><p>In compliance software, a confident wrong answer is worse than no answer.</p></blockquote>
+        <div class="prose">
+          <p>So reliability, security and human oversight came first: a person should always be able to check an answer and overrule it. The initiative was temporary. When it ended, I moved to a different team.</p>
+        </div>
+      </section>
 
-    <section class="block block--text" id="now" aria-labelledby="h-now">
-      <h2 class="block__title" id="h-now">Now</h2>
-      <div class="prose">
-        <p>I'm now an Associate Software Engineer in a different engineering team and product area, working across the stack. I build features, review pull requests, integrate APIs and fix production issues through to release, in C#/.NET and React/TypeScript, on AWS.</p>
-      </div>
-    </section>
+      <section class="block block--text" id="now" aria-labelledby="h-now">
+        <h2 class="block__title" id="h-now">Now</h2>
+        <div class="prose">
+          <p>I'm now in a different engineering team and product area, working across the stack: building features, reviewing pull requests, integrating APIs and fixing production issues, in C#/.NET and TypeScript/React on AWS.</p>
+        </div>
+      </section>
 
-    <section class="block block--role" id="how" aria-labelledby="h-how">
-      <h2 class="block__title" id="h-how">How I work here</h2>
-      <dl class="role">
-        <div><dt>Boundaries first</dt><dd>Keep consequential logic behind explicit, permission-aware interfaces, so the rules are enforced in one place.</dd></div>
-        <div><dt>Fail visibly</dt><dd>When something is unavailable or uncertain, say so plainly. Treat silent degradation as a bug.</dd></div>
-        <div><dt>Release discipline</dt><dd>Validate a release against the scenarios people actually run, not just the unit tests.</dd></div>
-      </dl>
-    </section>
+      <section class="block block--role" id="how" aria-labelledby="h-how">
+        <h2 class="block__title" id="h-how">How I work here</h2>
+        <dl class="role">
+          <div><dt>Boundaries first</dt><dd>Keep consequential logic behind explicit, permission-aware interfaces, so the rules are enforced in one place.</dd></div>
+          <div><dt>Fail visibly</dt><dd>When something is unavailable or uncertain, say so plainly. Treat silent degradation as a bug.</dd></div>
+          <div><dt>Release discipline</dt><dd>Validate a release against the scenarios people run, as well as the unit tests.</dd></div>
+        </dl>
+      </section>
+    </div>
   </div>
 
   <nav class="next" aria-label="More">
@@ -295,6 +310,7 @@ export function fenergoPage() {
     description: "Marco Ladeira at Fenergo: Graduate to Associate Software Engineer, across three engineering teams, including a completed AI initiative that delivered an enterprise application to beta.",
     body,
     ogImage: "assets/img/og/fenergo.png",
+    ogAlt: "Engineering at Fenergo: Marco Ladeira, Graduate to Associate Software Engineer across three engineering teams.",
     ogType: "article",
     jsonLd: [breadcrumb("Engineering at Fenergo", "work/fenergo/")],
   });

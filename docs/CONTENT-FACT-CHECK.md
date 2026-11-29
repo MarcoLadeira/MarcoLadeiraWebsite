@@ -28,8 +28,8 @@ Status key: ✅ verified · ⚠️ outdated · ❓ ambiguous · ❌ unsupported.
 | 8 | Core platform: event-driven backend, C#/.NET, CQRS, optimistic concurrency, idempotency, EventStoreDB, DynamoDB, CLM / KYC/AML | experience.mjs, notes | REPO note "First months at Fenergo" (Oct 2025), LI ("C#/.NET … CLM, KYC/AML") | ✅ | Keep at technology level only | Yes |
 | 9 | "Selected for the company's **first** AI initiative" / "1st AI initiative at the company" stat | home proof, case study, note | LI says "one of Fenergo's first" | ❓ | Drop "first"; say "a CTO-led AI initiative" | Yes (narrowed) |
 | 10 | Initiative was CTO-led | — | BRIEF | ✅ | Say "CTO-led initiative"; never "reported to the CTO" | Yes |
-| 11 | Usage figures for the AI application and performance-review outcomes | LI only | LI | ❌ for publication | Internal metrics/ratings — excluded by policy and by unit test | **No** |
-| 12 | Location Dublin, Ireland | site.mjs | LI experience (Dublin · Hybrid) | ✅ | (LI headline location says Dundalk — personal; site keeps Dublin for the role) | Yes |
+| 11 | Usage figures for the AI application and performance-review outcomes | LI only | LI | ❌ for publication | Internal metrics and ratings are excluded by policy and by a unit test | **No** |
+| 12 | Location Dublin, Ireland | site.mjs | LI experience (Dublin · Hybrid) | ✅ | — | Yes |
 | 13 | Email marcoladeirawork@gmail.com | site, CV | REPO handoff (confirmed 27 Nov) | ✅ | — | Yes |
 | 14 | MaLi IT, Freelance Software Developer, 2024–2025 | experience.mjs, CV | Previous owner-reviewed site/CV (PR #2); not on LI | ❓ | Keep, low prominence (CV, experience) | Yes |
 | 15 | LinkedIn headline "Full-Stack Software Engineer" | LI | LI | ❓ | Site uses the official title, Associate Software Engineer | — |
@@ -55,7 +55,7 @@ Status key: ✅ verified · ⚠️ outdated · ❓ ambiguous · ❌ unsupported.
 | 25 | Vesta: private alpha, v0.2.1 Alpha.1, no public package | projects.mjs, CV | VESTA README (`0.2.1a1`), no releases | ✅ | — | Yes |
 | 26 | Vesta "now" / actively developed | projects.mjs `year: 2026 — now` | VESTA: last commit 13 Oct 2026 | ⚠️ | "Private alpha · last development October 2026"; no claim of active work | Yes |
 | 27 | Vesta "routes each task to the **cheapest model that can do it**", "**stopped instantly**" | projects.mjs lede | VESTA README (routing to "cheapest safe path"; cancellation polls ~5×/s) | ❌ as absolute | "Chooses a cheaper route where it can and asks before paid calls"; "Stop that ends the whole process tree" | Yes (narrowed) |
-| 28 | Vesta test counts (~7,900 pytest fns, ~1,360 JS cases) | home proof row, case study | recount 29 Nov: 7,936 `def test_`; 1,353 JS `test(`/`it(` | ✅ | Moved out of prominent positions into the engineering section | Yes (detail only) |
+| 28 | Vesta test counts (~7,900 pytest fns, ~1,360 JS cases) | home proof row, case study | recount 29 Nov (grep): 7,936 `def test_`; about 1,350 JS `test(`/`it(` calls | ✅ | Moved out of prominent positions into the engineering section; removed from the CV | Yes (detail only) |
 | 29 | Vesta 550+ PRs, 1,800+ commits, ~126k lines | home proof, results, CV | VESTA PR numbering shared with issues; LOC count depends on method (≈300k incl. tests) | ❓ vanity | Removed | No |
 | 30 | Vesta screenshots | case study | VESTA visual-regression snapshots / mock-bridge render with fixture data | ✅ | Captions say "fixture data" | Yes |
 | 31 | Oddlings: "Four characters … Circle, Square, Triangle and Diamond" | projects.mjs lede/overview | ONE preview now shows a larger cast (Heart, Crescent in preview art) | ⚠️ | No character count in copy | Yes |
@@ -70,6 +70,18 @@ Status key: ✅ verified · ⚠️ outdated · ❓ ambiguous · ❌ unsupported.
 | 40 | Hackathon team photo, demo video | Phase 2 (reverted) | LI Featured (photo, YouTube demo in Marco's name) | ✅ | Team photo used small, credited to the event | Yes |
 | 41 | NASA Space Explorer, Achievr, ORO archive entries | projects.mjs archive | Public repos | ✅ | ORO wording per #24 | Yes |
 | 42 | Portrait | — | `assets/img/marco-ladeira.webp` from Marco's GitHub avatar (Phase 2 history), matches LinkedIn | ✅ authentic | Used on About and homepage; never generated or altered | Yes |
+
+## Added after the independent review (29 Nov)
+
+| # | Claim | Source | Status | Action |
+|---|---|---|---|---|
+| 47 | Current team: "building features, reviewing pull requests, integrating APIs and fixing production issues"; C#/.NET, TypeScript/React, AWS, Docker | Marco's own LinkedIn description of the Associate role | ✅ public, Marco's words | Kept at that level; no product area named |
+| 48 | AWS course "MLS-C01", issuer AWS | LI licence entry and its attachment (completed 5 Jan 2026) | ✅ | Listed as a course |
+| 49 | Oddlings stress test of 110,000 candidate boards | ONE `docs/ADAPTIVE.md`, `docs/DECISIONS.md` | ✅ | Kept in the case study |
+| 50 | Vesta "tries the cheapest one" / tools send "nearly every task to the most expensive model" | — | ❌ absolute | Narrowed to "tries a cheaper capable one first" and "it's easy to send every small task to the most expensive model" |
+| 51 | "from a blank page to something people use" | — | ❌ (products unreleased) | Reworded |
+| 52 | January 2026 note: "inside real production systems", "internal workflows", "MCP-powered tooling" | — | ⚠️ inaccurate / internal detail | Edited, with a dated note on the page |
+| 53 | SaveThePlanet credited to Marco alone in structured data | — | ⚠️ | JSON-LD now lists him as a contributor with his role; status text credits the four-person team |
 
 ## Writing
 

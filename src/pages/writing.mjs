@@ -6,6 +6,12 @@ import { formatDate } from "../lib/dates.mjs";
 import { icon } from "../components/icons.mjs";
 import { readFileSync } from "node:fs";
 
+/** Keep the arrow on the same line as the last word. */
+const lastWordWithArrow = (title) => {
+  const i = title.lastIndexOf(" ");
+  return html`${title.slice(0, i + 1)}<span class="nowrap">${title.slice(i + 1)}&nbsp;${raw(icon("arrow-right"))}</span>`;
+};
+
 const content = (slug) => readFileSync(new URL(`../content/${slug}.html`, import.meta.url), "utf8");
 
 const list = (items, headingLevel = 3) => html`<ul class="posts">
@@ -60,7 +66,7 @@ export function updatesIndex() {
   <h1 class="page-head__title">Notes</h1>
   <p class="page-head__lede">Short checkpoints from work, kept as they were written. Essays are on the <a href="${url("writing/")}">writing page</a>.</p>
 </div></section>
-<section class="section section--first"><div class="wrap wrap--narrow">${list(notes, 2)}</div></section>`;
+<section class="section section--first"><div class="wrap section__grid"><div class="section__main section__main--flush">${list(notes, 2)}</div></div></section>`;
   return layout({ path: "updates/", section: "writing/", title: "Notes", description: "Short, dated notes from Marco Ladeira's work at Fenergo and on AI systems.", body });
 }
 
@@ -85,7 +91,7 @@ export function article(e, kind) {
   </div>
   <nav class="next" aria-label="More writing">
     <div class="wrap wrap--narrow">
-      <a class="next__link" href="${url(other.path)}"><span class="next__label">Next ${kind.toLowerCase()}</span><span class="next__name next__name--small">${other.title} ${raw(icon("arrow-right"))}</span></a>
+      <a class="next__link" href="${url(other.path)}"><span class="next__label">Next ${kind.toLowerCase()}</span><span class="next__name next__name--small">${lastWordWithArrow(other.title)}</span></a>
     </div>
   </nav>
 </article>`;

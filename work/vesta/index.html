@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/og/vesta.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Marco Ladeira: Associate Software Engineer at Fenergo">
+<meta property="og:image:alt" content="Vesta: AI coding workspace, private alpha. Case study by Marco Ladeira.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vesta — case study">
 <meta name="twitter:description" content="A desktop workspace and command line for AI-assisted coding: pick a model or let it choose, watch each step as it runs, stop it at any point, and see what it cost.">
@@ -31,10 +31,10 @@
 <link rel="alternate" type="application/rss+xml" title="Marco Ladeira — Writing" href="/MarcoLadeiraWebsite/feed.xml">
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/ml-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/MarcoLadeiraWebsite/assets/img/vesta/running-1800-1a11270eac.webp" as="image" fetchpriority="high">
+
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=bb0792b720">
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=cac282f865"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=8d69a80c53">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=06938e41e9"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Vesta","description":"A desktop workspace and command line for AI-assisted coding: pick a model or let it choose, watch each step as it runs, stop it at any point, and see what it cost.","author":{"@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"},"url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/vesta/","keywords":"Python, PySide6 / QtWebEngine, JavaScript, SQLite, pytest, Vitest, Playwright"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"Vesta","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/vesta/"}]}</script>
 </head>
@@ -82,45 +82,45 @@
         <div><dt>Built with</dt><dd>Python, PySide6 / QtWebEngine, JavaScript, SQLite, pytest, Vitest, Playwright</dd></div>
       </dl>
     </div>
-    <div class="wrap case__stage"><div class="stage stage--window" data-reveal="media">
-  <div class="stage__window"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/running-1200-0c246a310b.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/running-720-d5117378d2.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/running-1200-0c246a310b.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/running-1800-1a11270eac.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/running-2400-5e1e74f9b6.webp 2400w" sizes="(min-width: 1500px) 1380px, 94vw" width="2400" height="1500" alt="Vesta&#39;s desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer" fetchpriority="high" decoding="async"></div>
+    <div class="wrap case__stage"><div class="stage stage--window stage--lift" data-reveal="media">
+  <div class="stage__window"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/running-720-1c5b4d5bba.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/running-1800-9ca548e36b.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/running-2400-fc32521be7.webp 2400w" sizes="(min-width: 1500px) 1380px, 94vw" width="2400" height="1520" alt="Vesta&#39;s desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer" fetchpriority="high" decoding="async"></div>
 </div></div>
   </header>
 
   <div class="wrap case__body">
     <nav class="toc" aria-label="On this page">
       <p class="toc__title">On this page</p>
-      <ol><li><a href="#what">What it is</a></li><li><a href="#product">The product</a></li><li><a href="#why">Why I built it</a></li><li><a href="#stop">Making Stop actually stop</a></li><li><a href="#routing">Routing by capability, not by list order</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#engineering">Engineering notes</a></li><li><a href="#status">Status</a></li><li><a href="#lessons">What I learned</a></li></ol>
+      <ol><li><a href="#what">What it is</a></li><li><a href="#product">The product</a></li><li><a href="#why">Why I built it</a></li><li><a href="#stop">Making Stop actually stop</a></li><li><a href="#routing">Routing by capability</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#engineering">Engineering notes</a></li><li><a href="#status">Status</a></li><li><a href="#lessons">What I learned</a></li></ol>
     </nav>
     <div class="case__content">
-      <section class="block block--text" id="what" aria-labelledby="h-what"><h2 class="block__title" id="h-what">What it is</h2><div class="prose"><p>Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.</p><p>One Python core drives both a desktop app and a command-line interface, so the two can&#39;t drift apart.</p></div></section><section class="block block--features" id="product" aria-labelledby="h-product"><h2 class="block__title" id="h-product">The product</h2>
-  <div class="features"><div class="feature">
+      <section class="block block--text" id="what" aria-labelledby="h-what"><h2 class="block__title" id="h-what">What it is</h2><div class="prose"><p>Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.</p><p>One Python core drives both a desktop app and a command-line interface, so the two can’t drift apart.</p></div></section><section class="block block--features" id="product" aria-labelledby="h-product"><h2 class="block__title" id="h-product">The product</h2>
+  <div class="features"><div class="feature feature--narrow">
     <figure class="shot shot--window " data-reveal="media">
-  <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/models-1200-2d552b5451.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/models-720-24c1146b8c.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/models-1200-2d552b5451.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/models-1800-25bce5126e.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/models-2400-5995e6faea.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw" width="2400" height="1500" alt="Vesta: Choose a model, or let Auto decide" loading="lazy" decoding="async"></div>
+  <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/models-707-115952901c.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/models-360-2b01da1008.webp 360w, /MarcoLadeiraWebsite/assets/img/vesta/models-707-115952901c.webp 707w" sizes="(min-width: 700px) 360px, 90vw" width="707" height="761" alt="Vesta: Choose a model, or let Auto decide" loading="lazy" decoding="async"></div>
   
 </figure>
     <div class="feature__text"><h3 class="feature__title">Choose a model, or let Auto decide</h3><p>Auto tries cheaper routes first (deterministic tools, then local models), and paid cloud models only run once you confirm. You can still override the model for any task.</p></div>
-  </div><div class="feature feature--flip">
+  </div><div class="feature feature--flip feature--narrow">
     <figure class="shot shot--window " data-reveal="media">
-  <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/finished-1200-973b24995d.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/finished-720-338a2f937e.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/finished-1200-973b24995d.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/finished-1800-0fc024b858.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/finished-2400-d042f92232.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw" width="2400" height="1500" alt="Vesta: See what actually happened" loading="lazy" decoding="async"></div>
+  <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/finished-1200-74b2034bfe.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/finished-720-3af364941d.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/finished-1200-74b2034bfe.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/finished-1670-1608bff5f6.webp 1670w" sizes="(min-width: 700px) 360px, 90vw" width="1670" height="1404" alt="Vesta: See what actually happened" loading="lazy" decoding="async"></div>
   
 </figure>
     <div class="feature__text"><h3 class="feature__title">See what actually happened</h3><p>A finished run ends with a short summary, the checks that passed and the files that changed, each with its diff.</p></div>
   </div><div class="feature">
     <figure class="shot shot--window " data-reveal="media">
-  <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/usage-1200-678446ecd4.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/usage-720-23d23b0e3c.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/usage-1200-678446ecd4.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/usage-1800-f938e95060.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/usage-2400-f0e4cf0da4.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw" width="2400" height="1500" alt="Vesta: Know what it costs" loading="lazy" decoding="async"></div>
+  <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/usage-1200-5ac4d9b101.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/usage-720-0f0189e9ba.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/usage-1200-5ac4d9b101.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/usage-1900-8f899e37ef.webp 1900w" sizes="(min-width: 1100px) 760px, 94vw" width="1900" height="1188" alt="Vesta: Know what it costs" loading="lazy" decoding="async"></div>
   
 </figure>
     <div class="feature__text"><h3 class="feature__title">Know what it costs</h3><p>Spending today and this month, budgets, and a threshold that asks before a task that would cost more. Costs are estimates and are labelled as estimates.</p></div>
   </div><div class="feature feature--flip">
     <figure class="shot shot--window " data-reveal="media">
-  <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/safety-1200-833bf1edb3.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/safety-720-0953817921.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/safety-1200-833bf1edb3.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/safety-1800-79a87f5c20.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/safety-2400-98b6925501.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw" width="2400" height="1500" alt="Vesta: Stay in control" loading="lazy" decoding="async"></div>
+  <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/safety-1200-096be786f0.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/safety-720-f6164c6696.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/safety-1200-096be786f0.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/safety-1900-6f26e1300f.webp 1900w" sizes="(min-width: 1100px) 760px, 94vw" width="1900" height="1332" alt="Vesta: Stay in control" loading="lazy" decoding="async"></div>
   
 </figure>
     <div class="feature__text"><h3 class="feature__title">Stay in control</h3><p>Run modes and permissions decide what an agent may do. Edits run in isolated Git worktrees, and pushing needs explicit consent that you can revoke.</p></div>
   </div></div>
-  <p class="block__note">Screens rendered from Vesta&#39;s real front-end with its test fixtures, so names and amounts are sample data.</p>
-</section><section class="block block--text" id="why" aria-labelledby="h-why"><h2 class="block__title" id="h-why">Why I built it</h2><div class="prose"><p>I use these tools every day. They&#39;re powerful, but they spend tokens you can&#39;t see, run actions you can&#39;t easily inspect, and send nearly every task to the most expensive model by default. I wanted three things together: a sensible route for each task, a clear view of what the agent is doing, and a Stop button that actually stops it.</p></div></section><section class="block block--challenge" id="stop" aria-labelledby="h-stop"><h2 class="block__title" id="h-stop">Making Stop actually stop</h2><div class="prose"><p>Model calls run as provider command-line subprocesses. The first version used a blocking call with a 20-minute timeout, so pressing Stop did nothing, and a late reply could overwrite the screen. I rebuilt the whole path. A cancellation signal now travels from the button, through the Qt bridge and the task pipeline, to a streaming reader that checks it about five times a second. That reader ends the entire process tree, including child processes that could otherwise keep spending money or editing the repository. Results from cancelled requests are ignored by request ID.</p></div>
+  <p class="block__note">Screens rendered from Vesta’s real front-end with its test fixtures, so names and amounts are sample data.</p>
+</section><section class="block block--text" id="why" aria-labelledby="h-why"><h2 class="block__title" id="h-why">Why I built it</h2><div class="prose"><p>I use these tools every day. They’re powerful, but they spend tokens you can’t see and run actions you can’t easily inspect, and it’s easy to send every small task to the most expensive model. I wanted three things together: a sensible route for each task, a clear view of what the agent is doing, and a Stop button that stops it.</p></div></section><section class="block block--challenge" id="stop" aria-labelledby="h-stop"><h2 class="block__title" id="h-stop">Making Stop actually stop</h2><div class="prose"><p>Model calls run as provider command-line subprocesses. The first version used a blocking call with a 20-minute timeout, so pressing Stop did nothing, and a late reply could overwrite the screen. I rebuilt the whole path. A cancellation signal now travels from the button, through the Qt bridge and the task pipeline, to a streaming reader that checks it about five times a second. That reader ends the entire process tree, including child processes that could otherwise keep spending money or editing the repository. Results from cancelled requests are ignored by request ID.</p></div>
   <figure class="code"><figcaption>vestahub/accounts.py, excerpt</figcaption><pre tabindex="0" aria-label="vestahub/accounts.py, excerpt"><code class="lang-python">def _terminate(proc, *, tracker=None) -&gt; bool:
     &quot;&quot;&quot;Stop a running process *and its whole tree*: grandchildren
     spawned by a provider CLI must not survive Stop and keep
@@ -132,18 +132,17 @@
     if tracker is not None and confirmed:
         tracker.mark_terminated(reason_code=&quot;process_exit_observed&quot;)
     return confirmed</code></pre></figure>
-</section><section class="block block--challenge" id="routing" aria-labelledby="h-routing"><h2 class="block__title" id="h-routing">Routing by capability, not by list order</h2><div class="prose"><p>Auto mode first picked the first free model on the list and gave up at the first error. Now it scores the models you actually have against the task and tries the cheapest one that can do it. It falls back automatically on empty answers, rate limits or authentication failures. It only stops to ask when a call is paid, destructive or irreversible. Measuring routing quality at scale is still to do.</p></div>
+</section><section class="block block--challenge" id="routing" aria-labelledby="h-routing"><h2 class="block__title" id="h-routing">Routing by capability</h2><div class="prose"><p>Auto mode first picked the first free model on the list and gave up at the first error. Now it scores the models you have against the task and tries a cheaper capable one first. It falls back automatically on empty answers, rate limits or authentication failures. It only stops to ask when a call is paid, destructive or irreversible. Measuring routing quality at scale is still to do.</p></div>
   
 </section><section class="block block--decisions" id="decisions" aria-labelledby="h-decisions"><h2 class="block__title" id="h-decisions">Decisions and trade-offs</h2>
   <div class="table-scroll" tabindex="0" role="region" aria-labelledby="h-decisions">
     <table class="decisions"><thead><tr><th scope="col">Decision</th><th scope="col">Chose</th><th scope="col">Instead of</th><th scope="col">Trade-off</th></tr></thead>
-    <tbody><tr><th scope="row">Desktop shell</th><td>PySide6 + QtWebEngine with a web UI inside</td><td>Electron; native Qt widgets</td><td>Keeps the core in Python next to the CLI. Costs a larger install and a classic fallback window to maintain.</td></tr><tr><th scope="row">Cost model</th><td>Tiered estimates with configurable rates</td><td>Exact per-provider billing</td><td>Reproducible and honest, labelled as estimates. Not an invoice.</td></tr><tr><th scope="row">Safety</th><td>Isolated Git worktrees; push needs revocable consent</td><td>Edit in place</td><td>A little more disk and plumbing; a bad run can&#39;t touch your working copy or remote without permission.</td></tr><tr><th scope="row">Testing</th><td>Mocked provider runtimes</td><td>Live provider calls in CI</td><td>Fast, free and deterministic. Live behaviour is covered by a separate opt-in canary.</td></tr></tbody></table>
+    <tbody><tr><th scope="row">Desktop shell</th><td>PySide6 + QtWebEngine with a web UI inside</td><td>Electron; native Qt widgets</td><td>Keeps the core in Python next to the CLI. Costs a larger install and a classic fallback window to maintain.</td></tr><tr><th scope="row">Cost model</th><td>Tiered estimates with configurable rates</td><td>Exact per-provider billing</td><td>Reproducible and honest, labelled as estimates. Not an invoice.</td></tr><tr><th scope="row">Safety</th><td>Isolated Git worktrees; push needs revocable consent</td><td>Edit in place</td><td>A little more disk and plumbing; a bad run can’t touch your working copy or remote without permission.</td></tr><tr><th scope="row">Testing</th><td>Mocked provider runtimes</td><td>Live provider calls in CI</td><td>Fast, free and deterministic. Live behaviour is covered by a separate opt-in canary.</td></tr></tbody></table>
   </div>
-</section><section class="block block--notes" id="engineering" aria-labelledby="h-engineering"><h2 class="block__title" id="h-engineering">Engineering notes</h2><div class="prose prose--small"><p>Tests cover more than one layer. The repository has about 7,900 pytest functions and about 1,350 Vitest and Playwright cases. These include visual-regression snapshots of the interface in several themes, at phone, tablet and desktop sizes. A mock Qt bridge lets the real front-end JavaScript run in Chromium without Qt, and that is how the screens on this page were rendered. Model runtimes are mocked, so no test spends money or makes a network call.</p><p>How it&#39;s built: I design, direct and review the work. AI coding agents do much of the typing, and every change has to pass the test suites before it merges. Vesta partly exists to make that way of working cheaper and safer.</p></div></section><section class="block block--status" id="status" aria-labelledby="h-status"><h2 class="block__title" id="h-status">Status</h2>
-  <p class="status-line"><span class="status">Private alpha · v0.2.1 Alpha.1 · not publicly released</span></p>
+</section><section class="block block--notes" id="engineering" aria-labelledby="h-engineering"><h2 class="block__title" id="h-engineering">Engineering notes</h2><div class="prose prose--small"><p>The repository has about 7,900 pytest functions and more than 1,300 Vitest and Playwright cases. These include visual-regression snapshots of the interface in several themes, at phone, tablet and desktop sizes. A mock Qt bridge lets the real front-end JavaScript run in Chromium without Qt, and that is how the screens on this page were rendered. Model runtimes are mocked, so no test spends money or makes a network call.</p><p>How it’s built: I design, direct and review the work. AI coding agents do much of the typing, and every change has to pass the test suites before it merges. Vesta partly exists to make that way of working cheaper and safer.</p></div></section><section class="block block--status" id="status" aria-labelledby="h-status"><h2 class="block__title" id="h-status">Status</h2>
   <div class="prose"><p>Private alpha (v0.2.1 Alpha.1). There is no public package or installer, and the repository is private. The most recent development was in October 2026.</p></div>
   
-</section><section class="block block--lessons" id="lessons" aria-labelledby="h-lessons"><h2 class="block__title" id="h-lessons">What I learned</h2><ol class="lessons"><li>Being able to stop something is part of whether it works. Cancellation, timeouts and stale results need as much design as the happy path.</li><li>Write down what&#39;s true, not what you intend. Keeping measured facts separate from plans stopped me from believing my own roadmap.</li></ol></section>
+</section><section class="block block--lessons" id="lessons" aria-labelledby="h-lessons"><h2 class="block__title" id="h-lessons">What I learned</h2><ol class="lessons"><li>Cancellation took longer to get right than the happy path: timeouts, child processes and late replies all needed their own design.</li><li>Vesta’s design docs keep measured facts apart from plans. That habit stopped me from believing my own roadmap.</li></ol></section>
     </div>
   </div>
 
@@ -160,13 +159,13 @@
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark wordmark--footer" aria-hidden="true">MARCO LADEIRA</span></a>
-    <nav class="footer__col" aria-label="Site">
+    <nav class="footer__col footer__col--site" aria-label="Site">
       <p class="footer__head">Site</p>
       <ul>
         <li><a href="/MarcoLadeiraWebsite/work/">Work</a></li><li><a href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a href="/MarcoLadeiraWebsite/about/">About</a></li><li><a href="/MarcoLadeiraWebsite/contact/">Contact</a></li><li><a href="/MarcoLadeiraWebsite/writing/">Writing</a></li><li><a href="/MarcoLadeiraWebsite/lab/">Lab</a></li>
       </ul>
     </nav>
-    <div class="footer__col">
+    <div class="footer__col footer__col--elsewhere">
       <p class="footer__head">Elsewhere</p>
       <ul>
         <li><a href="mailto:marcoladeirawork@gmail.com">Email</a></li>

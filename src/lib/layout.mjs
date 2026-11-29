@@ -1,6 +1,7 @@
 import { html, raw } from "./html.mjs";
 import { site, nav, secondary, url, absUrl } from "../data/site.mjs";
 import { icon } from "../components/icons.mjs";
+import { srcFor } from "../components/media.mjs";
 
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -34,7 +35,7 @@ export function personJsonLd() {
     "@type": "Person",
     name: site.name,
     url: absUrl(""),
-    image: absUrl("assets/img/og/default.png"),
+    image: absUrl(srcFor("marco/portrait", 460)),
     jobTitle: site.role,
     worksFor: { "@type": "Organization", name: site.employer, url: site.employerUrl },
     address: { "@type": "PostalAddress", addressLocality: "Dublin", addressCountry: "IE" },
@@ -62,10 +63,11 @@ const wordmark = (cls = "wordmark") => html`<span class="${cls}" aria-hidden="tr
  * @param {string[]} [p.scripts] extra site-relative scripts (module)
  * @param {boolean} [p.noindex]
  * @param {string} [p.bodyClass]
+ * @param {string} [p.ogAlt]  alt text for the social image
  * @param {string[]} [p.preload] extra images to preload (srcset entries are not supported; pass the LCP src)
  */
 export function layout(p) {
-  const fullTitle = p.path === "" ? `${site.name} — Software Engineer, Dublin` : `${p.title} — ${site.name}`;
+  const fullTitle = p.path === "" ? `${site.name} — ${site.role} at ${site.employer}, Dublin` : `${p.title} — ${site.name}`;
   const canonical = absUrl(p.path);
   const og = absUrl(p.ogImage || "assets/img/og/default.png");
   const ld = [...(p.jsonLd || [])];
@@ -84,15 +86,15 @@ ${p.noindex ? raw('<meta name="robots" content="noindex">') : html`<link rel="ca
 <meta property="og:type" content="${p.ogType || "website"}">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:locale" content="${site.locale}">
-<meta property="og:title" content="${p.path === "" ? `${site.name} — Software Engineer` : p.title}">
+<meta property="og:title" content="${p.path === "" ? `${site.name} — ${site.role} at ${site.employer}` : p.title}">
 <meta property="og:description" content="${p.description}">
 ${p.noindex ? "" : html`<meta property="og:url" content="${canonical}">`}
 <meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${site.name}: ${site.role} at ${site.employer}">
+<meta property="og:image:alt" content="${p.ogAlt || `${site.name}: ${site.role} at ${site.employer}`}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${p.path === "" ? `${site.name} — Software Engineer` : p.title}">
+<meta name="twitter:title" content="${p.path === "" ? `${site.name} — ${site.role} at ${site.employer}` : p.title}">
 <meta name="twitter:description" content="${p.description}">
 <meta name="twitter:image" content="${og}">
 <meta name="theme-color" content="#0b0b0c">
@@ -146,13 +148,13 @@ ${p.body}
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="${url("")}" aria-label="${site.name}, home">${wordmark("wordmark wordmark--footer")}</a>
-    <nav class="footer__col" aria-label="Site">
+    <nav class="footer__col footer__col--site" aria-label="Site">
       <p class="footer__head">Site</p>
       <ul>
         ${[...nav, ...secondary].map((n) => html`<li><a href="${url(n.href)}">${n.label}</a></li>`)}
       </ul>
     </nav>
-    <div class="footer__col">
+    <div class="footer__col footer__col--elsewhere">
       <p class="footer__head">Elsewhere</p>
       <ul>
         <li><a href="mailto:${site.email}">Email</a></li>

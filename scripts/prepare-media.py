@@ -19,12 +19,15 @@ PHOTO = f"{HOME}/work/phase2"        # portrait + hackathon photo (from Phase 2 
 # key: (source path, target widths)
 DESK = [720, 1200, 1800, 2400]
 SOURCES = {
-    "vesta/running": (f"{CAP}/vesta/running.png", DESK),
-    "vesta/models": (f"{CAP}/vesta/models.png", DESK),
-    "vesta/finished": (f"{CAP}/vesta/finished.png", DESK),
-    "vesta/usage": (f"{CAP}/vesta/settings-usage.png", DESK),
-    "vesta/safety": (f"{CAP}/vesta/settings-safety.png", DESK),
+    "vesta/running": (f"{CAP}/vesta/running.png", [720, 1200, 1800, 2400]),
+    # Crops of the same captures, framed on their subject (see docs/HANDOFF.md, "Media").
+    "vesta/models": (f"{CAP}/vesta/models-crop.png", [360, 707]),
+    "vesta/finished": (f"{CAP}/vesta/finished-crop.png", [720, 1200, 1670]),
+    "vesta/usage": (f"{CAP}/vesta/settings-usage-crop.png", [720, 1200, 1900]),
+    "vesta/safety": (f"{CAP}/vesta/settings-safety-crop.png", [720, 1200, 1900]),
     "oddlings/today": (f"{CAP}/odd/today-desktop.png", DESK),
+    "oddlings/run": (f"{CAP}/odd/run-desktop-0.png", DESK),
+    "oddlings/today-phone": (f"{CAP}/odd/today-phone.png", [390, 780, 1170]),
     "oddlings/meet": (f"{CAP}/odd/meet-desktop.png", DESK),
     "oddlings/run-phone": (f"{CAP}/odd/run-phone.png", [390, 780, 1170]),
     "oddlings/poster": (f"{CAP}/odd/video/poster.png", [1280]),
@@ -66,6 +69,15 @@ def main():
     with open(os.path.join(root, "src/data/media.json"), "w") as f:
         json.dump(manifest, f, indent=1)
         f.write("\n")
+    # Remove variants a previous run wrote that the new manifest no longer uses.
+    used = {v["src"] for e in manifest.values() for v in e["variants"]}
+    for group in {k.split("/")[0] for k in manifest}:
+        folder = os.path.join(root, "assets/img", group)
+        for fn in os.listdir(folder):
+            rel = f"assets/img/{group}/{fn}"
+            if fn.endswith(".webp") and rel not in used:
+                os.remove(os.path.join(folder, fn))
+                print("removed", rel)
 
 
 if __name__ == "__main__":

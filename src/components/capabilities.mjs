@@ -5,17 +5,17 @@ import { url } from "../data/site.mjs";
 export const capabilities = [
   {
     title: "Enterprise software engineering",
-    text: "C# and .NET services for regulated financial software, including event-driven back ends where nothing may happen twice.",
+    text: "C#/.NET services for regulated financial software, including event-driven back ends built for retries and partial failure.",
     seen: [["Fenergo", "work/fenergo/"]],
   },
   {
     title: "AI systems and developer tooling",
-    text: "Language models in real workflows with a person in control, and a workspace that makes coding agents visible and stoppable.",
+    text: "Language models built into workflows with a person in control, and a workspace that makes coding agents visible and stoppable.",
     seen: [["Fenergo", "work/fenergo/"], ["Vesta", "work/vesta/"]],
   },
   {
     title: "Full-stack and product development",
-    text: "React and TypeScript front ends, Python and Node back ends and desktop apps, from a blank page to something people use.",
+    text: "React and TypeScript front ends, Python back ends and desktop apps, taken from a blank page to a working product.",
     seen: [["ONE Oddlings", "work/oddlings/"], ["Vesta", "work/vesta/"]],
   },
   {

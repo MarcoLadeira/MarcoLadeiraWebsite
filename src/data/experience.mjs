@@ -21,32 +21,32 @@ export const fenergo = {
     {
       id: "platform",
       name: "Platform engineering",
-      when: "From September 2025",
+      when: "From Sep 2025",
       status: "past",
       short: "Event-driven C# and .NET services for the core client lifecycle platform.",
       summary:
-        "Joined as a graduate on back-end services for the core client lifecycle platform: event-driven C# and .NET, where state is rebuilt from what has happened and nothing may happen twice.",
-      skills: ["C# / .NET", "CQRS and event sourcing", "Optimistic concurrency", "Idempotent processing", "EventStoreDB", "DynamoDB"],
+        "Joined as a graduate on back-end services for the core client lifecycle platform: event-driven C#/.NET, where state is rebuilt from the events that happened.",
+      skills: ["C#/.NET", "CQRS and event sourcing", "Optimistic concurrency", "Idempotent processing", "EventStoreDB", "DynamoDB"],
     },
     {
       id: "ai",
       name: "AI initiative",
-      when: "2026 · a few months",
+      when: "2026, a few months",
       status: "complete",
       short: "A temporary, CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
       summary:
         "One of three engineers on a temporary, CTO-led initiative. We built an enterprise AI application and delivered it to beta, then the assignment ended.",
-      skills: ["Full-stack C# / .NET and TypeScript / React", "LLM integration", "Requirements to release validation"],
+      skills: ["C#/.NET", "TypeScript/React", "LLM integration", "Requirements through release testing"],
     },
     {
       id: "current",
       name: "Current team",
-      when: "Now",
+      when: "2026 – present",
       status: "current",
       short: "A different team and product area, working across the stack.",
       summary:
-        "A different engineering team and product area, working across the stack: building features, reviewing pull requests, integrating APIs and fixing production issues through to release.",
-      skills: ["C# / .NET", "React / TypeScript", "AWS", "Docker"],
+        "A different engineering team and product area, working across the stack: building features, reviewing pull requests, integrating APIs and fixing production issues.",
+      skills: ["C#/.NET", "TypeScript/React", "AWS", "Docker"],
     },
   ],
 };
@@ -98,7 +98,7 @@ export const education = [
 // Courses and certificates of completion. These are training, not professional certifications.
 export const training = [
   { title: "Career Essentials in Generative AI", issuer: "Microsoft and LinkedIn", date: "Jul 2026" },
-  { title: "Azure AI Essentials Professional Certificate", issuer: "Microsoft and LinkedIn", date: "Jun 2026" },
+  { title: "Microsoft Azure AI Essentials Professional Certificate", issuer: "Microsoft and LinkedIn", date: "Jun 2026" },
   { title: "AWS Machine Learning – Specialty (MLS-C01) exam preparation", issuer: "Course · Amazon Web Services", date: "Jan 2026" },
   { title: "React Essential Training", issuer: "LinkedIn Learning", date: "Oct 2025" },
 ];

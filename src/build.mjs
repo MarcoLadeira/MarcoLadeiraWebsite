@@ -15,13 +15,16 @@ import { lab } from "./pages/lab.mjs";
 import { redirect, notFound } from "./pages/misc.mjs";
 import { rfc822 } from "./lib/dates.mjs";
 import { escape } from "./lib/html.mjs";
+import { typeset } from "./lib/typography.mjs";
 import { cvHtml, ogHtml } from "./pages/cv.mjs";
+import { srcFor } from "./components/media.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const written = [];
 
 function out(path, content) {
   const file = join(ROOT, path.endsWith("/") || path === "" ? join(path, "index.html") : path);
+  if (file.endsWith(".html")) content = typeset(content);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, content.endsWith("\n") ? content : content + "\n");
   written.push(path);
@@ -110,9 +113,9 @@ out(
 // Sources for rendered assets (CV PDF, social images). Printed by scripts/render-assets.py.
 const GEN = ".generated/";
 out(`${GEN}cv.html`, cvHtml());
-out(`${GEN}og-default.html`, ogHtml({ kicker: "Dublin, Ireland", title: "Associate Software Engineer at Fenergo", sub: "Enterprise software, full-stack development and AI systems, plus products of my own." }));
+out(`${GEN}og-default.html`, ogHtml({ kicker: "Dublin, Ireland", title: "Associate Software Engineer at Fenergo", sub: "Enterprise software, full-stack development and AI systems, plus products of my own.", portrait: srcFor("marco/portrait", 460) }));
 out(`${GEN}og-fenergo.html`, ogHtml({ kicker: "Experience", title: "Engineering at Fenergo", sub: "Graduate to Associate Software Engineer, across three engineering teams." }));
-projects.forEach((p) => out(`${GEN}og-${p.slug}.html`, ogHtml({ kicker: p.kind === "Independent product" ? "Independent product" : "Team lead", title: p.name, sub: p.card })));
+projects.forEach((p) => out(`${GEN}og-${p.slug}.html`, ogHtml({ kicker: p.kind === "Independent product" ? "Independent product" : "Team lead", title: p.name, sub: p.category + " · " + p.status, image: srcFor(p.stage.main, 1200) })));
 
 // Remove files a previous build generated that this build no longer produces
 // (e.g. a renamed case study), so stale pages can't stay published.
