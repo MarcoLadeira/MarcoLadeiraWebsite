@@ -16,13 +16,13 @@ const FONTS = `
 const teamLine = {
   current: ["Current team (2026 – present)", "Full-stack delivery in a different product area: building features, reviewing pull requests, integrating APIs and fixing production issues. C#/.NET, TypeScript/React, AWS, Docker."],
   ai: ["AI initiative (2026, completed)", "One of three engineers on a temporary, CTO-led initiative that built an enterprise AI application and delivered it to beta: requirements, full-stack C#/.NET and TypeScript/React, LLM integration, testing and release validation."],
-  platform: ["Platform engineering (from Sep 2025)", "Event-driven back-end services for client lifecycle management (KYC/AML) software: CQRS, optimistic concurrency and idempotent processing on EventStoreDB and DynamoDB."],
+  platform: ["Platform engineering (Sep 2025 – early 2026)", "Event-driven back-end services for client lifecycle management (KYC/AML) software: CQRS, optimistic concurrency and idempotent processing on EventStoreDB and DynamoDB."],
 };
 
 const projects = [
-  ["Vesta", "AI coding workspace · private alpha", "2026", "Sole developer of a local-first desktop app and CLI (Python, PySide6, JavaScript) with cost-aware model routing, a live activity log, cancellation that ends the whole process tree, and spending limits."],
-  ["ONE Oddlings", "browser puzzle game · in development", "2026", "Sole developer (TypeScript, React, Vite). Built a seeded board generator with an independent verifier (60,000 boards checked, zero failures), on-device adaptive difficulty, daily runs and streaks."],
-  ["SaveThePlanet", "Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Team Lead of a four-person team. A prototype linking real Irish grid data and 30-minute-ahead curtailment forecasts to a constraint-aware EV charging plan, with every figure labelled real or simulated."],
+  ["Vesta", "AI coding workspace · private alpha", "2026", "Sole developer, AI-assisted: a desktop app and CLI (Python, PySide6, JavaScript) with cost-aware model routing, a live activity log, cancellation that ends the whole process tree, and spending limits."],
+  ["ONE Oddlings", "browser puzzle game · in development", "2026", "Sole developer, AI-assisted (TypeScript, React, Vite). Built a seeded board generator with an independent verifier (60,000 boards checked, zero failures), on-device adaptive difficulty, daily runs and streaks."],
+  ["SaveThePlanet", "Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Team Lead of a four-person team. A prototype that replays curtailment forecasts on historical EirGrid data and plans charging for a simulated EV fleet, with every figure labelled by source."],
 ];
 
 const skills = [
@@ -86,9 +86,9 @@ ${projects.map(([n, k, w, d]) => html`<div class="item"><div class="head"><h3>${
 <div class="cols">
 <div>
 <h2>Education</h2>
-${education.map((e) => html`<div class="item item--tight"><div class="head"><h3>${e.title}</h3><span class="when">${e.period}</span></div><p class="small">${e.org}${e.detail ? ` · ${e.detail}` : ""}</p></div>`)}
+${education.map((e) => html`<div class="item item--tight"><div class="head"><h3>${e.title}</h3><span class="when">${e.period}</span></div><p class="small">${e.org}${e.detail ? ` · ${e.detail}` : ""}${e.grade ? ` · ${e.grade}` : ""}</p></div>`)}
 <h2>Training</h2>
-<ul class="plain">${training.map((t) => html`<li>${t.title} <span class="small">· ${t.issuer}, ${t.date}</span></li>`)}</ul>
+<ul class="plain">${training.filter((t) => t.cv !== false).map((t) => html`<li>${t.title} <span class="small">· ${t.issuer}, ${t.date}</span></li>`)}</ul>
 </div>
 <div>
 <h2>Skills</h2>
@@ -103,16 +103,17 @@ ${education.map((e) => html`<div class="item item--tight"><div class="head"><h3>
 const dataUrl = (rel) => `data:image/webp;base64,${readFileSync(new URL(`../../${rel}`, import.meta.url)).toString("base64")}`;
 
 /** Social preview card, 1200×630. `image` (site-relative) adds a product shot; `portrait` a square photo. */
-export function ogHtml({ kicker, title, sub, image, portrait }) {
+export function ogHtml({ kicker, title, sub, image, portrait, note }) {
   const side = image || portrait;
   return `<!doctype html>${html`<html><head><meta charset="utf-8"><style>${raw(FONTS)}
-html,body{margin:0;width:1200px;height:630px;background:#0b0b0c;color:#f2efe8}
+html,body{margin:0;width:1200px;height:630px;background:#0e0d0b;color:#f2efe8}
 body{display:flex;flex-direction:column;justify-content:space-between;padding:64px 72px 60px;box-sizing:border-box}
 .top{display:flex;justify-content:space-between;align-items:baseline;font:560 22px MLD;font-stretch:125%;letter-spacing:.16em}
 .top span{font:400 22px Inst;letter-spacing:0;color:#a8a399}
 h1{margin:0;font:600 ${raw(title.length > 22 ? "76px" : "104px")}/0.98 MLD;font-stretch:${raw(title.length > 22 ? "100%" : "112.5%")};letter-spacing:-.01em;max-width:1050px}
 p{margin:22px 0 0;font:400 30px/1.35 Inst;color:#d6d1c7;max-width:980px}
 .rule{height:2px;background:#c9a978;width:120px}
+.note{position:absolute;left:72px;bottom:24px;font:400 17px Inst;color:#8f8a82}
 body.has-side .text{max-width:${raw(image ? "560px" : "720px")}}
 body.has-side h1{font-size:${raw(title.length > 16 ? "64px" : title.length > 10 ? "64px" : "92px")};font-stretch:${raw(title.length > 10 ? "100%" : "112.5%")}}
 body.has-side p{font-size:26px}
@@ -120,6 +121,6 @@ body.has-side p{font-size:26px}
 </style></head><body class="${side ? "has-side" : ""}">
 <div class="top">MARCO LADEIRA<span>${kicker}</span></div>
 <div class="text"><div class="rule"></div><h1 style="margin-top:28px">${title}</h1>${sub ? html`<p>${sub}</p>` : ""}</div>
-${side ? html`<img class="side" src="${raw(dataUrl(side))}" alt="">` : ""}
+${side ? html`<img class="side" src="${raw(dataUrl(side))}" alt="">` : ""}${note ? html`<div class="note">${note}</div>` : ""}
 </body></html>`}`;
 }

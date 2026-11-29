@@ -14,7 +14,7 @@ export function redirect(from, to, label) {
 <meta http-equiv="refresh" content="0; url=${target}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<style>body{font:16px/1.5 system-ui,sans-serif;margin:4rem auto;max-width:32rem;padding:0 1.5rem;color:#f2efe8;background:#0b0b0c}a{color:inherit}</style>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:4rem auto;max-width:32rem;padding:0 1.5rem;color:#f2efe8;background:#0e0d0b}a{color:inherit}</style>
 </head><body><p>This page has moved to <a href="${target}">${label}</a>.</p>
 <script>location.replace(${JSON.stringify(target.split("#")[0])} + (location.hash || ${JSON.stringify(target.includes("#") ? "#" + target.split("#")[1] : "")}))</script></body></html>`;
 }

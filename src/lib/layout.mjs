@@ -86,7 +86,7 @@ ${p.noindex ? raw('<meta name="robots" content="noindex">') : html`<link rel="ca
 <meta property="og:type" content="${p.ogType || "website"}">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:locale" content="${site.locale}">
-<meta property="og:title" content="${p.path === "" ? `${site.name} — ${site.role} at ${site.employer}` : p.title}">
+<meta property="og:title" content="${p.path === "" ? `${site.name} — ${site.role} at ${site.employer}` : `${p.title} — ${site.name}`}">
 <meta property="og:description" content="${p.description}">
 ${p.noindex ? "" : html`<meta property="og:url" content="${canonical}">`}
 <meta property="og:image" content="${og}">
@@ -97,7 +97,7 @@ ${p.noindex ? "" : html`<meta property="og:url" content="${canonical}">`}
 <meta name="twitter:title" content="${p.path === "" ? `${site.name} — ${site.role} at ${site.employer}` : p.title}">
 <meta name="twitter:description" content="${p.description}">
 <meta name="twitter:image" content="${og}">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#0e0d0b">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="${url("favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="${url("favicon-32.png")}" sizes="32x32" type="image/png">

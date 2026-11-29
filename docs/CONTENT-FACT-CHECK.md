@@ -83,11 +83,26 @@ Status key: ✅ verified · ⚠️ outdated · ❓ ambiguous · ❌ unsupported.
 | 52 | January 2026 note: "inside real production systems", "internal workflows", "MCP-powered tooling" | — | ⚠️ inaccurate / internal detail | Edited, with a dated note on the page |
 | 53 | SaveThePlanet credited to Marco alone in structured data | — | ⚠️ | JSON-LD now lists him as a contributor with his role; status text credits the four-person team |
 
+## Added after the second independent review (29 Nov)
+
+| # | Claim | Source | Status | Action |
+|---|---|---|---|---|
+| 54 | ONE Oddlings and Vesta are built with AI coding agents under Marco's direction | ONE `AGENTS.md` ("for every agent: Claude Code, Codex…"), `codex/*` branches; Vesta README and case study | ✅ | "Sole developer, AI-assisted" on both case studies, the work index and the CV; a "How it's built" line on Oddlings to match Vesta's |
+| 55 | SaveThePlanet "using real Irish grid data" (home card, lede, CV) | STP README and evidence ledger: recorded EirGrid data, replayed forecasts, simulated fleet and tariffs | ⚠️ blurred | "Replays curtailment forecasts on real EirGrid data and plans charging for a simulated EV fleet" |
+| 56 | AI initiative "from scratch" | not in any source | ❌ | Removed |
+| 57 | First team dates "From Sep 2025" (no end) | January 2026 note marks the move to the AI initiative | ⚠️ read as concurrent | "Sep 2025 – early 2026" |
+| 58 | Fenergo facts strip "Title: Associate · Since: September 2025"; work index "Associate · 2025 – now" | — | ⚠️ implied Associate since 2025 | Strip removed; index reads "Graduate, then Associate Software Engineer · Sep 2025 – now" |
+| 59 | AWS exam-prep course listed under Training with a bold title | LI | ⚠️ skims as a credential | Title starts "Exam-prep course:", issuer line says "not a certification"; left off the CV |
+| 60 | The March 2026 AWS note | — | ⚠️ its correction banner drew attention to the old claim and the note had little else | Retired; the URL redirects to Writing and the note is out of the feed and sitemap |
+| 61 | CV skills PostgreSQL, Azure DevOps | Marco's previous CV (`a341ec4:src/pages/cv.mjs`) | ✅ his own earlier wording | Kept; no project on the site shows them, so worth confirming |
+| 62 | Grade "Second Class Honours, Grade 2" | previous CV audit | ✅ | Kept on the CV, left off the website |
+| 63 | Hero and Fenergo "Now" copy repeated the three-team summary and the current-team sentence verbatim on several pages | — | copy | Hero rewritten without the team list; Fenergo "Now" reworded; homepage section order changed so the teams appear once |
+
 ## Writing
 
 | # | Item | Status | Action |
 |---|---|---|---|
-| 43 | "AWS ML Specialty and where my AI focus is heading" (14 Mar 2026) | ❌ claims a certification | Retitled "AWS ML exam prep and where my AI focus is heading"; first sentence corrected to the exam-preparation course; editor's note records the correction; URL unchanged |
+| 43 | "AWS ML Specialty and where my AI focus is heading" (14 Mar 2026) | ❌ claims a certification | First corrected in place; then retired after the second review (#60). The URL redirects to Writing |
 | 44 | "Selected for Fenergo's first AI initiative" (12 Jan 2026) | ⚠️ "first", present tense | Kept as a dated historical note; title narrowed to "Joining an AI initiative at Fenergo"; banner notes the initiative has since finished |
 | 45 | "First months at Fenergo" (31 Oct 2025) | ✅ historical | Kept, dated |
 | 46 | Two essays (Dec 2025, Mar 2026) | ✅ opinion pieces in Marco's words | Kept; light copy-edit only; no new opinions added |
@@ -103,3 +118,5 @@ Internal architecture, metrics, user counts, performance ratings, client names, 
 3. A Credly link if the AWS certification exam is ever passed — until then only the prep course is listed.
 4. Whether the MaLi IT freelance role should stay (not on LinkedIn).
 5. Approval to keep showing ONE Oddlings art publicly before its rights review closes.
+6. The Level 7 dates (site and CV say 2021–2024; LinkedIn says 2021–2025) and whether PostgreSQL and Azure DevOps should stay on the CV.
+7. A higher-resolution portrait and team photo (the sources are 460 px and 480 px, soft on high-density screens).

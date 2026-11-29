@@ -109,7 +109,7 @@ export function article(e, kind) {
         headline: e.title,
         description: e.summary,
         datePublished: e.date,
-        ...(e.correction ? { dateModified: "2026-11-29" } : {}),
+        ...(e.modified ? { dateModified: e.modified } : {}),
         author: { "@type": "Person", name: site.name, url: absUrl("") },
         mainEntityOfPage: absUrl(e.path),
       },

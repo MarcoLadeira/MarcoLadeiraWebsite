@@ -23,19 +23,11 @@ export const essays = [
 
 export const notes = [
   {
-    slug: "aws-ml-specialty-and-current-ai-focus",
-    path: "updates/aws-ml-specialty-and-current-ai-focus/",
-    title: "AWS ML exam prep, and where my AI focus is heading",
-    summary: "What preparing for the AWS Machine Learning Specialty sharpened: model integration, evaluation and the trade-offs of production ML.",
-    date: "2026-03-14",
-    minutes: 1,
-    correction: "Corrected 29 November 2026. An earlier version of this note described a certification. It was an exam-preparation course, completed in January 2026, and the text now says so.",
-  },
-  {
     slug: "fenergo-ai-initiative",
     path: "updates/fenergo-ai-initiative/",
     title: "Joining an AI initiative at Fenergo",
-    summary: "Moving from platform work to a small team bringing practical AI into enterprise financial software.",
+    summary: "January 2026: moving from platform work to a temporary three-engineer AI initiative. It has since finished.",
+    modified: "2026-11-29",
     date: "2026-01-12",
     minutes: 1,
     context: "This note was written in January 2026, as the work began, and lightly edited on 29 November 2026 to remove internal detail. The initiative has since finished: the team delivered an enterprise AI application to beta, and I've moved to another team.",

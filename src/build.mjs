@@ -52,6 +52,8 @@ notes.forEach((e) => page(e.path, () => article(e, "Note"), { priority: 0.4 }));
 // Preserved legacy URLs.
 out("now/", redirect("now/", "about/", "About"));
 out("updates/portfolio-redesign-march-2026/", redirect("updates/portfolio-redesign-march-2026/", "writing/", "Writing"));
+// Retired 29 Nov 2026: the note described an exam-prep course as a certification. The URL keeps working.
+out("updates/aws-ml-specialty-and-current-ai-focus/", redirect("updates/aws-ml-specialty-and-current-ai-focus/", "writing/", "Writing"));
 out("404.html", notFound());
 
 // Sitemap, robots, feed, manifest.
@@ -97,8 +99,8 @@ out(
       start_url: site.base,
       scope: site.base,
       display: "browser",
-      background_color: "#0b0b0c",
-      theme_color: "#0b0b0c",
+      background_color: "#0e0d0b",
+      theme_color: "#0e0d0b",
       icons: [
         { src: `${site.base}icon-192.png`, sizes: "192x192", type: "image/png" },
         { src: `${site.base}icon-512.png`, sizes: "512x512", type: "image/png" },
@@ -115,7 +117,7 @@ const GEN = ".generated/";
 out(`${GEN}cv.html`, cvHtml());
 out(`${GEN}og-default.html`, ogHtml({ kicker: "Dublin, Ireland", title: "Associate Software Engineer at Fenergo", sub: "Enterprise software, full-stack development and AI systems, plus products of my own.", portrait: srcFor("marco/portrait", 460) }));
 out(`${GEN}og-fenergo.html`, ogHtml({ kicker: "Experience", title: "Engineering at Fenergo", sub: "Graduate to Associate Software Engineer, across three engineering teams." }));
-projects.forEach((p) => out(`${GEN}og-${p.slug}.html`, ogHtml({ kicker: p.kind === "Independent product" ? "Independent product" : "Team lead", title: p.name, sub: p.category + " · " + p.status, image: srcFor(p.stage.main, 1200) })));
+projects.forEach((p) => out(`${GEN}og-${p.slug}.html`, ogHtml({ kicker: p.kind === "Independent product" ? "Independent product" : "Team lead", title: p.name, sub: p.category + " · " + p.status, image: srcFor(p.stage.main, 1200), note: p.slug === "vesta" ? "Screen rendered with sample data" : "" })));
 
 // Remove files a previous build generated that this build no longer produces
 // (e.g. a renamed case study), so stale pages can't stay published.

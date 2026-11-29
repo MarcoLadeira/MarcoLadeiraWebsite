@@ -14,7 +14,8 @@ export const projects = [
     status: "Private alpha",
     statusLong: "Private alpha · v0.2.1 Alpha.1 · not publicly released",
     year: "2026",
-    role: "Sole developer: product, design and engineering",
+    role: "Sole developer, AI-assisted: product, design and engineering",
+    roleShort: "Sole developer, AI-assisted",
     team: "Solo",
     stack: ["Python", "PySide6 / QtWebEngine", "JavaScript", "SQLite", "pytest", "Vitest", "Playwright"],
     card: "A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.",
@@ -123,12 +124,23 @@ export const projects = [
     status: "In development",
     statusLong: "In development · private preview · not yet released",
     year: "2026",
-    role: "Sole developer: game design, engineering and production",
+    role: "Sole developer, AI-assisted: game design, engineering and production",
+    roleShort: "Sole developer, AI-assisted",
     team: "Solo",
     stack: ["TypeScript", "React", "Vite", "CSS Modules", "Web Audio", "Vitest", "Playwright"],
     card: "A five-minute puzzle game. Swap two characters to fix the pattern and the next board drops in. Every generated board is checked for fairness, and free runs get harder as you improve.",
     lede: "A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.",
-    stage: { kind: "play", main: "oddlings/run", phone: "oddlings/today-phone", alt: "A ONE Oddlings run: a 3×3 board of shape characters, the goal card 'Row buddies: same shape across each row', the score and the five-minute timer", phoneAlt: "ONE Oddlings' Today screen at phone size: 'Ready. Set. Fix!', a Start run button and today's daily ticket" },
+    stage: {
+      kind: "play", main: "oddlings/run", phone: "oddlings/today-phone",
+      alt: "A ONE Oddlings run: a 3×3 board of shape characters, the goal card 'Row buddies: same shape across each row', the score and the five-minute timer",
+      phoneAlt: "ONE Oddlings' Today screen at phone size: 'Ready. Set. Fix!', a Start run button and today's daily ticket",
+      // The case study opens on a different pair, so it doesn't repeat the homepage or the recording below it.
+      hero: {
+        main: "oddlings/today", phone: "oddlings/run-phone",
+        alt: "ONE Oddlings' Today screen on desktop: 'Ready. Set. Fix!', a Start run button, today's daily ticket and the cast of shape characters",
+        phoneAlt: "A run at phone size: the 3×3 board with the middle row of squares ticked, the goal 'Same shape across each row' and the timer at 4:58",
+      },
+    },
     blocks: [
       {
         t: "text",
@@ -196,6 +208,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         id: "engineering",
         h: "Engineering notes",
         body: [
+          "How it's built: I design the game, direct the work and review every change. AI coding agents write much of the code, and a change only merges once the checks below pass on my machine.",
           "The ONE repository holds both of its games. As of the last full check on 27 November 2026, it has more than 1,300 unit tests, plus end-to-end tests in Chromium and WebKit. Replay tests pin old board schedules, so a shared link never changes what it replays. A sprite check covers transparency, framing and a shared foot line for every character, and the build fails if a web-sized image goes stale.",
         ],
       },
@@ -226,10 +239,11 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
     statusLong: "Hackathon prototype · complete",
     year: "Sep 2026",
     role: "Product Owner and Team Lead of a four-person team",
+    roleShort: "Product Owner and Team Lead",
     team: "Four people",
     stack: ["Python", "JavaScript", "Forecasting model (GridToEv)", "Constraint-based optimisation"],
-    card: "I led a team of four. We forecast renewable energy that's about to be wasted and turn it into better-timed EV charging, using real Irish grid data.",
-    lede: "Can we forecast renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype built on real Irish grid data.",
+    card: "I led a team of four. Our prototype replays curtailment forecasts on real EirGrid data and plans charging for a simulated EV fleet around the energy that would be wasted.",
+    lede: "Can we predict renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype: forecasts replayed on historical EirGrid data, charging planned for a simulated fleet.",
     stage: { kind: "duo", main: "savetheplanet/forecast", photo: "savetheplanet/team", alt: "SaveThePlanet's Forecast screen: a replay of a past day comparing the model's predicted curtailment with what EirGrid observed", photoAlt: "Four team members working at laptops at Hack the Climate 2026", photoCaption: "Hack the Climate 2026, Dublin." },
     blocks: [
       {
@@ -327,7 +341,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         h: "What I learned",
         items: [
           "As a lead, the most useful thing I made was the shared product flow: it let four people build towards the same seven minutes.",
-          "Labelling every number as recorded, predicted or simulated took an evening and saved the pitch from every 'is this real?' question.",
+          "Labelling every number as recorded, predicted or simulated took an evening, and it meant the judges asked about the data instead of whether it was real.",
         ],
       },
     ],

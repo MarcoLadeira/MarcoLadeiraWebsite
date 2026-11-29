@@ -21,7 +21,7 @@ export const fenergo = {
     {
       id: "platform",
       name: "Platform engineering",
-      when: "From Sep 2025",
+      when: "Sep 2025 – early 2026",
       status: "past",
       short: "Event-driven C# and .NET services for the core client lifecycle platform.",
       summary:
@@ -75,7 +75,8 @@ export const education = [
   {
     org: "Dundalk Institute of Technology",
     title: "BSc (Hons) in Software Development",
-    detail: "Level 8 honours degree · Second Class Honours, Grade 2",
+    detail: "Level 8 honours degree",
+    grade: "Second Class Honours, Grade 2",
     period: "2024 – 2025",
     notes: "Led front-end development of the ORO patient app for a smart pill dispenser, shown at the DkIT Computing Expo 2025.",
   },
@@ -99,7 +100,7 @@ export const education = [
 export const training = [
   { title: "Career Essentials in Generative AI", issuer: "Microsoft and LinkedIn", date: "Jul 2026" },
   { title: "Microsoft Azure AI Essentials Professional Certificate", issuer: "Microsoft and LinkedIn", date: "Jun 2026" },
-  { title: "AWS Machine Learning – Specialty (MLS-C01) exam preparation", issuer: "Course · Amazon Web Services", date: "Jan 2026" },
+  { title: "Exam-prep course: AWS Machine Learning – Specialty (MLS-C01)", issuer: "Amazon Web Services · not a certification", date: "Jan 2026", cv: false },
   { title: "React Essential Training", issuer: "LinkedIn Learning", date: "Oct 2025" },
 ];
 
