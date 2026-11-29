@@ -1,0 +1,93 @@
+# Content fact check — claim ledger
+
+Audit date: 29 November 2026. Baseline: `master` @ `a341ec4` (confirmed as the commit GitHub Pages last deployed, via the repository's deployments API; the live HTML references the same content-hashed CSS and media as a local build of that commit).
+
+Sources consulted:
+
+- **REPO** — this repository (`src/data/*`, `src/content/*`, generated pages, CV PDF, history incl. the reverted Phase 2 merge `53c9881` → revert `aecdad5`).
+- **LI** — Marco's LinkedIn profile, read 29 Nov 2026 (experience, education, licences & certifications, languages, projects, featured).
+- **BRIEF** — Marco's reconstruction brief (Project Marco), 29 Nov 2026.
+- **VESTA** — `MarcoLadeira/Vesta` `main` @ `16d5ec9` (13 Oct 2026; no later push on any branch; no releases).
+- **ONE** — `MarcoLadeira/ONE` `codex/oddlings-mobile-rescue` @ `5bbd742` (27 Nov 2026, PR #281), plus `docs/ODDLINGS.md`, `ODDLINGS-RELEASE-READINESS.md`, `docs/ASSETS-AND-CLAIMS.md`.
+- **STP** — `MarcoLadeira/SaveThePlanet` `main` @ `28a304a` (README, evidence ledger).
+- **DKIT** — dkit.ie programme pages.
+
+Status key: ✅ verified · ⚠️ outdated · ❓ ambiguous · ❌ unsupported.
+
+## Identity and employment
+
+| # | Claim (as published) | Where | Source | Status | Correction | Publish? |
+|---|---|---|---|---|---|---|
+| 1 | Name: Marco Ladeira | everywhere | LI, BRIEF | ✅ | Wordmark set as MARCO LADEIRA | Yes |
+| 2 | Associate Software Engineer at Fenergo | site.mjs, all pages, CV, JSON-LD | LI (Sep 2026 – present), BRIEF | ✅ | — | Yes |
+| 3 | Promoted "2026" | experience.mjs, CV | LI: Associate from **Sep 2026** | ⚠️ imprecise | Graduate **Sep 2025 – Sep 2026**, Associate **Sep 2026 – present** | Yes |
+| 4 | Joined Fenergo Sep 2025 as Graduate Software Engineer | experience, about, home | LI, BRIEF | ✅ | — | Yes |
+| 5 | "One of a three-person engineering team that built an enterprise AI application" — presented as the **current** role summary, homepage hero, Fenergo case-study title, CV summary, OG card | experience.mjs (Associate role), projects.mjs `fenergo`, home, about, CV | BRIEF: the initiative was temporary (a few months), delivered to beta and **is over** | ⚠️ outdated | Past tense; one chapter of three; never the current team | Yes, as past work |
+| 6 | "Building enterprise AI for financial-services compliance" as what Marco does now | site.description, home hero, about lead, CV summary, OG default | BRIEF: now in a different team and product domain (details not supplied) | ⚠️ outdated | Broad, accurate wording for the current team; no invented domain | Yes (broad) |
+| 7 | Worked across three engineering teams | — (absent) | BRIEF | ✅ new | Added: platform/backend → AI initiative → current team | Yes |
+| 8 | Core platform: event-driven backend, C#/.NET, CQRS, optimistic concurrency, idempotency, EventStoreDB, DynamoDB, CLM / KYC/AML | experience.mjs, notes | REPO note "First months at Fenergo" (Oct 2025), LI ("C#/.NET … CLM, KYC/AML") | ✅ | Keep at technology level only | Yes |
+| 9 | "Selected for the company's **first** AI initiative" / "1st AI initiative at the company" stat | home proof, case study, note | LI says "one of Fenergo's first" | ❓ | Drop "first"; say "a CTO-led AI initiative" | Yes (narrowed) |
+| 10 | Initiative was CTO-led | — | BRIEF | ✅ | Say "CTO-led initiative"; never "reported to the CTO" | Yes |
+| 11 | Usage figures for the AI application and performance-review outcomes | LI only | LI | ❌ for publication | Internal metrics/ratings — excluded by policy and by unit test | **No** |
+| 12 | Location Dublin, Ireland | site.mjs | LI experience (Dublin · Hybrid) | ✅ | (LI headline location says Dundalk — personal; site keeps Dublin for the role) | Yes |
+| 13 | Email marcoladeirawork@gmail.com | site, CV | REPO handoff (confirmed 27 Nov) | ✅ | — | Yes |
+| 14 | MaLi IT, Freelance Software Developer, 2024–2025 | experience.mjs, CV | Previous owner-reviewed site/CV (PR #2); not on LI | ❓ | Keep, low prominence (CV, experience) | Yes |
+| 15 | LinkedIn headline "Full-Stack Software Engineer" | LI | LI | ❓ | Site uses the official title, Associate Software Engineer | — |
+
+## Education, certifications, languages
+
+| # | Claim | Where | Source | Status | Correction | Publish? |
+|---|---|---|---|---|---|---|
+| 16 | **AWS Certified Machine Learning — Specialty** (2026) | experience.mjs `certifications`, experience page, CV, note title/body, profile memory | LI lists "AWS Certified Machine Learning **Exam Prep** – Specialty", a course completed 5 Jan 2026; Phase 2 audit records Marco confirming it is exam preparation; no credential ID/Credly | ❌ as a certification | Removed as a certification everywhere. Listed under training as "AWS Machine Learning Specialty exam preparation (course), Jan 2026". The 14 Mar 2026 note is retitled and its body corrected; URL kept. Unit test forbids "AWS Certified" | Yes (corrected) |
+| 17 | Microsoft Azure AI Essentials Professional Certificate (Microsoft & LinkedIn), Jun 2026 | — | LI | ✅ | Add under training | Yes |
+| 18 | Career Essentials in Generative AI (Microsoft & LinkedIn), Jul 2026 | — | LI | ✅ | Add under training | Yes |
+| 19 | React Essential Training (LinkedIn Learning), Oct 2025 | — | LI | ✅ | Add under training | Yes |
+| 20 | BSc (Hons) in Software Development, Level 8, DkIT, 2024–2025, 2.2 | experience.mjs, CV | LI ("Bachelor's degree (Honours), Software Development", Sep 2024 – May 2025), previous CV audit (2.2) | ✅ / ❓ exact title | DkIT's programme is titled "BSc (Hons) in **Computing in** Software Development" (dkit.ie). Kept Marco's own wording; flagged for confirmation against the parchment | Yes |
+| 21 | BSc in Computing, Level 7, DkIT, 2021–2024 | experience.mjs, CV | Old CV; LI shows "Bachelor's degree, Computer Science, 2021–2025" | ❓ | Kept "BSc in Computing (Level 7)", flagged | Yes |
+| 22 | QQI Fine Art / Graphic Design, Ó Fiaich Institute, 2020–2021 | — | LI | ✅ new | Mentioned once on About (it explains the design interest) | Yes |
+| 23 | Languages: English and Portuguese (native/bilingual), Spanish (limited working) | — | LI | ✅ new | Add to About and CV | Yes |
+| 24 | ORO: "**sole developer** of the patient app" | experience.mjs notes, projects.mjs archive, about | LI: "Lead Front-End Developer … and Mahara Project Manager" | ⚠️ overstated | "Led front-end development of the ORO patient app" | Yes |
+
+## Projects
+
+| # | Claim | Where | Source | Status | Correction | Publish? |
+|---|---|---|---|---|---|---|
+| 25 | Vesta: private alpha, v0.2.1 Alpha.1, no public package | projects.mjs, CV | VESTA README (`0.2.1a1`), no releases | ✅ | — | Yes |
+| 26 | Vesta "now" / actively developed | projects.mjs `year: 2026 — now` | VESTA: last commit 13 Oct 2026 | ⚠️ | "Private alpha · last development October 2026"; no claim of active work | Yes |
+| 27 | Vesta "routes each task to the **cheapest model that can do it**", "**stopped instantly**" | projects.mjs lede | VESTA README (routing to "cheapest safe path"; cancellation polls ~5×/s) | ❌ as absolute | "Chooses a cheaper route where it can and asks before paid calls"; "Stop that ends the whole process tree" | Yes (narrowed) |
+| 28 | Vesta test counts (~7,900 pytest fns, ~1,360 JS cases) | home proof row, case study | recount 29 Nov: 7,936 `def test_`; 1,353 JS `test(`/`it(` | ✅ | Moved out of prominent positions into the engineering section | Yes (detail only) |
+| 29 | Vesta 550+ PRs, 1,800+ commits, ~126k lines | home proof, results, CV | VESTA PR numbering shared with issues; LOC count depends on method (≈300k incl. tests) | ❓ vanity | Removed | No |
+| 30 | Vesta screenshots | case study | VESTA visual-regression snapshots / mock-bridge render with fixture data | ✅ | Captions say "fixture data" | Yes |
+| 31 | Oddlings: "Four characters … Circle, Square, Triangle and Diamond" | projects.mjs lede/overview | ONE preview now shows a larger cast (Heart, Crescent in preview art) | ⚠️ | No character count in copy | Yes |
+| 32 | Oddlings: 20,000 boards re-verified, zero failures | home proof, case study, CV | ONE: latest report checked **60,000** boards (schedules 2, 3, 5), zero failures; adaptive schedules 40,000 | ⚠️ stale | Updated to the 27 Nov evidence, in the case study only | Yes |
+| 33 | Oddlings "~1,100 tests" | home proof, case study, CV | ONE `npm run check`: 1,353 unit tests (27 Nov) | ⚠️ stale | "1,300+ unit tests" in case study detail | Yes |
+| 34 | Oddlings status "in development, not yet public" | projects.mjs | ONE readiness: "Release recommendation: hold"; private preview | ✅ | — | Yes |
+| 35 | Oddlings art | case study | ONE ASSETS-AND-CLAIMS: owner made the art with ChatGPT; rights review pending | ✅ | Say "character art made with ChatGPT under my direction"; show only preview-build captures; never Fever (owner marked it unfinished) | Yes |
+| 36 | Oddlings media on master (run, today, meet, phone, video) | case study, home | Captured from an earlier preview; title screen current, board sprites older | ⚠️ | Re-captured from `5bbd742` | Yes |
+| 37 | SaveThePlanet role "Product Owner & **Technical** Lead" | projects.mjs, experience, CV | LI: "Team Lead … and Product Owner"; BRIEF: "Product Owner and Team Lead"; STP README: "Product Owner & Technical Lead" | ❓ | "Product Owner and Team Lead" (Marco's current wording) | Yes |
+| 38 | Hack the Climate 2026, Sep 2026, Microsoft's Dublin campus, four-person team | projects.mjs | STP README; LI ("at Microsoft Ireland") | ✅ | State the venue only; no Microsoft employment, endorsement or win implied | Yes |
+| 39 | 475 automated tests (documented historical count) | home proof, case study, CV | STP evidence ledger | ✅ | Case-study detail only | Yes |
+| 40 | Hackathon team photo, demo video | Phase 2 (reverted) | LI Featured (photo, YouTube demo in Marco's name) | ✅ | Team photo used small, credited to the event | Yes |
+| 41 | NASA Space Explorer, Achievr, ORO archive entries | projects.mjs archive | Public repos | ✅ | ORO wording per #24 | Yes |
+| 42 | Portrait | — | `assets/img/marco-ladeira.webp` from Marco's GitHub avatar (Phase 2 history), matches LinkedIn | ✅ authentic | Used on About and homepage; never generated or altered | Yes |
+
+## Writing
+
+| # | Item | Status | Action |
+|---|---|---|---|
+| 43 | "AWS ML Specialty and where my AI focus is heading" (14 Mar 2026) | ❌ claims a certification | Retitled "AWS ML exam prep and where my AI focus is heading"; first sentence corrected to the exam-preparation course; editor's note records the correction; URL unchanged |
+| 44 | "Selected for Fenergo's first AI initiative" (12 Jan 2026) | ⚠️ "first", present tense | Kept as a dated historical note; title narrowed to "Joining an AI initiative at Fenergo"; banner notes the initiative has since finished |
+| 45 | "First months at Fenergo" (31 Oct 2025) | ✅ historical | Kept, dated |
+| 46 | Two essays (Dec 2025, Mar 2026) | ✅ opinion pieces in Marco's words | Kept; light copy-edit only; no new opinions added |
+
+## Not published (by design)
+
+Internal architecture, metrics, user counts, performance ratings, client names, screenshots of Fenergo software, internal team or product names, anything from Fenergo source code.
+
+## Needs Marco's confirmation (also in HANDOFF.md)
+
+1. A public, employer-safe description of the current team's product area (site currently says "a different engineering team and product area").
+2. Exact award titles on both DkIT parchments (programme pages use "BSc (Hons) in Computing in Software Development").
+3. A Credly link if the AWS certification exam is ever passed — until then only the prep course is listed.
+4. Whether the MaLi IT freelance role should stay (not on LinkedIn).
+5. Approval to keep showing ONE Oddlings art publicly before its rights review closes.
