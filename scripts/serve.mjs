@@ -6,10 +6,15 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const BASE = "/MarcoLadeiraWebsite/";
 const PORT = Number(process.argv[2] || process.env.PORT || 4173);
+// Mirror what Pages leaves out (see _config.yml), plus dotfiles, so local checks see the public site.
+const EXCLUDE = (await readFile(join(ROOT, "_config.yml"), "utf8").catch(() => ""))
+  .split("\n").map((l) => l.match(/^\s*-\s*(\S+)\s*$/)?.[1]).filter(Boolean);
+const hidden = (rel) => rel.split("/").some((part) => part.startsWith(".")) || EXCLUDE.some((x) => (x.endsWith("/") ? rel.startsWith(x) : rel === x));
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml",
@@ -49,7 +54,7 @@ createServer(async (req, res) => {
     res.writeHead(404, { "Content-Type": TYPES[".html"] });
     return res.end(await readFile(join(ROOT, "404.html")));
   }
-  const r = await resolve(url.pathname.slice(BASE.length - 1));
+  const r = hidden(decodeURIComponent(url.pathname.slice(BASE.length))) ? null : await resolve(url.pathname.slice(BASE.length - 1));
   if (r?.redirect) {
     res.writeHead(301, { Location: BASE.slice(0, -1) + r.redirect });
     return res.end();
@@ -58,7 +63,15 @@ createServer(async (req, res) => {
     res.writeHead(404, { "Content-Type": TYPES[".html"] });
     return res.end(await readFile(join(ROOT, "404.html")));
   }
-  const body = await readFile(r.file);
-  res.writeHead(200, { "Content-Type": TYPES[extname(r.file)] || "application/octet-stream", "Cache-Control": "no-cache" });
+  let body = await readFile(r.file);
+  const type = TYPES[extname(r.file)] || "application/octet-stream";
+  const headers = { "Content-Type": type, "Cache-Control": "no-cache" };
+  // Pages compresses text responses; do the same so local Lighthouse runs are comparable.
+  if (/^(text|application\/(json|xml)|image\/svg)/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+    body = gzipSync(body);
+    headers["Content-Encoding"] = "gzip";
+    headers["Vary"] = "Accept-Encoding";
+  }
+  res.writeHead(200, headers);
   res.end(body);
 }).listen(PORT, () => console.log(`Serving ${ROOT} at http://localhost:${PORT}${BASE}`));

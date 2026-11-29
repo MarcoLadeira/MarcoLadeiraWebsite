@@ -1,0 +1,15 @@
+# GitHub Pages runs Jekyll on this branch only so it can leave the internal folders below off the
+# public site. Every page is already built by `npm run build`: files without front matter (all of
+# them) are copied as they are, untouched.
+exclude:
+  - docs/
+  - src/
+  - tests/
+  - scripts/
+  - node_modules/
+  - test-results/
+  - playwright-report/
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - README.md

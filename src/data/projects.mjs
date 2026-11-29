@@ -1,115 +1,65 @@
-// Project and case-study content. Every number here is traceable to the
-// project's own repository or documentation (see docs/PORTFOLIO-AUDIT.md).
-// `status` must describe the real state of the work today, not the plan.
+// Project and case-study content. Every number is traceable to the project's own repository
+// (see docs/CONTENT-FACT-CHECK.md). `status` must describe the real state of the work today.
+//
+// Each case study is an ordered list of blocks, so every project can tell its story in its
+// own order with its own media, while sharing one design system. Block types are rendered by
+// src/pages/work.mjs; ids become the in-page contents.
 
-export const flagship = [
-  {
-    slug: "fenergo",
-    name: "Enterprise AI at Fenergo",
-    short: "Fenergo",
-    kind: "Professional",
-    year: "2025 — now",
-    status: "Beta · details confidential",
-    statusTone: "live",
-    role: "Associate Software Engineer · one of three engineers",
-    team: "Three engineers, alongside product",
-    stack: ["C#", ".NET", "TypeScript", "React", "LLM integration", "AWS", "EventStoreDB", "DynamoDB"],
-    lede:
-      "Building AI into client lifecycle management software for banks and financial institutions — where every answer may feed a compliance decision.",
-    card:
-      "One of a three-person team that built an enterprise AI application from scratch and took it to beta, inside regulated KYC/AML software.",
-    accent: "ink",
-    proof: [
-      ["3", "engineers, from empty repo to beta"],
-      ["1st", "AI initiative at the company"],
-      ["Sep 2025", "joined, as a graduate"],
-    ],
-    caseStudy: {
-      confidential: true,
-      overview:
-        "Fenergo makes client lifecycle management software that banks and other financial institutions use for onboarding, KYC and anti-money-laundering work. I joined the core platform as a graduate in September 2025, was selected for the company's first AI initiative in early 2026, and was promoted to Associate Software Engineer. This page describes the work at the level that is public; it deliberately leaves out internal architecture, metrics, screenshots and client details.",
-      problem:
-        "Compliance teams spend a large share of their time gathering, reading and reconciling information before a human can make a decision. Language models can take on part of that work, but in this domain a confident wrong answer is worse than no answer: outputs have to be explainable, permissioned, auditable and easy for a person to check and override.",
-      motivation:
-        "It is the hardest place I know to make AI useful: the bar is not 'impressive demo', it is 'a regulated institution will rely on this'. That forces good engineering habits — explicit boundaries, honest failure modes, and a human in control.",
-      responsibilities: [
-        "One of three engineers who built the application from an empty repository to a beta release.",
-        "Full-stack implementation in C#/.NET and TypeScript/React, including LLM integration and AI workflows.",
-        "Requirements analysis with product, technical design, debugging, automated and manual testing, and release validation.",
-        "Earlier, on the core platform: event-driven backend work — CQRS, optimistic concurrency, idempotent processing on EventStoreDB and DynamoDB.",
-      ],
-      principles: [
-        ["Human oversight by design", "AI proposes; a person decides. Consequential actions stay with the user, who should always be able to check an answer and reject it."],
-        ["Boundaries before features", "Model access belongs behind explicit, permission-aware interfaces rather than scattered through a codebase, so security and data rules are enforced in one place."],
-        ["Fail visibly", "When the model is unavailable, slow or unsure, the user is told so plainly. Silent degradation is treated as a bug."],
-        ["Release discipline", "A beta is a promise to real users. Validating a release end to end against the scenarios people actually run matters as much as unit tests."],
-      ],
-      lessons: [
-        "Most of the work in an enterprise AI feature is not the prompt. It is permissions, data boundaries, error handling, evaluation and the interface that lets a person trust — or overrule — the result.",
-        "Small teams move fast when ownership is clear. With three engineers, everyone touches requirements, code, tests and release.",
-        "Event-driven systems taught me to think in terms of what has happened and what must never happen twice — a habit that transfers directly to AI workflows with retries and partial failure.",
-      ],
-      statusText: "Beta release delivered. Product specifics, usage and internals are confidential.",
-      links: [["Fenergo", "https://www.fenergo.com/"]],
-    },
-  },
+export const projects = [
   {
     slug: "vesta",
     name: "Vesta",
-    short: "Vesta",
     kind: "Independent product",
-    year: "2026 — now",
-    status: "Private alpha · v0.2.1 Alpha.1 · not publicly released",
-    statusTone: "alpha",
-    role: "Sole developer — product, design and engineering",
+    category: "AI coding workspace",
+    status: "Private alpha",
+    statusLong: "Private alpha · v0.2.1 Alpha.1 · not publicly released",
+    year: "2026",
+    role: "Sole developer, AI-assisted: product, design and engineering",
+    roleShort: "Sole developer, AI-assisted",
     team: "Solo",
-    stack: ["Python", "PySide6 / QtWebEngine", "JavaScript", "SQLite", "Playwright", "Vitest", "pytest", "GitHub Actions"],
-    lede:
-      "A local-first desktop workspace and CLI for AI-assisted coding that routes each task to the cheapest model that can do it, shows every step while it works, and can be stopped instantly.",
-    card:
-      "A local-first AI coding workspace and CLI: cost-aware model routing, a visible activity timeline, real cancellation and signed savings receipts.",
-    accent: "vesta",
-    proof: [
-      ["7,900+", "Python test functions"],
-      ["1,300+", "Vitest & Playwright cases"],
-      ["550+", "merged pull requests"],
-    ],
-    hero: "vesta/chat",
-    caseStudy: {
-      overview:
-        "Vesta sits between a developer and the AI coding tools they already use — Claude, Codex, Copilot and local models. It decides which model a task actually needs, runs it with live, inspectable activity, records what it cost, and lets the user stop it at any moment. One shared core drives both a desktop app and a command-line interface.",
-      problem:
-        "AI coding tools became powerful and opaque at the same time. They spend tokens you can't see, run actions you can't easily inspect, and report value you can't verify. Every task — from 'write a commit message' to 'refactor this module' — tends to go to the most expensive model by default.",
-      motivation:
-        "I use these tools every day and wanted three things none of them gave me together: the cheapest safe route for each task, a clear view of what the agent is doing, and a Stop button that actually stops it.",
-      responsibilities: [
-        "Product definition, interface design and brand.",
-        "Architecture of the shared core (`vestahub`) behind the GUI (`vesta`) and CLI.",
-        "Model routing, provider adapters, cancellation, cost ledger, GitHub automation and repository safety.",
-        "Test strategy across Python unit/integration, headless GUI, Vitest and Playwright end-to-end suites.",
-      ],
-      media: [
-        { key: "vesta/chat", caption: "A finished run as rendered by Vesta's visual-regression suite, using fixture data: the summary, the checks that passed and the files changed, in one turn." },
-        { key: "vesta/usage", caption: "Usage: what Vesta has spent today and this month, spending limits, and an 'ask before a task exceeds' threshold." },
-        { key: "vesta/safety", caption: "Safety & Privacy: run modes, permissions and what is kept locally." },
-      ],
-      architecture: {
-        caption: "One request path behind two interfaces. Cheap, deterministic tiers are tried first; paid cloud models only run after confirmation.",
-        layers: [
-          ["Interfaces", ["Desktop app · PySide6 + QtWebEngine", "CLI · `vesta route`, `vesta ask`, `vesta savings`"]],
-          ["Shared core", ["Task pipeline", "Capability router (L0 → L3)", "Run modes & permissions", "Cancellation & activity events"]],
-          ["Providers", ["Deterministic tools (L0)", "Local models (L1)", "Free-tier APIs", "Claude · Codex · Copilot CLIs (paid, confirmed)"]],
-          ["Evidence", ["Cost ledger · SQLite", "Signed savings receipts", "Isolated Git worktrees", "Run journal"]],
+    stack: ["Python", "PySide6 / QtWebEngine", "JavaScript", "SQLite", "pytest", "Vitest", "Playwright"],
+    card: "A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.",
+    lede: "A desktop workspace and command line for AI-assisted coding: pick a model or let it choose, watch each step as it runs, stop it at any point, and see what it cost.",
+    stage: { kind: "window", main: "vesta/running", alt: "Vesta's desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer" },
+    blocks: [
+      {
+        t: "text",
+        id: "what",
+        h: "What it is",
+        body: [
+          "Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.",
+          "One Python core drives both a desktop app and a command-line interface, so the two can't drift apart.",
         ],
       },
-      challenges: [
-        {
-          title: "Making Stop actually stop",
-          body: "Model calls are provider CLI subprocesses. The first version used a 20-minute blocking `subprocess.run`, so the Stop button did nothing and a late reply could overwrite the screen. I rebuilt the path end to end: a cancellation event threads from the JavaScript button, through the Qt bridge and pipeline, to a streaming `Popen` reader that checks it about five times a second and kills the whole process tree — including grandchildren that could otherwise keep spending money or editing the repo. Stale results are rejected by request ID.",
-          code: {
-            lang: "python",
-            label: "vestahub/accounts.py — excerpt",
-            text: `def _terminate(proc, *, tracker=None) -> bool:
+      {
+        t: "features",
+        id: "product",
+        h: "The product",
+        items: [
+          { key: "vesta/models", title: "Choose a model, or let Auto decide", body: "Auto tries cheaper routes first (deterministic tools, then local models), and paid cloud models only run once you confirm. You can still override the model for any task." },
+          { key: "vesta/finished", title: "See what actually happened", body: "A finished run ends with a short summary, the checks that passed and the files that changed, each with its diff." },
+          { key: "vesta/usage", title: "Know what it costs", body: "Spending today and this month, budgets, and a threshold that asks before a task that would cost more. Costs are estimates and are labelled as estimates." },
+          { key: "vesta/safety", title: "Stay in control", body: "Run modes and permissions decide what an agent may do. Edits run in isolated Git worktrees, and pushing needs explicit consent that you can revoke." },
+        ],
+        note: "Screens rendered from Vesta's real front-end with its test fixtures, so names and amounts are sample data.",
+      },
+      {
+        t: "text",
+        id: "why",
+        h: "Why I built it",
+        body: [
+          "I use these tools every day. They're powerful, but they spend tokens you can't see and run actions you can't easily inspect, and it's easy to send every small task to the most expensive model. I wanted three things together: a sensible route for each task, a clear view of what the agent is doing, and a Stop button that stops it.",
+        ],
+      },
+      {
+        t: "challenge",
+        id: "stop",
+        h: "Making Stop actually stop",
+        body: "Model calls run as provider command-line subprocesses. The first version used a blocking call with a 20-minute timeout, so pressing Stop did nothing, and a late reply could overwrite the screen. I rebuilt the whole path. A cancellation signal now travels from the button, through the Qt bridge and the task pipeline, to a streaming reader that checks it about five times a second. That reader ends the entire process tree, including child processes that could otherwise keep spending money or editing the repository. Results from cancelled requests are ignored by request ID.",
+        code: {
+          lang: "python",
+          label: "vestahub/accounts.py, excerpt",
+          text: `def _terminate(proc, *, tracker=None) -> bool:
     """Stop a running process *and its whole tree*: grandchildren
     spawned by a provider CLI must not survive Stop and keep
     spending or mutating the repo."""
@@ -120,106 +70,108 @@ export const flagship = [
     if tracker is not None and confirmed:
         tracker.mark_terminated(reason_code="process_exit_observed")
     return confirmed`,
-          },
         },
-        {
-          title: "Routing by capability, not by list order",
-          body: "Auto mode originally picked the first configured free model and stopped at the first error. I replaced it with capability-based selection: score the models the user actually has for the task, try the cheapest capable one, and fall back automatically on empty answers, rate limits or auth failures — asking for confirmation only when a call is genuinely paid, destructive or irreversible.",
-        },
-        {
-          title: "One source of truth for a run",
-          body: "GUI, CLI and receipts each read state from different files, so they could disagree. I'm moving every run onto a single journal — one request, one task identity, one ordered event history — and documenting each step with file and line references rather than intentions. This is ongoing work and the docs say so.",
-        },
-      ],
-      decisions: [
-        ["Desktop shell", "PySide6 + QtWebEngine, web UI inside", "Electron; native Qt widgets only", "Keeps the core in Python next to the CLI; web tech for the interface. Larger install, and a classic Qt fallback has to be maintained."],
-        ["Cost model", "Tiered L0–L3 with configurable per-tier rates", "Exact per-provider billing", "Honest and reproducible estimates, clearly labelled as estimates. Not an invoice."],
-        ["Safety", "Edits run in isolated Git worktrees; push needs explicit, revocable consent", "Edit in place", "Slightly more disk and plumbing; a bad run can never touch your working copy or remote without permission."],
-        ["Testing", "Mocked provider runtimes — no test ever spends money", "Live provider tests in CI", "Fast, free and deterministic; live behaviour is covered separately by an opt-in provider canary."],
-      ],
-      testing:
-        "Every behaviour that matters is tested at more than one layer. The repository contains about 7,900 pytest functions and around 1,360 Vitest and Playwright cases, including visual-regression snapshots of the interface in three themes and at phone, tablet and desktop sizes. A mock Qt bridge lets the real front-end JavaScript run in Chromium without Qt. Model runtimes are mocked (`FakeAccountRunner`, `FakeStreamingRunner`), so no test launches a paid CLI or makes a network call.",
-      results: [
-        "A working desktop app and CLI in private alpha, built through 1,800+ commits since May 2026.",
-        "How it is built: I design, direct and review the work; AI coding agents do much of the typing, and every change has to pass the test suites before it merges. Vesta exists partly to make that way of working cheaper and safer.",
-        "A small, reproducible savings demo: five everyday tasks routed to free local tiers instead of a frontier model (`docs/PROOF.md`). Routing-quality evaluation at scale is still to do.",
-        "Around 126,000 lines of Python across 550+ merged pull requests."
-      ],
-      lessons: [
-        "'It works' is not the same as 'it can be stopped'. Cancellation, timeouts and stale results deserve as much design as the happy path.",
-        "Write down what is true, not what is intended. Vesta's design docs separate measured facts from plans, which has saved me from believing my own roadmap.",
-        "A cost tool must be scrupulous about its own numbers; every estimate in the UI says it is an estimate.",
-      ],
-      statusText:
-        "Private alpha (v0.2.1 Alpha.1). There is no public package or installer yet; the repository is private while the first verified release artifact is prepared.",
-      links: [],
-    },
+      },
+      {
+        t: "challenge",
+        id: "routing",
+        h: "Routing by capability",
+        body: "Auto mode first picked the first free model on the list and gave up at the first error. Now it scores the models you have against the task and tries a cheaper capable one first. It falls back automatically on empty answers, rate limits or authentication failures. It only stops to ask when a call is paid, destructive or irreversible. Measuring routing quality at scale is still to do.",
+      },
+      {
+        t: "decisions",
+        id: "decisions",
+        h: "Decisions and trade-offs",
+        rows: [
+          ["Desktop shell", "PySide6 + QtWebEngine with a web UI inside", "Electron; native Qt widgets", "Keeps the core in Python next to the CLI. Costs a larger install and a classic fallback window to maintain."],
+          ["Cost model", "Tiered estimates with configurable rates", "Exact per-provider billing", "Reproducible and honest, labelled as estimates. Not an invoice."],
+          ["Safety", "Isolated Git worktrees; push needs revocable consent", "Edit in place", "A little more disk and plumbing; a bad run can't touch your working copy or remote without permission."],
+          ["Testing", "Mocked provider runtimes", "Live provider calls in CI", "Fast, free and deterministic. Live behaviour is covered by a separate opt-in canary."],
+        ],
+      },
+      {
+        t: "notes",
+        id: "engineering",
+        h: "Engineering notes",
+        body: [
+          "The repository has about 7,900 pytest functions and more than 1,300 Vitest and Playwright cases. These include visual-regression snapshots of the interface in several themes, at phone, tablet and desktop sizes. A mock Qt bridge lets the real front-end JavaScript run in Chromium without Qt, and that is how the screens on this page were rendered. Model runtimes are mocked, so no test spends money or makes a network call.",
+          "How it's built: I design, direct and review the work. AI coding agents do much of the typing, and every change has to pass the test suites before it merges. Vesta partly exists to make that way of working cheaper and safer.",
+        ],
+      },
+      {
+        t: "status",
+        id: "status",
+        h: "Status",
+        body: "Private alpha (v0.2.1 Alpha.1). There is no public package or installer, and the repository is private. The most recent development was in October 2026.",
+        links: [],
+      },
+      {
+        t: "lessons",
+        id: "lessons",
+        h: "What I learned",
+        items: [
+          "Cancellation took longer to get right than the happy path: timeouts, child processes and late replies all needed their own design.",
+          "Vesta's design docs keep measured facts apart from plans. That habit stopped me from believing my own roadmap.",
+        ],
+      },
+    ],
   },
   {
     slug: "oddlings",
     name: "ONE Oddlings",
-    short: "Oddlings",
     kind: "Independent product",
-    year: "2026 — now",
-    status: "In development · not yet public",
-    statusTone: "alpha",
-    role: "Sole developer — game design, engineering and production",
+    category: "Browser puzzle game",
+    status: "In development",
+    statusLong: "In development · private preview · not yet released",
+    year: "2026",
+    role: "Sole developer, AI-assisted: game design, engineering and production",
+    roleShort: "Sole developer, AI-assisted",
     team: "Solo",
-    stack: ["TypeScript", "React", "Vite", "CSS Modules", "Web Audio", "Playwright", "Vitest"],
-    lede:
-      "A five-minute browser puzzle game. Four characters stand on a 3×3 board and two are in the wrong place: swap them to fix the pattern, then fix as many boards as you can before the clock runs out.",
-    card:
-      "A browser puzzle game with generated, independently verified boards, an on-device adaptive difficulty model, a daily run and streaks.",
-    accent: "oddlings",
-    proof: [
-      ["20,000", "generated boards re-verified"],
-      ["11", "kinds of goal"],
-      ["1,100+", "tests across the ONE codebase"],
-    ],
-    hero: "oddlings/run",
-    caseStudy: {
-      overview:
-        "ONE is a small site with two original puzzle games. ONE Classic is a daily 3×3 visual-reasoning puzzle; ONE Oddlings is the faster, more playful one. Circle, Square, Triangle and Diamond stand on a board that breaks its goal in exactly one place. One swap fixes it, the next board drops in, and a five-minute run asks how many you can fix.",
-      problem:
-        "Most casual puzzle games either hand-author a few hundred levels or generate boards that are occasionally unfair. I wanted endless, genuinely fresh boards that are always solvable, that get harder as you improve, and that never use dark patterns to keep people playing.",
-      motivation:
-        "Games are the most honest product test there is: if it isn't fun in the first ten seconds, nobody stays. It also let me combine algorithms, interaction design, motion and sound in one product.",
-      responsibilities: [
-        "Game design: rules, goals, pacing, scoring, praise, the daily run and streaks.",
-        "Engineering: board generator, independent verifier, adaptive skill model, input (tap, drag and keyboard), sound and motion.",
-        "Characters created with AI image generation under my direction, then cleaned, sized and checked by my own asset scripts: sprite QA, measured eye contours for blinks, right-sized WebP copies.",
-        "Quality: unit, replay and end-to-end tests; accessibility and reduced-motion support; release gates.",
-      ],
-      media: [
-        { key: "oddlings/today", caption: "Today: the daily run ticket and a free five-minute run." },
-        { key: "oddlings/run", caption: "A run in progress. The goal card shows the rule in words and as a picture; Oddlings that already fit wear a tick." },
-        { key: "oddlings/meet", caption: "Meet the Oddlings: each character has idle, picked, oops and happy poses." },
-      ],
-      demo: "verifier",
-      video: {
-        src: "assets/img/work/oddlings/run-desktop.mp4",
-        poster: "assets/img/work/oddlings/run-desktop-poster.webp",
-        w: 1280,
-        h: 800,
-        caption: "Real gameplay, recorded with Playwright against a production build: five boards fixed in a row across three kinds of goal. No sound.",
+    stack: ["TypeScript", "React", "Vite", "CSS Modules", "Web Audio", "Vitest", "Playwright"],
+    card: "A five-minute puzzle game. Swap two characters to fix the pattern and the next board drops in. Every generated board is checked for fairness, and free runs get harder as you improve.",
+    lede: "A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.",
+    stage: {
+      kind: "play", main: "oddlings/run", phone: "oddlings/today-phone",
+      alt: "A ONE Oddlings run: a 3×3 board of shape characters, the goal card 'Row buddies: same shape across each row', the score and the five-minute timer",
+      phoneAlt: "ONE Oddlings' Today screen at phone size: 'Ready. Set. Fix!', a Start run button and today's daily ticket",
+      // The case study opens on a different pair, so it doesn't repeat the homepage or the recording below it.
+      hero: {
+        main: "oddlings/today", phone: "oddlings/run-phone",
+        alt: "ONE Oddlings' Today screen on desktop: 'Ready. Set. Fix!', a Start run button, today's daily ticket and the cast of shape characters",
+        phoneAlt: "A run at phone size: the 3×3 board with the middle row of squares ticked, the goal 'Same shape across each row' and the timer at 4:58",
       },
-      architecture: {
-        caption: "Boards are built from a seed and checked by code that shares nothing with the generator. Daily boards never depend on the player.",
-        layers: [
-          ["Input", ["Tap-tap, drag or keyboard", "Movement threshold between tap and drag"]],
-          ["Run", ["Seeded run state · 5:00 clock", "Wrong swap: board restored, −15 s", "Praise, milestones, stars"]],
-          ["Boards", ["Generator: finished picture + one breaking swap", "Independent verifier", "Adaptive skill model (free runs only)"]],
-          ["Persistence", ["Local results & streaks (versioned keys)", "Replayable challenge links (v1–v3)"]],
+    },
+    blocks: [
+      {
+        t: "text",
+        id: "game",
+        h: "The game",
+        body: [
+          "Circle, Square, Triangle and friends stand on a 3×3 board. The board's goal is broken in exactly one place, and one swap fixes it. Fix as many boards as you can in five minutes. The goals start simple (same shape across each row) and work up to mirrors, weaves and shifts.",
+          "There's a daily run with the same boards for everyone and one try a day, so streaks mean something. Practice mode has no clock. A wrong swap puts the board back and costs fifteen seconds, which keeps beginners moving while still rewarding accuracy.",
         ],
       },
-      challenges: [
-        {
-          title: "Every board must be fair",
-          body: "The generator builds a finished picture, then breaks it with one swap. That is not enough on its own: a bug could still ship an unsolvable board. A separate checker re-reads each board as literal rows and columns — no gameplay helpers — and confirms at least one swap satisfies the visible goal. Any swap that satisfies the goal is accepted, not just the generator's. A quality script builds 500 runs of 40 boards (20,000) and re-checks every one; the last run had zero failures.",
-          code: {
-            lang: "ts",
-            label: "src/experiments/fix/arcade/verify.ts — excerpt",
-            text: `// Independent stated-goal checker: operates on literal row strings,
+      {
+        t: "video",
+        id: "play",
+        h: "Play",
+        src: "assets/video/oddlings-gameplay-a28e4b5896.mp4",
+        poster: "oddlings/poster",
+        width: 1280,
+        height: 800,
+        label: "ONE Oddlings gameplay recording",
+        caption: "An automated playthrough of a seeded run in the preview build, at 1.25× speed and without sound. It shows two fixes, then a wrong swap (the board is restored and the clock loses 15 seconds), then two more fixes.",
+      },
+      { t: "demo", id: "try", h: "Try the rules" },
+      {
+        t: "challenge",
+        id: "fair",
+        h: "Every board has to be fair",
+        body: "The generator builds a finished picture, then breaks it with one swap. That alone isn't enough, because a bug could still ship a board that can't be solved. A separate checker that shares no code with the generator reads each board as plain rows and columns and confirms at least one swap satisfies the goal on screen. Any swap that does is accepted, including ones the generator didn't plan. The latest quality report generated 20,000 boards for each of three board schedules and checked all 60,000 of them, with zero failures.",
+        code: {
+          lang: "ts",
+          label: "src/experiments/fix/arcade/verify.ts, excerpt",
+          text: `// Independent stated-goal checker: operates on literal row strings,
 // not gameplay helpers.
 export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
   const found: Pair[] = [];
@@ -232,101 +184,129 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
     }
   return found;
 }`,
-          },
         },
-        {
-          title: "Difficulty that adapts without being creepy",
-          body: "Free runs adapt to the player using an on-device skill model in the style of Glicko: one ability estimate per kind of goal, each with its own uncertainty, and a logistic chance of a clean solve. Nothing about time spent, purchases, device or account influences a choice. Daily runs never adapt, so everyone gets the same boards.",
-        },
-        {
-          title: "Measuring how much novelty really exists",
-          body: "A stress test built 110,000 candidate boards and counted repeats at three strengths: exact boards, look-alikes (the same layout with shapes renamed) and structures (the same solving logic under the goal's own symmetries). Most goals have only two to seven genuinely different structures, which proved that real variety has to come from mixing goals — and changed the roadmap.",
-        },
-        {
-          title: "Links that never change what they replay",
-          body: "Runs are seeded and versioned (`v=1`, `v=2`, `v=3`). A digest of 6,000 boards pins older schedules in a replay test, so a friend's challenge link always rebuilds the exact boards it was shared with.",
-        },
-      ],
-      decisions: [
-        ["Board source", "Generated from seeds + independent verifier", "Hand-authored levels", "Endless content and replayable links; costs a second implementation of the rules to check the first."],
-        ["Adaptivity", "On-device skill estimates, free runs only", "Server-side tuning; adapt everything", "Private and explainable; dailies stay identical for everyone."],
-        ["Penalty", "Wrong swap restores the board and costs 15 s", "Lives; game over", "Keeps runs flowing for beginners while still rewarding accuracy."],
-        ["Motion", "Short, fast animations; reduced motion removes movement, never information", "Long celebratory sequences", "Feels quick; every animation must earn its time."],
-      ],
-      testing:
-        "The ONE repository (both games) has 150+ test files and roughly 1,100 unit and end-to-end cases, including replay tests that pin old board schedules, a 20,000-board quality run, sprite QA (alpha, halos, framing and a shared foot line for all 20 sprites) and an art manifest check that fails the build if a web copy goes stale. End-to-end tests run in Chromium, with Firefox and WebKit available.",
-      results: [
-        "Both games are implemented on the main branch; Oddlings runs in the preview build.",
-        "Zero failures across 20,000 generated boards in the latest quality run.",
-        "Keyboard, drag and tap input; reduced-motion and dark-theme support; sound off by default.",
-      ],
-      lessons: [
-        "If the rules are the product, check them twice — with two pieces of code that don't share assumptions.",
-        "Measure novelty before promising it. The stress test changed the roadmap more than any opinion did.",
-        "Game feel is engineering: tick marks on settled pieces, a draining time bar and a rising pitch for each fix in a row made the biggest difference.",
-      ],
-      statusText:
-        "In development, targeting a public release. Nothing is public yet; remaining gates include real-player tests and recording the rights for the character art. Screenshots and footage are from the current preview build.",
-      links: [],
-    },
+      },
+      {
+        t: "challenge",
+        id: "adaptive",
+        h: "Difficulty that adapts, privately",
+        body: "Free runs adjust to the player using an on-device skill model in the style of Glicko. It keeps one ability estimate per kind of goal, each with its own uncertainty, and predicts the chance of a clean solve. Time played, device and account never influence a choice. Daily runs never adapt, so everyone gets the same boards.",
+      },
+      {
+        t: "media",
+        id: "feel",
+        h: "Feel",
+        key: "oddlings/meet",
+        alt: "The 'Meet the Oddlings' page: the cast of cheerful shape characters, with cards showing each one's poses",
+        caption: "Meet the Oddlings. I made the character art with ChatGPT and cleaned and checked it with my own asset scripts. Each character has waiting, picked-up, oops and fixed-it poses.",
+        body: [
+          "Most of the game's feel comes from engineering. Pieces that already fit get a tick, so your eye goes to the rest. The time bar drains steadily, and each fix in a row plays a note a semitone higher. Sound is off until you turn it on, and reduced motion removes movement without hiding any information. You can swap by tapping twice, dragging or using the keyboard.",
+        ],
+      },
+      {
+        t: "notes",
+        id: "engineering",
+        h: "Engineering notes",
+        body: [
+          "How it's built: I design the game, direct the work and review every change. AI coding agents write much of the code, and a change only merges once the checks below pass on my machine.",
+          "The ONE repository holds both of its games. As of the last full check on 27 November 2026, it has more than 1,300 unit tests, plus end-to-end tests in Chromium and WebKit. Replay tests pin old board schedules, so a shared link never changes what it replays. A sprite check covers transparency, framing and a shared foot line for every character, and the build fails if a web-sized image goes stale.",
+        ],
+      },
+      {
+        t: "status",
+        id: "status",
+        h: "Status",
+        body: "In development, in a private preview. It isn't released yet. The remaining release work is testing on real phones, a first-time player test, and a rights review of the character art. Every screenshot and the recording on this page come from the preview build.",
+        links: [],
+      },
+      {
+        t: "lessons",
+        id: "lessons",
+        h: "What I learned",
+        items: [
+          "If the rules are the product, check them twice, with two pieces of code that don't share assumptions.",
+          "Measure before you promise. A stress test of 110,000 boards showed that most goals have only a handful of truly different layouts, so variety had to come from mixing goals. That changed the roadmap.",
+        ],
+      },
+    ],
   },
   {
     slug: "savetheplanet",
     name: "SaveThePlanet",
-    short: "SaveThePlanet",
     kind: "Hackathon · team lead",
+    category: "Hack the Climate 2026",
+    status: "Complete",
+    statusLong: "Hackathon prototype · complete",
     year: "Sep 2026",
-    status: "Hackathon prototype · complete",
-    statusTone: "done",
-    role: "Product Owner & Technical Lead · four-person team",
-    team: "Four-person team",
-    stack: ["Python", "JavaScript", "Forecasting model (GridToEv)", "Constraint-based optimisation", "Node test runner"],
-    lede:
-      "Can we forecast renewable electricity that is about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype built on real Irish grid data.",
-    card:
-      "Led a four-person team at Hack the Climate 2026: real Irish grid data, 30-minute-ahead curtailment forecasts and a constraint-aware EV charging plan.",
-    accent: "stp",
-    proof: [
-      ["475", "automated tests documented"],
-      ["+30 min", "ahead renewable forecasts"],
-      ["4-person", "team, led as PO & tech lead"],
-    ],
-    hero: "savetheplanet/dashboard",
-    caseStudy: {
-      overview:
-        "SaveThePlanet was built in September 2026 for Hack the Climate, an energy-industry hackathon held at Microsoft's Dublin campus, where teams worked with real energy datasets and Microsoft AI tools on renewable curtailment. Our prototype connects Irish grid data, a 30-minute-ahead forecast of energy at risk, real charging-site constraints, an EV charging plan and a transparent business model in one product.",
-      problem:
-        "Ireland dispatches down a meaningful share of its wind and solar output when the grid can't use it. Meanwhile EVs charge whenever drivers plug in. The interesting question isn't 'is there surplus?' but 'can a specific charger, at a specific site, with specific cars, actually use it in time — and is it cheaper than ordinary smart charging?'",
-      motivation:
-        "It was a chance to lead: to turn a broad climate brief into a product a judge could understand in seven minutes, without overstating anything a prototype can't prove.",
-      responsibilities: [
-        "Product ownership: problem definition, product flow (Forecast → Recover → Charge → Impact), scope and priorities.",
-        "Team leadership: divided the work across four people, ran integration and kept the build demoable.",
-        "Engineering: dashboard development, coordination of backend and model integration, and code review.",
-        "The business case, the demo script and the evidence ledger behind every number on the slides. Forecasting (the team's GridToEv model), battery and EV work were shared across the team."
-      ],
-      media: [
-        { key: "savetheplanet/dashboard", caption: "Dashboard: renewable energy at risk for a target half-hour, why it is at risk, and how much flexible charging could use it." },
-        { key: "savetheplanet/charging", caption: "Wind & Solar: recorded curtailment over a day, with a modelled best charging window." },
-        { key: "savetheplanet/impact", caption: "Impact: estimated outcomes, clearly marked as simulated." },
-      ],
-      architecture: {
-        caption: "Every value on screen carries its provenance: recorded, predicted, deterministic or simulated.",
-        layers: [
-          ["Data", ["EirGrid dispatch-down records (real)", "GridToEv +30 / +60 min predictions (real model output)", "Fleet & site presets (simulated)"]],
-          ["Backend · Python", ["Targets chosen from predictions only", "Constraint-aware charging optimiser", "Offers & incentive split", "Battery / hydrogen scenarios"]],
-          ["Frontend · JavaScript", ["Dashboard", "Forecast", "Charging", "Impact"]],
-          ["Evidence", ["Evidence ledger (E1–E20)", "Deterministic demo fallback", "475 documented tests"]],
+    role: "Product Owner and Team Lead of a four-person team",
+    roleShort: "Product Owner and Team Lead",
+    team: "Four people",
+    stack: ["Python", "JavaScript", "Forecasting model (GridToEv)", "Constraint-based optimisation"],
+    card: "I led a team of four. Our prototype replays curtailment forecasts on real EirGrid data and plans charging for a simulated EV fleet around the energy that would be wasted.",
+    lede: "Can we predict renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype: forecasts replayed on historical EirGrid data, charging planned for a simulated fleet.",
+    stage: { kind: "duo", main: "savetheplanet/forecast", photo: "savetheplanet/team", alt: "SaveThePlanet's Forecast screen: a replay of a past day comparing the model's predicted curtailment with what EirGrid observed", photoAlt: "Four team members working at laptops at Hack the Climate 2026", photoCaption: "Hack the Climate 2026, Dublin." },
+    blocks: [
+      {
+        t: "text",
+        id: "problem",
+        h: "The problem",
+        body: [
+          "Sometimes Ireland has to turn wind and solar generation down because the grid can't use the power at that moment. Meanwhile, electric cars charge whenever their drivers plug in. So the useful question is narrower than whether there's surplus: can a specific charging site, with specific cars, use that energy in time, and does that beat ordinary smart charging?",
         ],
       },
-      challenges: [
-        {
-          title: "A good forecast is not a feasible charge",
-          body: "The optimiser checks every plan against hard constraints — site power limits, charger counts and rates, and each car's arrival, departure and energy need — and reports why a vehicle could not be served, most fundamental reason first. A tempting forecast that the fleet can't actually absorb is shown as such.",
-          code: {
-            lang: "python",
-            label: "backend/optimizer.py — excerpt",
-            text: `def check_plan(plan):
+      {
+        t: "flow",
+        id: "solution",
+        h: "What we built",
+        intro: "One product flow that a judge could follow in seven minutes:",
+        steps: [
+          ["Forecast", "Predict renewable energy at risk of being turned down, 30 minutes ahead."],
+          ["Recover", "Decide how much a charging site could realistically absorb."],
+          ["Charge", "Plan charging within site limits, charger counts and each car's arrival and departure."],
+          ["Impact", "Estimate who saves what, and only make an offer when it's cheaper than ordinary smart charging."],
+        ],
+      },
+      {
+        t: "role",
+        id: "role",
+        h: "My role",
+        items: [
+          ["Product", "Turned a broad climate brief into one problem and the product flow above. Set scope and priorities."],
+          ["Team", "Split the work across four people, ran integration and kept the build ready to demo."],
+          ["Engineering", "Built parts of the dashboard, coordinated the back end and model integration, and reviewed code. Forecasting, battery and EV work were shared across the team."],
+          ["Pitch", "Wrote the business case and the demo script, and kept the evidence ledger behind every number on the slides."],
+        ],
+      },
+      {
+        t: "provenance",
+        id: "real",
+        h: "What's real, and what isn't",
+        intro: "Every value on screen carries a label for where it came from, and the judges' questions were about the data rather than whether it was real.",
+        items: [
+          ["Recorded", "EirGrid dispatch-down records, for example a full curtailment day in May 2026."],
+          ["Predicted", "Historical replays of the team's GridToEv model, 30 and 60 minutes ahead. These are not live forecasts."],
+          ["Calculated", "Charging plans from the constraint-aware optimiser."],
+          ["Simulated", "The fleet, tariffs, battery and hydrogen scenarios, and the business case. They're illustrative and labelled that way in the product."],
+        ],
+      },
+      {
+        t: "gallery",
+        id: "screens",
+        h: "Screens",
+        items: [
+          { key: "savetheplanet/charging", alt: "Charging screen: renewable supply at risk against planned charging demand over a replayed day", caption: "Charging: a replayed day, with the energy at risk against the planned charging. The data is historical, not live control." },
+          { key: "savetheplanet/impact", alt: "Impact screen: how the extra saving is split between drivers, the charging operator and the platform", caption: "Impact: who saves and who earns. Every figure here is simulated and illustrative, and the screen says so." },
+        ],
+      },
+      {
+        t: "challenge",
+        id: "feasible",
+        h: "Checking a plan is physically possible",
+        body: "The optimiser checks every plan against hard limits: site power, charger counts and rates, and each car's arrival, departure and energy need. When a car can't be served, it says why, starting with the most fundamental reason. A forecast that looks tempting but that the fleet can't absorb is shown as exactly that. The replay also can't cheat. Offers lock 30 minutes before a window, are chosen from predictions only, and never mix the 30- and 60-minute forecasts. Tests enforce these rules.",
+        code: {
+          lang: "python",
+          label: "backend/optimizer.py, excerpt",
+          text: `def check_plan(plan):
     """Every hard-constraint violation in a plan (empty list when feasible)."""
     problems = []
     for vehicle in plan.fleet['vehicles']:
@@ -338,63 +318,58 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
                 problems.append(f'{vid}: exceeds vehicle/charger rate in slot {slot}')
     # ...site power and charger-count checks per half-hour
     return problems`,
-          },
         },
-        {
-          title: "No look-ahead, no wishful thinking",
-          body: "The demo replays real history, so it would have been easy to cheat. Offers lock 30 minutes before a window and are chosen from predictions only; +60 forecasts are never mixed with +30. Tests enforce both rules.",
-        },
-        {
-          title: "Saying exactly what is real",
-          body: "I led an evidence ledger that tags every number in the pitch as recorded, predicted, deterministic, illustrative or hypothetical, with its source file. The tariffs, fleet, battery and hydrogen pathway are examples, and the product says so on screen.",
-        },
-      ],
-      decisions: [
-        ["Use case", "EV charging as the first flexible load", "Batteries, heat pumps, data centres", "Focused and demoable in days; other loads left as next steps."],
-        ["Incentive", "Share the incremental saving 50 / 25 / 25 (driver / operator / platform)", "Flat discount", "Drivers get a reason to shift; offers are rejected when ordinary smart charging is already cheaper."],
-        ["Demo reliability", "Known-good replay scenario as fallback", "Live feeds only", "The story works even if a network dependency fails on stage."],
-      ],
-      testing:
-        "The demo's evidence ledger documents 475 automated tests: 392 backend (Python `unittest`, including eight hosted-model checks) and 83 frontend (Node's built-in test runner), run in CI on every pull request. These are documented historical counts from September 2026.",
-      results: [
-        "A working end-to-end prototype across four product areas, demonstrated in a seven-minute pitch.",
-        "A worked pilot model that breaks even for the platform at 300 charges a month per site — clearly labelled illustrative, not revenue.",
-        "A public repository with product spec, architecture, decision log, demo script, Q&A and evidence ledger.",
-      ],
-      lessons: [
-        "As a lead, the most valuable artefact I produced wasn't code — it was the shared product flow that let four people build towards the same seven minutes.",
-        "Credibility comes from what you refuse to claim. Separating real from simulated made the pitch stronger, not weaker.",
-        "Deterministic fallbacks are cheap insurance for live demos.",
-      ],
-      statusText: "Complete as a hackathon prototype. The public repository is a re-publication of the team's work. A real pilot would need live feeds, a site partner, metering and an independent emissions check.",
-      links: [["Source on GitHub", "https://github.com/MarcoLadeira/SaveThePlanet"]],
-    },
+      },
+      {
+        t: "notes",
+        id: "engineering",
+        h: "Engineering notes",
+        body: [
+          "The demo's evidence ledger documents 475 automated tests from September 2026: 392 for the Python back end and 83 for the front end, run in CI on every pull request. If a network dependency failed on stage, a known-good replay scenario kept the demo working.",
+        ],
+      },
+      {
+        t: "status",
+        id: "status",
+        h: "Status",
+        body: "Complete, as a hackathon prototype. A real pilot would need live data feeds, a partner charging site, metering and an independent emissions check. The public repository republishes the four-person team's work; the prototype's interface is titled Renewable Energy Planner.",
+        links: [["Source on GitHub", "https://github.com/MarcoLadeira/SaveThePlanet"]],
+      },
+      {
+        t: "lessons",
+        id: "lessons",
+        h: "What I learned",
+        items: [
+          "As a lead, the most useful thing I made was the shared product flow: it let four people build towards the same seven minutes.",
+          "Labelling every number as recorded, predicted or simulated took an evening, and it meant the judges asked about the data instead of whether it was real.",
+        ],
+      },
+    ],
   },
 ];
+
+export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
 export const archive = [
   {
     name: "NASA Space Explorer",
     year: "2025",
     kind: "Full-stack web",
-    text: "React, TypeScript and an Express API wrapping five NASA open APIs (APOD, Mars Rover, EPIC, NEO, media search), with React Query caching and route tests. The hosted demo has been retired; the source and deployment notes remain.",
-    stack: ["React", "TypeScript", "Node.js", "Express", "Docker"],
+    text: "React, TypeScript and an Express API over five NASA open APIs, with caching and route tests. The hosted demo has been retired; the source remains.",
     links: [["Source", "https://github.com/MarcoLadeira/NasaAPI"]],
   },
   {
-    name: "ORO Patient App",
+    name: "ORO patient app",
     year: "2025",
     kind: "Final-year team project",
-    text: "Sole developer of the patient mobile app for a smart pill dispenser, part of a team building the dispenser, pharmacist app and server. Demonstrated publicly at the DkIT Computing Expo 2025.",
-    stack: ["Ionic", "JavaScript", "Go", "Python"],
+    text: "I led front-end development of the patient app for a smart pill dispenser, part of a team that also built the dispenser, a pharmacist app and the server. We showed it at the DkIT Computing Expo 2025.",
     links: [["Team repository", "https://github.com/Mayv-dev/PharmaCube"]],
   },
   {
     name: "Achievr",
     year: "2025",
     kind: "Native iOS",
-    text: "A goal-tracking iOS app built natively in Swift with UIKit and GRDB/SQLite for local persistence.",
-    stack: ["Swift", "UIKit", "SQLite", "GRDB"],
+    text: "A goal-tracking iPhone app built in Swift and UIKit, with GRDB and SQLite for local storage.",
     links: [["Source", "https://github.com/MarcoLadeira/iosMobileApp"]],
   },
 ];

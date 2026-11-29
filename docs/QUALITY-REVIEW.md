@@ -1,88 +1,116 @@
 # Quality review
 
-Three independent reviewers (separate agents that had not seen the implementation reasoning) assessed the running site, screenshots and source. Their scores are recorded as given, before fixes; the fixes made in response are listed under each.
+Independent reviewers judged the site from screenshots, the running local build and the source. They had not written any of it and were not shown the reasoning behind it. Each round was followed by an implementation pass. Scores are recorded as the reviewers gave them, before the fixes that followed.
 
-## Initial scores (before review fixes)
+How prototypes A, B and C were reviewed and chosen is in `DESIGN-DIRECTION.md`.
 
-Design / motion reviewer (1–10):
+## Round 1: first full build
 
-| Page | Visual | Originality | Type | Layout | Spacing | Hierarchy | Motion | Mobile | Memorability |
-|---|---|---|---|---|---|---|---|---|---|
-| Home | 7 | 6 | 7 | 6 | 5 | 6 | 4 | 5 | 6 |
-| Work | 6 | 4 | 7 | 6 | 5 | 6 | 4 | 6 | 4 |
-| Fenergo | 5 | 4 | 7 | 5 | 5 | 6 | 3 | 6 | 3 |
-| Vesta | 7 | 5 | 7 | 6 | 6 | 6 | 3 | 6 | 5 |
-| Oddlings | 7 | 5 | 7 | 6 | 6 | 6 | 4 | 6 | 6 |
-| SaveThePlanet | 7 | 5 | 7 | 6 | 6 | 6 | 3 | 6 | 5 |
-| Experience | 6 | 3 | 7 | 5 | 5 | 6 | 3 | 6 | 3 |
-| About | 5 | 3 | 7 | 5 | 6 | 6 | 3 | 6 | 3 |
-| Contact | 4 | 3 | 7 | 4 | 4 | 4 | 3 | 6 | 3 |
-| Lab | 7 | 7 | 6 | 6 | 6 | 6 | 6 | 4 | 7 |
-| Writing | 6 | 4 | 6 | 6 | 6 | 6 | 3 | 7 | 4 |
+- **Design reviewer:** 5.5 / 10 overall, 6 for the homepage, with 25 ranked issues.
+- **Recruiter and fact-checker:** page scores between 4 and 7, and a list of factual and copy problems.
 
-Recruiter / fact-check reviewer (Professionalism / Content / Authenticity / Engineering credibility / Recruiter effectiveness):
+What changed in response:
 
-| Page | Prof | Content | Auth | Eng | Recruiter |
-|---|---|---|---|---|---|
-| Home | 8 | 6 | 6 | 7 | 7 |
-| Work | 8 | 7 | 7 | 7 | 6 |
-| Fenergo | 8 | 4 | 7 | 4 | 6 |
-| Vesta | 8 | 8 | 5 | 8 | 5 |
-| Oddlings | 8 | 8 | 5 | 8 | 5 |
-| SaveThePlanet | 8 | 8 | 6 | 7 | 6 |
-| Experience | 8 | 7 | 7 | 6 | 7 |
-| About | 8 | 7 | 8 | 6 | 6 |
-| Contact | 7 | 5 | 7 | – | 7 |
-| Writing | 6 | 4 | 4 | 4 | 3 |
-| Lab | 7 | 6 | 7 | 6 | 3 |
-| CV | 8 | 7 | 6 | 7 | 7 |
+- **Facts:**
+  - The AI initiative is always in the past tense.
+  - No reporting line to the CTO.
+  - "First AI initiative" removed.
+  - ORO is described as front-end lead.
+  - Vesta's absolute claims ("cheapest model", "stopped instantly") narrowed.
+  - SaveThePlanet credits the four-person team, including in structured data.
+  - The January 2026 note edited to remove internal detail, with a dated notice.
+  - Private details taken out of the claim ledger.
+- **Design:**
+  - Warmer palette and a smaller section-title scale.
+  - Section numbers removed.
+  - The masthead wordmark hands off from the big name.
+  - Project rows put the text first.
+  - The progression split into separate title and team tracks.
+  - The work index became a typeset list.
+  - Vesta's dark screenshots sit on a lifted surface.
+  - The Oddlings phone is hidden on small screens.
+  - SaveThePlanet's team photo overlaps the screen.
+  - The footer, flow, provenance markers and notices were tidied.
+  - Build-time curly quotes.
+- **Media:** Vesta re-captured with a denser running state and cropped feature shots. The media script now prunes unused variants.
 
-## Findings acted on
+## Round 2: after the first pass
 
-**Accuracy (all fixed)**
-- Vesta "660+ merged PRs" → 550+ (GitHub search: 554; PR and issue numbers are shared).
-- ONE "1,100+ tests" was presented as Oddlings-only → attributed to the whole ONE codebase.
-- SaveThePlanet: team size wording, shared forecasting/battery/EV work, re-published repo noted; "wrote" → "led" the evidence ledger.
-- Oddlings art: now states the characters were created with AI image generation under Marco's direction and that rights are still being recorded.
-- CV: "ships products" → "two are in private preview"; "References available on request" removed.
-- US spellings in essays corrected.
+| Area | Design /10 | | Area | Recruiter /10 |
+|---|---|---|---|---|
+| Overall | **6.5** | | First impression (10 s) | 7 |
+| Homepage | 6.5 | | Clarity of role and level | 8 |
+| Work index | 6 | | Credibility | 6 (7.5 on page copy alone) |
+| Fenergo | 5.5 | | Fenergo case study | 5 |
+| Vesta | 7 | | Vesta case study | 8 |
+| ONE Oddlings | 7 | | ONE Oddlings case study | 8 |
+| SaveThePlanet | 6.5 | | SaveThePlanet case study | 8 |
+| Experience | 6.5 | | CV | 7 |
+| About / Contact | 6.5 / 7.5 | | Overall hireability signal | 7 |
+| Writing / Lab | 5.5 / 7 | | | |
+| Mobile | 6.5 | | | |
+| Typography / Colour / Motion | 7.5 / 7 / 7 | | | |
 
-**Design and motion (fixed)**
-- Schematic moved up the page and drawn when it scrolls into view rather than off-screen at load.
-- Highlighted pulses no longer vanish on hover; one station pulses at a time instead of twelve random dashes; single riser per station with junction dots.
-- Mobile gets its own signature: a project × capability pin matrix.
-- Italic-tail headline formula removed from section titles (kept only in the hero and closer); "proof/evidence/receipts" vocabulary cut back.
-- Duplicate facts band and homepage writing list removed; capabilities no longer duplicated on Experience.
-- Section rhythm tightened; pill buttons → drafting-style 3 px corners; status dots without halos; dark-mode signal deepened.
-- Fenergo redaction bars hatched (read as redactions in dark mode too).
-- Case-study prose measure narrowed; essays set in the serif at 20 px.
-- Contact rebuilt: no stacked duplicate headings; timezone and response time added.
-- Lab: failure toggles moved to the top, results panel sticky on desktop and first on mobile, overload shown hatched, custom select.
-- New bespoke artefact: an interactive Oddlings rules demo backed by a port of the game's independent checker.
+The design reviewer found no WCAG 2.2 AA failures and no horizontal overflow from 320 to 1920 px. The recruiter found no AWS certification claim, no CTO reporting line, no current-tense AI initiative, no detail about the current team's product, no Microsoft link or win, and no reply-time promise on any page, the CV, the JSON-LD or the social cards.
 
-**Not acted on**
-- *Replace the hero line with a plain job title.* Kept "Software that shows its working." as the signature line, but the H1 now leads with the name and the role sits directly beside it.
-- *Individual Fenergo contributions and Vesta routing evaluations* — need owner input / don't exist yet; listed in `HANDOFF.md`.
+### Fixed after round 2
 
-## Engineering & accessibility review
+**Blockers raised by the recruiter**
 
-Lighthouse (mobile preset, local, uncompressed) measured by the reviewer after the LCP fix: Home 100/100/100/100 (LCP 1.1 s, CLS 0.004), Vesta case study 100/100/100/100 (LCP 1.1 s), Lab 100/100/100/100 (LCP 1.1 s, TBT 30 ms). Before that fix: Home 93 (LCP 3.1 s).
+1. The unit test that guards against personal and employer-internal phrases spelled those phrases out, in a file the site served. The list now lives in an untracked local file (`tests/private/guards.json`). The test reads it when it is present.
+2. Internal folders (`docs/`, `src/`, `tests/`, `scripts/`, `README.md`, package files) are left off the public site through `_config.yml`, replacing `.nojekyll`. They remain readable in the public repository.
+3. `HANDOFF.md` still said the AWS certification had been confirmed. It has been rewritten.
 
-Initial scores (Accessibility / Performance / Technical / Error handling): Home 7/9/7/6 · Case studies 8/9/8/6 · Lab 6/9/7/5 · Writing/About/Contact 8/9/8/7 · 404/redirects 8/10/6/7.
+**Facts and copy**
 
-Fixed:
-- Dark-theme contrast on the inverted contact band (new `--on-ink-accent` token); "Copied" label contrast; primary-button hover contrast in dark mode; form-control and switch borders now ≥ 3:1 (WCAG 1.4.11).
-- WCAG 2.2.2: ambient schematic pulses and Lab flow lines now stop after a few cycles.
-- `site.js` runs every feature in isolation; if any throws, content is revealed immediately and the no-JS fallback still works.
-- Lab: debounced screen-reader announcements, `aria-invalid` + error message on bad fields, results dimmed and marked busy while input is invalid, `step="any"` so decimals are accepted, large node counts formatted, "0" and "under a second" edge cases.
-- Schematic skills now reach screen readers on desktop too; Fenergo plate is a real figure with a list instead of `role="img"`.
-- Video respects a viewer's pause; mobile menu closes when focus leaves it.
-- 404 page no longer has a canonical/og:url; `/now/#x` redirects keep a single hash.
-- `md()` only allows https/mailto/relative links; dev server returns 400 on malformed URLs.
-- Build removes stale generated pages via a manifest; asset URLs are content-hashed; fragile regex CSS minifier removed; Content-Security-Policy meta with a hash for the one inline script.
-- Plex Sans 600 dropped (−24 KB); image `sizes` now match rendered widths.
+- **AWS:** the March 2026 note is retired, and its URL redirects to Writing. The Training entry reads "Exam-prep course: … · not a certification". The course is left off the CV.
+- **AI disclosure:** "Sole developer, AI-assisted" on Vesta and ONE Oddlings, everywhere they appear, including the CV. Oddlings gains a "How it's built" line to match Vesta.
+- **SaveThePlanet:** the homepage card, the lede and the CV now separate real EirGrid data, replayed forecasts and the simulated fleet.
+- **Fenergo:**
+  - "From scratch" removed.
+  - The first team is dated "Sep 2025 – early 2026".
+  - No layout implies he has been Associate since 2025.
+  - The note summary is in the past tense and its JSON-LD has `dateModified`.
+- **Social titles:** subpages now share as "Page — Marco Ladeira".
+- **Hero:**
+  - It no longer opens on "temporary".
+  - The three-team list now appears once on the homepage, in the Experience section.
+  - The current-team sentence is reworded where it repeated.
+- **Contact:** "or games" removed.
 
-Recorded, not changed:
-- GitHub Pages serves the whole repository root, so `/docs`, `/src` and `/tests` are publicly reachable (as they already are on GitHub). Moving to a `dist/` + Actions deploy would hide them; not done to avoid depending on Actions.
-- `robots.txt` under a project path is ignored by crawlers; submit the sitemap in Search Console instead.
-- The previous CV (with a phone number) remains in git history; removing it needs a history rewrite, which is the owner's call.
+**Design**
+
+1. The "Next essay / note" titles no longer break: they are a block with an inline arrow.
+2. The homepage order is now hero → Selected work → Experience → capabilities → About → Contact. The "Earlier" list is replaced by one "All work" link.
+3. Hero:
+   - The lead is down from 52 words to 37.
+   - The portrait gets a proper column from 640 to 899 px.
+4. Case studies open differently:
+   - Fenergo: the progression, full width.
+   - Vesta: a full-width dark band.
+   - Oddlings: the game's paper edge to edge, with a different screen pair from the homepage and the recording.
+   - SaveThePlanet: the overlapping team photo.
+5. Vesta's feature screenshots share one left edge. Wide ones run the full measure, so their UI text is readable. Narrow ones sit at their natural size.
+6. The "Selected work" rule spans its column, and project text aligns to the top of its media.
+7. Progression steps no longer misalign when a date wraps. On Experience, the progression sits inside the content column.
+8. The capability "Seen in" lines share a baseline.
+9. Work index:
+   - Wider year and status column.
+   - A text tile for Fenergo.
+   - The doubled rule removed.
+   - Shorter role labels.
+10. On small screens, each project's media comes before its text.
+11. Solid masthead: no backdrop blur.
+12. The Oddlings rules demo sits on the game's paper.
+13. The About column lost its stray indent.
+
+### Recorded but not changed
+
+- **Portrait and team photo resolution** (460 px and 480 px sources). They look soft on high-density screens. Higher-resolution originals are needed from Marco.
+- **SaveThePlanet hero source** is 1,440 px wide and shown up to about 1,130 css px. A sharper version needs a new capture from the SaveThePlanet app.
+- **Essays:** the recruiter felt they read as machine-written. They are Marco's own published words, so they were not rewritten. Suggested next step: one new piece about the Vesta Stop bug.
+- **One concrete, employer-safe Fenergo contribution** would lift that page the most. It needs Marco's input.
+- **"What I work on"**: the design reviewer would remove it. The brief asks for these four capabilities on the homepage, so it stays, tightened.
+- **Native video controls** on the Oddlings clip stay because they are accessible. A custom single button would be prettier.
+- **Content edges between page types** (articles, case studies, About) still differ by design: reading pages keep a narrower centred column.
+- **A public code sample** from Vesta or ONE: both repositories are private. That is Marco's decision.

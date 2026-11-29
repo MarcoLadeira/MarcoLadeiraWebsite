@@ -1,107 +1,126 @@
 import { html, raw } from "../lib/html.mjs";
 import { site, absUrl } from "../data/site.mjs";
-import { roles, education, certifications } from "../data/experience.mjs";
+import { fenergo, otherRoles, education, training, languages } from "../data/experience.mjs";
 import { readFileSync } from "node:fs";
 
 // The CV is generated from the same data as the site, then printed to PDF by
-// scripts/render-assets.py. No phone number or referee details are published.
+// scripts/render-assets.py. Text stays real, selectable text in a single column
+// so applicant-tracking systems read it in order. No phone number or referees.
 
 const font = (f) => `url(data:font/woff2;base64,${readFileSync(new URL(`../../assets/fonts/${f}`, import.meta.url)).toString("base64")})`;
+const FONTS = `
+@font-face{font-family:"MLD";src:${font("ml-display.woff2")} format("woff2");font-weight:450 700;font-stretch:100% 125%}
+@font-face{font-family:"Inst";src:${font("instrument-sans.woff2")} format("woff2");font-weight:400 700}`;
+
+// CV wording for each team: shorter than the site, same facts.
+const teamLine = {
+  current: ["Current team (2026 – present)", "Full-stack delivery in a different product area: building features, reviewing pull requests, integrating APIs and fixing production issues. C#/.NET, TypeScript/React, AWS, Docker."],
+  ai: ["AI initiative (2026, completed)", "One of three engineers on a temporary, CTO-led initiative that built an enterprise AI application and delivered it to beta: requirements, full-stack C#/.NET and TypeScript/React, LLM integration, testing and release validation."],
+  platform: ["Platform engineering (Sep 2025 – early 2026)", "Event-driven back-end services for client lifecycle management (KYC/AML) software: CQRS, optimistic concurrency and idempotent processing on EventStoreDB and DynamoDB."],
+};
 
 const projects = [
-  ["Vesta — AI coding workspace (private alpha)", "2026 — now", "Sole developer of a local-first desktop app and CLI (Python, PySide6, JavaScript) that routes coding tasks to the cheapest capable model, streams live activity, cancels whole process trees on Stop and records a cost ledger. ~126k lines of Python; ~7,900 pytest functions and ~1,360 Vitest/Playwright cases; 550+ merged PRs."],
-  ["ONE Oddlings — browser puzzle game (in development)", "2026 — now", "Sole developer (TypeScript, React, Vite). Seeded board generator with an independent verifier (20,000 boards re-checked, zero failures), an on-device Glicko-style adaptive difficulty model, daily runs, streaks and versioned replay links. ~1,100 tests across the ONE codebase."],
-  ["SaveThePlanet — Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Technical Lead of a four-person team at an energy-industry hackathon. Prototype linking real Irish grid data and 30-minute-ahead curtailment forecasts to a constraint-aware EV charging plan and incentive model; evidence ledger separating real from simulated figures; 475 documented automated tests."],
+  ["Vesta", "AI coding workspace · private alpha", "2026", "Sole developer, AI-assisted: a desktop app and CLI (Python, PySide6, JavaScript) with cost-aware model routing, a live activity log, cancellation that ends the whole process tree, and spending limits."],
+  ["ONE Oddlings", "browser puzzle game · in development", "2026", "Sole developer, AI-assisted (TypeScript, React, Vite). Built a seeded board generator with an independent verifier (60,000 boards checked, zero failures), on-device adaptive difficulty, daily runs and streaks."],
+  ["SaveThePlanet", "Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Team Lead of a four-person team. A prototype that replays curtailment forecasts on historical EirGrid data and plans charging for a simulated EV fleet, with every figure labelled by source."],
 ];
 
 const skills = [
   ["Languages", "C#, TypeScript, JavaScript, Python, Java, SQL, Swift"],
-  ["Frameworks", ".NET, React, Node.js / Express, Vite, PySide6"],
-  ["Data & cloud", "AWS, DynamoDB, EventStoreDB, PostgreSQL, MySQL, SQLite, Docker"],
-  ["AI", "LLM integration, agent workflows, model routing, MCP tooling"],
-  ["Quality & delivery", "Playwright, Vitest, pytest, CI with GitHub Actions and Azure DevOps, Git"],
+  ["Frameworks", ".NET, React, Node.js, Vite, PySide6"],
+  ["Cloud and data", "AWS, Docker, DynamoDB, EventStoreDB, PostgreSQL, SQLite"],
+  ["AI", "LLM integration, agent workflows, model routing"],
+  ["Quality", "Playwright, Vitest, pytest, CI with GitHub Actions and Azure DevOps"],
 ];
 
 export function cvHtml() {
+  const current = fenergo.teams.slice().reverse();
   return `<!doctype html>${html`<html lang="en-IE"><head><meta charset="utf-8"><title>Marco Ladeira — CV</title>
-<style>
-@font-face{font-family:"Newsreader";src:${raw(font("newsreader-latin-normal.woff2"))} format("woff2");font-weight:300 600}
-@font-face{font-family:"Newsreader";src:${raw(font("newsreader-latin-italic.woff2"))} format("woff2");font-weight:300 600;font-style:italic}
-@font-face{font-family:"Plex";src:${raw(font("ibm-plex-sans-latin-400-normal.woff2"))} format("woff2");font-weight:400}
-@font-face{font-family:"Plex";src:${raw(font("ibm-plex-sans-latin-500-normal.woff2"))} format("woff2");font-weight:500 600}
-@font-face{font-family:"PlexMono";src:${raw(font("ibm-plex-mono-latin-500-normal.woff2"))} format("woff2");font-weight:500}
-@page{size:A4;margin:11mm 13mm 10mm}
+<meta name="author" content="${site.name}"><meta name="description" content="CV of ${site.name}, ${site.role} at ${site.employer}">
+<style>${raw(FONTS)}
+@page{size:A4;margin:13mm 15mm 12mm}
 *{box-sizing:border-box}
-body{margin:0;font:400 8.5pt/1.38 Plex,Arial,sans-serif;color:#15140f}
+body{margin:0;font:400 9pt/1.42 Inst,Arial,sans-serif;color:#17171a}
 a{color:inherit;text-decoration:none}
-header{display:grid;grid-template-columns:1fr auto;gap:2mm 8mm;align-items:end;padding-bottom:3.2mm;border-bottom:1.2pt solid #15140f}
-h1{margin:0;font:400 25pt/1 Newsreader,Georgia,serif;letter-spacing:-.02em}
-.role{margin:1.4mm 0 0;font:400 11.5pt/1.2 Newsreader,Georgia,serif}
-.role em{color:#a8320f}
-.contact{text-align:right;font-size:8.3pt;line-height:1.55}
-h2{font:500 7.2pt/1 PlexMono,monospace;letter-spacing:.08em;text-transform:uppercase;color:#a8320f;margin:3.6mm 0 1.7mm;padding-bottom:1mm;border-bottom:.5pt solid #c9c3b4}
-.summary{margin:2.8mm 0 0;font-size:8.9pt}
-.item{display:grid;grid-template-columns:1fr auto;gap:0 4mm;margin-bottom:2mm;break-inside:avoid}
-.item h3{margin:0;font:600 9.2pt/1.3 Plex,sans-serif}
-.item h3 span{font-weight:400;color:#45423a}
-.when{font:500 7.6pt/1.6 PlexMono,monospace;color:#45423a;white-space:nowrap}
-.item p,.item ul{grid-column:1/-1;margin:.6mm 0 0}
-ul{padding-left:3.6mm}
-li{margin:.4mm 0}
-li::marker{color:#a8320f}
-.skills{display:grid;grid-template-columns:30mm 1fr;gap:1mm 4mm}
-.skills dt{font-weight:600}
-.skills dd{margin:0}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
-footer{margin-top:3mm;font-size:7.6pt;color:#45423a}
+header{display:grid;grid-template-columns:1fr auto;gap:2mm 10mm;align-items:end;padding-bottom:4mm;border-bottom:1pt solid #17171a}
+h1{margin:0;font:600 23pt/1 MLD,Arial,sans-serif;font-stretch:112.5%;letter-spacing:.01em;text-transform:uppercase}
+.role{margin:2mm 0 0;font-size:10.5pt;font-weight:500}
+.contact{text-align:right;font-size:8.6pt;line-height:1.55;color:#3a3a40}
+h2{font:600 8pt/1 Inst,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a6440;margin:4.2mm 0 2mm;padding-bottom:1.2mm;border-bottom:.5pt solid #d6d2ca}
+.summary{margin:3.5mm 0 0;font-size:9.6pt;line-height:1.48}
+.item{margin-bottom:2.6mm;break-inside:avoid}
+.head{display:flex;justify-content:space-between;gap:4mm;align-items:baseline}
+.item h3{margin:0;font:600 9.6pt/1.3 Inst,sans-serif}
+.item h3 span{font-weight:400;color:#4a4a50}
+.when{font-size:8.4pt;color:#4a4a50;white-space:nowrap;font-variant-numeric:tabular-nums}
+.titles{margin:.6mm 0 0;color:#2a2a30}
+.item p{margin:.7mm 0 0}
+ul{margin:.8mm 0 0;padding-left:3.8mm}
+li{margin:.6mm 0}
+li b{font-weight:600}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:0 9mm}
+.plain{list-style:none;padding:0;margin:0}.plain li{margin:0 0 1.2mm}
+.item--tight{margin-bottom:1.8mm}
+.kv{display:grid;grid-template-columns:22mm 1fr;gap:.8mm 3mm;margin:0}
+.kv dt{font-weight:600}.kv dd{margin:0}
+.small{font-size:8.4pt;color:#4a4a50}
+footer{margin-top:4mm;font-size:8pt;color:#4a4a50}
 </style></head><body>
 <header>
-  <div><h1>${site.name}</h1><p class="role">${site.role} · <em>${site.employer}</em></p></div>
-  <div class="contact">${site.location}<br><a href="mailto:${site.email}">${site.email}</a><br><a href="${site.linkedin}">linkedin.com/in/marco-ladeira</a><br><a href="${site.github}">github.com/MarcoLadeira</a><br><a href="${absUrl("")}">marcoladeira.github.io/MarcoLadeiraWebsite</a></div>
+  <div><h1>${site.name}</h1><p class="role">${site.role}, ${site.employer}</p></div>
+  <div class="contact">${site.location}<br><a href="mailto:${site.email}">${site.email}</a><br><a href="${site.linkedin}">linkedin.com/in/marco-ladeira</a> · <a href="${site.github}">github.com/MarcoLadeira</a><br><a href="${absUrl("")}">marcoladeira.github.io/MarcoLadeiraWebsite</a></div>
 </header>
-<p class="summary">Software engineer in Dublin building enterprise AI for financial-services compliance at Fenergo — promoted from Graduate to Associate Software Engineer, and one of a three-person team that built an enterprise AI application from scratch to beta. Builds his own products end to end — two are in private preview — with a focus on reliability, human oversight and honest measurement.</p>
+<p class="summary">${site.role} at ${site.employer}, with experience across enterprise software, full-stack development and AI systems. Since joining as a graduate engineer in September 2025, I have worked in three engineering teams, including a temporary AI initiative that delivered an enterprise application to beta.</p>
+
 <h2>Experience</h2>
-${roles.map(
-  (r) => html`<div class="item"><h3>${r.title} <span>· ${r.org}, ${r.place}</span></h3><span class="when">${r.period}</span>
-  <p>${r.summary}</p>${r.points.length ? html`<ul>${r.points.map((x) => html`<li>${x}</li>`)}</ul>` : ""}</div>`
-)}
+<div class="item">
+  <div class="head"><h3>${fenergo.org} <span>· ${fenergo.place}</span></h3><span class="when">Sep 2025 – present</span></div>
+  <p class="titles">${fenergo.titles.slice().reverse().map((t, i) => html`${i ? " · " : ""}<b>${t.title}</b> (${t.period})`)}</p>
+  <ul>${current.map((t) => html`<li><b>${teamLine[t.id][0]}:</b> ${teamLine[t.id][1]}</li>`)}</ul>
+</div>
+${otherRoles.map((r) => html`<div class="item"><div class="head"><h3>${r.title} <span>· ${r.org}, ${r.place}</span></h3><span class="when">${r.period}</span></div><p>${r.summary}</p></div>`)}
+
 <h2>Selected projects</h2>
-${projects.map(([t, w, d]) => html`<div class="item"><h3>${t}</h3><span class="when">${w}</span><p>${d}</p></div>`)}
+${projects.map(([n, k, w, d]) => html`<div class="item"><div class="head"><h3>${n} <span>· ${k}</span></h3><span class="when">${w}</span></div><p>${d}</p></div>`)}
+
 <div class="cols">
 <div>
 <h2>Education</h2>
-${education.map((e) => html`<div class="item"><h3>${e.title} <span>· ${e.org}</span></h3><span class="when">${e.period}</span><p>${e.detail}</p></div>`)}
-<h2>Certification</h2>
-${certifications.map((c) => html`<div class="item"><h3>${c.title}</h3><span class="when">${c.year}</span></div>`)}
+${education.map((e) => html`<div class="item item--tight"><div class="head"><h3>${e.title}</h3><span class="when">${e.period}</span></div><p class="small">${e.org}${e.detail ? ` · ${e.detail}` : ""}${e.grade ? ` · ${e.grade}` : ""}</p></div>`)}
+<h2>Training</h2>
+<ul class="plain">${training.filter((t) => t.cv !== false).map((t) => html`<li>${t.title} <span class="small">· ${t.issuer}, ${t.date}</span></li>`)}</ul>
 </div>
 <div>
 <h2>Skills</h2>
-<dl class="skills">${skills.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>
+<dl class="kv">${skills.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>
+<h2>Languages</h2>
+<dl class="kv">${languages.map(([k, v]) => html`<dt>${k}</dt><dd>${v}</dd>`)}</dl>
 </div>
 </div>
-<footer>Case studies and source: ${absUrl("work/")}</footer>
 </body></html>`}`;
 }
 
-export function ogHtml({ eyebrow, title, sub, accent = "#c23c17", on = 0 }) {
-  return `<!doctype html>${html`<html><head><meta charset="utf-8"><style>
-@font-face{font-family:"Newsreader";src:${raw(font("newsreader-latin-normal.woff2"))} format("woff2");font-weight:300 600}
-@font-face{font-family:"Newsreader";src:${raw(font("newsreader-latin-italic.woff2"))} format("woff2");font-weight:300 600;font-style:italic}
-@font-face{font-family:"PlexMono";src:${raw(font("ibm-plex-mono-latin-500-normal.woff2"))} format("woff2");font-weight:500}
-@font-face{font-family:"Plex";src:${raw(font("ibm-plex-sans-latin-400-normal.woff2"))} format("woff2")}
-html,body{margin:0;width:1200px;height:630px;background:#f2efe7;color:#15140f}
-body{display:flex;flex-direction:column;justify-content:space-between;padding:64px 72px 120px;box-sizing:border-box;position:relative;overflow:hidden}
-.top{display:flex;justify-content:space-between;font:500 20px PlexMono,monospace;letter-spacing:.06em;text-transform:uppercase;color:#625e55}
-.top b{color:${raw(accent)};font-weight:500}
-h1{margin:0;font:380 96px/0.95 Newsreader,serif;letter-spacing:-.035em;max-width:980px}
-h1 em{color:#a8320f}
-p{margin:22px 0 0;font:400 28px/1.35 Plex,sans-serif;color:#45423a;max-width:900px}
-.bus{position:absolute;left:72px;right:72px;bottom:56px;height:2px;background:#15140f}
-.bus i{position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;background:#f2efe7;border:2px solid #15140f}
-.bus i.on{background:${raw(accent)};border-color:${raw(accent)}}
-</style></head><body>
-<div class="top"><span>Marco Ladeira</span><b>${eyebrow}</b></div>
-<div><h1>${raw(title)}</h1>${sub ? html`<p>${sub}</p>` : ""}</div>
-<div class="bus">${[12, 37, 62, 87].map((x, i) => raw(`<i style="left:${x}%"${i === on ? ' class="on"' : ""}></i>`))}</div>
+const dataUrl = (rel) => `data:image/webp;base64,${readFileSync(new URL(`../../${rel}`, import.meta.url)).toString("base64")}`;
+
+/** Social preview card, 1200×630. `image` (site-relative) adds a product shot; `portrait` a square photo. */
+export function ogHtml({ kicker, title, sub, image, portrait, note }) {
+  const side = image || portrait;
+  return `<!doctype html>${html`<html><head><meta charset="utf-8"><style>${raw(FONTS)}
+html,body{margin:0;width:1200px;height:630px;background:#0e0d0b;color:#f2efe8}
+body{display:flex;flex-direction:column;justify-content:space-between;padding:64px 72px 60px;box-sizing:border-box}
+.top{display:flex;justify-content:space-between;align-items:baseline;font:560 22px MLD;font-stretch:125%;letter-spacing:.16em}
+.top span{font:400 22px Inst;letter-spacing:0;color:#a8a399}
+h1{margin:0;font:600 ${raw(title.length > 22 ? "76px" : "104px")}/0.98 MLD;font-stretch:${raw(title.length > 22 ? "100%" : "112.5%")};letter-spacing:-.01em;max-width:1050px}
+p{margin:22px 0 0;font:400 30px/1.35 Inst;color:#d6d1c7;max-width:980px}
+.rule{height:2px;background:#c9a978;width:120px}
+.note{position:absolute;left:72px;bottom:24px;font:400 17px Inst;color:#8f8a82}
+body.has-side .text{max-width:${raw(image ? "560px" : "720px")}}
+body.has-side h1{font-size:${raw(title.length > 16 ? "64px" : title.length > 10 ? "64px" : "92px")};font-stretch:${raw(title.length > 10 ? "100%" : "112.5%")}}
+body.has-side p{font-size:26px}
+.side{position:absolute;${raw(image ? "left:690px;top:150px;width:760px;border-radius:14px;box-shadow:0 0 0 1px rgba(242,239,232,.2)" : "right:72px;top:150px;width:300px;height:300px;object-fit:cover;filter:grayscale(1);border-radius:8px")}}
+</style></head><body class="${side ? "has-side" : ""}">
+<div class="top">MARCO LADEIRA<span>${kicker}</span></div>
+<div class="text"><div class="rule"></div><h1 style="margin-top:28px">${title}</h1>${sub ? html`<p>${sub}</p>` : ""}</div>
+${side ? html`<img class="side" src="${raw(dataUrl(side))}" alt="">` : ""}${note ? html`<div class="note">${note}</div>` : ""}
 </body></html>`}`;
 }
