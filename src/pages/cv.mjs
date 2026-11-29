@@ -76,7 +76,7 @@ footer{margin-top:4mm;font-size:8pt;color:#4a4a50}
 <div class="item">
   <div class="head"><h3>${fenergo.org} <span>· ${fenergo.place}</span></h3><span class="when">Sep 2025 – present</span></div>
   <p class="titles">${fenergo.titles.slice().reverse().map((t, i) => html`${i ? " · " : ""}<b>${t.title}</b> (${t.period})`)}</p>
-  <ul>${current.map((t) => html`<li><b>${teamLine[t.id][0]}:</b> ${teamLine[t.id][1]}</li>`)}</ul>
+  <ul>${current.map((t) => html`<li><b>${teamLine[t.id][0]}:</b> ${teamLine[t.id][1]}</li>`)}<li><b>Outcomes:</b> promoted from Graduate to Associate a year after joining; rated Exceeding in my performance review.</li></ul>
 </div>
 ${otherRoles.map((r) => html`<div class="item"><div class="head"><h3>${r.title} <span>· ${r.org}, ${r.place}</span></h3><span class="when">${r.period}</span></div><p>${r.summary}</p></div>`)}
 

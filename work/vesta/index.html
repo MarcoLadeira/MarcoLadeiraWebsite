@@ -33,7 +33,7 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=d1ae715b12">
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=3e5d0c58b9">
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=6db8c31431"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Vesta","description":"A desktop workspace and command line for AI-assisted coding: pick a model or let it choose, watch each step as it runs, stop it at any point, and see what it cost.","author":{"@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"},"url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/vesta/","keywords":"Python, PySide6 / QtWebEngine, JavaScript, SQLite, pytest, Vitest, Playwright"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"Vesta","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/vesta/"}]}</script>
@@ -75,25 +75,30 @@
       <p class="crumb"><a href="/MarcoLadeiraWebsite/work/">Work</a> <span aria-hidden="true">/</span> Independent product</p>
       <h1 class="case__title">Vesta</h1>
       <p class="case__lede">A desktop workspace and command line for AI-assisted coding: pick a model or let it choose, watch each step as it runs, stop it at any point, and see what it cost.</p>
-      <dl class="facts">
-        <div><dt>Role</dt><dd>Sole developer: product, design and engineering</dd></div>
-        <div><dt>When</dt><dd>2026</dd></div>
-        <div><dt>Status</dt><dd><span class="status">Private alpha</span></dd></div>
-        <div><dt>Built with</dt><dd>Python, PySide6 / QtWebEngine, JavaScript, SQLite, pytest, Vitest, Playwright</dd></div>
-      </dl>
     </div>
     <div class="case__stage case__stage--window"><div class="wrap"><div class="stage stage--window" data-reveal="media">
   <div class="stage__window"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/running-320-0f6a4fce11.webp 320w, /MarcoLadeiraWebsite/assets/img/vesta/running-720-1c5b4d5bba.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/running-1800-9ca548e36b.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/running-2400-fc32521be7.webp 2400w" sizes="(min-width: 1500px) 1380px, 94vw" width="2400" height="1520" alt="Vesta&#39;s desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer" fetchpriority="high" decoding="async"></div>
 </div></div></div>
+    <div class="wrap">
+      <dl class="glance">
+        <div class="glance__item"><dt>The problem</dt><dd>AI coding tools spend tokens you can’t see, take actions that are hard to inspect, and are hard to stop.</dd></div><div class="glance__item"><dt>What I built</dt><dd>A desktop app and CLI on one Python core: model routing, a live work log, cost tracking and a Stop that really stops.</dd></div><div class="glance__item"><dt>My role</dt><dd>Sole developer: product, design and engineering.</dd></div><div class="glance__item"><dt>Where it stands</dt><dd>Private alpha, v0.2.1. Not publicly released.</dd></div>
+      </dl>
+      <p class="glance__meta"><span>2026</span><span aria-hidden="true"> · </span><span>Python, PySide6 / QtWebEngine, JavaScript, SQLite, pytest, Vitest, Playwright</span></p>
+    </div>
   </header>
 
   <div class="wrap case__body">
     <nav class="toc" aria-label="On this page">
       <p class="toc__title">On this page</p>
-      <ol><li><a href="#what">What it is</a></li><li><a href="#product">The product</a></li><li><a href="#why">Why I built it</a></li><li><a href="#stop">Making Stop actually stop</a></li><li><a href="#routing">Routing by capability</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#engineering">Engineering notes</a></li><li><a href="#status">Status</a></li><li><a href="#lessons">What I learned</a></li></ol>
+      <ol><li><a href="#what">What it is</a></li><li><a href="#run">See it run</a></li><li><a href="#product">The product</a></li><li><a href="#why">Why I built it</a></li><li><a href="#stop">Making Stop actually stop</a></li><li><a href="#routing">Routing by capability</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#engineering">Engineering notes</a></li><li><a href="#status">Status</a></li><li><a href="#lessons">What I learned</a></li></ol>
     </nav>
     <div class="case__content">
-      <section class="block block--text" id="what" aria-labelledby="h-what"><h2 class="block__title" id="h-what">What it is</h2><div class="prose"><p>Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.</p><p>One Python core drives both a desktop app and a command-line interface, so the two can’t drift apart.</p></div></section><section class="block block--features" id="product" aria-labelledby="h-product"><h2 class="block__title" id="h-product">The product</h2>
+      <section class="block block--text" id="what" aria-labelledby="h-what"><h2 class="block__title" id="h-what">What it is</h2><div class="prose"><p>Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.</p><p>One Python core drives both a desktop app and a command-line interface, so the two can’t drift apart.</p></div></section><section class="block block--wide" id="run" aria-labelledby="h-run"><h2 class="block__title" id="h-run">See it run</h2><figure class="clip" data-reveal="media">
+  <div class="clip__frame">
+    <video class="clip__video" src="/MarcoLadeiraWebsite/assets/video/vesta-stop-8773d76154.mp4" poster="/MarcoLadeiraWebsite/assets/img/vesta/recording-poster-1200-e767728715.webp" width="1200" height="760" muted playsinline loop preload="none" controls aria-label="Vesta running a task, then stopped" data-clip></video>
+  </div>
+  <figcaption class="caption">Recorded from Vesta’s own front end with sample events, at 1.25× speed: a task runs, the work log fills in as files are read and commands run, and Stop ends it. The stopped card offers Retry or Edit prompt.</figcaption>
+</figure></section><section class="block block--features" id="product" aria-labelledby="h-product"><h2 class="block__title" id="h-product">The product</h2>
   <div class="features"><div class="feature feature--narrow">
     <figure class="shot shot--window " data-reveal="media">
   <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/models-707-115952901c.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/models-360-2b01da1008.webp 360w, /MarcoLadeiraWebsite/assets/img/vesta/models-707-115952901c.webp 707w" sizes="(min-width: 700px) 360px, 90vw" width="707" height="761" alt="Vesta: Choose a model, or let Auto decide" loading="lazy" decoding="async"></div>
@@ -121,6 +126,7 @@
   </div></div>
   <p class="block__note">Screens rendered from Vesta’s real front-end with its test fixtures, so names and amounts are sample data.</p>
 </section><section class="block block--text" id="why" aria-labelledby="h-why"><h2 class="block__title" id="h-why">Why I built it</h2><div class="prose"><p>I use these tools every day. They’re powerful, but they spend tokens you can’t see and run actions you can’t easily inspect, and it’s easy to send every small task to the most expensive model. I wanted three things together: a sensible route for each task, a clear view of what the agent is doing, and a Stop button that stops it.</p></div></section><section class="block block--challenge" id="stop" aria-labelledby="h-stop"><h2 class="block__title" id="h-stop">Making Stop actually stop</h2><div class="prose"><p>Model calls run as provider command-line subprocesses. The first version used a blocking call with a 20-minute timeout, so pressing Stop did nothing, and a late reply could overwrite the screen. I rebuilt the whole path. A cancellation signal now travels from the button, through the Qt bridge and the task pipeline, to a streaming reader that checks it about five times a second. That reader ends the entire process tree, including child processes that could otherwise keep spending money or editing the repository. Results from cancelled requests are ignored by request ID.</p></div>
+  <figure class="path"><figcaption class="path__title">The path a Stop takes</figcaption><ol class="path__steps" data-reveal="list"><li class="path__step"><span class="path__name">Button</span><span class="path__text">Stop sends a cancel for the current request ID through the Qt bridge.</span></li><li class="path__step"><span class="path__name">Pipeline</span><span class="path__text">The request’s cancel event is set. If the model hasn’t been called yet, nothing is spent.</span></li><li class="path__step"><span class="path__name">Runner</span><span class="path__text">While streaming, the reader checks the event about five times a second and ends the CLI’s whole process tree.</span></li><li class="path__step"><span class="path__name">Screen</span><span class="path__text">Every message carries its request ID, so late output from the stopped request is dropped.</span></li></ol></figure>
   <figure class="code"><figcaption>vestahub/accounts.py, excerpt</figcaption><pre tabindex="0" aria-label="vestahub/accounts.py, excerpt"><code class="lang-python">def _terminate(proc, *, tracker=None) -&gt; bool:
     &quot;&quot;&quot;Stop a running process *and its whole tree*: grandchildren
     spawned by a provider CLI must not survive Stop and keep
@@ -133,6 +139,7 @@
         tracker.mark_terminated(reason_code=&quot;process_exit_observed&quot;)
     return confirmed</code></pre></figure>
 </section><section class="block block--challenge" id="routing" aria-labelledby="h-routing"><h2 class="block__title" id="h-routing">Routing by capability</h2><div class="prose"><p>Auto mode first picked the first free model on the list and gave up at the first error. Now it scores the models you have against the task and tries a cheaper capable one first. It falls back automatically on empty answers, rate limits or authentication failures. It only stops to ask when a call is paid, destructive or irreversible. Measuring routing quality at scale is still to do.</p></div>
+  
   
 </section><section class="block block--decisions" id="decisions" aria-labelledby="h-decisions"><h2 class="block__title" id="h-decisions">Decisions and trade-offs</h2>
   <div class="table-scroll" tabindex="0" role="region" aria-labelledby="h-decisions">

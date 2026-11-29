@@ -77,6 +77,7 @@ function block(b, p) {
 </section>`;
     case "challenge":
       return html`<section class="block block--challenge" id="${b.id}" aria-labelledby="h-${b.id}">${H2(b)}<div class="prose"><p>${md(b.body)}</p></div>
+  ${b.steps ? html`<figure class="path"><figcaption class="path__title">${b.stepsTitle}</figcaption><ol class="path__steps" data-reveal="list">${b.steps.map(([n, d]) => html`<li class="path__step"><span class="path__name">${n}</span><span class="path__text">${d}</span></li>`)}</ol></figure>` : ""}
   ${b.code ? html`<figure class="code"><figcaption>${b.code.label}</figcaption><pre tabindex="0" aria-label="${b.code.label}"><code class="lang-${b.code.lang}">${b.code.text}</code></pre></figure>` : ""}
 </section>`;
     case "decisions":
@@ -113,6 +114,7 @@ function block(b, p) {
 </section>`;
     case "role":
       return html`<section class="block block--role" id="${b.id}" aria-labelledby="h-${b.id}">${H2(b)}
+  ${b.intro ? html`<div class="prose"><p>${b.intro}</p></div>` : ""}
   <dl class="role">${b.items.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
 </section>`;
     case "provenance":
@@ -148,14 +150,14 @@ export function caseStudy(p, index) {
       <p class="crumb"><a href="${url("work/")}">Work</a> <span aria-hidden="true">/</span> ${p.kind}</p>
       <h1 class="case__title">${p.name}</h1>
       <p class="case__lede">${p.lede}</p>
-      <dl class="facts">
-        <div><dt>Role</dt><dd>${p.role}</dd></div>
-        <div><dt>When</dt><dd>${p.year}</dd></div>
-        <div><dt>Status</dt><dd><span class="status">${p.status}</span></dd></div>
-        <div><dt>Built with</dt><dd>${p.stack.join(", ")}</dd></div>
-      </dl>
     </div>
     <div class="case__stage case__stage--${p.stage.kind}"><div class="wrap">${stage(p, { size: "hero", eager: true })}</div></div>
+    <div class="wrap">
+      <dl class="glance">
+        ${p.glance.map(([k, v]) => html`<div class="glance__item"><dt>${k}</dt><dd>${v}</dd></div>`)}
+      </dl>
+      <p class="glance__meta"><span>${p.year}</span><span aria-hidden="true"> · </span><span>${p.stack.join(", ")}</span></p>
+    </div>
   </header>
 
   <div class="wrap case__body">
@@ -230,6 +232,9 @@ export function fenergoPage() {
       <div class="wrap">
         <h2 class="visually-hidden">Titles and teams</h2>
         ${progression({ headingLevel: 3 })}
+        <ul class="fen__outcomes case__outcomes" aria-label="Outcomes so far" data-reveal="list">
+          ${fenergo.outcomes.map((o) => html`<li><span class="fen__figure">${o.figure}</span><span class="fen__label">${o.label}</span></li>`)}
+        </ul>
         <p class="block__note">This is employer work, so this page describes my role at the level that's public. It leaves out internal architecture, metrics, screenshots, team names and client details.</p>
       </div>
     </div>

@@ -107,7 +107,7 @@ export const education = [
 export const training = [
   { title: "Career Essentials in Generative AI", issuer: "Microsoft and LinkedIn", date: "Jul 2026" },
   { title: "Microsoft Azure AI Essentials Professional Certificate", issuer: "Microsoft and LinkedIn", date: "Jun 2026" },
-  { title: "Exam-prep course: AWS Machine Learning – Specialty (MLS-C01)", issuer: "Amazon Web Services · not a certification", date: "Jan 2026", cv: false },
+  { title: "Exam-prep course: AWS Machine Learning – Specialty (MLS-C01)", issuer: "Amazon Web Services", date: "Jan 2026", cv: false },
   { title: "React Essential Training", issuer: "LinkedIn Learning", date: "Oct 2025" },
 ];
 

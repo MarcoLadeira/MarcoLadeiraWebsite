@@ -13,6 +13,12 @@ export const projects = [
     category: "AI coding workspace",
     status: "Private alpha",
     statusLong: "Private alpha · v0.2.1 Alpha.1 · not publicly released",
+    glance: [
+      ["The problem", "AI coding tools spend tokens you can't see, take actions that are hard to inspect, and are hard to stop."],
+      ["What I built", "A desktop app and CLI on one Python core: model routing, a live work log, cost tracking and a Stop that really stops."],
+      ["My role", "Sole developer: product, design and engineering."],
+      ["Where it stands", "Private alpha, v0.2.1. Not publicly released."],
+    ],
     recording: {
       src: "assets/video/vesta-stop-8773d76154.mp4", poster: "vesta/recording-poster", width: 1200, height: 760,
       caption: "Recorded from Vesta's own front end with sample events: a task runs, the work log fills in, and Stop ends it.",
@@ -34,6 +40,17 @@ export const projects = [
           "Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.",
           "One Python core drives both a desktop app and a command-line interface, so the two can't drift apart.",
         ],
+      },
+      {
+        t: "video",
+        id: "run",
+        h: "See it run",
+        src: "assets/video/vesta-stop-8773d76154.mp4",
+        poster: "vesta/recording-poster",
+        width: 1200,
+        height: 760,
+        label: "Vesta running a task, then stopped",
+        caption: "Recorded from Vesta's own front end with sample events, at 1.25× speed: a task runs, the work log fills in as files are read and commands run, and Stop ends it. The stopped card offers Retry or Edit prompt.",
       },
       {
         t: "features",
@@ -60,6 +77,13 @@ export const projects = [
         id: "stop",
         h: "Making Stop actually stop",
         body: "Model calls run as provider command-line subprocesses. The first version used a blocking call with a 20-minute timeout, so pressing Stop did nothing, and a late reply could overwrite the screen. I rebuilt the whole path. A cancellation signal now travels from the button, through the Qt bridge and the task pipeline, to a streaming reader that checks it about five times a second. That reader ends the entire process tree, including child processes that could otherwise keep spending money or editing the repository. Results from cancelled requests are ignored by request ID.",
+        stepsTitle: "The path a Stop takes",
+        steps: [
+          ["Button", "Stop sends a cancel for the current request ID through the Qt bridge."],
+          ["Pipeline", "The request's cancel event is set. If the model hasn't been called yet, nothing is spent."],
+          ["Runner", "While streaming, the reader checks the event about five times a second and ends the CLI's whole process tree."],
+          ["Screen", "Every message carries its request ID, so late output from the stopped request is dropped."],
+        ],
         code: {
           lang: "python",
           label: "vestahub/accounts.py, excerpt",
@@ -122,6 +146,12 @@ export const projects = [
   },
   {
     slug: "oddlings",
+    glance: [
+      ["The idea", "A five-minute puzzle: every board breaks its pattern in exactly one place, and one swap fixes it."],
+      ["What I built", "The game, a seeded board generator, an independent checker and an on-device difficulty model."],
+      ["My role", "Sole developer: game design, engineering and production."],
+      ["Where it stands", "In development, in a private preview. Not released."],
+    ],
     name: "ONE Oddlings",
     kind: "Independent product",
     category: "Browser puzzle game",
@@ -236,6 +266,12 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
   },
   {
     slug: "savetheplanet",
+    glance: [
+      ["The problem", "Ireland sometimes turns wind and solar down because the grid can't use the power. Could EV charging use it instead?"],
+      ["What we built", "A prototype that replays curtailment forecasts on real EirGrid data and plans charging for a simulated fleet."],
+      ["My role", "Product Owner and Team Lead of a four-person team at Hack the Climate 2026."],
+      ["Where it stands", "Complete, as a hackathon prototype. A pilot would need live data and a partner charging site."],
+    ],
     name: "SaveThePlanet",
     kind: "Hackathon · team lead",
     category: "Hack the Climate 2026",
@@ -248,7 +284,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
     stack: ["Python", "JavaScript", "Forecasting model (GridToEv)", "Constraint-based optimisation"],
     card: "I led a team of four. Our prototype replays curtailment forecasts on real EirGrid data and plans charging for a simulated EV fleet around the energy that would be wasted.",
     lede: "Can we predict renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype: forecasts replayed on historical EirGrid data, charging planned for a simulated fleet.",
-    stage: { kind: "duo", main: "savetheplanet/forecast", photo: "savetheplanet/team", alt: "SaveThePlanet's Forecast screen: a replay of a past day comparing the model's predicted curtailment with what EirGrid observed", photoAlt: "Four team members working at laptops at Hack the Climate 2026", photoCaption: "Hack the Climate 2026, Dublin." },
+    stage: { kind: "duo", main: "savetheplanet/forecast", photo: "savetheplanet/team", alt: "SaveThePlanet's Forecast screen: a replay of a past day comparing the model's predicted curtailment with what EirGrid observed", photoAlt: "Four team members working at laptops at Hack the Climate 2026", photoCaption: "The team at Hack the Climate 2026, Microsoft's Dublin campus." },
     blocks: [
       {
         t: "text",
@@ -273,7 +309,8 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
       {
         t: "role",
         id: "role",
-        h: "My role",
+        h: "The team, and my role",
+        intro: "Four of us built SaveThePlanet at Hack the Climate 2026, at Microsoft's Dublin campus. I was the Product Owner and Team Lead, which meant deciding what we would build, keeping four people building the same thing, and making sure the demo told the truth.",
         items: [
           ["Product", "Turned a broad climate brief into one problem and the product flow above. Set scope and priorities."],
           ["Team", "Split the work across four people, ran integration and kept the build ready to demo."],
