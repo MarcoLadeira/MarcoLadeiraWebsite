@@ -120,3 +120,15 @@ Internal architecture, metrics, user counts, performance ratings, client names, 
 5. Approval to keep showing ONE Oddlings art publicly before its rights review closes.
 6. The Level 7 dates (site and CV say 2021–2024; LinkedIn says 2021–2025) and whether PostgreSQL and Azure DevOps should stay on the CV.
 7. A higher-resolution portrait and team photo (the sources are 460 px and 480 px, soft on high-density screens).
+
+## Added in phase 3 (29 Nov)
+
+| # | Claim | Source | Status | Action |
+|---|---|---|---|---|
+| 64 | Rated "Exceeding" in his performance review | Marco's phase 3 brief (stated as fact); also on his LinkedIn | ✅ | Shown as an outcome on the homepage, Experience, the Fenergo case study and the CV. No date is given, because none was supplied |
+| 65 | "Promoted from Graduate in September 2026, a year after joining" | rows 3–4 | ✅ | Outcome line; not linked to any team or project |
+| 66 | Platform team "Sep 2025 – Jan 2026"; AI initiative "Jan 2026, for a few months" | the 12 Jan 2026 note on joining the initiative | ✅ month of the move; the end month isn't public | Dates as written |
+| 67 | Hack the Climate 2026 was held at Microsoft's Dublin campus | Marco's phase 3 brief; Hack the Climate listing | ✅ | Named as the venue only; no Microsoft role or endorsement implied |
+| 68 | AI assistance on Vesta and ONE Oddlings | rows 54 | ✅ | Acknowledged once per project, in its engineering notes, as the brief asks; removed from role labels and the CV |
+| 69 | Vesta recording | recorded from Vesta's real front end through its test bridge with sample events (the same fixtures as the screenshots) | ✅ | Captioned as such on the homepage and the case study; nothing in it is real usage |
+| 70 | "The path a Stop takes" (Vesta) | Vesta `docs/CANCELLATION_AND_STREAMING.md`, `vestahub/accounts.py` | ✅ | Four steps as documented; the process-tree kill matches the current code excerpt |

@@ -117,7 +117,7 @@ p{margin:22px 0 0;font:400 30px/1.35 Inst;color:#d6d1c7;max-width:980px}
 body.has-side .text{max-width:${raw(image ? "560px" : "720px")}}
 body.has-side h1{font-size:${raw(title.length > 16 ? "64px" : title.length > 10 ? "64px" : "92px")};font-stretch:${raw(title.length > 10 ? "100%" : "112.5%")}}
 body.has-side p{font-size:26px}
-.side{position:absolute;${raw(image ? "left:690px;top:150px;width:760px;border-radius:14px;box-shadow:0 0 0 1px rgba(242,239,232,.2)" : "right:72px;top:150px;width:300px;height:300px;object-fit:cover;filter:grayscale(1);border-radius:8px")}}
+.side{position:absolute;${raw(image ? "left:690px;top:150px;width:760px;border-radius:14px;box-shadow:0 0 0 1px rgba(242,239,232,.2)" : "right:72px;top:130px;width:264px;height:330px;object-fit:cover;filter:grayscale(1);border-radius:2px")}}
 </style></head><body class="${side ? "has-side" : ""}">
 <div class="top">MARCO LADEIRA<span>${kicker}</span></div>
 <div class="text"><div class="rule"></div><h1 style="margin-top:28px">${title}</h1>${sub ? html`<p>${sub}</p>` : ""}</div>
