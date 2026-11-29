@@ -238,6 +238,7 @@ main:focus-visible { outline: none; }
 .menu__meta { display: grid; gap: var(--s-3); color: var(--muted); font-size: var(--fs-m); }
 .menu__meta a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--text); }
 
+@media (max-width: 600px) { .case__title, .next__name { font-stretch: 100%; } }
 @media (max-width: 760px) {
   .nav__list, .nav__cv { display: none; }
   .nav__toggle { display: inline-flex; }
@@ -345,7 +346,7 @@ main:focus-visible { outline: none; }
 .projects { display: grid; gap: clamp(4rem, 2.5rem + 5vw, 8rem); }
 .project { position: relative; display: grid; gap: var(--s-6) var(--gap); align-items: center; }
 .project__index { font-size: var(--fs-s); color: var(--subtle); font-variant-numeric: tabular-nums; margin-bottom: var(--s-4); }
-.project__name { font-family: var(--display); font-stretch: 100%; font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.project__name { font-family: var(--display); font-stretch: 100%; font-size: min(clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem), 10.5vw); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
 .project__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .project__link:focus-visible { outline: none; }
 .project:has(.project__link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: var(--r-m); }
@@ -485,7 +486,7 @@ main:focus-visible { outline: none; }
 
 /* ---------------------------------------------------------------- Case studies */
 .case__head { padding-top: clamp(2.5rem, 1.5rem + 4vw, 5.5rem); }
-.case__title { font-family: var(--display); font-stretch: 112.5%; font-weight: 600; font-size: var(--fs-h1); line-height: 0.95; letter-spacing: -0.025em; }
+.case__title { font-family: var(--display); font-stretch: 112.5%; font-weight: 600; font-size: min(var(--fs-h1), 10.5vw); line-height: 0.95; letter-spacing: -0.025em; }
 .case__lede { margin-top: var(--s-5); max-width: 40ch; font-size: var(--fs-lead); line-height: 1.42; color: var(--body); letter-spacing: -0.006em; }
 .facts { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--s-7); border-top: 1px solid var(--line-2); }
 .facts > div { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.2rem; }
@@ -672,7 +673,7 @@ main:focus-visible { outline: none; }
 .next { margin-top: var(--section); border-top: 1px solid var(--line); }
 .next__link { display: grid; gap: var(--s-2); padding-block: var(--s-7) var(--s-8); }
 .next__label { font-size: var(--fs-s); color: var(--muted); }
-.next__name { display: inline-flex; align-items: center; gap: 0.3em; font-family: var(--display); font-stretch: 112.5%; font-weight: 600; font-size: clamp(2.25rem, 1.2rem + 4.5vw, 5rem); letter-spacing: -0.025em; line-height: 1; color: var(--text); }
+.next__name { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3em; font-family: var(--display); font-stretch: 112.5%; font-weight: 600; font-size: min(clamp(2.25rem, 1.2rem + 4.5vw, 5rem), 10vw); letter-spacing: -0.025em; line-height: 1; color: var(--text); }
 .next__name--small { font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-stretch: 100%; }
 .next__name .icon { width: 0.5em; height: 0.5em; transition: transform var(--t-hover) var(--ease-out); }
 @media (hover: hover) { .next__link:hover .next__name .icon { transform: translateX(6px); } }

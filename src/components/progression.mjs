@@ -24,7 +24,7 @@ export function progression({ compact = false, headingLevel = 3 } = {}) {
       (t, i) => html`<li class="prog__team prog__team--${t.status}">
       <p class="prog__step"><span class="prog__dot" aria-hidden="true"></span><span>${t.when}</span>${t.status === "current" ? html`<span class="prog__now">Current</span>` : t.status === "complete" ? html`<span class="prog__done">Completed</span>` : ""}</p>
       ${raw(`<${H} class="prog__team-name">`)}${String(i + 1).padStart(2, "0")} · ${t.name}${raw(`</${H}>`)}
-      <p class="prog__summary">${t.summary}</p>
+      <p class="prog__summary">${compact ? t.short : t.summary}</p>
       ${compact ? "" : html`<ul class="prog__skills" aria-label="Skills">${t.skills.map((s) => html`<li>${s}</li>`)}</ul>`}
     </li>`
     )}

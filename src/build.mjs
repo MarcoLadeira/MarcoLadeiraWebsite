@@ -47,7 +47,7 @@ page("updates/", updatesIndex, { priority: 0.3 });
 notes.forEach((e) => page(e.path, () => article(e, "Note"), { priority: 0.4 }));
 
 // Preserved legacy URLs.
-out("now/", redirect("now/", "about/#now", "About — Now"));
+out("now/", redirect("now/", "about/", "About"));
 out("updates/portfolio-redesign-march-2026/", redirect("updates/portfolio-redesign-march-2026/", "writing/", "Writing"));
 out("404.html", notFound());
 

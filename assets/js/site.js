@@ -21,7 +21,9 @@ function initMenu() {
   if (!toggle || !menu) return;
   const label = toggle.querySelector(".nav__toggle-label");
   const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  let closing;
   const open = () => {
+    clearTimeout(closing);
     menu.hidden = false;
     menu.removeAttribute("data-closing");
     menu.setAttribute("data-open", "");
@@ -43,7 +45,7 @@ function initMenu() {
     if (reduceMotion.matches) done();
     else {
       menu.setAttribute("data-closing", "");
-      setTimeout(done, 200);
+      closing = setTimeout(done, 200);
     }
     if (restoreFocus) toggle.focus();
   };

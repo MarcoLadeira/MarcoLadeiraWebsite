@@ -1,16 +1,26 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const PAGES = ["", "work/", "work/fenergo/", "work/vesta/", "work/oddlings/", "work/savetheplanet/", "experience/", "about/", "contact/", "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/fenergo-ai-initiative/"];
+const PAGES = [
+  "", "work/", "work/fenergo/", "work/vesta/", "work/oddlings/", "work/savetheplanet/", "experience/", "about/", "contact/",
+  "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/", "updates/fenergo-ai-initiative/",
+  "updates/aws-ml-specialty-and-current-ai-focus/",
+];
+const BASE = "http://localhost:4173/MarcoLadeiraWebsite/";
 
 function trackErrors(page) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("requestfailed", (r) => errors.push(`failed: ${r.url()}`));
+  page.on("requestfailed", (r) => {
+    // Media elements may abort a preload range request when the clip is paused or scrolled away.
+    if (!/\.mp4$/.test(r.url())) errors.push(`failed: ${r.url()}`);
+  });
   page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()}: ${r.url()}`));
   return errors;
 }
+
+const revealAll = (page) => page.evaluate(() => document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in")));
 
 for (const path of PAGES) {
   test(`/${path} loads cleanly, has no horizontal overflow and passes axe`, async ({ page }) => {
@@ -22,58 +32,64 @@ for (const path of PAGES) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
     // Reveal everything so axe evaluates final colours, not mid-animation ones.
-    await page.evaluate(() => document.querySelectorAll("[data-reveal],[data-split]").forEach((el) => el.classList.add("is-in")));
-    await page.waitForTimeout(1300);
+    await revealAll(page);
+    await page.waitForTimeout(1200);
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-    expect(axe.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    expect(axe.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
   });
 }
 
-test("homepage communicates identity and offers every contact route above the fold", async ({ page }) => {
+test("homepage: who, what and where in the first viewport, with work and CV one step away", async ({ page }) => {
   await page.goto("");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("shows its working");
-  await expect(page.getByText("Associate Software Engineer at Fenergo")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Marco\s+Ladeira/);
+  await expect(page.locator(".hero__lead")).toContainText("Associate Software Engineer at Fenergo");
+  await expect(page.locator(".hero__lead")).toBeInViewport();
   for (const name of ["See the work", "Download CV"]) await expect(page.getByRole("link", { name }).first()).toBeInViewport();
   await expect(page.locator('a[href^="mailto:"]').first()).toHaveAttribute("href", "mailto:marcoladeirawork@gmail.com");
+  // The wordmark is the full name in capitals, as text.
+  await expect(page.locator(".masthead .wordmark")).toHaveText("MARCO LADEIRA");
 });
 
-test("schematic stations highlight their traces on focus", async ({ page, isMobile }) => {
-  test.skip(isMobile, "The drawing is replaced by a list on small screens");
+test("homepage: the completed AI initiative is shown as completed and the current team as current", async ({ page }) => {
   await page.goto("");
-  const vesta = page.locator('.station[data-station="vesta"] a');
-  await vesta.focus();
-  await expect(page.locator("[data-schematic]")).toHaveAttribute("data-active", "vesta");
-  await expect(page.locator('.trace.is-on[data-station="vesta"]')).toHaveCount(3);
+  const ai = page.locator(".prog__team--complete");
+  await expect(ai).toContainText("AI initiative");
+  await expect(ai).toContainText("Completed");
+  const current = page.locator(".prog__team--current");
+  await expect(current).toContainText("Current team");
+  await expect(current).not.toContainText(/three|beta/i);
+  await expect(page.locator(".prog__title.is-current")).toContainText("Associate Software Engineer");
 });
 
-test("theme toggle switches and persists across navigation", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("");
-  await page.locator("[data-theme-toggle]").click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.goto("about/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("[data-theme-toggle]")).toHaveAttribute("aria-label", "Switch to light theme");
+test("primary navigation marks the current section and the CV is a separate action", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Desktop navigation");
+  await page.goto("work/vesta/");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Download CV (PDF)" })).toBeVisible();
 });
 
-test("mobile menu opens, traps nothing, and closes with Escape", async ({ page, isMobile }) => {
+test("mobile menu opens, focuses the first link, closes with Escape and returns focus", async ({ page, isMobile }) => {
   test.skip(!isMobile, "Desktop shows the full navigation");
   await page.goto("");
-  const toggle = page.locator("[data-nav-toggle]");
+  const toggle = page.locator("[data-menu-toggle]");
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("link", { name: "Experience", exact: true })).toBeVisible();
+  const menu = page.locator("[data-menu]");
+  await expect(menu.getByRole("link", { name: "Experience", exact: true })).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Work", exact: true })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toBeFocused();
+  await expect(menu).toBeHidden();
   await toggle.click();
-  await page.getByRole("link", { name: "Experience", exact: true }).click();
+  await menu.getByRole("link", { name: "Experience", exact: true }).click();
   await expect(page).toHaveURL(/experience\/$/);
 });
 
-test("CV downloads as a PDF from the header and the legacy URL", async ({ page, request }) => {
+test("CV downloads as a PDF from the masthead link and the legacy URL", async ({ page, request }) => {
   await page.goto("");
-  const href = await page.locator(".nav__cv a").getAttribute("href");
+  const href = await page.locator(".nav__cv").getAttribute("href");
   for (const url of [href, "/MarcoLadeiraWebsite/assets/cv.pdf"]) {
     const res = await request.get(url);
     expect(res.status()).toBe(200);
@@ -81,24 +97,34 @@ test("CV downloads as a PDF from the header and the legacy URL", async ({ page, 
   }
 });
 
-test("legacy URLs keep working", async ({ page }) => {
+test("legacy URLs keep working and unknown URLs get a real 404", async ({ page }) => {
   await page.goto("now/");
-  await expect(page).toHaveURL(/about\/#now$/);
+  await expect(page).toHaveURL(/about\/$/);
   await page.goto("updates/portfolio-redesign-march-2026/");
   await expect(page).toHaveURL(/writing\/$/);
   const res = await page.goto("this-does-not-exist/");
   expect(res.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("here any more");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("isn't here");
+  await expect(page.getByRole("link", { name: "Work" }).first()).toBeVisible();
 });
 
 test("back and forward navigation restore pages", async ({ page }) => {
   await page.goto("");
-  await page.locator('a[href$="work/vesta/"]').first().click();
+  await page.locator('a.project__link[href$="work/vesta/"]').click();
   await expect(page).toHaveURL(/work\/vesta\/$/);
   await page.goBack();
   await expect(page).toHaveURL(/MarcoLadeiraWebsite\/$/);
   await page.goForward();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vesta");
+});
+
+test("a whole project row is one link with a visible focus ring", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Keyboard focus check on desktop");
+  await page.goto("");
+  const link = page.locator('a.project__link[href$="work/oddlings/"]');
+  await link.focus();
+  const outline = await page.locator(".project--oddlings").evaluate((el) => getComputedStyle(el).outlineStyle);
+  expect(outline).toBe("solid");
 });
 
 test("Capacity Lab recomputes live and reacts to failures", async ({ page }) => {
@@ -129,22 +155,39 @@ test("keyboard users can skip to content and reach the case-study contents", asy
 test("content is visible immediately with reduced motion and without JavaScript", async ({ browser }) => {
   const reduced = await browser.newContext({ reducedMotion: "reduce" });
   const p1 = await reduced.newPage();
-  await p1.goto("http://localhost:4173/MarcoLadeiraWebsite/work/");
-  await expect(p1.locator(".feature").first()).toHaveCSS("opacity", "1");
+  await p1.goto(BASE);
+  await expect(p1.locator(".caps__item").first()).toHaveCSS("opacity", "1");
+  await expect(p1.locator(".project .stage").first()).toHaveCSS("opacity", "1");
+  await expect(p1.locator(".hero__word").first()).toHaveCSS("animation-name", /none|rise/);
   await reduced.close();
+
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const p2 = await nojs.newPage();
-  await p2.goto("http://localhost:4173/MarcoLadeiraWebsite/");
-  await expect(p2.locator(".feature").first()).toHaveCSS("opacity", "1");
-  await expect(p2.getByRole("link", { name: "Experience", exact: true }).first()).toBeVisible();
+  await p2.goto(BASE);
+  await expect(p2.locator(".caps__item").first()).toHaveCSS("opacity", "1");
+  await expect(p2.locator(".project .stage").first()).toHaveCSS("opacity", "1");
+  await p2.goto(`${BASE}work/oddlings/`);
+  await expect(p2.locator("[data-vf-fallback]")).toBeVisible();
+  await expect(p2.locator(".clip__video")).toHaveAttribute("controls", "");
   await nojs.close();
+});
+
+test("reduced motion: the gameplay clip does not start by itself", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}work/oddlings/`);
+  const clip = page.locator(".clip__video");
+  await clip.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  expect(await clip.evaluate((v) => v.paused)).toBe(true);
+  await ctx.close();
 });
 
 test("no page overflows horizontally at 320px", async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 640 } });
   const page = await ctx.newPage();
   for (const path of PAGES) {
-    await page.goto(`http://localhost:4173/MarcoLadeiraWebsite/${path}`);
+    await page.goto(`${BASE}${path}`);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
@@ -165,15 +208,13 @@ test("Oddlings rules demo: a correct swap is confirmed by the checker", async ({
   await expect(page.locator("[data-vf-out]")).toContainText("Checker:");
 });
 
-test("dark theme passes axe on every page", async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: "dark" });
-  const page = await ctx.newPage();
-  for (const path of PAGES) {
-    await page.goto(`http://localhost:4173/MarcoLadeiraWebsite/${path}`);
-    await page.evaluate(() => document.querySelectorAll("[data-reveal],[data-split]").forEach((el) => el.classList.add("is-in")));
-    await page.waitForTimeout(700);
-    const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-    expect(axe.violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
-  }
-  await ctx.close();
+test("copy email button announces success", async ({ page, context, isMobile, browserName }) => {
+  test.skip(browserName !== "chromium", "Clipboard permissions are Chromium-only in Playwright");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("contact/");
+  const btn = page.locator("[data-copy]");
+  await expect(btn).toBeVisible();
+  await btn.click();
+  await expect(page.locator("[data-copy-status]")).toHaveText("Email address copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("marcoladeirawork@gmail.com");
 });

@@ -127,19 +127,19 @@ ${ld.map((o) => html`<script type="application/ld+json">${raw(JSON.stringify(o).
       </button>
     </nav>
   </div>
-  <div class="menu" id="menu" data-menu hidden>
-    <div class="wrap menu__inner">
-      <ul class="menu__list">
-        ${nav.map((n, i) => html`<li style="--i:${i}"><a class="menu__link" href="${url(n.href)}"${current(n.href)}>${n.label}</a></li>`)}
-      </ul>
-      <ul class="menu__meta">
-        <li><a href="${url(site.cv)}" download>${raw(icon("download"))} Download CV (PDF)</a></li>
-        <li><a href="mailto:${site.email}">${site.email}</a></li>
-        <li><a href="${site.linkedin}" rel="me noopener">LinkedIn</a> · <a href="${site.github}" rel="me noopener">GitHub</a></li>
-      </ul>
-    </div>
-  </div>
 </header>
+  <div class="menu" id="menu" data-menu hidden>
+  <div class="wrap menu__inner">
+    <ul class="menu__list">
+      ${nav.map((n, i) => html`<li style="--i:${i}"><a class="menu__link" href="${url(n.href)}"${current(n.href)}>${n.label}</a></li>`)}
+    </ul>
+    <ul class="menu__meta">
+      <li><a href="${url(site.cv)}" download>${raw(icon("download"))} Download CV (PDF)</a></li>
+      <li><a href="mailto:${site.email}">${site.email}</a></li>
+      <li><a href="${site.linkedin}" rel="me noopener">LinkedIn</a> · <a href="${site.github}" rel="me noopener">GitHub</a></li>
+    </ul>
+  </div>
+</div>
 <main id="main" tabindex="-1">
 ${p.body}
 </main>

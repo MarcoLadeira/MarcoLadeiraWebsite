@@ -23,6 +23,7 @@ export const fenergo = {
       name: "Platform engineering",
       when: "From September 2025",
       status: "past",
+      short: "Event-driven C# and .NET services for the core client lifecycle platform.",
       summary:
         "Joined as a graduate on back-end services for the core client lifecycle platform: event-driven C# and .NET, where state is rebuilt from what has happened and nothing may happen twice.",
       skills: ["C# / .NET", "CQRS and event sourcing", "Optimistic concurrency", "Idempotent processing", "EventStoreDB", "DynamoDB"],
@@ -32,6 +33,7 @@ export const fenergo = {
       name: "AI initiative",
       when: "2026 · a few months",
       status: "complete",
+      short: "A temporary, CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
       summary:
         "One of three engineers on a temporary, CTO-led initiative. We built an enterprise AI application and delivered it to beta, then the assignment ended.",
       skills: ["Full-stack C# / .NET and TypeScript / React", "LLM integration", "Requirements to release validation"],
@@ -41,6 +43,7 @@ export const fenergo = {
       name: "Current team",
       when: "Now",
       status: "current",
+      short: "A different team and product area, working across the stack.",
       summary:
         "A different engineering team and product area, working across the stack: building features, reviewing pull requests, integrating APIs and fixing production issues through to release.",
       skills: ["C# / .NET", "React / TypeScript", "AWS", "Docker"],
