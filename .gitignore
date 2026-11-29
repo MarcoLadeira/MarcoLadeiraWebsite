@@ -6,3 +6,5 @@ output/
 .generated/
 test-results/
 playwright-report/
+# Local-only test data that must never be published
+tests/private/

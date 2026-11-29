@@ -30,10 +30,16 @@ const text = (html) =>
     .replace(/<script[\s\S]*?<\/script>/g, " ")
     .replace(/<style[\s\S]*?<\/style>/g, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&#39;|&rsquo;/g, "'")
+    .replace(/&#39;|&rsquo;|[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
     .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ");
 const generated = (f) => readFileSync(join(ROOT, ".generated", f), "utf8");
+const read = (f) => readFileSync(join(ROOT, f), "utf8");
+const cvHtml = () => generated("cv.html");
+const PRIVATE = join(ROOT, "tests", "private", "guards.json");
+const privateGuards = existsSync(PRIVATE) ? JSON.parse(readFileSync(PRIVATE, "utf8")) : [];
+if (!privateGuards.length) console.log("# note: tests/private/guards.json not found; private-phrase guards skipped");
 // Everything a visitor, a crawler or a recruiter could read: pages, metadata, feed, CV source, social cards.
 const everything = () =>
   [
@@ -196,17 +202,25 @@ test("the completed three-person AI initiative is never described as current", (
   }
 });
 
-test("no AWS certification is claimed anywhere — only the exam-preparation course", () => {
+test("no AWS certification is claimed anywhere — only the exam-prep course, and not on the CV", () => {
   const all = everything();
   assert.doesNotMatch(all, /AWS Certified/i);
-  assert.doesNotMatch(text(all), /AWS[^.]{0,40}\bcertif(ied|ication)\b/i);
-  assert.ok(training.some((t) => /exam preparation/i.test(t.title)));
-  assert.match(page("updates/aws-ml-specialty-and-current-ai-focus/index.html").html, /Corrected 29 November 2026/);
+  assert.doesNotMatch(text(all).replace(/not a certification/gi, ""), /AWS[^.]{0,60}\bcertif(ied|ication)\b/i);
+  const aws = training.find((t) => /AWS/.test(t.title));
+  assert.match(aws.title, /^Exam-prep course:/);
+  assert.equal(aws.cv, false, "the exam-prep course is left off the CV");
+  assert.doesNotMatch(cvHtml(), /AWS Machine Learning/);
+  // The retired note now redirects, and is in neither the feed nor the sitemap.
+  assert.ok(isRedirect(pages.find((p) => p.rel === "updates/aws-ml-specialty-and-current-ai-focus/index.html")));
+  assert.doesNotMatch(read("feed.xml") + read("sitemap.xml"), /aws-ml-specialty/);
 });
 
 test("factual guards: no outdated, overstated or private details are published", () => {
   const all = everything();
   const t = text(all);
+  // Personal and employer-internal phrases are checked from a local, untracked list (tests/private/guards.json),
+  // so the guard itself never publishes what it guards. See docs/HANDOFF.md.
+  for (const g of privateGuards) assert.doesNotMatch(g.text ? t : all, new RegExp(g.pattern, g.flags || "i"), g.why);
   assert.doesNotMatch(all, /nasaapi-production\.up\.railway\.app/, "dead demo link");
   assert.doesNotMatch(t, /actively (looking|seeking)|open to (new )?roles/i, "job-search signal");
   assert.doesNotMatch(t, /first AI initiative|1st AI initiative/i, "unsupported 'first'");
@@ -256,4 +270,12 @@ test("the CV exists at both the new and the legacy URL, identical", () => {
   const b = readFileSync(join(ROOT, "assets/cv.pdf"));
   assert.equal(a.subarray(0, 4).toString(), "%PDF");
   assert.ok(a.equals(b), "legacy CV URL serves the same file");
+});
+
+test("GitHub Pages leaves internal folders off the public site", () => {
+  const cfg = read("_config.yml");
+  for (const dir of ["docs/", "src/", "tests/", "scripts/", "README.md"]) assert.match(cfg, new RegExp(`^\\s*- ${dir.replace(".", "\\.")}\\s*$`, "m"), dir);
+  assert.ok(!existsSync(join(ROOT, ".nojekyll")), ".nojekyll would switch the exclusions off");
+  // Jekyll only rewrites files that start with front matter; none of the built files may.
+  for (const p of pages) assert.ok(!p.html.startsWith("---"), p.rel);
 });

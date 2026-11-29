@@ -21,11 +21,12 @@ assets/
   img/ video/         real, content-hashed captures of each project; OG cards
   marco-ladeira-cv.pdf  generated one-page CV (also copied to assets/cv.pdf for old links)
 scripts/
-  serve.mjs           local server that mimics GitHub Pages (base path + 404)
+  serve.mjs           local server that mimics GitHub Pages (base path, 404, gzip, _config.yml exclusions)
   render-assets.py    prints the CV PDF, social images and PNG icons with headless Chrome
   prepare-media.py    converts project captures into responsive WebP + media.json
 tests/
   unit/               node --test: Lab model, verifier, links, metadata, headings, factual regressions
+  private/            untracked: personal and employer-internal phrases the factual guards check for (see docs/HANDOFF.md)
   e2e/                Playwright + axe: every page, navigation, menu, reduced motion, no-JS, Lab, legacy URLs
 docs/                 audit, fact check, design direction + system, quality review, testing report, handoff
 ```
@@ -54,4 +55,4 @@ Then `npm run build && npm run assets && npm run test:unit`, commit everything, 
 
 ## Deployment
 
-GitHub Pages ("Deploy from a branch", `master`, `/`). `.nojekyll` serves files as-is.
+GitHub Pages ("Deploy from a branch", `master`, `/`). `_config.yml` lets Pages' Jekyll step leave `docs/`, `src/`, `tests/`, `scripts/` and the package files off the public site; every built file is copied as it is (none start with front matter, and a unit test keeps it that way). Don't add a `.nojekyll` file: it would switch those exclusions off.

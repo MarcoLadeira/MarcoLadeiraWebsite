@@ -4,7 +4,6 @@ import AxeBuilder from "@axe-core/playwright";
 const PAGES = [
   "", "work/", "work/fenergo/", "work/vesta/", "work/oddlings/", "work/savetheplanet/", "experience/", "about/", "contact/",
   "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/", "updates/fenergo-ai-initiative/",
-  "updates/aws-ml-specialty-and-current-ai-focus/",
 ];
 const BASE = "http://localhost:4173/MarcoLadeiraWebsite/";
 
