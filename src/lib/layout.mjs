@@ -127,6 +127,7 @@ ${ld.map((o) => html`<script type="application/ld+json">${raw(JSON.stringify(o).
         <span class="nav__toggle-label">Menu</span>
         <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
+      <a class="nav__fallback" href="#site-links">Menu</a>
     </nav>
   </div>
 </header>
@@ -148,7 +149,7 @@ ${p.body}
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="${url("")}" aria-label="${site.name}, home">${wordmark("wordmark wordmark--footer")}</a>
-    <nav class="footer__col footer__col--site" aria-label="Site">
+    <nav class="footer__col footer__col--site" id="site-links" aria-label="Site">
       <p class="footer__head">Site</p>
       <ul>
         ${[...nav, ...secondary].map((n) => html`<li><a href="${url(n.href)}">${n.label}</a></li>`)}

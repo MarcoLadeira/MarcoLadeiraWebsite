@@ -22,13 +22,13 @@ function heroIndex() {
     { href: "work/fenergo/", name: "Engineering at Fenergo", line: "Three teams, AI app to beta" },
     { href: "work/vesta/", name: "Vesta", line: "AI coding workspace", thumb: "vesta/running", alt: "Vesta's desktop app running a task" },
     { href: "work/oddlings/", name: "ONE Oddlings", line: "Browser puzzle game", thumb: "oddlings/run", alt: "A ONE Oddlings board of shape characters" },
-    { href: "work/savetheplanet/", name: "SaveThePlanet", line: "Hackathon team lead", thumb: "savetheplanet/forecast", alt: "SaveThePlanet's forecast dashboard" },
+    { href: "work/savetheplanet/", name: "SaveThePlanet", line: "Product Owner and Team Lead", thumb: "savetheplanet/forecast", alt: "SaveThePlanet's forecast dashboard" },
   ];
   return html`<nav class="hero__index" aria-label="Work">
   <ol>
     ${items.map(
       (it) => html`<li><a class="cover" href="${url(it.href)}">
-      <span class="cover__thumb${it.thumb ? "" : " cover__thumb--type"}" aria-hidden="true">${it.thumb ? img(it.thumb, { decorative: true, sizes: "(min-width: 960px) 23vw, (min-width: 600px) 30vw, 112px" }) : html`<span>2025</span><span>→ now</span>`}</span>
+      <span class="cover__thumb${it.thumb ? "" : " cover__thumb--type"}"${it.thumb ? html` data-vt="${it.href.split("/")[1]}"` : ""} aria-hidden="true">${it.thumb ? img(it.thumb, { decorative: true, sizes: "(min-width: 960px) 23vw, (min-width: 600px) 30vw, 112px" }) : html`<span>Graduate</span><span>→ Associate</span>`}</span>
       <span class="cover__text"><span class="cover__name">${it.name}</span><span class="cover__line">${it.line}</span></span>
     </a></li>`
     )}
@@ -48,14 +48,14 @@ function fenergoSummary() {
     <div class="fen__body">
       <ol class="fen__titles" aria-label="Job titles">
         ${fenergo.titles.map(
-          (t, i) => html`<li class="fen__role${t.current ? " is-current" : ""}">${i ? html`<span class="fen__arrow" aria-hidden="true">→</span>` : ""}<span class="fen__role-name">${t.title}</span><span class="fen__role-when">${t.period}</span></li>`
+          (t, i) => html`<li class="fen__role${t.current ? " is-current" : ""}"><span class="fen__role-name">${i ? html`<span class="fen__arrow" aria-hidden="true">→ </span>` : ""}${t.title}</span><span class="fen__role-when">${t.period}</span></li>`
         )}
       </ol>
       <ol class="fen__teams" aria-label="Engineering teams, in order" data-reveal="list">
         ${fenergo.teams.map(
           (t) => html`<li class="fen__team${t.status === "current" ? " is-current" : ""}">
           <span class="fen__team-when">${t.when}</span>
-          <h3 class="fen__team-name">${t.name}${t.status === "current" ? html` <span class="fen__now">Current</span>` : t.status === "complete" ? html` <span class="fen__done">Completed</span>` : ""}</h3>
+          <h3 class="fen__team-name">${t.name}${t.status === "complete" ? html` <span class="fen__done">Completed</span>` : ""}</h3>
           <p class="fen__team-text">${t.short}</p>
         </li>`
         )}
@@ -110,8 +110,7 @@ ${fenergoSummary()}
 
 <section class="work-section" id="work" aria-labelledby="work-title">
   <div class="wrap work-section__head">
-    <p class="section__label">Selected work</p>
-    <h2 class="work-section__title" id="work-title">Two products of my own, and a team I led</h2>
+    <h2 class="section__label" id="work-title">Selected work</h2>
   </div>
   ${showcase(byslug.vesta)}
   ${showcase(byslug.oddlings)}
@@ -126,7 +125,7 @@ ${capabilityList()}
     <p class="section__label story__label">About</p>
     <h2 class="story__title" id="story-title">From fine art to software.</h2>
     <div class="story__text">
-      <p class="story__body">Before computing, I spent a year studying fine art and graphic design. It still shapes how I work: I care how software looks and feels as much as how it runs, so I like building products end to end.</p>
+      <p class="story__body">Before computing, I spent a year studying fine art and graphic design. It still shapes how I work: I care how software looks and feels as much as how it runs.</p>
       <p class="story__more"><a class="link" href="${url("about/")}">More about me ${raw(icon("arrow-right"))}</a></p>
     </div>
   </div>

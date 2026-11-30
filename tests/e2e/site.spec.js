@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const PAGES = [
   "", "work/", "work/fenergo/", "work/vesta/", "work/oddlings/", "work/savetheplanet/", "experience/", "about/", "contact/",
-  "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/", "updates/fenergo-ai-initiative/",
+  "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/fenergo-ai-initiative/",
 ];
 const BASE = "http://localhost:4173/MarcoLadeiraWebsite/";
 
@@ -61,7 +61,7 @@ test("homepage: the completed AI initiative is shown as completed and the curren
   await expect(teams.nth(1)).toContainText("AI initiative");
   await expect(teams.nth(1)).toContainText("Completed");
   await expect(teams.nth(1)).not.toContainText("Current");
-  await expect(teams.nth(2)).toContainText("A different team");
+  await expect(teams.nth(2)).toContainText("Current team");
   await expect(teams.nth(2)).toContainText("Current");
   await expect(teams.nth(2)).not.toContainText(/three|beta/i);
   await expect(page.locator(".fen__role.is-current")).toContainText("Associate Software Engineer");

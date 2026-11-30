@@ -33,8 +33,8 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=3e965427e1">
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=6c2ace6fd6"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=2ad94cb8df">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=cc91655041"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"SaveThePlanet","description":"Can we predict renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype: forecasts replayed on recorded EirGrid data, charging planned for a simulated fleet.","contributor":{"@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/","roleName":"Product Owner and Team Lead of a four-person team"},"url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/savetheplanet/","keywords":"Python, JavaScript, Forecasting model (GridToEv), Constraint-based optimisation"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"SaveThePlanet","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/savetheplanet/"}]}</script>
 </head>
@@ -52,6 +52,7 @@
         <span class="nav__toggle-label">Menu</span>
         <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
+      <a class="nav__fallback" href="#site-links">Menu</a>
     </nav>
   </div>
 </header>
@@ -72,7 +73,7 @@
 <article class="case case--savetheplanet">
   <header class="case__head">
     <div class="wrap">
-      <p class="crumb"><a href="/MarcoLadeiraWebsite/work/">Work</a> <span aria-hidden="true">/</span> Hackathon · team lead</p>
+      <p class="crumb"><a href="/MarcoLadeiraWebsite/work/">Work</a> <span aria-hidden="true">/</span> Hackathon · Product Owner and Team Lead</p>
       <h1 class="case__title">SaveThePlanet</h1>
       <p class="case__lede">Can we predict renewable electricity that’s about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype: forecasts replayed on recorded EirGrid data, charging planned for a simulated fleet.</p>
     </div>
@@ -98,8 +99,8 @@
   <p class="block__intro">One product flow, the spine of the seven-minute demo:</p>
   <ol class="flow"><li class="flow__step" data-reveal><span class="flow__num" aria-hidden="true">1</span><span class="flow__name">Forecast</span><span class="flow__text">Predict renewable energy at risk of being turned down, 30 minutes ahead.</span></li><li class="flow__step" data-reveal><span class="flow__num" aria-hidden="true">2</span><span class="flow__name">Recover</span><span class="flow__text">Decide how much a charging site could realistically absorb.</span></li><li class="flow__step" data-reveal><span class="flow__num" aria-hidden="true">3</span><span class="flow__name">Charge</span><span class="flow__text">Plan charging within site limits, charger counts and each car’s arrival and departure.</span></li><li class="flow__step" data-reveal><span class="flow__num" aria-hidden="true">4</span><span class="flow__name">Impact</span><span class="flow__text">Estimate who saves what, and only make an offer when it’s cheaper than ordinary smart charging.</span></li></ol>
 </section><section class="block block--role" id="role" aria-labelledby="h-role"><h2 class="block__title" id="h-role">The team, and my role</h2>
-  <div class="prose"><p>Four of us built SaveThePlanet at Hack the Climate 2026, at Microsoft’s Dublin campus. I was the Product Owner and Team Lead, which meant deciding what we would build, keeping four people building the same thing, and making sure the demo told the truth.</p></div>
-  <dl class="role"><div><dt>Product</dt><dd>Turned a broad climate brief into one problem and the product flow above. Set scope and priorities.</dd></div><div><dt>Team</dt><dd>Split the work across four people, ran integration and kept the build ready to demo.</dd></div><div><dt>Engineering</dt><dd>Built parts of the dashboard, coordinated the back end and model integration, and reviewed code. Forecasting, battery and EV work were shared across the team.</dd></div><div><dt>Pitch</dt><dd>Wrote the business case and the demo script, and kept the evidence ledger behind every number on the slides.</dd></div></dl>
+  <div class="prose"><p>Four of us built SaveThePlanet at Hack the Climate 2026, at Microsoft’s Dublin campus. I was the Product Owner and Team Lead.</p></div>
+  <dl class="role"><div><dt>Product</dt><dd>Helped define the problem and the product direction.</dd></div><div><dt>Team</dt><dd>Divided the work across the team, and coordinated engineering integration and priorities.</dd></div><div><dt>Pitch</dt><dd>Shaped the user experience, the business case and the end-to-end demonstration.</dd></div><div><dt>Shared</dt><dd>Forecasting, battery and EV work were collaborative across the team.</dd></div></dl>
 </section><section class="block block--provenance" id="real" aria-labelledby="h-real"><h2 class="block__title" id="h-real">What’s real, and what isn’t</h2>
   <p class="block__intro">Every value on screen carries a label for where it came from.</p>
   <dl class="provenance"><div class="provenance__row provenance__row--recorded"><dt>Recorded</dt><dd>EirGrid dispatch-down records, for example a full curtailment day in May 2026.</dd></div><div class="provenance__row provenance__row--predicted"><dt>Predicted</dt><dd>Historical replays of the team’s GridToEv model, 30 and 60 minutes ahead. These are not live forecasts.</dd></div><div class="provenance__row provenance__row--calculated"><dt>Calculated</dt><dd>Charging plans from the constraint-aware optimiser.</dd></div><div class="provenance__row provenance__row--simulated"><dt>Simulated</dt><dd>The fleet, tariffs, battery and hydrogen scenarios, and the business case. They’re illustrative and labelled that way in the product.</dd></div></dl>
@@ -128,7 +129,7 @@
 </section><section class="block block--notes" id="engineering" aria-labelledby="h-engineering"><h2 class="block__title" id="h-engineering">Engineering notes</h2><div class="prose prose--small"><p>The demo’s evidence ledger documents 475 automated tests from September 2026: 392 for the Python back end and 83 for the front end, run in CI on every pull request. If a network dependency failed on stage, a known-good replay scenario kept the demo working.</p></div></section><section class="block block--status" id="status" aria-labelledby="h-status"><h2 class="block__title" id="h-status">Status</h2>
   <div class="prose"><p>Complete, as a hackathon prototype. A real pilot would need live data feeds, a partner charging site, metering and an independent emissions check. The public repository republishes the four-person team’s work; the prototype’s interface is titled Renewable Energy Planner.</p></div>
   <ul class="link-list"><li><a class="link" href="https://github.com/MarcoLadeira/SaveThePlanet" rel="noopener">Source on GitHub <svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li></ul>
-</section><section class="block block--lessons" id="lessons" aria-labelledby="h-lessons"><h2 class="block__title" id="h-lessons">What I learned</h2><ol class="lessons"><li>As a lead, the most useful thing I made was the shared product flow: it let four people build towards the same demo.</li><li>With little time, we agreed one order for decisions: a working end-to-end demo first, then what the judges would see, then reliability, then polish.</li></ol></section>
+</section><section class="block block--lessons" id="lessons" aria-labelledby="h-lessons"><h2 class="block__title" id="h-lessons">What I learned</h2><ol class="lessons"><li>With little time, we agreed one order for decisions: a working end-to-end demo first, then what the judges would see, then reliability, then polish.</li></ol></section>
     </div>
   </div>
 
@@ -145,7 +146,7 @@
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark wordmark--footer" aria-hidden="true">MARCO LADEIRA</span></a>
-    <nav class="footer__col footer__col--site" aria-label="Site">
+    <nav class="footer__col footer__col--site" id="site-links" aria-label="Site">
       <p class="footer__head">Site</p>
       <ul>
         <li><a href="/MarcoLadeiraWebsite/work/">Work</a></li><li><a href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a href="/MarcoLadeiraWebsite/about/">About</a></li><li><a href="/MarcoLadeiraWebsite/contact/">Contact</a></li><li><a href="/MarcoLadeiraWebsite/writing/">Writing</a></li><li><a href="/MarcoLadeiraWebsite/lab/">Lab</a></li>

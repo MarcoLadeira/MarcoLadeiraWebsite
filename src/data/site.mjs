@@ -16,9 +16,6 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/marco-ladeira/",
   github: "https://github.com/MarcoLadeira",
   cv: "assets/marco-ladeira-cv.pdf",
-  // One line used for meta descriptions, the CV summary and social cards.
-  summary:
-    "Associate Software Engineer at Fenergo in Dublin, with experience across enterprise software, full-stack development and AI systems.",
   description:
     "Marco Ladeira is an Associate Software Engineer at Fenergo in Dublin. Since joining as a graduate in 2025 he has worked across three engineering teams, and he designs and builds products of his own.",
   updated: "2026-11-29",

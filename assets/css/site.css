@@ -114,6 +114,7 @@ p { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
 strong, b { color: var(--text); font-weight: 600; }
 code, pre, kbd { font-family: var(--mono); font-size: 0.9em; }
+pre code { font-size: inherit; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus { outline: none; }
@@ -242,9 +243,13 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .menu__meta a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; color: var(--text); }
 
 @media (max-width: 600px) { .case__title, .next__name { font-stretch: 100%; } }
+.nav__fallback { display: none; align-items: center; min-height: 44px; padding-inline: 0.75rem 0.25rem; color: var(--text); font-size: 0.9375rem; font-weight: 500; }
 @media (max-width: 760px) {
   .nav__list, .nav__cv { display: none; }
   .nav__toggle { display: inline-flex; }
+  /* Without JavaScript the sheet can't open, so "Menu" is a plain link to the footer's site links. */
+  html:not(.js) .nav__toggle { display: none; }
+  html:not(.js) .nav__fallback { display: inline-flex; }
 }
 @media (min-width: 761px) { .menu { display: none !important; } }
 /* Landscape phones: the sheet fits in one screen, links in two columns. */
@@ -313,7 +318,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .hero__portrait { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: var(--surface); }
 .hero__portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
 .hero__intro { grid-column: 1 / -1; }
-@media (min-width: 600px) and (max-width: 959px) { .hero__row { grid-template-columns: 11rem minmax(0, 1fr); } .hero__intro { grid-column: 2; } }
+/* Tablet: the portrait sits beside the line and the intro runs full width below, so there is no empty corner under the photo. */
+@media (min-width: 600px) and (max-width: 959px) { .hero__row { grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; } .hero__statement { max-width: 15ch; } }
 @media (max-width: 399px) {
   .hero__row { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--s-4); }
   .hero__statement { font-size: 1.5rem; max-width: none; }
@@ -340,6 +346,17 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .hero__statement { grid-column: 4 / span 5; }
   .hero__intro { grid-column: 9 / -1; }
 }
+/* Phones on their side: a smaller name and the row in three columns, so the actions and the first cover lines fit the first screen. */
+@media (max-height: 500px) and (orientation: landscape) and (min-width: 600px) {
+  .hero .hero__name { font-size: 7.2cqi; }
+  .hero .hero__row { grid-template-columns: 5.5rem minmax(0, 0.85fr) minmax(0, 1.15fr); margin-top: var(--s-4); padding-top: var(--s-4); align-items: start; }
+  .hero .hero__portrait { grid-column: 1; }
+  .hero .hero__statement { grid-column: 2; font-size: 1.625rem; }
+  .hero .hero__intro { grid-column: 3; }
+  .hero .hero__lead { font-size: var(--fs-m); }
+  .hero .hero__actions { margin-top: var(--s-4); }
+  .hero__index { margin-top: var(--s-5); }
+}
 
 /* Short landscape screens (phones on their side): a slimmer masthead and a tighter hero, so the first screen shows more than the name. */
 @media (max-height: 500px) and (orientation: landscape) {
@@ -356,6 +373,9 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .cover__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 600ms var(--ease-out); }
 .cover__thumb--type { display: grid; align-content: center; padding-inline: 0.55rem; background: var(--raised); font-family: var(--display); font-weight: 600; font-size: 0.875rem; line-height: 1.1; letter-spacing: -0.01em; color: var(--text); }
 .cover__thumb--type span + span { color: var(--accent); }
+/* The words scale with the tile, so "→ Associate" always fits, from a 72 px phone tile to a 330 px desktop one. */
+.cover__thumb--type, .index__thumb--type { container-type: inline-size; }
+.cover__thumb--type span, .index__thumb--type span { font-size: min(1.75rem, 15.5cqi); white-space: nowrap; }
 .cover__name { display: block; color: var(--text); font-weight: 500; line-height: 1.3; }
 .cover__line { display: block; color: var(--muted); font-size: var(--fs-s); line-height: 1.4; }
 .cover:active { transform: scale(0.985); }
@@ -390,11 +410,21 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .fen__arrow { color: var(--accent); font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); line-height: 1; margin-right: 0.1rem; }
 .fen__team { display: grid; gap: 0.2rem var(--gap); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
 .fen__team-when { font-size: var(--fs-s); color: var(--subtle); font-variant-numeric: tabular-nums; }
+.fen__team.is-current .fen__team-when { color: var(--accent); }
 .fen__team-name { font-size: var(--fs-h3); font-weight: 560; line-height: 1.3; color: var(--text); }
 .fen__now, .fen__done { font-family: var(--sans); font-size: var(--fs-xs); font-weight: 500; margin-left: 0.4rem; white-space: nowrap; }
 .fen__now { color: var(--accent); }
 .fen__done { color: var(--subtle); }
 .fen__team-text { color: var(--muted); max-width: 52ch; }
+/* Fenergo case study: each team's prose with its stack beside it. */
+.fen-sec { display: grid; gap: var(--s-5) var(--gap); }
+.fen-sec__aside { margin: 0; padding-top: var(--s-3); border-top: 1px solid var(--line-2); }
+.fen-sec__aside dt { font-size: var(--fs-s); color: var(--subtle); }
+.fen-sec__aside ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: var(--s-2); padding: 0; list-style: none; color: var(--body); font-size: var(--fs-s); }
+@media (min-width: 960px) {
+  .fen-sec { grid-template-columns: minmax(0, 62ch) minmax(12rem, 16rem); justify-content: space-between; align-items: start; }
+  .fen-sec__aside ul { display: grid; gap: 0.2rem; }
+}
 /* Fenergo case study: the three teams as a dated map into the sections below. */
 .fen-map { display: grid; gap: 0; margin-top: var(--s-6); border-top: 1px solid var(--line-2); }
 .fen-map__item a { display: grid; gap: 0.15rem; padding-block: var(--s-4); border-bottom: 1px solid var(--line); color: var(--muted); text-decoration: none; transition: color 180ms var(--ease-out); }
@@ -416,12 +446,11 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 
 /* ---------------------------------------------------------------- Selected work: three showcases */
 .work-section { padding-top: var(--section); }
-.work-section__head { display: grid; gap: var(--s-2) var(--gap); }
 .work-section__head .section__label { margin-bottom: 0; }
-.work-section .work-section__title { font-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.25rem); line-height: 1.15; letter-spacing: -0.02em; max-width: none; }
 .work-section__head + .show { margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
-@media (min-width: 960px) { .work-section__head { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: baseline; border-top: 1px solid var(--line-2); padding-top: var(--s-4); } .work-section__head .section__label { grid-column: 1 / span 3; border-top: 0; padding-top: 0; } .work-section__title { grid-column: 4 / -1; } }
-.work-section__more { margin-top: clamp(3rem, 2rem + 3vw, 5rem); }
+.work-section__more { margin-top: 0; padding-block: var(--s-5); }
+/* The three bands sit edge to edge: no strips of page colour between them. */
+.show + .show { margin-top: 0; }
 .show { margin-top: clamp(3.5rem, 2.5rem + 4vw, 7rem); }
 .show__kicker { font-size: var(--fs-s); color: var(--muted); }
 .show__name { margin-top: var(--s-3); font-family: var(--display); font-stretch: 100%; font-weight: 600; font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem); line-height: 0.94; letter-spacing: -0.04em; }
@@ -471,9 +500,19 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .show__top { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .show__top .show__head { grid-column: 1 / span 7; }
   .show__top .show__go { grid-column: 1 / span 7; justify-self: start; }
-  .show__details { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
-  .show__detail--wide { grid-column: 1 / span 7; }
-  .show__detail:not(.show__detail--wide) { grid-column: 9 / -1; }
+  /* Widths in proportion to each crop's aspect ratio, so both pictures are the same height and the captions share a line. */
+  .show__details { display: flex; align-items: flex-start; gap: var(--gap); }
+  .show__detail--wide { flex: 2.374 1 0; }
+  .show__detail:not(.show__detail--wide) { flex: 1.248 1 0; }
+}
+/* Wide screens: the copy beside the recording rather than above it. */
+@media (min-width: 1200px) {
+  .show--vesta .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  .show--vesta .show__top { grid-column: 1 / span 4; grid-template-columns: minmax(0, 1fr); align-self: center; }
+  .show--vesta .show__top .show__head, .show--vesta .show__top .show__go { grid-column: 1 / -1; }
+  .show--vesta .show__screen { grid-column: 5 / -1; margin-top: 0; }
+  .show--vesta .show__screen .clip { margin: 0; max-width: none; }
+  .show--vesta .show__details { grid-column: 1 / -1; margin-top: var(--s-7); }
 }
 
 /* ONE Oddlings: the game's warm paper and ink. */
@@ -673,6 +712,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .prog__status { color: var(--subtle); font-weight: 500; font-size: var(--fs-xs); }
 .prog__team--current .prog__status { color: var(--accent); }
 .prog__step-when { color: var(--subtle); font-variant-numeric: tabular-nums; }
+.prog__team--current .prog__step-when { color: var(--accent); }
 .prog__team-name { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.012em; font-weight: 560; }
 .prog__summary { color: var(--muted); font-size: var(--fs-m); line-height: 1.55; max-width: 44ch; }
 .prog__team--current .prog__summary { color: var(--body); }
@@ -880,7 +920,12 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 /* Each case study opens differently. Vesta: the product on a full-width dark band. */
 .case__stage--window { padding-block: clamp(1.5rem, 0.5rem + 4vw, 5rem); background: var(--bg-2); border-block: 1px solid var(--line); }
 .case__stage--window .stage__window { max-width: 1240px; margin-inline: auto; }
+/* Vesta opens on its recording, in Vesta's own near-black (the homepage band), so the clip carries over unchanged. */
+.case__stage--recording { padding-block: clamp(1.5rem, 0.5rem + 4vw, 4.5rem); background: #07090e; border-block: 1px solid rgb(150 170 210 / 0.1); color: #c9d0dc; }
+.case__stage--recording .clip { max-width: min(100%, 77.5rem, calc((100svh - var(--masthead) - 8rem) * 1.58)); margin-inline: auto; }
+.case__stage--recording .caption { color: #9aa3b2; }
 /* ONE Oddlings: the game's own paper, edge to edge, with the phone standing on it. */
+.case__stage--duo { padding-block: clamp(1.5rem, 0.5rem + 4vw, 4.5rem); background: #062620; border-block: 1px solid rgb(168 220 200 / 0.1); --subtle: #93aca3; --muted: #a8bfb7; }
 .case__stage--play { padding-block: clamp(1.5rem, 0.5rem + 4vw, 5rem) clamp(2.5rem, 1rem + 6vw, 7.5rem); background: #f3ebdd; }
 .case__stage--play .stage--play { background: none; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; }
 .case__stage--play .stage__desk { box-shadow: 0 1px 0 rgb(40 32 20 / 0.08), 0 30px 60px -30px rgb(60 45 20 / 0.5); }
@@ -907,6 +952,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .case__content { display: grid; gap: clamp(3.5rem, 2.5rem + 3vw, 6rem); min-width: 0; }
 
 .block { min-width: 0; scroll-margin-top: calc(var(--masthead) + 1.5rem); }
+/* Consecutive parts of a block never touch (components below may set their own spacing). */
+.block > :where(.prose, .role, .provenance, dl, ul, ol, figure, .table-scroll) + :where(.prose, .role, .provenance, dl, ul, ol, figure, .table-scroll, p) { margin-top: var(--s-5); }
 .block__title { font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2.125rem); font-family: var(--display); font-stretch: 100%; font-weight: 560; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: var(--s-5); max-width: 24ch; }
 .block__kicker { font-size: var(--fs-s); color: var(--muted); margin-bottom: var(--s-3); }
 .block__intro { color: var(--muted); max-width: 56ch; margin-bottom: var(--s-6); font-size: var(--fs-lead); line-height: 1.45; }
@@ -1248,13 +1295,14 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   /* The old page leaves quickly and the new one arrives just after, so two pages never overprint. */
   ::view-transition-old(root) { animation: vt-leave 90ms ease-in both; }
   ::view-transition-new(root) { animation: vt-arrive 220ms var(--ease-out) 60ms both; }
-  .show--vesta .show__name, .case--vesta .case__title { view-transition-name: vt-vesta-title; }
-  .show--oddlings .show__name, .case--oddlings .case__title { view-transition-name: vt-oddlings-title; }
-  .show--stp .show__name, .case--savetheplanet .case__title { view-transition-name: vt-savetheplanet-title; }
+  .case--vesta .case__title { view-transition-name: vt-vesta-title; }
+  .case--oddlings .case__title { view-transition-name: vt-oddlings-title; }
+  .case--savetheplanet .case__title { view-transition-name: vt-savetheplanet-title; }
   .masthead { view-transition-name: masthead; }
-  .show--vesta .show__screen, .case--vesta .case__stage .stage__window { view-transition-name: vt-vesta; }
-  .show--oddlings .show__desk, .case--oddlings .case__stage .stage__desk { view-transition-name: vt-oddlings; }
-  .show--stp .show__screen, .case--savetheplanet .case__stage .stage__window { view-transition-name: vt-savetheplanet; }
+  /* Case-study side only. On the homepage, site.js names whichever picture of that project is on screen when the link is followed. */
+  .case--vesta .case__stage .clip__frame { view-transition-name: vt-vesta; }
+  .case--oddlings .case__stage .stage__desk { view-transition-name: vt-oddlings; }
+  .case--savetheplanet .case__stage .stage__window { view-transition-name: vt-savetheplanet; }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
   ::view-transition-group(root) { animation-duration: 280ms; }
   ::view-transition-old(masthead), ::view-transition-new(masthead) { animation: none; }

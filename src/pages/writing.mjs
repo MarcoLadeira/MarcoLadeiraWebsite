@@ -53,16 +53,6 @@ export function writingIndex() {
   });
 }
 
-export function updatesIndex() {
-  const body = html`
-<section class="page-head"><div class="wrap">
-  <p class="crumb"><a href="${url("writing/")}">Writing</a> <span aria-hidden="true">/</span> Notes</p>
-  <h1 class="page-head__title">Notes</h1>
-  <p class="page-head__lede">Short checkpoints from work, kept as they were written. Essays are on the <a href="${url("writing/")}">writing page</a>.</p>
-</div></section>
-<section class="section section--first" aria-label="Notes"><div class="wrap section__grid"><header class="section__side"><p class="section__text">Each note describes its date, not today. The newest is first.</p></header><div class="section__main section__main--flush">${list(notes, 2)}</div></div></section>`;
-  return layout({ path: "updates/", section: "writing/", title: "Notes", description: "Short, dated notes from Marco Ladeira's work at Fenergo and on AI systems.", body });
-}
 
 export function article(e, kind) {
   const all = kind === "Essay" ? essays : notes;

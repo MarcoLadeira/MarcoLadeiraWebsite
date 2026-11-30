@@ -198,18 +198,29 @@ function initToc() {
   update();
 }
 
-/* ---------- View transitions: only morph what the reader can see ---------- */
+/* ---------- View transitions: morph the picture the reader actually clicked from ---------- */
 function initTransitions() {
-  // A shared element that is off screen when the reader leaves would fly in from far away. Unname it.
+  const named = [];
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+  };
+  // Leaving for a case study: name the first on-screen picture and title of that project (a cover line or its showcase),
+  // so they become the case study's opening. Anything off screen stays unnamed and simply cross-fades.
   addEventListener("pageswap", (e) => {
     if (!e.viewTransition) return;
-    document.querySelectorAll(".show__screen, .show__desk, .show__name").forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) el.style.viewTransitionName = "none";
-    });
+    const slug = (e.activation?.entry?.url || "").match(/\/work\/([a-z]+)\/?(?:[?#].*)?$/)?.[1];
+    if (!slug) return;
+    const pic = [...document.querySelectorAll(`[data-vt="${slug}"]`)].find(visible);
+    const title = [...document.querySelectorAll(`[data-vt-title="${slug}"]`)].find(visible);
+    for (const [el, name] of [[pic && (pic.querySelector(".clip__frame") || pic), `vt-${slug}`], [title, `vt-${slug}-title`]]) {
+      if (!el) continue;
+      el.style.viewTransitionName = name;
+      named.push(el);
+    }
   });
-  // Coming back from the back/forward cache, the names apply again.
-  addEventListener("pageshow", () => document.querySelectorAll(".show__screen, .show__desk, .show__name").forEach((el) => el.style.removeProperty("view-transition-name")));
+  // Coming back from the back/forward cache, nothing stays named.
+  addEventListener("pageshow", () => named.splice(0).forEach((el) => el.style.removeProperty("view-transition-name")));
 }
 
 // Each feature is independent: one failing must not take the others, or the content, down with it.

@@ -18,7 +18,7 @@ export function lab() {
     <p class="crumb"><a href="${url("work/")}">Work</a> <span aria-hidden="true">/</span> Lab</p>
     <h1 class="page-head__title">Capacity Lab</h1>
     <p class="page-head__lede">A small experiment: back-of-the-envelope system sizing with the maths showing. Give it traffic and per-node assumptions, and it sizes each tier, shows where the load lands and lets you break things to see what fails first.</p>
-    <p class="page-head__note">It doesn't design systems and it isn't a benchmark. Think of it as the first hour of a design review, made interactive. Every formula is listed at the bottom, and every default can be changed.</p>
+    <p class="page-head__note">It doesn't design systems and it isn't a benchmark. Every formula is listed at the bottom, and every default can be changed.</p>
   </div>
 </section>
 

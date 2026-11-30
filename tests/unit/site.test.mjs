@@ -54,7 +54,7 @@ test("the site has the expected pages", () => {
   for (const p of [
     "index.html", "work/index.html", "work/fenergo/index.html", "work/vesta/index.html", "work/oddlings/index.html",
     "work/savetheplanet/index.html", "experience/index.html", "about/index.html", "contact/index.html", "lab/index.html",
-    "writing/index.html", "updates/index.html", "404.html",
+    "writing/index.html", "404.html",
   ]) {
     assert.ok(existsSync(join(ROOT, p)), p);
   }
@@ -62,7 +62,7 @@ test("the site has the expected pages", () => {
 
 test("legacy URLs still exist (as pages or redirects)", () => {
   for (const p of [
-    "now/index.html", "updates/portfolio-redesign-march-2026/index.html", "updates/fenergo-ai-initiative/index.html",
+    "now/index.html", "updates/index.html", "updates/portfolio-redesign-march-2026/index.html", "updates/fenergo-ai-initiative/index.html",
     "updates/first-months-at-fenergo/index.html", "updates/aws-ml-specialty-and-current-ai-focus/index.html",
     "writing/hybrid-workflow-cli-mcp-agents/index.html", "writing/software-engineering-in-the-age-of-ai/index.html",
     "assets/cv.pdf",
@@ -210,7 +210,8 @@ test("no AWS certification is claimed anywhere — only the exam-prep course, an
   assert.doesNotMatch(all, /AWS Certified/i);
   assert.doesNotMatch(text(all).replace(/not a certification/gi, ""), /AWS[^.]{0,60}\bcertif(ied|ication)\b/i);
   const aws = training.find((t) => /AWS/.test(t.title));
-  assert.match(aws.title, /exam-prep course \(not a certification\)$/);
+  assert.match(aws.title, /^Exam preparation:/);
+  assert.match(aws.issuer, /^Course\b/);
   assert.equal(aws.cv, false, "the exam-prep course is left off the CV");
   assert.doesNotMatch(cvHtml(), /AWS Machine Learning/);
   // The retired note now redirects, and is in neither the feed nor the sitemap.

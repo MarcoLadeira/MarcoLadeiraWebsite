@@ -12,13 +12,6 @@ export const fenergo = {
   start: "2025-09",
   about:
     "Fenergo makes client lifecycle management software that banks and other financial institutions use for onboarding, KYC and anti-money-laundering work.",
-  // Outcomes Marco has confirmed (phase 3 brief, 29 Nov 2026) and that are public on his profile.
-  outcomes: [
-    { figure: "Three", label: "engineering teams in my first year, from platform services to full-stack product work" },
-    { figure: "Beta", label: "an enterprise AI application, built by three engineers" },
-    { figure: "Associate", label: "promoted from Graduate in September 2026, a year after joining" },
-    { figure: "Exceeding", label: "my performance review rating" },
-  ],
   titles: [
     { title: "Graduate Software Engineer", period: "Sep 2025 – Sep 2026", start: "2025-09" },
     { title: "Associate Software Engineer", period: "Sep 2026 – present", start: "2026-09", current: true },
@@ -38,16 +31,16 @@ export const fenergo = {
     {
       id: "ai",
       name: "AI initiative",
-      when: "Jan 2026, for a few months",
+      when: "From Jan 2026, for several months",
       status: "complete",
       short: "A CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
       summary:
         "One of three engineers on a temporary, CTO-led initiative. We built an enterprise AI application and delivered it to beta, then the assignment ended.",
-      skills: ["C#/.NET", "TypeScript/React", "LLM integration", "Requirements through release testing"],
+      skills: ["C#/.NET", "TypeScript/React", "LLM integration", "MCP tooling"],
     },
     {
       id: "current",
-      name: "A different team",
+      name: "Current team",
       when: "2026 – present",
       status: "current",
       short: "A different team and product area, working across the stack.",
@@ -107,7 +100,7 @@ export const education = [
 export const training = [
   { title: "Career Essentials in Generative AI", issuer: "Microsoft and LinkedIn", date: "Jul 2026" },
   { title: "Microsoft Azure AI Essentials Professional Certificate", issuer: "Microsoft and LinkedIn", date: "Jun 2026" },
-  { title: "AWS Machine Learning – Specialty exam-prep course (not a certification)", issuer: "Amazon Web Services", date: "Jan 2026", cv: false },
+  { title: "Exam preparation: AWS Machine Learning – Specialty (MLS-C01)", issuer: "Course · Amazon Web Services", date: "Jan 2026", cv: false },
   { title: "React Essential Training", issuer: "LinkedIn Learning", date: "Oct 2025" },
 ];
 

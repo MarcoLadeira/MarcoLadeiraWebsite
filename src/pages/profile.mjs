@@ -133,7 +133,7 @@ export function about() {
     <figure class="aboutx__portrait" data-reveal="media">${img("marco/portrait-tall", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 300px, 60vw", eager: true })}</figure>
     <div class="aboutx__intro">
       <h1 class="aboutx__title">About</h1>
-      <p class="aboutx__lead">I'm Marco, a software engineer in Dublin, working where platform engineering meets product clarity.</p>
+      <p class="aboutx__lead">I'm Marco, a software engineer at Fenergo in Dublin.</p>
     </div>
   </div>
 </section>
@@ -142,7 +142,7 @@ export function about() {
   <div class="wrap aboutx__body">
     <div class="prose prose--large aboutx__text">
       <h2>Art, then computing</h2>
-      <p>I spent a year on fine art and graphic design at Ó Fiaich Institute of Further Education before computing. It's why I care how software looks and feels, as well as how it runs.</p>
+      <p>I spent a year on fine art and graphic design at Ó Fiaich Institute of Further Education before computing. It's where my interest in design comes from.</p>
       <p>From 2021 I studied at Dundalk Institute of Technology: a BSc in Computing, then an honours degree in Software Development, which I finished in 2025. In my final year I led front-end development of our team's smart pill-dispenser app and did freelance work for a start-up.</p>
       <h2>Work</h2>
       <p>I joined Fenergo as a Graduate Software Engineer in September 2025 and was promoted to Associate a year later. I've worked in three engineering teams there so far; <a href="${url("experience/")}">the detail is on Experience</a>.</p>
@@ -153,10 +153,6 @@ export function about() {
       <p>It shows in small decisions. Vesta marks its costs as estimates, SaveThePlanet labels every number as recorded, predicted or simulated, and ONE Oddlings tests its generated boards with a checker written separately from the game.</p>
     </div>
     <div class="aboutx__rail">
-      <figure class="aboutx__photo" data-reveal="media">
-        ${img("savetheplanet/team", { alt: "Marco and teammates at laptops around a table at Hack the Climate 2026, the event's banner behind them", sizes: "(min-width: 960px) 420px, 92vw" })}
-        <figcaption class="caption">Hack the Climate 2026, where I led a team of four on <a href="${url("work/savetheplanet/")}">SaveThePlanet</a>.</figcaption>
-      </figure>
       <aside class="aboutx__side" aria-label="Facts">
         <dl class="facts facts--stack">
         <div><dt>Now</dt><dd>${site.role}, ${site.employer}</dd></div>

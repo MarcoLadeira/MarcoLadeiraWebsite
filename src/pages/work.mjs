@@ -23,7 +23,7 @@ export function workIndex() {
   <div class="wrap">
     <h2 class="visually-hidden" id="index-title">All work</h2>
     <ol class="index">
-      ${indexRow({ href: "work/fenergo/", name: "Engineering at Fenergo", kind: "Professional", sub: "Three engineering teams", role: "Graduate, then Associate Software Engineer", year: "Sep 2025 – now", status: "Current", tile: ["2025", "→ now"] })}
+      ${indexRow({ href: "work/fenergo/", name: "Engineering at Fenergo", kind: "Professional", sub: "Three engineering teams", role: "Graduate, then Associate Software Engineer", year: "Sep 2025 – now", status: "Current", tile: ["Graduate", "→ Associate"] })}
       ${projects.map((p) => indexRow({ href: `work/${p.slug}/`, name: p.name, kind: p.kind, sub: p.category, role: p.roleShort || p.role, year: p.year, status: p.status, thumb: p.stage.main, thumbAlt: p.stage.alt }))}
     </ol>
   </div>
@@ -151,7 +151,7 @@ export function caseStudy(p, index) {
       <h1 class="case__title">${p.name}</h1>
       <p class="case__lede">${p.lede}</p>
     </div>
-    <div class="case__stage case__stage--${p.stage.kind}"><div class="wrap">${stage(p, { size: "hero", eager: true })}</div></div>
+    <div class="case__stage case__stage--${p.stage.hero?.kind || p.stage.kind}"><div class="wrap">${stage(p, { size: "hero", eager: true })}</div></div>
     <div class="wrap">
       <dl class="glance">
         ${p.glance.map(([k, v]) => html`<div class="glance__item"><dt>${k}</dt><dd>${v}</dd></div>`)}
@@ -253,32 +253,34 @@ export function fenergoPage() {
       <section class="block block--text" id="platform" aria-labelledby="h-platform">
         <p class="block__kicker">${fenergo.teams[0].when}</p>
         <h2 class="block__title" id="h-platform">Starting on the platform</h2>
-        <div class="prose">
-          <p>My first team worked on back-end services for the core client lifecycle platform. The work was event-driven C#/.NET: CQRS, optimistic concurrency and idempotent processing, on EventStoreDB and DynamoDB. It taught me to think about what has already happened and what must never happen twice, which I now apply to anything with retries and partial failure.</p>
+        <div class="fen-sec">
+          <div class="prose">
+            <p>My first team worked on back-end services for the core client lifecycle platform. The work was event-driven C#/.NET: CQRS, optimistic concurrency and idempotent processing, on EventStoreDB and DynamoDB.</p>
+          </div>
+          <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[0].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
       </section>
 
       <section class="block block--text" id="ai-initiative" aria-labelledby="h-ai">
         <p class="block__kicker">${ai.when} · completed</p>
         <h2 class="block__title" id="h-ai">The AI initiative</h2>
-        <div class="prose">
-          <p>For a few months in 2026, I was one of three engineers on a temporary, CTO-led AI initiative. We built an enterprise AI application and delivered it to beta. With a team that small, each of us worked across the whole lifecycle. My part included:</p>
-          <ul>
-            <li>turning ambiguous requirements into features, working with product;</li>
-            <li>full-stack implementation in C#/.NET and TypeScript/React, including LLM integration;</li>
-            <li>debugging, automated and manual testing, and validating releases.</li>
-          </ul>
-        </div>
-        <div class="prose">
-          <p>When the initiative ended, I moved to a different team.</p>
+        <div class="fen-sec">
+          <div class="prose">
+            <p>For several months from January 2026, I was one of three engineers on a temporary, CTO-led AI initiative, bringing MCP tooling and LLM workflows into enterprise financial software. We built an enterprise AI application and delivered it to beta. My work was full-stack, in C#/.NET and TypeScript/React, including LLM integration.</p>
+            <p>When the initiative ended, I moved to a different team.</p>
+          </div>
+          <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[1].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
       </section>
 
       <section class="block block--text" id="now" aria-labelledby="h-now">
         <p class="block__kicker">${fenergo.teams[2].when} · current</p>
         <h2 class="block__title" id="h-now">Now</h2>
-        <div class="prose">
-          <p>My current team works in a different product area. The work is full-stack, in C#/.NET and TypeScript/React on AWS: new features, code review, API integrations and production fixes.</p>
+        <div class="fen-sec">
+          <div class="prose">
+            <p>My current team works in a different product area. The work is full-stack, in C#/.NET and TypeScript/React on AWS: new features, code review, API integrations and production fixes.</p>
+          </div>
+          <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[2].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
       </section>
 

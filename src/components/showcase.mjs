@@ -14,7 +14,7 @@ const go = (p, label = "Read the case study") =>
 
 const head = (p, kicker, H) => html`<header class="show__head">
   <p class="show__kicker">${kicker}</p>
-  ${raw(`<${H} class="show__name" id="show-${p.slug}">`)}<a class="show__link" href="${url(`work/${p.slug}/`)}">${p.name}</a>${raw(`</${H}>`)}
+  ${raw(`<${H} class="show__name" id="show-${p.slug}" data-vt-title="${p.slug}">`)}<a class="show__link" href="${url(`work/${p.slug}/`)}">${p.name}</a>${raw(`</${H}>`)}
   <p class="show__line">${p.card}</p>
 </header>`;
 
@@ -52,8 +52,8 @@ function oddlings(p, H) {
       </ul>
       ${go(p)}
     </div>
-    <div class="show__media" data-vt="${p.slug}">
-      <div class="show__desk" data-reveal="media">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 52vw, 92vw" })}</div>
+    <div class="show__media">
+      <div class="show__desk" data-reveal="media" data-vt="${p.slug}">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 52vw, 92vw" })}</div>
       <div class="show__phone" data-reveal="media">${img(s.phone, { alt: s.phoneAlt, sizes: "(min-width: 960px) 13vw, 30vw" })}</div>
     </div>
   </div>

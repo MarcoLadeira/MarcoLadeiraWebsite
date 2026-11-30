@@ -9,7 +9,7 @@ import { fenergo } from "../data/experience.mjs";
  *
  * compact: homepage version (one short line per team); full: experience / Fenergo pages.
  */
-const statusWord = { past: "", complete: "Completed", current: "Current" };
+const statusWord = { past: "", complete: "Completed", current: "" };
 
 export function progression({ compact = false, headingLevel = 3, teams = true } = {}) {
   const H = `h${headingLevel}`;

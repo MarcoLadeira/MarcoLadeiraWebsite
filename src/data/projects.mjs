@@ -30,7 +30,7 @@ export const projects = [
     stack: ["Python", "PySide6 / QtWebEngine", "JavaScript", "SQLite", "pytest", "Vitest", "Playwright"],
     card: "A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.",
     lede: "A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.",
-    stage: { kind: "window", main: "vesta/running", alt: "Vesta's desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer" },
+    stage: { kind: "window", main: "vesta/running", alt: "Vesta's desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer", hero: { kind: "recording", label: "Vesta running a task, then stopped", caption: "Recorded from Vesta's own front end with sample events, at 1.25× speed: a task runs, the work log fills in as files are read and commands run, and Stop ends it. The stopped card offers Retry or Edit prompt." } },
     blocks: [
       {
         t: "text",
@@ -40,17 +40,6 @@ export const projects = [
           "Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.",
           "One Python core drives both a desktop app and a command-line interface, so the two can't drift apart.",
         ],
-      },
-      {
-        t: "video",
-        id: "run",
-        h: "See it run",
-        src: "assets/video/vesta-stop-8773d76154.mp4",
-        poster: "vesta/recording-poster",
-        width: 1200,
-        height: 760,
-        label: "Vesta running a task, then stopped",
-        caption: "Recorded from Vesta's own front end with sample events, at 1.25× speed: a task runs, the work log fills in as files are read and commands run, and Stop ends it. The stopped card offers Retry or Edit prompt.",
       },
       {
         t: "features",
@@ -138,9 +127,8 @@ export const projects = [
         id: "lessons",
         h: "What I learned",
         items: [
-          "Cancellation took longer to get right than the happy path: timeouts, child processes and late replies all needed their own design.",
-          "Vesta's design docs keep measured facts apart from plans. That habit stopped me from believing my own roadmap.",
-        ],
+          "Cancellation needed more design than the happy path. Timeouts, child processes and late replies each have their own handling, written up in Vesta's cancellation design notes.",
+                  ],
       },
     ],
   },
@@ -163,7 +151,7 @@ export const projects = [
     team: "Solo",
     stack: ["TypeScript", "React", "Vite", "CSS Modules", "Web Audio", "Vitest", "Playwright"],
     card: "A five-minute puzzle game. Swap two characters to fix the pattern and the next board drops in. Every generated board is checked for fairness, and free runs get harder as you improve.",
-    lede: "A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.",
+    lede: "A five-minute browser puzzle game. Every board is one swap from its goal: swap two characters to fix it, and the next one drops in.",
     stage: {
       kind: "play", main: "oddlings/run", phone: "oddlings/today-phone",
       alt: "A ONE Oddlings run: a 3×3 board of shape characters, the goal card 'Row buddies: same shape across each row', the score and the five-minute timer",
@@ -234,7 +222,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         alt: "The 'Meet the Oddlings' page: the cast of cheerful shape characters, with cards showing each one's poses",
         caption: "Meet the Oddlings. I made the character art with ChatGPT and cleaned and checked it with my own asset scripts. Each character has waiting, picked-up, oops and fixed-it poses.",
         body: [
-          "Most of the game's feel comes from engineering. Pieces that already fit get a tick, so your eye goes to the rest. The time bar drains steadily, and each fix in a row plays a note a semitone higher. Sound is off until you turn it on, and reduced motion removes movement without hiding any information. You can swap by tapping twice, dragging or using the keyboard.",
+          "The feel comes from small details. Pieces that already fit get a tick, so your eye goes to the rest. The time bar drains steadily, and each fix in a row plays a note a semitone higher. Sound is off until you turn it on, and reduced motion removes movement without hiding any information. You can swap by tapping twice, dragging or using the keyboard.",
         ],
       },
       {
@@ -258,7 +246,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         id: "lessons",
         h: "What I learned",
         items: [
-          "If the rules are the product, check them twice, with two pieces of code that don't share assumptions.",
+          "The rules are the product, so they are checked twice: once by the generator, and again by an independent checker.",
           "Measure before you promise. A stress test of 110,000 boards showed that most goals have only a handful of truly different layouts, so variety had to come from mixing goals. That changed the roadmap.",
         ],
       },
@@ -273,7 +261,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
       ["Where it stands", "Complete, as a hackathon prototype. A pilot would need live data and a partner charging site."],
     ],
     name: "SaveThePlanet",
-    kind: "Hackathon · team lead",
+    kind: "Hackathon · Product Owner and Team Lead",
     category: "Hack the Climate 2026",
     status: "Complete",
     statusLong: "Hackathon prototype · complete",
@@ -310,12 +298,12 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         t: "role",
         id: "role",
         h: "The team, and my role",
-        intro: "Four of us built SaveThePlanet at Hack the Climate 2026, at Microsoft's Dublin campus. I was the Product Owner and Team Lead, which meant deciding what we would build, keeping four people building the same thing, and making sure the demo told the truth.",
+        intro: "Four of us built SaveThePlanet at Hack the Climate 2026, at Microsoft's Dublin campus. I was the Product Owner and Team Lead.",
         items: [
-          ["Product", "Turned a broad climate brief into one problem and the product flow above. Set scope and priorities."],
-          ["Team", "Split the work across four people, ran integration and kept the build ready to demo."],
-          ["Engineering", "Built parts of the dashboard, coordinated the back end and model integration, and reviewed code. Forecasting, battery and EV work were shared across the team."],
-          ["Pitch", "Wrote the business case and the demo script, and kept the evidence ledger behind every number on the slides."],
+          ["Product", "Helped define the problem and the product direction."],
+          ["Team", "Divided the work across the team, and coordinated engineering integration and priorities."],
+          ["Pitch", "Shaped the user experience, the business case and the end-to-end demonstration."],
+          ["Shared", "Forecasting, battery and EV work were collaborative across the team."],
         ],
       },
       {
@@ -381,7 +369,6 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         id: "lessons",
         h: "What I learned",
         items: [
-          "As a lead, the most useful thing I made was the shared product flow: it let four people build towards the same demo.",
           "With little time, we agreed one order for decisions: a working end-to-end demo first, then what the judges would see, then reliability, then polish.",
         ],
       },

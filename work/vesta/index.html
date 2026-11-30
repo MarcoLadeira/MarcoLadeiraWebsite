@@ -33,8 +33,8 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=3e965427e1">
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=6c2ace6fd6"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=2ad94cb8df">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=cc91655041"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Vesta","description":"A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.","author":{"@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"},"url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/vesta/","keywords":"Python, PySide6 / QtWebEngine, JavaScript, SQLite, pytest, Vitest, Playwright"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"Vesta","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/vesta/"}]}</script>
 </head>
@@ -52,6 +52,7 @@
         <span class="nav__toggle-label">Menu</span>
         <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
+      <a class="nav__fallback" href="#site-links">Menu</a>
     </nav>
   </div>
 </header>
@@ -76,9 +77,13 @@
       <h1 class="case__title">Vesta</h1>
       <p class="case__lede">A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.</p>
     </div>
-    <div class="case__stage case__stage--window"><div class="wrap"><div class="stage stage--window" data-reveal="media">
-  <div class="stage__window"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/running-320-0f6a4fce11.webp 320w, /MarcoLadeiraWebsite/assets/img/vesta/running-720-1c5b4d5bba.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/running-1800-9ca548e36b.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/running-2400-fc32521be7.webp 2400w" sizes="(min-width: 1500px) 1380px, 94vw" width="2400" height="1520" alt="Vesta&#39;s desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer" fetchpriority="high" decoding="async"></div>
-</div></div></div>
+    <div class="case__stage case__stage--recording"><div class="wrap"><div class="stage stage--recording"><figure class="clip" data-reveal="media">
+  <div class="clip__frame">
+    <video class="clip__video" src="/MarcoLadeiraWebsite/assets/video/vesta-stop-8773d76154.mp4" poster="/MarcoLadeiraWebsite/assets/img/vesta/recording-poster-1200-e767728715.webp" width="1200" height="760" muted playsinline loop preload="none" controls aria-label="Vesta running a task, then stopped" data-clip></video>
+  </div>
+  <figcaption class="caption">Recorded from Vesta’s own front end with sample events, at 1.25× speed: a task runs, the work log fills in as files are read and commands run, and Stop ends it. The stopped card offers Retry or Edit prompt.</figcaption>
+  <button class="clip__toggle" type="button" hidden data-clip-toggle><span class="clip__icon clip__icon--pause"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></span><span class="clip__icon clip__icon--play"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span><span class="clip__label">Pause</span></button>
+</figure></div></div></div>
     <div class="wrap">
       <dl class="glance">
         <div class="glance__item"><dt>The problem</dt><dd>AI coding tools spend tokens you can’t see, take actions that are hard to inspect, and are hard to stop.</dd></div><div class="glance__item"><dt>What I built</dt><dd>A desktop app and CLI on one Python core: model routing, a live work log, cost tracking and a Stop button that ends the whole task.</dd></div><div class="glance__item"><dt>My role</dt><dd>Sole developer: product, design and engineering.</dd></div><div class="glance__item"><dt>Where it stands</dt><dd>Private alpha, v0.2.1. Not publicly released.</dd></div>
@@ -90,16 +95,10 @@
   <div class="wrap case__body">
     <nav class="toc" aria-label="On this page">
       <p class="toc__title">On this page</p>
-      <ol><li><a href="#what">What it is</a></li><li><a href="#run">See it run</a></li><li><a href="#product">The product</a></li><li><a href="#why">Why I built it</a></li><li><a href="#stop">Making Stop actually stop</a></li><li><a href="#routing">Routing by capability</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#engineering">Engineering notes</a></li><li><a href="#status">Status</a></li><li><a href="#lessons">What I learned</a></li></ol>
+      <ol><li><a href="#what">What it is</a></li><li><a href="#product">The product</a></li><li><a href="#why">Why I built it</a></li><li><a href="#stop">Making Stop actually stop</a></li><li><a href="#routing">Routing by capability</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#engineering">Engineering notes</a></li><li><a href="#status">Status</a></li><li><a href="#lessons">What I learned</a></li></ol>
     </nav>
     <div class="case__content">
-      <section class="block block--text" id="what" aria-labelledby="h-what"><h2 class="block__title" id="h-what">What it is</h2><div class="prose"><p>Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.</p><p>One Python core drives both a desktop app and a command-line interface, so the two can’t drift apart.</p></div></section><section class="block block--wide" id="run" aria-labelledby="h-run"><h2 class="block__title" id="h-run">See it run</h2><figure class="clip" data-reveal="media">
-  <div class="clip__frame">
-    <video class="clip__video" src="/MarcoLadeiraWebsite/assets/video/vesta-stop-8773d76154.mp4" poster="/MarcoLadeiraWebsite/assets/img/vesta/recording-poster-1200-e767728715.webp" width="1200" height="760" muted playsinline loop preload="none" controls aria-label="Vesta running a task, then stopped" data-clip></video>
-  </div>
-  <figcaption class="caption">Recorded from Vesta’s own front end with sample events, at 1.25× speed: a task runs, the work log fills in as files are read and commands run, and Stop ends it. The stopped card offers Retry or Edit prompt.</figcaption>
-  <button class="clip__toggle" type="button" hidden data-clip-toggle><span class="clip__icon clip__icon--pause"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></span><span class="clip__icon clip__icon--play"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span><span class="clip__label">Pause</span></button>
-</figure></section><section class="block block--features" id="product" aria-labelledby="h-product"><h2 class="block__title" id="h-product">The product</h2>
+      <section class="block block--text" id="what" aria-labelledby="h-what"><h2 class="block__title" id="h-what">What it is</h2><div class="prose"><p>Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.</p><p>One Python core drives both a desktop app and a command-line interface, so the two can’t drift apart.</p></div></section><section class="block block--features" id="product" aria-labelledby="h-product"><h2 class="block__title" id="h-product">The product</h2>
   <div class="features"><div class="feature feature--narrow">
     <figure class="shot shot--window " data-reveal="media">
   <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/models-707-115952901c.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/models-360-2b01da1008.webp 360w, /MarcoLadeiraWebsite/assets/img/vesta/models-707-115952901c.webp 707w" sizes="(min-width: 700px) 360px, 90vw" width="707" height="761" alt="Vesta&#39;s model menu: Auto marked Recommended, then Claude, Codex, Copilot and Gemini models and a local Qwen coder, above a search box" loading="lazy" decoding="async"></div>
@@ -150,7 +149,7 @@
 </section><section class="block block--notes" id="engineering" aria-labelledby="h-engineering"><h2 class="block__title" id="h-engineering">Engineering notes</h2><div class="prose prose--small"><p>The repository has about 7,900 pytest functions and more than 1,300 Vitest and Playwright cases. These include visual-regression snapshots of the interface in several themes, at phone, tablet and desktop sizes. A mock Qt bridge lets the real front-end JavaScript run in Chromium without Qt, and that is how the screens on this page were rendered. Model runtimes are mocked, so no test spends money or makes a network call.</p><p>How it’s built: I design, direct and review the work. AI coding agents do much of the typing, and every change has to pass the test suites before it merges. Vesta partly exists to make that way of working cheaper and safer.</p></div></section><section class="block block--status" id="status" aria-labelledby="h-status"><h2 class="block__title" id="h-status">Status</h2>
   <div class="prose"><p>Private alpha (v0.2.1 Alpha.1). There is no public package or installer, and the repository is private. The most recent development was in October 2026.</p></div>
   
-</section><section class="block block--lessons" id="lessons" aria-labelledby="h-lessons"><h2 class="block__title" id="h-lessons">What I learned</h2><ol class="lessons"><li>Cancellation took longer to get right than the happy path: timeouts, child processes and late replies all needed their own design.</li><li>Vesta’s design docs keep measured facts apart from plans. That habit stopped me from believing my own roadmap.</li></ol></section>
+</section><section class="block block--lessons" id="lessons" aria-labelledby="h-lessons"><h2 class="block__title" id="h-lessons">What I learned</h2><ol class="lessons"><li>Cancellation needed more design than the happy path. Timeouts, child processes and late replies each have their own handling, written up in Vesta’s cancellation design notes.</li></ol></section>
     </div>
   </div>
 
@@ -167,7 +166,7 @@
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark wordmark--footer" aria-hidden="true">MARCO LADEIRA</span></a>
-    <nav class="footer__col footer__col--site" aria-label="Site">
+    <nav class="footer__col footer__col--site" id="site-links" aria-label="Site">
       <p class="footer__head">Site</p>
       <ul>
         <li><a href="/MarcoLadeiraWebsite/work/">Work</a></li><li><a href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a href="/MarcoLadeiraWebsite/about/">About</a></li><li><a href="/MarcoLadeiraWebsite/contact/">Contact</a></li><li><a href="/MarcoLadeiraWebsite/writing/">Writing</a></li><li><a href="/MarcoLadeiraWebsite/lab/">Lab</a></li>

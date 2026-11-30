@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ONE Oddlings — case study — Marco Ladeira</title>
-<meta name="description" content="A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.">
+<meta name="description" content="A five-minute browser puzzle game. Every board is one swap from its goal: swap two characters to fix it, and the next one drops in.">
 <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-cu4JfGhBPXrNrIQxKvnpUat1wFoTMkulStMGMgakneg=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; media-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
 <link rel="canonical" href="https://marcoladeira.github.io/MarcoLadeiraWebsite/work/oddlings/">
 <meta name="author" content="Marco Ladeira">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Marco Ladeira">
 <meta property="og:locale" content="en_IE">
 <meta property="og:title" content="ONE Oddlings — case study — Marco Ladeira">
-<meta property="og:description" content="A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.">
+<meta property="og:description" content="A five-minute browser puzzle game. Every board is one swap from its goal: swap two characters to fix it, and the next one drops in.">
 <meta property="og:url" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/work/oddlings/">
 <meta property="og:image" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/og/oddlings.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="ONE Oddlings: Browser puzzle game, in development. Case study by Marco Ladeira.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ONE Oddlings — case study — Marco Ladeira">
-<meta name="twitter:description" content="A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.">
+<meta name="twitter:description" content="A five-minute browser puzzle game. Every board is one swap from its goal: swap two characters to fix it, and the next one drops in.">
 <meta name="twitter:image" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/og/oddlings.png">
 <meta name="theme-color" content="#0e0d0b">
 <meta name="color-scheme" content="dark">
@@ -33,10 +33,10 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=3e965427e1">
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=6c2ace6fd6"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=2ad94cb8df">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=cc91655041"></script>
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/verifier.js?v=4dec2a1133"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ONE Oddlings","description":"A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.","author":{"@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"},"url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/oddlings/","keywords":"TypeScript, React, Vite, CSS Modules, Web Audio, Vitest, Playwright"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"ONE Oddlings","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/oddlings/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ONE Oddlings","description":"A five-minute browser puzzle game. Every board is one swap from its goal: swap two characters to fix it, and the next one drops in.","author":{"@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"},"url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/oddlings/","keywords":"TypeScript, React, Vite, CSS Modules, Web Audio, Vitest, Playwright"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"ONE Oddlings","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/oddlings/"}]}</script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +52,7 @@
         <span class="nav__toggle-label">Menu</span>
         <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
+      <a class="nav__fallback" href="#site-links">Menu</a>
     </nav>
   </div>
 </header>
@@ -74,7 +75,7 @@
     <div class="wrap">
       <p class="crumb"><a href="/MarcoLadeiraWebsite/work/">Work</a> <span aria-hidden="true">/</span> Independent product</p>
       <h1 class="case__title">ONE Oddlings</h1>
-      <p class="case__lede">A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.</p>
+      <p class="case__lede">A five-minute browser puzzle game. Every board is one swap from its goal: swap two characters to fix it, and the next one drops in.</p>
     </div>
     <div class="case__stage case__stage--play"><div class="wrap"><div class="stage stage--play" data-reveal="media">
   <div class="stage__desk"><img class="" src="/MarcoLadeiraWebsite/assets/img/oddlings/today-1200-86fe53140c.webp" srcset="/MarcoLadeiraWebsite/assets/img/oddlings/today-720-884fda524e.webp 720w, /MarcoLadeiraWebsite/assets/img/oddlings/today-1200-86fe53140c.webp 1200w, /MarcoLadeiraWebsite/assets/img/oddlings/today-1800-06ee46fa56.webp 1800w, /MarcoLadeiraWebsite/assets/img/oddlings/today-2400-3eb7664480.webp 2400w" sizes="(min-width: 1500px) 1100px, (min-width: 700px) 72vw, 88vw" width="2400" height="1500" alt="ONE Oddlings&#39; Today screen on desktop: &#39;Ready. Set. Fix!&#39;, a Start run button, today&#39;s daily ticket and the cast of shape characters" fetchpriority="high" decoding="async"></div>
@@ -129,7 +130,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
   
   
 </section><section class="block block--media" id="feel" aria-labelledby="h-feel"><h2 class="block__title" id="h-feel">Feel</h2>
-  <div class="prose"><p>Most of the game’s feel comes from engineering. Pieces that already fit get a tick, so your eye goes to the rest. The time bar drains steadily, and each fix in a row plays a note a semitone higher. Sound is off until you turn it on, and reduced motion removes movement without hiding any information. You can swap by tapping twice, dragging or using the keyboard.</p></div>
+  <div class="prose"><p>The feel comes from small details. Pieces that already fit get a tick, so your eye goes to the rest. The time bar drains steadily, and each fix in a row plays a note a semitone higher. Sound is off until you turn it on, and reduced motion removes movement without hiding any information. You can swap by tapping twice, dragging or using the keyboard.</p></div>
   <figure class="shot shot--window " data-reveal="media">
   <div class="shot__frame"><img class="" src="/MarcoLadeiraWebsite/assets/img/oddlings/meet-1200-5e6bf64ee7.webp" srcset="/MarcoLadeiraWebsite/assets/img/oddlings/meet-720-58eb617b20.webp 720w, /MarcoLadeiraWebsite/assets/img/oddlings/meet-1200-5e6bf64ee7.webp 1200w, /MarcoLadeiraWebsite/assets/img/oddlings/meet-1800-b07d2f3197.webp 1800w, /MarcoLadeiraWebsite/assets/img/oddlings/meet-2400-97f8ff2cdc.webp 2400w" sizes="(min-width: 1100px) 1000px, 94vw" width="2400" height="1500" alt="The &#39;Meet the Oddlings&#39; page: the cast of cheerful shape characters, with cards showing each one&#39;s poses" loading="lazy" decoding="async"></div>
   <figcaption class="caption">Meet the Oddlings. I made the character art with ChatGPT and cleaned and checked it with my own asset scripts. Each character has waiting, picked-up, oops and fixed-it poses.</figcaption>
@@ -137,7 +138,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
 </section><section class="block block--notes" id="engineering" aria-labelledby="h-engineering"><h2 class="block__title" id="h-engineering">Engineering notes</h2><div class="prose prose--small"><p>How it’s built: I design the game, direct the work and review every change. AI coding agents write much of the code, and a change only merges once the checks below pass on my machine.</p><p>The ONE repository holds both of its games. As of the last full check on 27 November 2026, it has more than 1,300 unit tests, plus end-to-end tests in Chromium and WebKit. Replay tests pin old board schedules, so a shared link never changes what it replays. A sprite check covers transparency, framing and a shared foot line for every character, and the build fails if a web-sized image goes stale.</p></div></section><section class="block block--status" id="status" aria-labelledby="h-status"><h2 class="block__title" id="h-status">Status</h2>
   <div class="prose"><p>In development, in a private preview. It isn’t released yet. The remaining release work is testing on real phones, a first-time player test, and a rights review of the character art. Every screenshot and the recording on this page come from the preview build.</p></div>
   
-</section><section class="block block--lessons" id="lessons" aria-labelledby="h-lessons"><h2 class="block__title" id="h-lessons">What I learned</h2><ol class="lessons"><li>If the rules are the product, check them twice, with two pieces of code that don’t share assumptions.</li><li>Measure before you promise. A stress test of 110,000 boards showed that most goals have only a handful of truly different layouts, so variety had to come from mixing goals. That changed the roadmap.</li></ol></section>
+</section><section class="block block--lessons" id="lessons" aria-labelledby="h-lessons"><h2 class="block__title" id="h-lessons">What I learned</h2><ol class="lessons"><li>The rules are the product, so they are checked twice: once by the generator, and again by an independent checker.</li><li>Measure before you promise. A stress test of 110,000 boards showed that most goals have only a handful of truly different layouts, so variety had to come from mixing goals. That changed the roadmap.</li></ol></section>
     </div>
   </div>
 
@@ -154,7 +155,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark wordmark--footer" aria-hidden="true">MARCO LADEIRA</span></a>
-    <nav class="footer__col footer__col--site" aria-label="Site">
+    <nav class="footer__col footer__col--site" id="site-links" aria-label="Site">
       <p class="footer__head">Site</p>
       <ul>
         <li><a href="/MarcoLadeiraWebsite/work/">Work</a></li><li><a href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a href="/MarcoLadeiraWebsite/about/">About</a></li><li><a href="/MarcoLadeiraWebsite/contact/">Contact</a></li><li><a href="/MarcoLadeiraWebsite/writing/">Writing</a></li><li><a href="/MarcoLadeiraWebsite/lab/">Lab</a></li>
