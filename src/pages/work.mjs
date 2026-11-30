@@ -255,7 +255,7 @@ export function fenergoPage() {
         <h2 class="block__title" id="h-platform">Starting on the platform</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>My first team worked on back-end services for the core client lifecycle platform. The work was event-driven C#/.NET: CQRS, optimistic concurrency and idempotent processing, on EventStoreDB and DynamoDB.</p>
+            <p>My first team worked on event-driven back-end services for the core client lifecycle platform.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[0].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
@@ -266,7 +266,7 @@ export function fenergoPage() {
         <h2 class="block__title" id="h-ai">The AI initiative</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>For several months from January 2026, I was one of three engineers on a temporary, CTO-led AI initiative, bringing MCP tooling and LLM workflows into enterprise financial software. We built an enterprise AI application and delivered it to beta. My work was full-stack, in C#/.NET and TypeScript/React, including LLM integration.</p>
+            <p>I was one of three engineers on a temporary, CTO-led AI initiative, bringing MCP tooling and LLM workflows into enterprise financial software. We built an enterprise AI application and delivered it to beta, and my work on it was full-stack.</p>
             <p>When the initiative ended, I moved to a different team.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[1].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
@@ -278,7 +278,7 @@ export function fenergoPage() {
         <h2 class="block__title" id="h-now">Now</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>My current team works in a different product area. The work is full-stack, in C#/.NET and TypeScript/React on AWS: new features, code review, API integrations and production fixes.</p>
+            <p>My current team works in a different product area. The work is full-stack: new features, code review, API integrations and production fixes.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[2].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>

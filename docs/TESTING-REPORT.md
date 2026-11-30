@@ -1,15 +1,63 @@
 # Testing report
 
-Date: 29 November 2026, on branch `redesign/marco-reconstruction`.
+## Phase 3: 30 November 2026, branch `redesign/phase-3`
 
-## Environment
+The environment is the same as below: Chromium only, local server `scripts/serve.mjs`.
+
+**Automated tests.**
+- Unit: 29 of 29 pass (`npm run test:unit`).
+- End-to-end: 59 of 59 pass on desktop and mobile Chromium (`CHROME_PATH=/usr/bin/google-chrome npx playwright test`).
+
+New end-to-end checks:
+- The hero: work is visible in the first screen on desktop, the portrait is never inside the name, and the wordmark always shows.
+- Team labels and the one-sentence Fenergo proof; the stat strip is gone.
+- The recording has one Play/Pause button and no native controls.
+- Moving focus into the masthead never scrolls the page.
+- Showcase links work, and the focus ring is visible on the Oddlings paper.
+
+**Lighthouse 13.6.** Lab data, run locally with gzip, mobile preset unless noted.
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Home | 99 | 100 | 100 | 100 | 2.0 s | 0 | 0 ms |
+| Work | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| Engineering at Fenergo | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| Vesta | 100 | 100 | 100 | 100 | 1.8 s | 0.001 | 30 ms |
+| ONE Oddlings | 100 | 100 | 100 | 100 | 1.8 s | 0 | 10 ms |
+| SaveThePlanet | 100 | 100 | 100 | 100 | 1.8 s | 0 | 0 ms |
+| Experience | 100 | 100 | 100 | 100 | 1.0 s | 0 | 0 ms |
+| About | 100 | 100 | 100 | 100 | 1.7 s | 0 | 0 ms |
+| Contact | 100 | 100 | 100 | 100 | 1.0 s | 0 | 0 ms |
+| Writing | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| Lab | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| Home (desktop) | 100 | 100 | 100 | 100 | 0.4 s | 0 | 0 ms |
+| Case studies, Experience, About (desktop) | 100 | 100 | 100 | 100 | 0.2–0.5 s | 0 | 0 ms |
+
+- **Homepage LCP** is the hero portrait. Mobile LCP went from 1.8 s to 2.0 s because the hero now has more in it; it is still within the 2.5 s target.
+- **Vesta recording.** The video loads nothing until it is on screen (`preload="none"`); only its 31 KB poster loads up front.
+
+**Manual and scripted checks.**
+- **Overflow:** none on 13 routes at 320, 390, 768, 844×390, 1024, 1280, 1440, 1920 and 2560 px (review 2).
+- **axe:** 0 violations (WCAG 2.2 AA plus best practice) on all routes at 1440 and 390 px (review 2).
+- **Reduced motion:** every transition and animation is 0 ms and the recording never plays.
+- **No JavaScript:** no content is hidden, and "Menu" becomes a link to the footer's site links.
+- **View transitions:** home to case study names only the picture on screen when the link is followed. Duplicate names: none. Console errors: none.
+- **Landscape phones** (667×375, 844×390, 932×430): the hero shows the actions, and the menu sheet fits in two columns.
+
+**Not verified here.** Firefox and Safari (WebKit), real devices and assistive technology. Container query units (`cqi`), `:has()` and cross-document view transitions should be checked in Safari 18+ and Firefox before relying on them; all degrade to a static, readable page.
+
+---
+
+## Phase 2: 29 November 2026, branch `redesign/marco-reconstruction`
+
+### Environment
 
 - **Tools:** Linux sandbox, Node 22, Google Chrome (headless), Playwright, axe-core and Lighthouse 13.6.
 - **Browser:** only Chromium was available. Playwright's Firefox and WebKit downloads are blocked by the environment's network policy, and no physical devices were used.
 - **Mobile:** results come from Chromium device emulation and fixed viewports.
 - **Local server:** `scripts/serve.mjs` mimics GitHub Pages. It uses the `/MarcoLadeiraWebsite/` base path, a real 404, gzip for text, and the `_config.yml` exclusions.
 
-## Automated tests
+### Automated tests
 
 | Suite | Command | Result |
 |---|---|---|
@@ -67,7 +115,7 @@ They also cover:
 
 Three cases are desktop-only or mobile-only by design.
 
-## Lighthouse
+### Lighthouse
 
 Local lab data, mobile preset unless noted.
 
@@ -104,7 +152,7 @@ Three changes during the work mattered:
 
 INP can't be measured in the lab, so TBT stands in for it. Field data (CrUX) will only exist once the site has enough real traffic.
 
-## Visual, motion and manual checks
+### Visual, motion and manual checks
 
 - **Screenshots:** every route was captured full-page at 1440, 768 and 390 px, plus 320 and 1920 for overflow. Two independent reviewers went through them (`QUALITY-REVIEW.md`).
 - **Motion:** recorded as frame strips at desktop and mobile size. It covers the name rising on load, the reveals under fast scroll, and the menu opening and closing. Reduced motion removes all movement.
@@ -121,7 +169,7 @@ INP can't be measured in the lab, so TBT stands in for it. Field data (CrUX) wil
   | SaveThePlanet | 747 |
   | Fenergo | 455 |
 
-## Not verified here
+### Not verified here
 
 - Real Safari, Firefox and physical phones.
 - What LinkedIn's crawler renders for the social card. The tags and the 1200×630 images are in place, but checking needs LinkedIn's Post Inspector, signed in.

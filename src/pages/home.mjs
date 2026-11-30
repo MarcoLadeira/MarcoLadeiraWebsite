@@ -20,7 +20,7 @@ const byslug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 function heroIndex() {
   const items = [
     { href: "work/fenergo/", name: "Engineering at Fenergo", line: "Three teams, AI app to beta" },
-    { href: "work/vesta/", name: "Vesta", line: "AI coding workspace", thumb: "vesta/running", alt: "Vesta's desktop app running a task" },
+    { href: "work/vesta/", name: "Vesta", line: "AI coding workspace", thumb: "vesta/detail-log", alt: "Vesta's desktop app running a task" },
     { href: "work/oddlings/", name: "ONE Oddlings", line: "Browser puzzle game", thumb: "oddlings/run", alt: "A ONE Oddlings board of shape characters" },
     { href: "work/savetheplanet/", name: "SaveThePlanet", line: "Product Owner and Team Lead", thumb: "savetheplanet/forecast", alt: "SaveThePlanet's forecast dashboard" },
   ];
@@ -28,7 +28,7 @@ function heroIndex() {
   <ol>
     ${items.map(
       (it) => html`<li><a class="cover" href="${url(it.href)}">
-      <span class="cover__thumb${it.thumb ? "" : " cover__thumb--type"}"${it.thumb ? html` data-vt="${it.href.split("/")[1]}"` : ""} aria-hidden="true">${it.thumb ? img(it.thumb, { decorative: true, sizes: "(min-width: 960px) 23vw, (min-width: 600px) 30vw, 112px" }) : html`<span>Graduate</span><span>→ Associate</span>`}</span>
+      <span class="cover__thumb${it.thumb ? "" : " cover__thumb--type"}" data-vt="${it.href.split("/")[1]}" aria-hidden="true">${it.thumb ? img(it.thumb, { decorative: true, sizes: "(min-width: 960px) 23vw, (min-width: 600px) 30vw, 112px" }) : html`<span>Graduate</span><span>→ Associate</span>`}</span>
       <span class="cover__text"><span class="cover__name">${it.name}</span><span class="cover__line">${it.line}</span></span>
     </a></li>`
     )}
@@ -109,13 +109,11 @@ export function home() {
 ${fenergoSummary()}
 
 <section class="work-section" id="work" aria-labelledby="work-title">
-  <div class="wrap work-section__head">
-    <h2 class="section__label" id="work-title">Selected work</h2>
-  </div>
+  <div class="work-section__head"><div class="wrap"><h2 class="section__label" id="work-title">Selected work</h2></div></div>
   ${showcase(byslug.vesta)}
   ${showcase(byslug.oddlings)}
   ${showcase(byslug.savetheplanet)}
-  <div class="wrap"><p class="work-section__more"><a class="link" href="${url("work/")}">All work, including earlier projects ${raw(icon("arrow-right"))}</a></p></div>
+  <div class="work-section__more"><div class="wrap"><p><a class="link" href="${url("work/")}">All work, including earlier projects ${raw(icon("arrow-right"))}</a></p></div></div>
 </section>
 
 ${capabilityList()}
@@ -125,7 +123,7 @@ ${capabilityList()}
     <p class="section__label story__label">About</p>
     <h2 class="story__title" id="story-title">From fine art to software.</h2>
     <div class="story__text">
-      <p class="story__body">Before computing, I spent a year studying fine art and graphic design. It still shapes how I work: I care how software looks and feels as much as how it runs.</p>
+      <p class="story__body">Before computing, I spent a year studying fine art and graphic design. It's where my interest in how software looks comes from.</p>
       <p class="story__more"><a class="link" href="${url("about/")}">More about me ${raw(icon("arrow-right"))}</a></p>
     </div>
   </div>

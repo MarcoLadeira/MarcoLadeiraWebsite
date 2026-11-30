@@ -158,19 +158,20 @@ function initClips() {
     v.addEventListener("pause", sync);
     sync();
   });
-  // Muted autoplay only while at least 60 % visible, never under reduced motion; a viewer's pause sticks.
+  // Muted autoplay only while mostly visible (60 %, or 35 % for a case study's opening, which starts partly below the fold
+  // on laptop screens), never under reduced motion; a viewer's pause sticks.
   if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
         const v = e.target;
         if (v.dataset.userPaused) return;
-        if (e.isIntersecting) {
+        if (e.intersectionRatio >= (v.closest(".case__stage") ? 0.35 : 0.6)) {
           v.preload = "auto";
           v.play().catch(() => {});
         } else if (!v.paused) v.pause();
       }),
-    { threshold: 0.6 }
+    { threshold: [0, 0.35, 0.6] }
   );
   vids.forEach((v) => io.observe(v));
 }

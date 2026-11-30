@@ -44,7 +44,7 @@ export function experience() {
   ];
   const years = [...new Set(earlier.map((e) => e.year))];
   const body = html`
-${pageHead("Experience", "A promotion and three engineering teams at Fenergo, a hackathon team I led, and the degree and the year of fine art before them.")}
+${pageHead("Experience", "A promotion and three engineering teams at Fenergo, a hackathon team I led, and the degrees and the year of fine art before them.")}
 
 <section class="xpf" aria-labelledby="xp-fen">
   <div class="wrap xpf__grid">
@@ -130,10 +130,10 @@ export function about() {
   const body = html`
 <section class="aboutx">
   <div class="wrap aboutx__grid">
-    <figure class="aboutx__portrait" data-reveal="media">${img("marco/portrait-tall", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 300px, 60vw", eager: true })}</figure>
+    <figure class="aboutx__portrait" data-reveal="media">${img("marco/portrait-tall", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 230px, 144px", eager: true })}</figure>
     <div class="aboutx__intro">
-      <h1 class="aboutx__title">About</h1>
-      <p class="aboutx__lead">I'm Marco, a software engineer at Fenergo in Dublin.</p>
+      <p class="aboutx__title">About</p>
+      <h1 class="aboutx__lead">I'm Marco, a software engineer at Fenergo in Dublin.</h1>
     </div>
   </div>
 </section>
@@ -142,7 +142,7 @@ export function about() {
   <div class="wrap aboutx__body">
     <div class="prose prose--large aboutx__text">
       <h2>Art, then computing</h2>
-      <p>I spent a year on fine art and graphic design at Ó Fiaich Institute of Further Education before computing. It's where my interest in design comes from.</p>
+      <p>I spent a year on fine art and graphic design at Ó Fiaich Institute of Further Education before computing.</p>
       <p>From 2021 I studied at Dundalk Institute of Technology: a BSc in Computing, then an honours degree in Software Development, which I finished in 2025. In my final year I led front-end development of our team's smart pill-dispenser app and did freelance work for a start-up.</p>
       <h2>Work</h2>
       <p>I joined Fenergo as a Graduate Software Engineer in September 2025 and was promoted to Associate a year later. I've worked in three engineering teams there so far; <a href="${url("experience/")}">the detail is on Experience</a>.</p>

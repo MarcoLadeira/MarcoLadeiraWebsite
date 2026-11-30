@@ -39,6 +39,7 @@ export const projects = [
         body: [
           "Vesta sits between a developer and the AI coding tools they already use: Claude, Codex, Copilot and local models. You describe a task. Vesta picks a model, or uses the one you choose, then runs it with a live work log. It records what the run cost and lets you stop it at any moment.",
           "One Python core drives both a desktop app and a command-line interface, so the two can't drift apart.",
+          "I built it because I use these tools every day and wanted three things together: a sensible route for each task, a clear view of what the agent is doing, and a Stop button that stops it.",
         ],
       },
       {
@@ -47,19 +48,10 @@ export const projects = [
         h: "The product",
         items: [
           { key: "vesta/models", alt: "Vesta's model menu: Auto marked Recommended, then Claude, Codex, Copilot and Gemini models and a local Qwen coder, above a search box", title: "Choose a model, or let Auto decide", body: "Auto tries cheaper routes first (deterministic tools, then local models), and paid cloud models only run once you confirm. You can still override the model for any task." },
-          { key: "vesta/finished", alt: "A finished Vesta run: a one-line summary, a table of checks that passed, and the changed file with its added and removed lines", title: "See what actually happened", body: "A finished run ends with a short summary, the checks that passed and the files that changed, each with its diff." },
           { key: "vesta/usage", alt: "Vesta's Usage screen: spending today and this month, what remains of a daily limit, a monthly limit and an ask-before threshold of $0.50", title: "Know what it costs", body: "Spending today and this month, budgets, and a threshold that asks before a task that would cost more. Costs are estimates and are labelled as estimates." },
           { key: "vesta/safety", alt: "Vesta's Safety and Privacy screen: permissions, a Use local only button, a switch to ask before using cloud models, and privacy guarantees", title: "Stay in control", body: "Run modes and permissions decide what an agent may do. Edits run in isolated Git worktrees, and pushing needs explicit consent that you can revoke." },
         ],
         note: "Screens rendered from Vesta's real front-end with its test fixtures, so names and amounts are sample data.",
-      },
-      {
-        t: "text",
-        id: "why",
-        h: "Why I built it",
-        body: [
-          "I use these tools every day. They're powerful, but they spend tokens you can't see and run actions you can't easily inspect, and it's easy to send every small task to the most expensive model. I wanted three things together: a sensible route for each task, a clear view of what the agent is doing, and a Stop button that stops it.",
-        ],
       },
       {
         t: "challenge",
@@ -113,22 +105,15 @@ export const projects = [
         body: [
           "The repository has about 7,900 pytest functions and more than 1,300 Vitest and Playwright cases. These include visual-regression snapshots of the interface in several themes, at phone, tablet and desktop sizes. A mock Qt bridge lets the real front-end JavaScript run in Chromium without Qt, and that is how the screens on this page were rendered. Model runtimes are mocked, so no test spends money or makes a network call.",
           "How it's built: I design, direct and review the work. AI coding agents do much of the typing, and every change has to pass the test suites before it merges. Vesta partly exists to make that way of working cheaper and safer.",
+          "Timeouts, child processes and late replies each have their own cancellation handling, written up in Vesta's design notes.",
         ],
       },
       {
         t: "status",
         id: "status",
         h: "Status",
-        body: "Private alpha (v0.2.1 Alpha.1). There is no public package or installer, and the repository is private. The most recent development was in October 2026.",
+        body: "Version 0.2.1 Alpha.1. There is no public package or installer, and the repository is private. The most recent development was in October 2026.",
         links: [],
-      },
-      {
-        t: "lessons",
-        id: "lessons",
-        h: "What I learned",
-        items: [
-          "Cancellation needed more design than the happy path. Timeouts, child processes and late replies each have their own handling, written up in Vesta's cancellation design notes.",
-                  ],
       },
     ],
   },
@@ -170,7 +155,7 @@ export const projects = [
         h: "The game",
         body: [
           "Circle, Square, Triangle and friends stand on a 3×3 board, under a goal such as “same shape across each row”. Swap two of them to meet it. Fix as many boards as you can in five minutes. The goals start simple and work up to mirrors, weaves and shifts.",
-          "There's a daily run with the same boards for everyone and one try a day, so streaks mean something. Practice mode has no clock. A wrong swap puts the board back and costs fifteen seconds, which keeps beginners moving while still rewarding accuracy.",
+          "There's a daily run with the same boards for everyone and one try a day, so streaks mean something. Practice mode has no clock. A wrong swap puts the board back and costs fifteen seconds.",
         ],
       },
       {
@@ -231,6 +216,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         h: "Engineering notes",
         body: [
           "How it's built: I design the game, direct the work and review every change. AI coding agents write much of the code, and a change only merges once the checks below pass on my machine.",
+          "A stress test of 110,000 boards showed that most goals have only a handful of truly different layouts, so variety has to come from mixing goals.",
           "The ONE repository holds both of its games. As of the last full check on 27 November 2026, it has more than 1,300 unit tests, plus end-to-end tests in Chromium and WebKit. Replay tests pin old board schedules, so a shared link never changes what it replays. A sprite check covers transparency, framing and a shared foot line for every character, and the build fails if a web-sized image goes stale.",
         ],
       },
@@ -238,17 +224,8 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         t: "status",
         id: "status",
         h: "Status",
-        body: "In development, in a private preview. It isn't released yet. The remaining release work is testing on real phones, a first-time player test, and a rights review of the character art. Every screenshot and the recording on this page come from the preview build.",
+        body: "The remaining release work is testing on real phones, a first-time player test, and a rights review of the character art. Every screenshot and the recording on this page come from the preview build.",
         links: [],
-      },
-      {
-        t: "lessons",
-        id: "lessons",
-        h: "What I learned",
-        items: [
-          "The rules are the product, so they are checked twice: once by the generator, and again by an independent checker.",
-          "Measure before you promise. A stress test of 110,000 boards showed that most goals have only a handful of truly different layouts, so variety had to come from mixing goals. That changed the roadmap.",
-        ],
       },
     ],
   },
@@ -261,7 +238,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
       ["Where it stands", "Complete, as a hackathon prototype. A pilot would need live data and a partner charging site."],
     ],
     name: "SaveThePlanet",
-    kind: "Hackathon · Product Owner and Team Lead",
+    kind: "Hackathon",
     category: "Hack the Climate 2026",
     status: "Complete",
     statusLong: "Hackathon prototype · complete",
@@ -279,7 +256,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         id: "problem",
         h: "The problem",
         body: [
-          "Sometimes Ireland has to turn wind and solar generation down because the grid can't use the power at that moment. Meanwhile, electric cars charge whenever their drivers plug in. So the useful question is narrower than whether there's surplus: can a specific charging site, with specific cars, use that energy in time, and does that beat ordinary smart charging?",
+          "Electric cars charge whenever their drivers plug in, not when there is spare wind and solar. So the useful question is narrower than whether there's surplus: can a specific charging site, with specific cars, use that energy in time, and does that beat ordinary smart charging?",
         ],
       },
       {
@@ -354,23 +331,16 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         id: "engineering",
         h: "Engineering notes",
         body: [
-          "The demo's evidence ledger documents 475 automated tests from September 2026: 392 for the Python back end and 83 for the front end, run in CI on every pull request. If a network dependency failed on stage, a known-good replay scenario kept the demo working.",
+          "The demo's evidence ledger documents 475 automated tests from September 2026: 392 for the Python back end and 83 for the front end, run in CI on every pull request. The demo kept a known-good replay scenario in case a network dependency failed.",
+          "With little time, we agreed one order for decisions: a working end-to-end demo first, then what the judges would see, then reliability, then polish.",
         ],
       },
       {
         t: "status",
         id: "status",
         h: "Status",
-        body: "Complete, as a hackathon prototype. A real pilot would need live data feeds, a partner charging site, metering and an independent emissions check. The public repository republishes the four-person team's work; the prototype's interface is titled Renewable Energy Planner.",
+        body: "A real pilot would need live data feeds, a partner charging site, metering and an independent emissions check. The public repository republishes the four-person team's work; the prototype's interface is titled Renewable Energy Planner.",
         links: [["Source on GitHub", "https://github.com/MarcoLadeira/SaveThePlanet"]],
-      },
-      {
-        t: "lessons",
-        id: "lessons",
-        h: "What I learned",
-        items: [
-          "With little time, we agreed one order for decisions: a working end-to-end demo first, then what the judges would see, then reliability, then polish.",
-        ],
       },
     ],
   },

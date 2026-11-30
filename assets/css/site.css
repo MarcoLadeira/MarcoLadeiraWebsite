@@ -419,6 +419,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 /* Fenergo case study: each team's prose with its stack beside it. */
 .fen-sec { display: grid; gap: var(--s-5) var(--gap); }
 .fen-sec__aside { margin: 0; padding-top: var(--s-3); border-top: 1px solid var(--line-2); }
+.fen-sec__aside dd { margin: 0; }
 .fen-sec__aside dt { font-size: var(--fs-s); color: var(--subtle); }
 .fen-sec__aside ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: var(--s-2); padding: 0; list-style: none; color: var(--body); font-size: var(--fs-s); }
 @media (min-width: 960px) {
@@ -434,7 +435,11 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .fen-map__item.is-current .fen-map__when { color: var(--accent); }
 @media (hover: hover) and (pointer: fine) { .fen-map__item a:hover { color: var(--text); } }
 .prog + .fen-map { margin-top: 0; border-top: 0; }
-.case__stage--prog .prog__name { font-family: var(--display); font-stretch: 100%; font-weight: 560; font-size: clamp(1.25rem, 0.95rem + 1vw, 1.75rem); letter-spacing: -0.015em; }
+/* The Fenergo case study's focal point: the promotion, set in display type, one title per line. */
+.case__stage--prog .prog__titles { flex-direction: column; align-items: flex-start; gap: var(--s-2); padding-bottom: var(--s-6); }
+.case__stage--prog .prog__name { font-family: var(--display); font-stretch: 100%; font-weight: 560; font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; }
+.case__stage--prog .prog__arrow { font-family: var(--display); font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem); line-height: 1.05; color: var(--accent); }
+.case__stage--prog .prog__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
 @media (min-width: 760px) { .fen-map { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); } .fen-map__item a { border-bottom: 0; } }
 .fen__proof { margin-top: var(--s-5); color: var(--text); max-width: 46ch; text-wrap: pretty; }
 @media (min-width: 760px) { .fen__team { grid-template-columns: 11.5rem minmax(0, 1fr); } .fen__team-text { grid-column: 2; } }
@@ -446,9 +451,13 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 
 /* ---------------------------------------------------------------- Selected work: three showcases */
 .work-section { padding-top: var(--section); }
-.work-section__head .section__label { margin-bottom: 0; }
-.work-section__head + .show { margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
-.work-section__more { margin-top: 0; padding-block: var(--s-5); }
+/* The label opens the Vesta band and the "All work" link closes the SaveThePlanet one, so the three bands read as one block. */
+.work-section__head { padding-top: clamp(2.5rem, 2rem + 2vw, 4rem); background: #07090e; border-top: 1px solid rgb(160 185 225 / 0.1); }
+.work-section__head .section__label { margin-bottom: 0; color: #9ea6b6; border-top-color: rgb(160 185 225 / 0.18); }
+.work-section__head + .show { margin-top: 0; border-top: 0; }
+.work-section__more { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); background: #062620; border-bottom: 1px solid rgb(168 220 200 / 0.1); }
+.work-section__more .link { color: var(--text); }
+.show--stp:has(+ .work-section__more) { border-bottom: 0; padding-bottom: var(--s-6); }
 /* The three bands sit edge to edge: no strips of page colour between them. */
 .show + .show { margin-top: 0; }
 .show { margin-top: clamp(3.5rem, 2.5rem + 4vw, 7rem); }
@@ -605,7 +614,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .xpf__org { font-family: var(--display); font-stretch: 112.5%; font-weight: 600; font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem); line-height: 0.92; letter-spacing: -0.04em; color: var(--text); }
 .xpf__meta { margin-top: var(--s-4); color: var(--body); font-variant-numeric: tabular-nums; }
 .xpf__about { margin-top: var(--s-3); color: var(--muted); max-width: 40ch; }
-.xpf__proof { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); color: var(--text); max-width: 34ch; }
+.xpf__proof { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); color: var(--text); }
 @media (min-width: 960px) {
   .xpf__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--s-8); }
   .xpf__head { grid-column: 1 / span 4; position: sticky; top: calc(var(--masthead) + var(--s-6)); align-self: start; }
@@ -662,7 +671,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 @media (min-width: 1100px) { .glance { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* A path: one thing moving through a system, step by step (Vesta's Stop). */
-.path { margin: var(--s-6) 0 0; max-width: 52rem; }
+.path { margin: var(--s-6) 0 0; }
 .path__title { font-size: var(--fs-s); color: var(--subtle); margin-bottom: var(--s-3); }
 .path__steps { display: grid; list-style: none; padding: 0; counter-reset: none; }
 .path__step { position: relative; display: grid; gap: 0.2rem var(--gap); padding: var(--s-4) 0 var(--s-4) 1.75rem; border-top: 1px solid var(--line); }
@@ -675,11 +684,12 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 
 /* ---------------------------------------------------------------- About */
 .aboutx { padding-top: clamp(2rem, 1rem + 3vw, 4.5rem); }
-.aboutx__grid { display: grid; gap: var(--s-6) var(--gap); align-items: end; }
-.aboutx__portrait { margin: 0; width: min(100%, 18.75rem); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: var(--surface); }
+.aboutx__grid { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s-6) var(--s-5); align-items: end; }
+@media (max-width: 479px) { .aboutx__grid { grid-template-columns: 6.5rem minmax(0, 1fr); } }
+.aboutx__portrait { margin: 0; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: var(--surface); }
 .aboutx__portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
 .aboutx__title { font-family: var(--sans); font-size: var(--fs-s); font-weight: 500; color: var(--muted); padding-top: var(--s-4); border-top: 1px solid var(--line-2); margin-bottom: var(--s-5); }
-.aboutx__lead { font-family: var(--display); font-stretch: 100%; font-weight: 560; font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); line-height: 1.1; letter-spacing: -0.025em; color: var(--text); max-width: 24ch; text-wrap: balance; }
+.aboutx__lead { font-family: var(--display); font-stretch: 100%; font-weight: 560; font-size: clamp(1.75rem, 1rem + 3.4vw, 4.5rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--text); max-width: 18ch; text-wrap: balance; }
 .aboutx__body { display: grid; gap: var(--s-7) var(--gap); }
 .aboutx__text > h2:first-child { margin-top: 0; }
 .aboutx__photo { margin: 0; }
@@ -689,8 +699,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .aboutx__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); margin-top: var(--s-6); }
 @media (min-width: 960px) {
   .aboutx__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .aboutx__portrait { grid-column: 1 / span 3; width: 100%; }
-  .aboutx__intro { grid-column: 5 / -1; }
+  .aboutx__portrait { grid-column: 1 / span 3; max-width: 14.375rem; }
+  .aboutx__intro { grid-column: 4 / -1; }
   .aboutx__body { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
   .aboutx__text { grid-column: 1 / span 7; }
   .aboutx__rail { grid-column: 9 / -1; }
@@ -956,11 +966,12 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .block > :where(.prose, .role, .provenance, dl, ul, ol, figure, .table-scroll) + :where(.prose, .role, .provenance, dl, ul, ol, figure, .table-scroll, p) { margin-top: var(--s-5); }
 .block__title { font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2.125rem); font-family: var(--display); font-stretch: 100%; font-weight: 560; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: var(--s-5); max-width: 24ch; }
 .block__kicker { font-size: var(--fs-s); color: var(--muted); margin-bottom: var(--s-3); }
-.block__intro { color: var(--muted); max-width: 56ch; margin-bottom: var(--s-6); font-size: var(--fs-lead); line-height: 1.45; }
-.block__note { margin-top: var(--s-5); font-size: var(--fs-s); color: var(--subtle); max-width: 70ch; }
+.block__intro { color: var(--muted); max-width: 38rem; margin-bottom: var(--s-6); font-size: var(--fs-lead); line-height: 1.45; }
+.block__note { margin-top: var(--s-5); font-size: var(--fs-s); color: var(--subtle); max-width: 38rem; }
 .pull { margin: var(--s-7) 0; padding: 0; }
 .pull p { max-width: 19ch; font-family: var(--display); font-stretch: 100%; font-weight: 560; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem); line-height: 1.08; letter-spacing: -0.022em; color: var(--text); text-wrap: balance; }
 
+/* Case studies use two measures only: this text measure, and the full column (pictures, tables, the Stop path, role and provenance lists). */
 .prose { max-width: 38rem; color: var(--body); }
 .prose > * + * { margin-top: 1.1em; }
 .prose h2 { font-size: var(--fs-h3); line-height: 1.3; font-weight: 600; margin-top: 2.2em; letter-spacing: -0.01em; }
@@ -990,7 +1001,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* Code */
-.code { margin-top: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--bg-2); overflow: hidden; max-width: 50rem; }
+.code { margin-top: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--bg-2); overflow: hidden; max-width: 38rem; }
 .code figcaption { padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); font-size: var(--fs-xs); color: var(--subtle); font-family: var(--mono); }
 .code pre { margin: 0; padding: 1rem 1.1rem 1.2rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.65; color: #cfcac0; tab-size: 2; }
 
@@ -1034,14 +1045,14 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* Role / principles definition rows */
-.role { display: grid; border-top: 1px solid var(--line-2); max-width: 56rem; }
+.role { display: grid; border-top: 1px solid var(--line-2); }
 .role > div { display: grid; gap: 0.25rem var(--gap); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
 .role dt { color: var(--text); font-weight: 600; }
 .role dd { margin: 0; color: var(--muted); }
 @media (min-width: 720px) { .role > div { grid-template-columns: 12rem 1fr; } }
 
 /* Provenance (what's real) */
-.provenance { display: grid; border-top: 1px solid var(--line-2); max-width: 56rem; }
+.provenance { display: grid; border-top: 1px solid var(--line-2); }
 .provenance__row { display: grid; gap: 0.25rem var(--gap); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .provenance dt { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text); font-weight: 600; }
 .provenance dt::before { content: ""; width: 10px; height: 10px; border-radius: 2px; flex: none; }
@@ -1241,7 +1252,7 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 }
 
 /* Oddlings rules demo */
-.vf { display: grid; gap: var(--s-4); margin-top: var(--s-6); padding: clamp(1rem, 3vw, 2rem); border-radius: var(--r-m); background: #f3ebdd; color: #2a2418; max-width: 32rem; }
+.vf { display: grid; gap: var(--s-4); margin-top: var(--s-6); padding: clamp(1rem, 3vw, 2rem); border-radius: var(--r-m); background: #f3ebdd; color: #2a2418; max-width: 38rem; }
 .vf__goal { color: #2a2418; }
 .vf .button { color: #1d1912; background: transparent; border-color: rgb(29 25 18 / 0.4); }
 .vf .button:hover { border-color: #1d1912; background: rgb(29 25 18 / 0.06); }
@@ -1303,6 +1314,9 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .case--vesta .case__stage .clip__frame { view-transition-name: vt-vesta; }
   .case--oddlings .case__stage .stage__desk { view-transition-name: vt-oddlings; }
   .case--savetheplanet .case__stage .stage__window { view-transition-name: vt-savetheplanet; }
+  .case--fenergo .case__stage--prog .prog__titles { view-transition-name: vt-fenergo; }
+  /* The homepage clip is a live frame and the case opening shows the poster: let the old one go quickly so they never double-expose. */
+  ::view-transition-old(vt-vesta) { animation: vt-leave 120ms ease-in both; }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
   ::view-transition-group(root) { animation-duration: 280ms; }
   ::view-transition-old(masthead), ::view-transition-new(masthead) { animation: none; }
