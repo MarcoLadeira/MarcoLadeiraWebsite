@@ -156,3 +156,5 @@ Internal architecture, metrics, user counts, client names, screenshots of Fenerg
 | 92 | AWS line | row 48 | ✅ | "Exam preparation: AWS Machine Learning – Specialty (MLS-C01)", issuer "Course · Amazon Web Services". Still off the CV |
 | 93 | `/updates/` index | duplicated the Writing notes | — | Now forwards to `/writing/#notes`; every note page keeps its address |
 | 94 | Fine art and graphic design year (row 22) | Marco, 30 Nov: "I'd rather not mention it" | — | Removed everywhere: the homepage story section, About, Experience timeline and lede, About meta description |
+| 95 | Languages: Chinese (limited working proficiency) replaces Spanish | Marco, 30 Nov | ✅ | Experience, About and CV |
+| 96 | NASA Space Explorer showcase on the homepage | public repo README (`MarcoLadeira/NasaAPI`) | ✅ | Five NASA APIs, Express back end, React Query, route tests, Docker on Railway; hosted demo retired. Screenshot is the app's own home route, built from the public source on 30 Nov (no API data needed for that screen) |

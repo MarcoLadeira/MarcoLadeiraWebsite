@@ -455,9 +455,9 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .work-section__head { padding-top: clamp(2.5rem, 2rem + 2vw, 4rem); background: #07090e; border-top: 1px solid rgb(160 185 225 / 0.1); }
 .work-section__head .section__label { margin-bottom: 0; color: #9ea6b6; border-top-color: rgb(160 185 225 / 0.18); }
 .work-section__head + .show { margin-top: 0; border-top: 0; }
-.work-section__more { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); background: #062620; border-bottom: 1px solid rgb(168 220 200 / 0.1); }
+.work-section__more { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); background: #0b1230; border-bottom: 1px solid rgb(150 170 240 / 0.12); }
 .work-section__more .link { color: var(--text); }
-.show--stp:has(+ .work-section__more) { border-bottom: 0; padding-bottom: var(--s-6); }
+.show--nasa:has(+ .work-section__more) { border-bottom: 0; padding-bottom: var(--s-6); }
 /* The three bands sit edge to edge: no strips of page colour between them. */
 .show + .show { margin-top: 0; }
 .show { margin-top: clamp(3.5rem, 2.5rem + 4vw, 7rem); }
@@ -543,6 +543,17 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .show--oddlings .show__media { padding-right: 16%; padding-bottom: 7%; }
   .show__phone { display: block; position: absolute; right: 0; bottom: 0; width: 25%; overflow: hidden; border-radius: clamp(14px, 1.5vw, 22px); background: #fff; box-shadow: 0 0 0 clamp(3px, 0.35vw, 6px) #1f1c17, 0 24px 48px -16px rgb(40 30 10 / 0.55); }
 }
+
+/* NASA Space Explorer: an earlier full-stack project on the deep blue of its own app. */
+.show--nasa {
+  --muted: #aeb6d6; --subtle: #98a1c6; --body: #dfe3f3; --line: rgb(150 170 240 / 0.12); --line-2: rgb(150 170 240 / 0.2);
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem); background: #0b1230; border-block: 1px solid rgb(150 170 240 / 0.12);
+}
+.show--nasa .show__points { color: var(--body); }
+.show--nasa .show__points li::before { background: #5b7cf0; }
+.show--nasa .show__screen { margin-top: 0; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 80px -30px rgb(0 0 0 / 0.8); }
+.show--nasa .show__screen img { width: 100%; }
+.show--nasa .caption { margin-top: var(--s-3); color: var(--subtle); }
 
 /* SaveThePlanet: the people, the problem in four steps, then the screen. */
 /* Its own field: the deep green of the product's sidebar. */

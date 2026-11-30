@@ -100,5 +100,5 @@ export const training = [
 export const languages = [
   ["English", "Native"],
   ["Portuguese", "Native"],
-  ["Spanish", "Limited working proficiency"],
+  ["Chinese", "Limited working proficiency"],
 ];

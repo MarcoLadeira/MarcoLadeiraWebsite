@@ -38,6 +38,7 @@ SOURCES = {
     "savetheplanet/charging": (f"{STP}/charging-after.png", [720, 1080, 1440]),
     "savetheplanet/impact": (f"{STP}/impact/impact-desktop.png", [720, 1080, 1440]),
     "savetheplanet/team": (f"{PHOTO}/hackathon-team.png", [480]),
+    "nasa/home": (f"{CAP}/nasa/home.png", [320, 720, 1080, 1440]),  # NASA Space Explorer, own build, home route (no API data needed)
     "marco/portrait": (f"{PHOTO}/marco-ladeira.png", [460]),
     "marco/portrait-tall": (f"{PHOTO}/marco-tall.png", [240, 368]),
 }
