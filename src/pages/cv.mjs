@@ -14,9 +14,9 @@ const FONTS = `
 
 // CV wording for each team: shorter than the site, same facts.
 const teamLine = {
-  current: ["Current team (2026 – present)", "Full-stack delivery in a different product area: building features, reviewing pull requests, integrating APIs and fixing production issues. C#/.NET, TypeScript/React, AWS, Docker."],
-  ai: ["AI initiative (from Jan 2026, for several months; completed)", "One of three engineers on a temporary, CTO-led initiative that built an enterprise AI application and delivered it to beta. Full-stack C#/.NET and TypeScript/React, including LLM integration."],
-  platform: ["Platform engineering (Sep 2025 – Jan 2026)", "Event-driven back-end services for client lifecycle management (KYC/AML) software: CQRS, optimistic concurrency and idempotent processing on EventStoreDB and DynamoDB."],
+  current: ["Current team (2026 – present)", "Full-stack product engineering (C#/.NET, TypeScript/React, AWS). Now on the AI-PDLC initiative, bringing AI tools into how Fenergo builds software."],
+  ai: ["AI initiative under the CTO (from Jan 2026, for several months; completed)", "One of three engineers reporting to the CTO. Built an enterprise AI application full-stack with Claude ahead of company-wide adoption; demoed it live to the C-suite weekly. The CTO presented it at the client council."],
+  platform: ["Domain engineering (Sep 2025 – Jan 2026)", "Core platform domains (event-driven C#/.NET, CQRS, EventStoreDB, DynamoDB). Built an MCP server and tools on a VP-led project, demoed to the CTO."],
 };
 
 const projects = [
@@ -71,7 +71,7 @@ footer{margin-top:4mm;font-size:8pt;color:#4a4a50}
   <div><h1>${site.name}</h1><p class="role">${site.role}, ${site.employer}</p></div>
   <div class="contact">${site.location}<br><a href="mailto:${site.email}">${site.email}</a><br><a href="${site.linkedin}">linkedin.com/in/marco-ladeira</a> · <a href="${site.github}">github.com/MarcoLadeira</a><br><a href="${absUrl("")}">marcoladeira.github.io/MarcoLadeiraWebsite</a></div>
 </header>
-<p class="summary">Since joining Fenergo as a graduate in September 2025, I have worked in three teams, including a CTO-led AI initiative that took an enterprise AI application to beta. Outside work, I build products of my own.</p>
+<p class="summary">Since joining Fenergo as a graduate in September 2025, I have worked in three teams, including a specialised AI team reporting to the CTO, where I demoed our application to the C-suite every week. Outside work, I build products of my own.</p>
 
 <h2>Experience</h2>
 <div class="item">

@@ -26,10 +26,13 @@ const row = ({ when, title, org, meta, text, link }) => html`<li class="xp__row"
 
 // Where each skill was used: built from the team and project data, so it can't drift from them.
 const skillMap = [
-  ["C# and .NET", [["Platform engineering", "work/fenergo/#platform"], ["AI initiative", "work/fenergo/#ai-initiative"], ["Current team", "work/fenergo/#now"]]],
+  ["C# and .NET", [["Domain engineering", "work/fenergo/#platform"], ["AI initiative", "work/fenergo/#ai-initiative"], ["Current team", "work/fenergo/#now"]]],
   ["TypeScript and React", [["AI initiative", "work/fenergo/#ai-initiative"], ["Current team", "work/fenergo/#now"], ["ONE Oddlings", "work/oddlings/"]]],
-  ["Event sourcing and CQRS, EventStoreDB, DynamoDB", [["Platform engineering", "work/fenergo/#platform"]]],
+  ["Event sourcing and CQRS, EventStoreDB, DynamoDB", [["Domain engineering", "work/fenergo/#platform"]]],
   ["Language-model integration", [["AI initiative", "work/fenergo/#ai-initiative"], ["Vesta", "work/vesta/"]]],
+  ["MCP servers and tools", [["Domain engineering", "work/fenergo/#platform"], ["AI initiative", "work/fenergo/#ai-initiative"]]],
+  ["AI coding tools in delivery (Claude)", [["AI initiative", "work/fenergo/#ai-initiative"], ["Current team", "work/fenergo/#now"], ["Vesta", "work/vesta/"]]],
+  ["Live demos to executives", [["AI initiative", "work/fenergo/#ai-initiative"]]],
   ["Python", [["Vesta", "work/vesta/"], ["SaveThePlanet", "work/savetheplanet/"]]],
   ["AWS and Docker", [["Current team", "work/fenergo/#now"]]],
   ["Testing: pytest, Vitest, Playwright", [["Vesta", "work/vesta/"], ["ONE Oddlings", "work/oddlings/"]]],
