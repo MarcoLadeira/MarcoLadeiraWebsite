@@ -244,7 +244,7 @@ export function fenergoPage() {
     <nav class="toc" aria-label="On this page">
       <p class="toc__title">On this page</p>
       <ol>
-        <li><a href="#platform">Starting on the platform</a></li>
+        <li><a href="#platform">Starting as a graduate</a></li>
         <li><a href="#ai-initiative">The AI initiative</a></li>
         <li><a href="#now">Now</a></li>
       </ol>
@@ -252,10 +252,11 @@ export function fenergoPage() {
     <div class="case__content">
       <section class="block block--text" id="platform" aria-labelledby="h-platform">
         <p class="block__kicker">${fenergo.teams[0].when}</p>
-        <h2 class="block__title" id="h-platform">Starting on the platform</h2>
+        <h2 class="block__title" id="h-platform">Starting as a graduate</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>My first team worked on event-driven back-end services for the core client lifecycle platform.</p>
+            <p>I joined a team that owns several of the platform's core domains, built as event-driven back-end services. Most of the first months were about learning the domain: daily stand-ups, working alongside senior engineers, QA and product owners, and picking up how regulated client lifecycle software is built and shipped.</p>
+            <p>At the same time I worked on a project led by a VP of Engineering: an MCP back-end server and tools for Fenergo, so AI assistants could work with the platform. We demoed it to the CTO, who was very happy with it. The VP and my team mentored me through it, and it led directly to my next move.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[0].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
@@ -263,11 +264,13 @@ export function fenergoPage() {
 
       <section class="block block--text" id="ai-initiative" aria-labelledby="h-ai">
         <p class="block__kicker">${ai.when} · completed</p>
-        <h2 class="block__title" id="h-ai">The AI initiative</h2>
+        <h2 class="block__title" id="h-ai">The AI initiative, under the CTO</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>I was one of three engineers on a temporary, CTO-led AI initiative, bringing MCP tooling and LLM workflows into enterprise financial software. We built an enterprise AI application and delivered it to beta, and my work on it was full-stack.</p>
-            <p>When the initiative ended, I moved to a different team.</p>
+            <p>I was then moved into a specialised team of three engineers reporting to the CTO, working directly with him and with senior engineers and VPs. We built an enterprise AI application, and my work on it was full-stack.</p>
+            <p>Every week I demoed the application live to the CTO and the C-suite. Doing that week after week taught me a lot, above all how to work fast.</p>
+            <p>We built it with Claude and other AI coding tools before the company had adopted them; most engineering was on Copilot then. Part of our job was to find out whether these tools were good enough for enterprise work. They were.</p>
+            <p>The application reached beta, and the CTO presented it at Fenergo's client council. With that done, the initiative ended and I moved to my current team.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[1].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
@@ -278,7 +281,8 @@ export function fenergoPage() {
         <h2 class="block__title" id="h-now">Now</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>My current team works in a different product area. The work is full-stack: new features, code review, API integrations and production fixes.</p>
+            <p>My current team is a product engineering team, and the work is full-stack: new features, pull request reviews, API integrations and production fixes. I was promoted to Associate Software Engineer here in September 2026.</p>
+            <p>I'm now also part of Fenergo's AI product development lifecycle (AI-PDLC) initiative, bringing AI into how the company builds software and working with AI tools every day. It's going well.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[2].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>

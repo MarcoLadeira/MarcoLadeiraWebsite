@@ -5,12 +5,12 @@ import { url } from "../data/site.mjs";
 export const capabilities = [
   {
     title: "Enterprise software engineering",
-    text: "My first Fenergo team: event-driven C#/.NET services for regulated financial software, built for retries and partial failure.",
+    text: "Event-driven C#/.NET services for regulated financial software, and full-stack product work at Fenergo.",
     seen: [["Fenergo", "work/fenergo/"]],
   },
   {
     title: "AI systems and developer tooling",
-    text: "An enterprise AI application at Fenergo, and coding agents you can watch, budget and stop in Vesta.",
+    text: "An MCP server, an AI application for the CTO and the AI-PDLC initiative at Fenergo, and coding agents you can watch, budget and stop in Vesta.",
     seen: [["Fenergo", "work/fenergo/"], ["Vesta", "work/vesta/"]],
   },
   {

@@ -20,33 +20,33 @@ export const fenergo = {
   teams: [
     {
       id: "platform",
-      name: "Platform engineering",
+      name: "Domain engineering",
       when: "Sep 2025 – Jan 2026",
       status: "past",
-      short: "Event-driven C# and .NET services for the core client lifecycle platform.",
+      short: "Core platform domains, plus an MCP server project demoed to the CTO.",
       summary:
-        "Joined as a graduate on back-end services for the core client lifecycle platform: event-driven C#/.NET, where state is rebuilt from the events that happened.",
-      skills: ["C#/.NET", "CQRS and event sourcing", "Optimistic concurrency", "Idempotent processing", "EventStoreDB", "DynamoDB"],
+        "Joined as a graduate on a team that owns several of the platform's core domains: event-driven C#/.NET. Alongside it, built MCP back-end server and tools for Fenergo on a project led by a VP of Engineering, demoed to the CTO.",
+      skills: ["C#/.NET", "CQRS and event sourcing", "EventStoreDB", "DynamoDB", "MCP servers and tools"],
     },
     {
       id: "ai",
-      name: "AI initiative",
+      name: "AI initiative, under the CTO",
       when: "From Jan 2026, for several months",
       status: "complete",
-      short: "A CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
+      short: "Three engineers under the CTO, with live demos to the C-suite every week.",
       summary:
-        "One of three engineers on a temporary, CTO-led initiative. We built an enterprise AI application and delivered it to beta, then the assignment ended.",
-      skills: ["C#/.NET", "TypeScript/React", "LLM integration", "MCP tooling"],
+        "One of three engineers in a specialised team reporting to the CTO. I demoed the application live to the CTO and the C-suite every week, and we built it with Claude and other AI coding tools before the company had adopted them, to test whether they were ready. The application reached beta and the CTO presented it at Fenergo's client council.",
+      skills: ["C#/.NET", "TypeScript/React", "LLM integration", "MCP", "Claude and AI coding tools"],
     },
     {
       id: "current",
       name: "Current team",
       when: "2026 – present",
       status: "current",
-      short: "A different team and product area, working across the stack.",
+      short: "Product engineering, and now the AI-PDLC initiative.",
       summary:
-        "A different engineering team and product area, working across the stack: building features, reviewing pull requests, integrating APIs and fixing production issues.",
-      skills: ["C#/.NET", "TypeScript/React", "AWS", "Docker"],
+        "A product engineering team, working across the stack: features, pull request reviews, API integrations and production fixes. Promoted to Associate here, and now part of the AI product development lifecycle (AI-PDLC) initiative, bringing AI tools into how Fenergo builds software.",
+      skills: ["C#/.NET", "TypeScript/React", "AWS", "Docker", "AI coding tools"],
     },
   ],
 };
