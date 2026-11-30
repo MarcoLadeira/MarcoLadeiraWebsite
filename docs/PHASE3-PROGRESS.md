@@ -93,17 +93,17 @@ Review 1 scored design 6.4/10 (baseline 5.9) and the hiring panel 6.7. Reports: 
   - At 320 px the CTAs are equal width.
   - The lesson counters are removed.
 
-## In progress / next
+## Done after reviews 2 and 3 (30 Nov)
 
-1. Review round 2 (fresh reviewers), then fixes.
-2. A microscopic polish pass at 320–2560 px, including landscape and short viewports.
-3. Lighthouse on every route, mobile and desktop. Check the homepage with its video, and the cover-line thumbnails.
-4. Docs:
-   - `QUALITY-REVIEW.md`, with the original vs final scorecard.
-   - `TESTING-REPORT.md`.
-   - `HANDOFF.md`.
-   - `DESIGN-SYSTEM.md`, covering the new components: hero, cover lines, fen summary, showcases, story, timeline, skill map, glance, path.
-5. Commit, then a PR with before and after screenshots on the `design-artifacts` branch (under `phase3/`). Merge, verify the deployment and smoke-test production.
+- **Review 2** scored design 7.1/10 with 5 of 13 pages passing, and the hiring panel 7.2. The fixes are listed in `QUALITY-REVIEW.md`, and ledger rows #81–93 cover the copy.
+- **Review 3** scored 7.4 with 9 of 12 pages passing. The fixes went into `f12eb48`.
+- **Lighthouse** scored 99–100 on every route, mobile and desktop (`TESTING-REPORT.md`).
+- **Before and after screenshots**, the comparisons and all review reports are on `design-artifacts` under `phase3/`.
+
+## Next
+
+1. A round-4 gate check on Fenergo, Vesta and About, the pages that failed round 3.
+2. Open a PR from `redesign/phase-3`, merge it, check the Pages deployment and smoke-test production.
 
 ## Decisions
 
@@ -111,7 +111,9 @@ Review 1 scored design 6.4/10 (baseline 5.9) and the hiring panel 6.7. Reports: 
 - **Fenergo comes straight after the hero.** The brief's order is followed, and work still appears in the first screen through the cover lines.
 - **Each project keeps its own field.** Vesta's near-black, Oddlings' paper and SaveThePlanet's sidebar green. The story uses the palette's stone (`#d7d1c6`), so it doesn't echo the Oddlings paper.
 - **Positioning line kept as Marco wrote it.** Review 1 called "Software engineer and product builder." generic. It is Marco's own suggested line, so it stays; the proof next to it is now in body colour rather than grey.
-- **The Vesta band uses Vesta's own near-black** (`#07090e`). Project colour stays with the project.
+- **The Vesta band uses Vesta's own near-black** (`#07090e`). Project colour stays with the project, including in the case-study openings.
+- **No Fenergo diagram.** A diagram of the event-driven flow would describe the employer's internal architecture. The case study's focal point is the promotion instead.
+- **No invented reflections.** "What I learned" blocks were removed; their facts moved into the engineering notes.
 - **No animation library.** CSS, a little vanilla JS, and view transitions as progressive enhancement.
 
 ## Known issues

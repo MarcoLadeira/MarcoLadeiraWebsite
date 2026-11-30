@@ -59,41 +59,42 @@ Rules:
 
 ## Components
 
-- **Masthead:** sticky on a solid `--bg` (no blur), with a hairline once the page scrolls. The uppercase wordmark is always visible and always leads home. Holds Work, Experience, About, Contact, and a separate CV download; the current page is underlined in the accent, and links underline on hover. Below 760 px, a Menu button opens a full-height sheet.
+- **Masthead:** sticky on a solid `--bg` (no blur), with a hairline once the page scrolls. The uppercase wordmark is always visible and always leads home. Holds Work, Experience, About, Contact, and a separate CV download; the current page is underlined in the accent, and links underline on hover. Below 760 px, a Menu button opens a full-height sheet (two columns on landscape phones). Without JavaScript, "Menu" is a link to the footer's site links.
 - **Hero** (homepage):
-  - The name sits on one line from 700 px (ML Display 125 % width, `11.35cqi`) and stacks below that.
-  - Under a hairline come three blocks. A 4:5 portrait takes columns 1–2; the portrait is never inside the name. A positioning line, "Software engineer and product builder.", sits in display type. The role at Fenergo, Dublin, comes in full contrast, with one muted sentence and two actions.
-  - The four pieces of work follow as **cover lines**: a 16:9 thumbnail, the name and a one-line descriptor. Fenergo gets a typographic tile, because there are no employer screenshots. Phones stack the portrait beside the positioning line, then the lead and actions, then the cover lines as rows.
+  - The name sits on one line from 700 px (ML Display 125 % width, `11.18cqi`, so the ink meets the grid edges exactly) and stacks below that (`21.7cqi`). Landscape phones use a smaller name and put the row in three columns.
+  - Under a hairline come three blocks. A 4:5 portrait takes columns 1–2; the portrait is never inside the name. A positioning line, "Software engineer and product builder.", sits in display type. The role at Fenergo, Dublin, comes in full contrast, then Marco's line "Building enterprise software, AI systems and products of my own." and two actions (Get in touch, Download CV). On tablets the portrait sits beside the line and the intro runs full width.
+  - The four pieces of work follow as **cover lines**: a 2:1 thumbnail, the name and a one-line descriptor. Fenergo gets a typographic tile, "Graduate → Associate", sized in `cqi` so it fits any tile; there are no employer screenshots. Phones stack the portrait beside the positioning line, then the lead and actions, then the cover lines as rows.
 - **Fenergo summary** (homepage): the title on the left and the detail on the right.
   - *Titles:* Graduate → Associate, in display type.
-  - *Teams:* three dated rows. Only the completed and current teams carry a tag, and only "Current" is in the accent.
-  - *Outcomes:* a row of four figures with labels: Three, Beta, Associate, Exceeding.
-- **Showcases** (homepage): one frame (kicker, name, one line, "Read the case study") and three compositions.
-  - *Vesta* runs on a full-bleed band in Vesta's own near-black (`#07090e`), with a muted recording of a run and Stop that plays only while visible, plus two close-ups at legible scale.
+  - *Teams:* three dated rows. The completed initiative carries a tag; the current team's dates are in the accent.
+  - *Proof:* one sentence, "Promoted a year after joining, and rated Exceeding in my performance review." No stat strip.
+- **Showcases** (homepage): one frame (kicker, name, one line, "Read the case study") and three compositions on bands that sit edge to edge. The "Selected work" label opens the Vesta band and the "All work" link closes the SaveThePlanet one.
+  - *Vesta* runs on a full-bleed band in Vesta's own near-black (`#07090e`), with a muted recording of a run and Stop (copy beside it from 1200 px) that plays only while visible, with one Play/Pause button, plus two close-ups whose widths follow their aspect ratios so they share a height and a caption line.
   - *ONE Oddlings* runs on the game's paper (`#f3ebdd`, dark ink), text left and media right: the desktop board, plus the phone from 600 px.
-  - *SaveThePlanet* is dark and people first: the team photo under the text, then the four steps and the dashboard.
+  - *SaveThePlanet* runs on the deep green of its own sidebar (`#062620`) and is people first: the team photo under the text, then the four steps and the dashboard.
   - On phones the picture always comes before the bullet points and the link.
 - **What I work on:** four ruled rows: capability, one line, and links to where it can be seen.
-- **Story:** the one light section that isn't a project (`#ede6d9`, art paper), with the square portrait, a display line and two sentences about fine art, then a link to About.
+- **Story:** the one light section that isn't a project, on the palette's stone (`#d7d1c6`). It is typographic: a large display line, "From fine art to software.", two sentences and a link to About. There is no second portrait.
 - **Closer:** a short invitation in display type, the email as one large link with a copy button (JS only), and LinkedIn and GitHub.
-- **Progression** (`components/progression.mjs`, on Experience and the Fenergo case study): two labelled tracks, deliberately separate so a title change is never read as a team change. Team entries lead with dates, then a Completed or Current tag.
+- **Progression** (`components/progression.mjs`, on Experience and the Fenergo case study): two labelled tracks, deliberately separate so a title change is never read as a team change. Team entries lead with dates; the completed initiative is tagged and the current team's dates are in the accent.
 - **Experience:**
-  - The Fenergo chapter keeps its head sticky on the left, with the progression and the outcomes.
+  - The Fenergo chapter keeps its head sticky on the left, with one proof line, and the full progression on the right.
   - A timeline uses the years as the spine (large, quiet numerals, sticky on desktop).
   - "Skills, and where I used them" is a definition list linking every skill to evidence.
   - Training and languages sit side by side, then the CV band.
 - **Case studies:**
   - Each opening differs:
-    - *Fenergo:* the progression and outcomes, with no image.
-    - *Vesta:* a full-width dark band.
+    - *Fenergo:* the promotion in display type, one title per line, then a dated map of the three teams. Each team's section has a Stack list beside the prose. There is no image or diagram, by design.
+    - *Vesta:* its recording, on Vesta's near-black.
     - *ONE Oddlings:* the game's paper edge to edge.
-    - *SaveThePlanet:* the dashboard with the team photo overlapping it.
+    - *SaveThePlanet:* the dashboard and the team photo side by side, on its green.
   - An **at-a-glance** band follows: problem, what was built, role and status, then year and stack. That is the 30-second version.
-  - The ordered blocks follow, with a sticky contents list from 1100 px.
-  - Block types are `text`, `features`, `challenge` (optionally with a **path** of steps and a code excerpt), `decisions`, `notes`, `status`, `lessons`, `video`, `media`, `gallery`, `flow`, `role` (optionally with an intro) and `provenance`.
+  - The ordered blocks follow, with a sticky contents list from 1100 px that tracks the section being read.
+  - Two measures only: text at 38 rem (prose, intros, notes, code, the verifier card) and the full column (pictures, tables, the Stop path, role and provenance lists).
+  - Block types are `text`, `features`, `challenge` (optionally with a **path** of steps and a code excerpt), `decisions`, `notes`, `status`, `lessons`, `video`, `media`, `gallery`, `flow`, `role` (optionally with an intro) and `provenance`. Reflections are only kept where Marco wrote them; facts go in `notes`.
 - **Feature rows:** wide screenshots run the full measure (max 52 rem) with the copy underneath; narrow ones sit at natural size beside it. All share the left edge.
 - **Work index** (`/work/`): a typeset list with name, kind, role, year and status, and a thumbnail. The Fenergo row uses a text tile.
-- **About:** a 4:5 portrait and a display-size lead, then art and computing, work in one line, the hackathon photo (sticky on desktop) and how I like to work.
+- **About:** a 4:5 portrait (230 px, the size its source supports) beside the h1, a display-size "I'm Marco, a software engineer at Fenergo in Dublin." Then art and computing, work, what I build and what I care about (in Marco's own words), with the facts and actions in a rail.
 - **Footer:** the wordmark, a two-column Site list, an Elsewhere list, and a meta line.
 
 ## Homepage order
@@ -118,12 +119,12 @@ Curves are Emil Kowalski's: `--ease-out cubic-bezier(.23,1,.32,1)`, `--ease-in-o
 | Hero text | Fades in place, 600 ms, after 260 ms. |
 | Body text blocks | Fade in place, 420 ms, once. Text never travels. |
 | Pictures and screenshots | `clip-path` reveal from 6 % plus a small scale settle, once. |
-| Lists (teams, outcomes, capabilities, skills, Stop path) | Items arrive in order, 55 ms apart, each with a 6 px settle. |
+| Lists (teams, capabilities, skills, Stop path) | Items arrive in order, 55 ms apart, each with a 6 px settle. |
 | Links and buttons | 180 ms colour and underline; arrows nudge 3–4 px. Buttons, cover lines and showcase links press to 0.97–0.985. |
 | Cover-line thumbnails | Zoom to 1.06 over 600 ms on hover. |
 | Menu | The opaque sheet unmasks from the top (340 ms) and closes upwards (220 ms). Links stagger 40 ms. The page never shows through. |
-| Page changes | A cross-document View Transition, where supported. The masthead stays put, and each project's homepage picture morphs into its case-study opening (420 ms). |
-| Recordings | Muted; they play only while visible and pause off-screen. A viewer's pause sticks, and they never autoplay under reduced motion. |
+| Page changes | A cross-document View Transition, where supported. The masthead stays put. The old page leaves in 90 ms and the new one arrives just after, so pages never overprint. The picture you clicked (a cover line or a showcase), if it is on screen, morphs into the case-study opening (420 ms); the Fenergo tile morphs into the promotion. |
+| Recordings | Muted; they play only while visible (60 %, or 35 % for a case study's opening) and pause off-screen. One Play/Pause button replaces the native controls. A viewer's pause sticks, and they never autoplay under reduced motion. |
 `prefers-reduced-motion: reduce` turns all movement off; only instant states remain. Without JavaScript, nothing is ever hidden: reveal styles only apply under `html.js`, and a boot timer removes that class if `site.js` hasn't confirmed within 2.5 s.
 
 There is no smooth scrolling, scroll hijacking, custom cursor, parallax or splash screen.
