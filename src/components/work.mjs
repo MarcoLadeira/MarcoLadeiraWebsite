@@ -1,6 +1,6 @@
 import { html, raw } from "../lib/html.mjs";
 import { url } from "../data/site.mjs";
-import { img } from "./media.mjs";
+import { img, clip } from "./media.mjs";
 import { icon } from "./icons.mjs";
 
 /**
@@ -26,6 +26,9 @@ export function stage(p, { size = "feature", eager = false } = {}) {
   <div class="stage__desk">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1100px, (min-width: 700px) 72vw, 88vw" : "(min-width: 960px) 40vw, (min-width: 700px) 70vw, 88vw", eager })}</div>
   <div class="stage__phone">${img(s.phone, { alt: s.phoneAlt, sizes: size === "hero" ? "(min-width: 1500px) 290px, 20vw" : "(min-width: 960px) 12vw, 20vw" })}</div>
 </div>`;
+    case "recording":
+      // The case study opens on the recording itself, so the homepage clip carries straight into it.
+      return html`<div class="stage stage--recording">${clip({ ...p.recording, caption: s.caption || p.recording.caption }, { label: s.label })}</div>`;
     case "duo":
       return html`<div class="stage stage--duo" data-reveal="media">
   <div class="stage__window">${img(s.main, { alt: s.alt, sizes: size === "hero" ? "(min-width: 1500px) 1160px, (min-width: 700px) 80vw, 94vw" : "(min-width: 960px) 47vw, (min-width: 700px) 76vw, 94vw", eager })}</div>
@@ -62,7 +65,7 @@ export function indexRow({ href, name, kind, sub, role, year, status, thumb, thu
     <span class="index__kind">${kind}<span class="visually-hidden">, </span><span class="index__sub">${sub}</span></span>
     <span class="index__role">${role}</span>
     <span class="index__year">${year}<span class="visually-hidden">, </span><span class="index__sub">${status}</span></span>
-    ${thumb ? html`<span class="index__thumb">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span class="index__thumb index__thumb--text"><span>${tile}</span>${raw(icon("arrow-right"))}</span>`}
+    ${thumb ? html`<span class="index__thumb">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span class="index__thumb index__thumb--type" aria-hidden="true"><span>${tile[0]}</span><span>${tile[1]}</span></span>`}
   </a>
 </li>`;
 }

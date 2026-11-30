@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Marco Ladeira: Associate Software Engineer at Fenergo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Capacity Lab">
+<meta name="twitter:title" content="Capacity Lab — Marco Ladeira">
 <meta name="twitter:description" content="An interactive back-of-the-envelope capacity calculator: size app, cache and database tiers from traffic assumptions, then simulate a cold cache, a lost node or a database failover.">
 <meta name="twitter:image" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/og/default.png">
 <meta name="theme-color" content="#0e0d0b">
@@ -33,8 +33,8 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=43ac2dc23f">
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=06938e41e9"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=6f27e9e1af">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=f646fcd5d5"></script>
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/lab.js?v=175e79c62f"></script>
 
 </head>
@@ -45,20 +45,21 @@
     <a class="masthead__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark" aria-hidden="true">MARCO LADEIRA</span></a>
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">
-        <li><a class="nav__link" href="/MarcoLadeiraWebsite/work/">Work</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/about/">About</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/contact/">Contact</a></li>
+        <li><a class="nav__link" href="/MarcoLadeiraWebsite/work/" aria-current="page">Work</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/about/">About</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/contact/">Contact</a></li>
       </ul>
       <a class="nav__cv" href="/MarcoLadeiraWebsite/assets/marco-ladeira-cv.pdf" download aria-label="Download CV (PDF)"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
         <span class="nav__toggle-label">Menu</span>
         <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
+      <a class="nav__fallback" href="#site-links">Menu</a>
     </nav>
   </div>
 </header>
   <div class="menu" id="menu" data-menu hidden>
   <div class="wrap menu__inner">
     <ul class="menu__list">
-      <li style="--i:0"><a class="menu__link" href="/MarcoLadeiraWebsite/work/">Work</a></li><li style="--i:1"><a class="menu__link" href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li style="--i:2"><a class="menu__link" href="/MarcoLadeiraWebsite/about/">About</a></li><li style="--i:3"><a class="menu__link" href="/MarcoLadeiraWebsite/contact/">Contact</a></li>
+      <li style="--i:0"><a class="menu__link" href="/MarcoLadeiraWebsite/work/" aria-current="page">Work</a></li><li style="--i:1"><a class="menu__link" href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li style="--i:2"><a class="menu__link" href="/MarcoLadeiraWebsite/about/">About</a></li><li style="--i:3"><a class="menu__link" href="/MarcoLadeiraWebsite/contact/">Contact</a></li>
     </ul>
     <ul class="menu__meta">
       <li><a href="/MarcoLadeiraWebsite/assets/marco-ladeira-cv.pdf" download><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg> Download CV (PDF)</a></li>
@@ -71,10 +72,10 @@
 
 <section class="page-head">
   <div class="wrap">
-    <p class="crumb"><a href="/MarcoLadeiraWebsite/writing/">Writing</a> <span aria-hidden="true">/</span> Lab</p>
+    <p class="crumb"><a href="/MarcoLadeiraWebsite/work/">Work</a> <span aria-hidden="true">/</span> Lab</p>
     <h1 class="page-head__title">Capacity Lab</h1>
     <p class="page-head__lede">A small experiment: back-of-the-envelope system sizing with the maths showing. Give it traffic and per-node assumptions, and it sizes each tier, shows where the load lands and lets you break things to see what fails first.</p>
-    <p class="page-head__note">It doesn’t design systems and it isn’t a benchmark. Think of it as the first hour of a design review, made interactive. Every formula is listed at the bottom, and every default can be changed.</p>
+    <p class="page-head__note">It doesn’t design systems and it isn’t a benchmark. Every formula is listed at the bottom, and every default can be changed.</p>
   </div>
 </section>
 
@@ -223,7 +224,7 @@
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark wordmark--footer" aria-hidden="true">MARCO LADEIRA</span></a>
-    <nav class="footer__col footer__col--site" aria-label="Site">
+    <nav class="footer__col footer__col--site" id="site-links" aria-label="Site">
       <p class="footer__head">Site</p>
       <ul>
         <li><a href="/MarcoLadeiraWebsite/work/">Work</a></li><li><a href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a href="/MarcoLadeiraWebsite/about/">About</a></li><li><a href="/MarcoLadeiraWebsite/contact/">Contact</a></li><li><a href="/MarcoLadeiraWebsite/writing/">Writing</a></li><li><a href="/MarcoLadeiraWebsite/lab/">Lab</a></li>

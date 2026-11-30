@@ -19,23 +19,27 @@ PHOTO = f"{HOME}/work/phase2"        # portrait + hackathon photo (from Phase 2 
 # key: (source path, target widths)
 DESK = [720, 1200, 1800, 2400]
 SOURCES = {
-    "vesta/running": (f"{CAP}/vesta/running.png", [720, 1200, 1800, 2400]),
+    "vesta/running": (f"{CAP}/vesta/running.png", [320, 720, 1200, 1800, 2400]),
     # Crops of the same captures, framed on their subject (see docs/HANDOFF.md, "Media").
     "vesta/models": (f"{CAP}/vesta/models-crop.png", [360, 707]),
     "vesta/finished": (f"{CAP}/vesta/finished-crop.png", [720, 1200, 1670]),
     "vesta/usage": (f"{CAP}/vesta/settings-usage-crop.png", [720, 1200, 1900]),
     "vesta/safety": (f"{CAP}/vesta/settings-safety-crop.png", [720, 1200, 1900]),
     "oddlings/today": (f"{CAP}/odd/today-desktop.png", DESK),
-    "oddlings/run": (f"{CAP}/odd/run-desktop-0.png", DESK),
+    "oddlings/run": (f"{CAP}/odd/run-desktop-0.png", [320] + DESK),
     "oddlings/today-phone": (f"{CAP}/odd/today-phone.png", [390, 780, 1170]),
     "oddlings/meet": (f"{CAP}/odd/meet-desktop.png", DESK),
     "oddlings/run-phone": (f"{CAP}/odd/run-phone.png", [390, 780, 1170]),
     "oddlings/poster": (f"{CAP}/odd/video/poster.png", [1280]),
-    "savetheplanet/forecast": (f"{STP}/forecast-after-daily.png", [720, 1080, 1440]),
+    "vesta/recording-poster": (f"{CAP}/vesta/rec/poster.png", [1200]),
+    "vesta/detail-log": (f"{CAP}/vesta/detail-log.png", [584, 1168]),
+    "vesta/detail-panel": (f"{CAP}/vesta/detail-panel.png", [312, 624]),
+    "savetheplanet/forecast": (f"{STP}/forecast-after-daily.png", [320, 720, 1080, 1440]),
     "savetheplanet/charging": (f"{STP}/charging-after.png", [720, 1080, 1440]),
     "savetheplanet/impact": (f"{STP}/impact/impact-desktop.png", [720, 1080, 1440]),
     "savetheplanet/team": (f"{PHOTO}/hackathon-team.png", [480]),
     "marco/portrait": (f"{PHOTO}/marco-ladeira.png", [460]),
+    "marco/portrait-tall": (f"{PHOTO}/marco-tall.png", [240, 368]),
 }
 
 

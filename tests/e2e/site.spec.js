@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const PAGES = [
   "", "work/", "work/fenergo/", "work/vesta/", "work/oddlings/", "work/savetheplanet/", "experience/", "about/", "contact/",
-  "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/", "updates/fenergo-ai-initiative/",
+  "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/fenergo-ai-initiative/",
 ];
 const BASE = "http://localhost:4173/MarcoLadeiraWebsite/";
 
@@ -43,21 +43,31 @@ test("homepage: who, what and where in the first viewport, with work and CV one 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Marco\s+Ladeira/);
   await expect(page.locator(".hero__lead")).toContainText("Associate Software Engineer at Fenergo");
   await expect(page.locator(".hero__lead")).toBeInViewport();
-  for (const name of ["See the work", "Download CV"]) await expect(page.getByRole("link", { name }).first()).toBeInViewport();
+  for (const name of ["Get in touch", "Download CV"]) await expect(page.getByRole("link", { name }).first()).toBeInViewport();
   await expect(page.locator('a[href^="mailto:"]').first()).toHaveAttribute("href", "mailto:marcoladeirawork@gmail.com");
+  // The work itself starts in the first viewport on desktop: the index of four pieces of work.
+  if (!(page.viewportSize().width < 700)) await expect(page.locator(".hero__index .cover").first()).toBeInViewport();
+  // The portrait has its own place in the grid, outside the name.
+  await expect(page.locator(".hero__name img")).toHaveCount(0);
+  await expect(page.locator(".hero__portrait img")).toBeVisible();
   // The wordmark is the full name in capitals, as text.
   await expect(page.locator(".masthead .wordmark")).toHaveText("MARCO LADEIRA");
 });
 
 test("homepage: the completed AI initiative is shown as completed and the current team as current", async ({ page }) => {
   await page.goto("");
-  const ai = page.locator(".prog__team--complete");
-  await expect(ai).toContainText("AI initiative");
-  await expect(ai).toContainText("Completed");
-  const current = page.locator(".prog__team--current");
-  await expect(current).toContainText("Current team");
-  await expect(current).not.toContainText(/three|beta/i);
-  await expect(page.locator(".prog__title.is-current")).toContainText("Associate Software Engineer");
+  const teams = page.locator(".fen__team");
+  await expect(teams).toHaveCount(3);
+  await expect(teams.nth(1)).toContainText("AI initiative");
+  await expect(teams.nth(1)).toContainText("Completed");
+  await expect(teams.nth(1)).not.toContainText("Current");
+  await expect(teams.nth(2)).toContainText("Current team");
+  await expect(teams.nth(2)).toContainText("Current");
+  await expect(teams.nth(2)).not.toContainText(/three|beta/i);
+  await expect(page.locator(".fen__role.is-current")).toContainText("Associate Software Engineer");
+  // Outcomes are a sentence, not a strip of headline "stats".
+  await expect(page.locator(".fen__outcomes")).toHaveCount(0);
+  await expect(page.locator(".fen__proof")).toContainText("Exceeding");
 });
 
 test("primary navigation marks the current section and the CV is a separate action", async ({ page, isMobile }) => {
@@ -109,7 +119,7 @@ test("legacy URLs keep working and unknown URLs get a real 404", async ({ page }
 
 test("back and forward navigation restore pages", async ({ page }) => {
   await page.goto("");
-  await page.locator('a.project__link[href$="work/vesta/"]').click();
+  await page.locator('a.show__link[href$="work/vesta/"]').click();
   await expect(page).toHaveURL(/work\/vesta\/$/);
   await page.goBack();
   await expect(page).toHaveURL(/MarcoLadeiraWebsite\/$/);
@@ -117,13 +127,15 @@ test("back and forward navigation restore pages", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vesta");
 });
 
-test("a whole project row is one link with a visible focus ring", async ({ page, isMobile }) => {
+test("project links show a visible focus ring, in the project's own ink on light sections", async ({ page, isMobile }) => {
   test.skip(isMobile, "Keyboard focus check on desktop");
   await page.goto("");
-  const link = page.locator('a.project__link[href$="work/oddlings/"]');
+  await page.keyboard.press("Tab"); // skip link, so focus rings are keyboard rings
+  const link = page.locator('a.show__link[href$="work/oddlings/"]');
   await link.focus();
-  const outline = await page.locator(".project--oddlings").evaluate((el) => getComputedStyle(el).outlineStyle);
-  expect(outline).toBe("solid");
+  const style = await link.evaluate((el) => { const c = getComputedStyle(el); return [c.outlineStyle, c.outlineColor]; });
+  expect(style[0]).toBe("solid");
+  expect(style[1]).toBe("rgb(29, 25, 18)");
 });
 
 test("Capacity Lab recomputes live and reacts to failures", async ({ page }) => {
@@ -155,16 +167,16 @@ test("content is visible immediately with reduced motion and without JavaScript"
   const reduced = await browser.newContext({ reducedMotion: "reduce" });
   const p1 = await reduced.newPage();
   await p1.goto(BASE);
-  await expect(p1.locator(".caps__item").first()).toHaveCSS("opacity", "1");
-  await expect(p1.locator(".project .stage").first()).toHaveCSS("opacity", "1");
+  await expect(p1.locator(".cap__row").first()).toHaveCSS("opacity", "1");
+  await expect(p1.locator(".show__desk").first()).toHaveCSS("opacity", "1");
   await expect(p1.locator(".hero__word").first()).toHaveCSS("animation-name", /none|rise/);
   await reduced.close();
 
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const p2 = await nojs.newPage();
   await p2.goto(BASE);
-  await expect(p2.locator(".caps__item").first()).toHaveCSS("opacity", "1");
-  await expect(p2.locator(".project .stage").first()).toHaveCSS("opacity", "1");
+  await expect(p2.locator(".cap__row").first()).toHaveCSS("opacity", "1");
+  await expect(p2.locator(".show__desk").first()).toHaveCSS("opacity", "1");
   await p2.goto(`${BASE}work/oddlings/`);
   await expect(p2.locator("[data-vf-fallback]")).toBeVisible();
   await expect(p2.locator(".clip__video")).toHaveAttribute("controls", "");
@@ -218,12 +230,43 @@ test("copy email button announces success", async ({ page, context, isMobile, br
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("marcoladeirawork@gmail.com");
 });
 
-test("homepage masthead shows the wordmark only once the big name has scrolled away", async ({ page }) => {
+test("the wordmark is always visible and always leads home", async ({ page }) => {
+  for (const path of ["", "work/", "work/vesta/", "experience/"]) {
+    await page.goto(path);
+    const brand = page.locator(".masthead__brand");
+    await expect(brand).toBeVisible();
+    await expect(brand).toHaveAttribute("href", "/MarcoLadeiraWebsite/");
+  }
+});
+
+test("the recording has one Play/Pause button instead of native controls", async ({ page }) => {
   await page.goto("");
-  const brand = page.locator(".masthead__brand");
-  await expect(brand).toBeHidden();
-  await page.locator("#work").scrollIntoViewIfNeeded();
-  await expect(brand).toBeVisible();
-  await page.goto("work/");
-  await expect(page.locator(".masthead__brand")).toBeVisible();
+  const fig = page.locator(".show--vesta .clip");
+  const video = fig.locator("video");
+  await expect(video).not.toHaveAttribute("controls", /.*/);
+  const btn = fig.getByRole("button", { name: /the recording/ });
+  await expect(btn).toBeVisible();
+  await btn.scrollIntoViewIfNeeded();
+  await btn.click();
+  await expect(btn).toHaveAccessibleName(/Pause the recording|Play the recording/);
+  const pausedAfterFirst = await video.evaluate((v) => v.paused);
+  await btn.click();
+  expect(await video.evaluate((v) => v.paused)).toBe(!pausedAfterFirst);
+});
+
+test("focus moving into the masthead never scrolls the page", async ({ page, isMobile }) => {
+  await page.goto("work/vesta/");
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  await page.waitForTimeout(100);
+  const before = await page.evaluate(() => window.scrollY);
+  if (isMobile) {
+    await page.locator(".nav__toggle").click();
+    await page.locator(".nav__toggle").click();
+  } else {
+    await page.locator(".nav__list a").first().focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+  }
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });

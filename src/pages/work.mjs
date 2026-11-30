@@ -15,7 +15,7 @@ export function workIndex() {
 <section class="page-head">
   <div class="wrap">
     <h1 class="page-head__title">Work</h1>
-    <p class="page-head__lede">Professional work at Fenergo, two products I'm building on my own, and a hackathon team I led.</p>
+    <p class="page-head__lede">Professional work at Fenergo, two products of my own, and a hackathon team I led.</p>
   </div>
 </section>
 
@@ -23,7 +23,7 @@ export function workIndex() {
   <div class="wrap">
     <h2 class="visually-hidden" id="index-title">All work</h2>
     <ol class="index">
-      ${indexRow({ href: "work/fenergo/", name: "Engineering at Fenergo", kind: "Professional", sub: "Three engineering teams", role: "Graduate, then Associate Software Engineer", year: "Sep 2025 – now", status: "Current", tile: "Employer work: described, not shown" })}
+      ${indexRow({ href: "work/fenergo/", name: "Engineering at Fenergo", kind: "Professional", sub: "Three engineering teams", role: "Graduate, then Associate Software Engineer", year: "Sep 2025 – now", status: "Current", tile: ["Graduate", "→ Associate"] })}
       ${projects.map((p) => indexRow({ href: `work/${p.slug}/`, name: p.name, kind: p.kind, sub: p.category, role: p.roleShort || p.role, year: p.year, status: p.status, thumb: p.stage.main, thumbAlt: p.stage.alt }))}
     </ol>
   </div>
@@ -68,7 +68,7 @@ function block(b, p) {
     (f, i) => {
       const narrow = mediaInfo(f.key).w / mediaInfo(f.key).h < 1;
       return html`<div class="feature${narrow ? " feature--narrow" : ""}">
-    ${shot(f.key, { alt: `${p.name}: ${f.title}`, sizes: narrow ? "(min-width: 700px) 360px, 90vw" : "(min-width: 1500px) 1000px, (min-width: 1100px) 66vw, 94vw" })}
+    ${shot(f.key, { alt: f.alt || `${p.name}: ${f.title}`, sizes: narrow ? "(min-width: 700px) 360px, 90vw" : "(min-width: 1500px) 1000px, (min-width: 1100px) 66vw, 94vw" })}
     <div class="feature__text"><h3 class="feature__title">${f.title}</h3><p>${f.body}</p></div>
   </div>`;
     }
@@ -77,13 +77,14 @@ function block(b, p) {
 </section>`;
     case "challenge":
       return html`<section class="block block--challenge" id="${b.id}" aria-labelledby="h-${b.id}">${H2(b)}<div class="prose"><p>${md(b.body)}</p></div>
+  ${b.steps ? html`<figure class="path"><figcaption class="path__title">${b.stepsTitle}</figcaption><ol class="path__steps" data-reveal="list">${b.steps.map(([n, d]) => html`<li class="path__step"><span class="path__name">${n}</span><span class="path__text">${d}</span></li>`)}</ol></figure>` : ""}
   ${b.code ? html`<figure class="code"><figcaption>${b.code.label}</figcaption><pre tabindex="0" aria-label="${b.code.label}"><code class="lang-${b.code.lang}">${b.code.text}</code></pre></figure>` : ""}
 </section>`;
     case "decisions":
       return html`<section class="block block--decisions" id="${b.id}" aria-labelledby="h-${b.id}">${H2(b)}
-  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="h-${b.id}">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="${b.h}: table">
     <table class="decisions"><thead><tr><th scope="col">Decision</th><th scope="col">Chose</th><th scope="col">Instead of</th><th scope="col">Trade-off</th></tr></thead>
-    <tbody>${b.rows.map(([a, c, d, e]) => html`<tr><th scope="row">${a}</th><td>${c}</td><td>${d}</td><td>${e}</td></tr>`)}</tbody></table>
+    <tbody>${b.rows.map(([a, c, d, e]) => html`<tr><th scope="row">${a}</th><td data-label="Chose">${c}</td><td data-label="Instead of">${d}</td><td data-label="Trade-off">${e}</td></tr>`)}</tbody></table>
   </div>
 </section>`;
     case "notes":
@@ -113,6 +114,7 @@ function block(b, p) {
 </section>`;
     case "role":
       return html`<section class="block block--role" id="${b.id}" aria-labelledby="h-${b.id}">${H2(b)}
+  ${b.intro ? html`<div class="prose"><p>${b.intro}</p></div>` : ""}
   <dl class="role">${b.items.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
 </section>`;
     case "provenance":
@@ -148,14 +150,14 @@ export function caseStudy(p, index) {
       <p class="crumb"><a href="${url("work/")}">Work</a> <span aria-hidden="true">/</span> ${p.kind}</p>
       <h1 class="case__title">${p.name}</h1>
       <p class="case__lede">${p.lede}</p>
-      <dl class="facts">
-        <div><dt>Role</dt><dd>${p.role}</dd></div>
-        <div><dt>When</dt><dd>${p.year}</dd></div>
-        <div><dt>Status</dt><dd><span class="status">${p.status}</span></dd></div>
-        <div><dt>Built with</dt><dd>${p.stack.join(", ")}</dd></div>
-      </dl>
     </div>
-    <div class="case__stage case__stage--${p.stage.kind}"><div class="wrap">${stage(p, { size: "hero", eager: true })}</div></div>
+    <div class="case__stage case__stage--${p.stage.hero?.kind || p.stage.kind}"><div class="wrap">${stage(p, { size: "hero", eager: true })}</div></div>
+    <div class="wrap">
+      <dl class="glance">
+        ${p.glance.map(([k, v]) => html`<div class="glance__item"><dt>${k}</dt><dd>${v}</dd></div>`)}
+      </dl>
+      <p class="glance__meta"><span>${p.year}</span><span aria-hidden="true"> · </span><span>${p.stack.join(", ")}</span></p>
+    </div>
   </header>
 
   <div class="wrap case__body">
@@ -224,12 +226,15 @@ export function fenergoPage() {
     <div class="wrap">
       <p class="crumb"><a href="${url("work/")}">Work</a> <span aria-hidden="true">/</span> Professional</p>
       <h1 class="case__title">Engineering at Fenergo</h1>
-      <p class="case__lede">${fenergo.about} I joined in September 2025 as a Graduate Software Engineer and was promoted to Associate in September 2026.</p>
+      <p class="case__lede">${fenergo.about} I joined in September 2025 as a Graduate Software Engineer, was promoted to Associate in September 2026, and received an Exceeding rating in my performance review.</p>
     </div>
     <div class="case__stage case__stage--prog" id="journey">
       <div class="wrap">
         <h2 class="visually-hidden">Titles and teams</h2>
-        ${progression({ headingLevel: 3 })}
+        ${progression({ headingLevel: 3, teams: false })}
+        <ol class="fen-map" aria-label="Teams, in order">
+          ${fenergo.teams.map((t) => html`<li class="fen-map__item${t.status === "current" ? " is-current" : ""}"><a href="#${({ platform: "platform", ai: "ai-initiative", current: "now" })[t.id]}"><span class="fen-map__when">${t.when}</span><span class="fen-map__name">${t.name}</span></a></li>`)}
+        </ol>
         <p class="block__note">This is employer work, so this page describes my role at the level that's public. It leaves out internal architecture, metrics, screenshots, team names and client details.</p>
       </div>
     </div>
@@ -246,33 +251,36 @@ export function fenergoPage() {
     </nav>
     <div class="case__content">
       <section class="block block--text" id="platform" aria-labelledby="h-platform">
+        <p class="block__kicker">${fenergo.teams[0].when}</p>
         <h2 class="block__title" id="h-platform">Starting on the platform</h2>
-        <div class="prose">
-          <p>My first team worked on back-end services for the core client lifecycle platform. The work was event-driven C#/.NET: CQRS, optimistic concurrency and idempotent processing, on EventStoreDB and DynamoDB. It taught me to think about what has already happened and what must never happen twice, which I now apply to anything with retries and partial failure.</p>
+        <div class="fen-sec">
+          <div class="prose">
+            <p>My first team worked on event-driven back-end services for the core client lifecycle platform.</p>
+          </div>
+          <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[0].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
       </section>
 
       <section class="block block--text" id="ai-initiative" aria-labelledby="h-ai">
         <p class="block__kicker">${ai.when} · completed</p>
         <h2 class="block__title" id="h-ai">The AI initiative</h2>
-        <div class="prose">
-          <p>For a few months in 2026, I was one of three engineers on a temporary, CTO-led AI initiative. We built an enterprise AI application and delivered it to beta. With a team that small, each of us worked across the whole lifecycle. My part included:</p>
-          <ul>
-            <li>turning ambiguous requirements into features, working with product;</li>
-            <li>full-stack implementation in C#/.NET and TypeScript/React, including LLM integration;</li>
-            <li>debugging, automated and manual testing, and validating releases.</li>
-          </ul>
-        </div>
-        <blockquote class="pull"><p>In compliance software, a confident wrong answer is worse than no answer.</p></blockquote>
-        <div class="prose">
-          <p>So reliability, security and human oversight came first: a person should always be able to check an answer and overrule it. The initiative was temporary. When it ended, I moved to a different team.</p>
+        <div class="fen-sec">
+          <div class="prose">
+            <p>I was one of three engineers on a temporary, CTO-led AI initiative, bringing MCP tooling and LLM workflows into enterprise financial software. We built an enterprise AI application and delivered it to beta, and my work on it was full-stack.</p>
+            <p>When the initiative ended, I moved to a different team.</p>
+          </div>
+          <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[1].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
       </section>
 
       <section class="block block--text" id="now" aria-labelledby="h-now">
+        <p class="block__kicker">${fenergo.teams[2].when} · current</p>
         <h2 class="block__title" id="h-now">Now</h2>
-        <div class="prose">
-          <p>Since the initiative ended, I've been in a different engineering team and product area. The work is full-stack, in C#/.NET and TypeScript/React on AWS: new features, code review, API integrations and production fixes.</p>
+        <div class="fen-sec">
+          <div class="prose">
+            <p>My current team works in a different product area. The work is full-stack: new features, code review, API integrations and production fixes.</p>
+          </div>
+          <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[2].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
       </section>
 

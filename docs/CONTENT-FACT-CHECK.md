@@ -28,7 +28,7 @@ Status key: ✅ verified · ⚠️ outdated · ❓ ambiguous · ❌ unsupported.
 | 8 | Core platform: event-driven backend, C#/.NET, CQRS, optimistic concurrency, idempotency, EventStoreDB, DynamoDB, CLM / KYC/AML | experience.mjs, notes | REPO note "First months at Fenergo" (Oct 2025), LI ("C#/.NET … CLM, KYC/AML") | ✅ | Keep at technology level only | Yes |
 | 9 | "Selected for the company's **first** AI initiative" / "1st AI initiative at the company" stat | home proof, case study, note | LI says "one of Fenergo's first" | ❓ | Drop "first"; say "a CTO-led AI initiative" | Yes (narrowed) |
 | 10 | Initiative was CTO-led | — | BRIEF | ✅ | Say "CTO-led initiative"; never "reported to the CTO" | Yes |
-| 11 | Usage figures for the AI application and performance-review outcomes | LI only | LI | ❌ for publication | Internal metrics and ratings are excluded by policy and by a unit test | **No** |
+| 11 | Usage figures for the AI application and performance-review outcomes | LI only | LI | ❌ for publication (usage figures); **superseded for the rating by #64** | Internal metrics stay excluded by policy and by a unit test; the "Exceeding" rating is published since Marco supplied it in the phase 3 brief | **No** (metrics) |
 | 12 | Location Dublin, Ireland | site.mjs | LI experience (Dublin · Hybrid) | ✅ | — | Yes |
 | 13 | Email marcoladeirawork@gmail.com | site, CV | REPO handoff (confirmed 27 Nov) | ✅ | — | Yes |
 | 14 | MaLi IT, Freelance Software Developer, 2024–2025 | experience.mjs, CV | Previous owner-reviewed site/CV (PR #2); not on LI | ❓ | Keep, low prominence (CV, experience) | Yes |
@@ -87,12 +87,12 @@ Status key: ✅ verified · ⚠️ outdated · ❓ ambiguous · ❌ unsupported.
 
 | # | Claim | Source | Status | Action |
 |---|---|---|---|---|
-| 54 | ONE Oddlings and Vesta are built with AI coding agents under Marco's direction | ONE `AGENTS.md` ("for every agent: Claude Code, Codex…"), `codex/*` branches; Vesta README and case study | ✅ | "Sole developer, AI-assisted" on both case studies, the work index and the CV; a "How it's built" line on Oddlings to match Vesta's |
+| 54 | *(Wording superseded by #68.)* ONE Oddlings and Vesta are built with AI coding agents under Marco's direction | ONE `AGENTS.md` ("for every agent: Claude Code, Codex…"), `codex/*` branches; Vesta README and case study | ✅ | "Sole developer, AI-assisted" on both case studies, the work index and the CV; a "How it's built" line on Oddlings to match Vesta's |
 | 55 | SaveThePlanet "using real Irish grid data" (home card, lede, CV) | STP README and evidence ledger: recorded EirGrid data, replayed forecasts, simulated fleet and tariffs | ⚠️ blurred | "Replays curtailment forecasts on real EirGrid data and plans charging for a simulated EV fleet" |
 | 56 | AI initiative "from scratch" | not in any source | ❌ | Removed |
 | 57 | First team dates "From Sep 2025" (no end) | January 2026 note marks the move to the AI initiative | ⚠️ read as concurrent | "Sep 2025 – early 2026" |
 | 58 | Fenergo facts strip "Title: Associate · Since: September 2025"; work index "Associate · 2025 – now" | — | ⚠️ implied Associate since 2025 | Strip removed; index reads "Graduate, then Associate Software Engineer · Sep 2025 – now" |
-| 59 | AWS exam-prep course listed under Training with a bold title | LI | ⚠️ skims as a credential | Title starts "Exam-prep course:", issuer line says "not a certification"; left off the CV |
+| 59 | *(Wording superseded by #75.)* AWS exam-prep course listed under Training with a bold title | LI | ⚠️ skims as a credential | Title starts "Exam-prep course:", issuer line says "not a certification"; left off the CV |
 | 60 | The March 2026 AWS note | — | ⚠️ its correction banner drew attention to the old claim and the note had little else | Retired; the URL redirects to Writing and the note is out of the feed and sitemap |
 | 61 | CV skills PostgreSQL, Azure DevOps | Marco's previous CV (`a341ec4:src/pages/cv.mjs`) | ✅ his own earlier wording | Kept; no project on the site shows them, so worth confirming |
 | 62 | Grade "Second Class Honours, Grade 2" | previous CV audit | ✅ | Kept on the CV, left off the website |
@@ -109,7 +109,7 @@ Status key: ✅ verified · ⚠️ outdated · ❓ ambiguous · ❌ unsupported.
 
 ## Not published (by design)
 
-Internal architecture, metrics, user counts, performance ratings, client names, screenshots of Fenergo software, internal team or product names, anything from Fenergo source code.
+Internal architecture, metrics, user counts, client names, screenshots of Fenergo software, internal team or product names, anything from Fenergo source code. (The "Exceeding" rating is the one exception, supplied by Marco: #64.)
 
 ## Needs Marco's confirmation (also in HANDOFF.md)
 
@@ -120,3 +120,39 @@ Internal architecture, metrics, user counts, performance ratings, client names, 
 5. Approval to keep showing ONE Oddlings art publicly before its rights review closes.
 6. The Level 7 dates (site and CV say 2021–2024; LinkedIn says 2021–2025) and whether PostgreSQL and Azure DevOps should stay on the CV.
 7. A higher-resolution portrait and team photo (the sources are 460 px and 480 px, soft on high-density screens).
+
+## Added in phase 3 (29 Nov)
+
+| # | Claim | Source | Status | Action |
+|---|---|---|---|---|
+| 64 | Rated "Exceeding" in his performance review | Marco's phase 3 brief (stated as fact); also on his LinkedIn | ✅ | Shown as an outcome on the homepage, Experience, the Fenergo case study and the CV. No date is given, because none was supplied |
+| 65 | "Promoted from Graduate in September 2026, a year after joining" | rows 3–4 | ✅ | Outcome line; not linked to any team or project |
+| 66 | Platform team "Sep 2025 – Jan 2026"; AI initiative "Jan 2026, for a few months" | the 12 Jan 2026 note on joining the initiative | ✅ month of the move; the end month isn't public | Dates as written |
+| 67 | Hack the Climate 2026 was held at Microsoft's Dublin campus | Marco's phase 3 brief; Hack the Climate listing | ✅ | Named as the venue only; no Microsoft role or endorsement implied |
+| 68 | AI assistance on Vesta and ONE Oddlings | rows 54 | ✅ | Acknowledged once per project, in its engineering notes, as the brief asks; removed from role labels and the CV |
+| 69 | Vesta recording | recorded from Vesta's real front end through its test bridge with sample events (the same fixtures as the screenshots) | ✅ | Captioned as such on the homepage and the case study; nothing in it is real usage |
+| 70 | "The path a Stop takes" (Vesta) | Vesta `docs/CANCELLATION_AND_STREAMING.md`, `vestahub/accounts.py` | ✅ | Four steps as documented; the process-tree kill matches the current code excerpt |
+| 71 | Hero line "Building enterprise software, AI systems and products of my own" | Marco's phase 3 brief (his suggested positioning) | ✅ | Used as he wrote it, on the homepage and the default social card. Review 1 asked for "enterprise software at Fenergo" only; kept his wording because AI systems covers the completed initiative and Vesta, and it doesn't say the current team does AI |
+| 72 | "What I work on: AI systems" row | rows 5, 10 | ⚠️ was present tense ("language models in workflows…") | Now names the completed beta at Fenergo and Vesta separately |
+| 73 | Team photo | LI Featured | ⚠️ alt said "four team members"; five people are visible and not all are confirmed teammates | Alt now "Marco and teammates at laptops…"; captions name the event only. Microsoft's campus is named twice (STP case study, Experience) |
+| 74 | STP data wording | the team's README and demo script | ⚠️ "real" and "historical" were used for the same thing | "Recorded EirGrid data" everywhere, matching the provenance labels |
+| 75 | AWS course | row 48 | ⚠️ the "not a certification" line from #59 wasn't rendered | Title now "AWS Machine Learning – Specialty exam-prep course (not a certification)"; still off the CV |
+| 76 | CV team dates | row 66 | ⚠️ CV said "early 2026" and "2026, completed" | CV now matches the site |
+| 77 | Fenergo case study pull quote and "reliability, security and human oversight came first" | no source; added in phase 1 | ❌ | Removed. The page keeps only what Marco did and what was delivered |
+| 78 | About, "How I like to work" (three principles) and "if it isn't fun in the first ten seconds…" | no source; phase 2 wording | ❌ | Replaced by Marco's own words from the original About page ("software that feels composed… restraint, readability… not trying to impress through noise") and three facts from the projects |
+| 79 | STP: "the judges' questions were about the data…" and "took an evening" | no source | ❌ | Removed. The new lesson quotes the team's own decision order (the repo's `CONTRIBUTING.md`: working demo, judge-visible value, reliability, polish) |
+| 80 | "Every board breaks its goal in exactly one place" | ONE `docs/ODDLINGS.md` | ⚠️ the checker accepts any fixing swap, and the case study says so | Superseded by #87: the lede now says "one swap from its goal" everywhere |
+| 81 | Fenergo platform: "It taught me to think about what must never happen twice…" | none (added 27 Nov, `2e1bd89`) | ❌ invented reflection | Removed |
+| 82 | AI initiative bullets ("turning ambiguous requirements…", "testing and validating releases") and "each of us worked across the whole lifecycle" | none | ❌ | Cut back to the brief (three engineers, CTO-led, beta, full-stack C#/.NET and TypeScript/React) and Marco's own Jan 2026 note ("bringing MCP tooling and LLM workflows into enterprise financial software"). Same on the CV |
+| 83 | STP role items ("Turned a broad climate brief…", "Built parts of the dashboard… reviewed code", "Wrote the business case and the demo script…") | STP README, "My contribution" | ⚠️ went beyond the README | Now the README's own wording: helped define the problem and direction; divided the work; coordinated integration and priorities; shaped the UX, business case and demo; forecasting, battery and EV work shared |
+| 84 | Lessons: "stopped me from believing my own roadmap", "check them twice…", "the most useful thing I made…", homepage "so I like building products end to end" | none | ❌ written for him | Removed or restated as facts (Vesta's cancellation design notes; the generator plus an independent checker; the 110,000-board stress test; the team's decision order) |
+| 85 | "for a few months" (AI initiative) | the brief says "several months" | ⚠️ | "From Jan 2026, for several months" on every surface |
+| 86 | Current team name | the brief: don't invent details | ✅ | "Current team" everywhere (site and CV); no product area or team name |
+| 87 | Oddlings lede, meta and social text | ONE docs, verify.ts | ✅ | "Every board is one swap from its goal" |
+| 88 | CV, Oddlings "(60,000 boards checked, zero failures)" | row 32 (case study only) | ⚠️ volume figure as headline evidence | "a seeded board generator checked by an independent verifier" |
+| 89 | CV: AI assistance | rows 54, 68 | ✅ owner may remove | One line under Selected projects: "Vesta and ONE Oddlings are my own products, built with AI coding agents under my direction." |
+| 90 | Hackathon role label | STP README; the brief | ✅ | "Product Owner and Team Lead" on every surface (was "team lead" in three places). The STP README itself still says "Technical Lead": Marco's to change |
+| 91 | About headline "where platform engineering meets product clarity" | Marco's March 2026 About page | ⚠️ dated, abstract | "I'm Marco, a software engineer at Fenergo in Dublin." His original wording stays in the "What I care about" paragraph |
+| 92 | AWS line | row 48 | ✅ | "Exam preparation: AWS Machine Learning – Specialty (MLS-C01)", issuer "Course · Amazon Web Services". Still off the CV |
+| 93 | `/updates/` index | duplicated the Writing notes | — | Now forwards to `/writing/#notes`; every note page keeps its address |
+| 94 | Fine art and graphic design year (row 22) | Marco, 30 Nov: "I'd rather not mention it" | — | Removed everywhere: the homepage story section, About, Experience timeline and lede, About meta description |

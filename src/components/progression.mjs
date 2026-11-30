@@ -9,9 +9,9 @@ import { fenergo } from "../data/experience.mjs";
  *
  * compact: homepage version (one short line per team); full: experience / Fenergo pages.
  */
-const statusWord = { past: "First team", complete: "Completed", current: "Now" };
+const statusWord = { past: "", complete: "Completed", current: "" };
 
-export function progression({ compact = false, headingLevel = 3 } = {}) {
+export function progression({ compact = false, headingLevel = 3, teams = true } = {}) {
   const H = `h${headingLevel}`;
   return html`<div class="prog${compact ? " prog--compact" : ""}">
   <div class="prog__track">
@@ -22,18 +22,18 @@ export function progression({ compact = false, headingLevel = 3 } = {}) {
       )}
     </ol>
   </div>
-  <div class="prog__track">
+  ${teams ? html`<div class="prog__track">
     <p class="prog__label">Teams</p>
     <ol class="prog__teams" aria-label="Engineering teams at Fenergo, in order">
       ${fenergo.teams.map(
         (t) => html`<li class="prog__team prog__team--${t.status}">
-        <p class="prog__step"><span class="prog__status">${statusWord[t.status]}</span><span class="prog__step-when">${t.when}</span></p>
+        <p class="prog__step"><span class="prog__step-when">${t.when}</span>${statusWord[t.status] ? html`<span class="prog__status">${statusWord[t.status]}</span>` : ""}</p>
         ${raw(`<${H} class="prog__team-name">`)}${t.name}${raw(`</${H}>`)}
         <p class="prog__summary">${compact ? t.short : t.summary}</p>
         ${compact ? "" : html`<p class="prog__skills"><span class="visually-hidden">Skills: </span>${t.skills.join(" · ")}</p>`}
       </li>`
       )}
     </ol>
-  </div>
+  </div>` : ""}
 </div>`;
 }

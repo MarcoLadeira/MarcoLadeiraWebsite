@@ -14,15 +14,6 @@ function initMasthead() {
   new IntersectionObserver(([e]) => head.toggleAttribute("data-scrolled", !e.isIntersecting)).observe(sentinel);
 }
 
-/* ---------- Homepage: the masthead wordmark appears once the big name has scrolled away ---------- */
-function initHeroHandoff() {
-  const name = document.querySelector(".hero__name");
-  if (!name || !("IntersectionObserver" in window)) return document.body.setAttribute("data-past-hero", "");
-  new IntersectionObserver(([e]) => document.body.toggleAttribute("data-past-hero", !e.isIntersecting), {
-    rootMargin: "-64px 0px 0px 0px",
-  }).observe(name);
-}
-
 /* ---------- Mobile menu: disclosure with Escape, focus return and no trap ---------- */
 function initMenu() {
   const toggle = document.querySelector("[data-menu-toggle]");
@@ -39,7 +30,7 @@ function initMenu() {
     toggle.setAttribute("aria-expanded", "true");
     label.textContent = "Close";
     document.body.style.overflow = "hidden";
-    menu.querySelector("a")?.focus();
+    menu.querySelector("a")?.focus({ preventScroll: true });
   };
   const close = ({ restoreFocus = true } = {}) => {
     if (!isOpen()) return;
@@ -56,7 +47,7 @@ function initMenu() {
       menu.setAttribute("data-closing", "");
       closing = setTimeout(done, 200);
     }
-    if (restoreFocus) toggle.focus();
+    if (restoreFocus) toggle.focus({ preventScroll: true });
   };
   toggle.addEventListener("click", () => (isOpen() ? close() : open()));
   document.addEventListener("keydown", (e) => {
@@ -75,6 +66,7 @@ function initMenu() {
 /* ---------- Reveals: once, only below the fold, never hiding content without JS ---------- */
 function initReveals() {
   const items = [...document.querySelectorAll("[data-reveal]")];
+  document.querySelectorAll('[data-reveal="list"]').forEach((list) => [...list.children].forEach((c, i) => c.style.setProperty("--i", String(Math.min(i, 8)))));
   const showAll = () => items.forEach((el) => el.classList.add("is-in"));
   if (!("IntersectionObserver" in window) || reduceMotion.matches) return showAll();
   let batch = 0;
@@ -135,56 +127,106 @@ function initCopy() {
 /* ---------- Clips: muted, play while visible, a viewer's pause sticks, never with reduced motion ---------- */
 function initClips() {
   const vids = document.querySelectorAll("video[data-clip]");
-  if (!vids.length || reduceMotion.matches || !("IntersectionObserver" in window)) return;
+  if (!vids.length) return;
+  // One Play/Pause button replaces the native controls (five tab stops, drawn over the recording).
+  vids.forEach((v) => {
+    const fig = v.closest(".clip");
+    const btn = fig?.querySelector("[data-clip-toggle]");
+    if (!btn) return;
+    const label = btn.querySelector(".clip__label");
+    const sync = () => {
+      const playing = !v.paused;
+      label.textContent = playing ? "Pause" : "Play";
+      btn.setAttribute("aria-label", `${playing ? "Pause" : "Play"} the recording`);
+      fig.toggleAttribute("data-playing", playing);
+    };
+    const toggle = () => {
+      if (v.paused) {
+        delete v.dataset.userPaused;
+        v.preload = "auto";
+        v.play().catch(() => {});
+      } else {
+        v.dataset.userPaused = "1";
+        v.pause();
+      }
+    };
+    v.removeAttribute("controls");
+    btn.hidden = false;
+    btn.addEventListener("click", toggle);
+    v.addEventListener("click", toggle);
+    v.addEventListener("play", sync);
+    v.addEventListener("pause", sync);
+    sync();
+  });
+  // Muted autoplay only while mostly visible (60 %, or 35 % for a case study's opening, which starts partly below the fold
+  // on laptop screens), never under reduced motion; a viewer's pause sticks.
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
         const v = e.target;
         if (v.dataset.userPaused) return;
-        if (e.isIntersecting) {
+        if (e.intersectionRatio >= (v.closest(".case__stage") ? 0.35 : 0.6)) {
           v.preload = "auto";
-          v.dataset.auto = "1";
           v.play().catch(() => {});
-        } else if (!v.paused) {
-          v.dataset.auto = "";
-          v.pause();
-        }
+        } else if (!v.paused) v.pause();
       }),
-    { threshold: 0.6 }
+    { threshold: [0, 0.35, 0.6] }
   );
-  vids.forEach((v) => {
-    v.addEventListener("pause", () => {
-      const r = v.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < window.innerHeight && !document.hidden) v.dataset.userPaused = "1";
-    });
-    io.observe(v);
-  });
+  vids.forEach((v) => io.observe(v));
 }
 
 /* ---------- Case-study contents: mark the section being read ---------- */
 function initToc() {
   const links = [...document.querySelectorAll(".toc a")];
-  if (!links.length || !("IntersectionObserver" in window)) return;
-  const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        links.forEach((a) => a.removeAttribute("aria-current"));
-        map.get(e.target.id)?.setAttribute("aria-current", "true");
-      });
-    },
-    { rootMargin: "-25% 0px -65% 0px" }
-  );
-  map.forEach((_, id) => {
-    const el = document.getElementById(id);
-    if (el) io.observe(el);
+  if (!links.length) return;
+  const items = links.map((a) => [document.getElementById(a.getAttribute("href").slice(1)), a]).filter(([el]) => el);
+  let current = null;
+  let queued = false;
+  // The section being read is the last one whose top has passed 35 % of the viewport. Above the first, nothing is marked.
+  const update = () => {
+    queued = false;
+    const line = innerHeight * 0.35;
+    let next = null;
+    for (const [el, a] of items) if (el.getBoundingClientRect().top <= line) next = a;
+    if (next === current) return;
+    current?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "true");
+    current = next;
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update, { passive: true });
+  update();
+}
+
+/* ---------- View transitions: morph the picture the reader actually clicked from ---------- */
+function initTransitions() {
+  const named = [];
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight && r.width > 0;
+  };
+  // Leaving for a case study: name the first on-screen picture and title of that project (a cover line or its showcase),
+  // so they become the case study's opening. Anything off screen stays unnamed and simply cross-fades.
+  addEventListener("pageswap", (e) => {
+    if (!e.viewTransition) return;
+    const slug = (e.activation?.entry?.url || "").match(/\/work\/([a-z]+)\/?(?:[?#].*)?$/)?.[1];
+    if (!slug) return;
+    const pic = [...document.querySelectorAll(`[data-vt="${slug}"]`)].find(visible);
+    const title = [...document.querySelectorAll(`[data-vt-title="${slug}"]`)].find(visible);
+    for (const [el, name] of [[pic && (pic.querySelector(".clip__frame") || pic), `vt-${slug}`], [title, `vt-${slug}-title`]]) {
+      if (!el) continue;
+      el.style.viewTransitionName = name;
+      named.push(el);
+    }
   });
+  // Coming back from the back/forward cache, nothing stays named.
+  addEventListener("pageshow", () => named.splice(0).forEach((el) => el.style.removeProperty("view-transition-name")));
 }
 
 // Each feature is independent: one failing must not take the others, or the content, down with it.
 let failed = false;
-for (const init of [initReveals, initMasthead, initHeroHandoff, initMenu, initCopy, initClips, initToc]) {
+for (const init of [initReveals, initMasthead, initMenu, initCopy, initClips, initToc, initTransitions]) {
   try {
     init();
   } catch (err) {
@@ -194,6 +236,5 @@ for (const init of [initReveals, initMasthead, initHeroHandoff, initMenu, initCo
 }
 if (failed) {
   document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
-  document.body.setAttribute("data-past-hero", "");
 }
 root.setAttribute("data-ready", "");

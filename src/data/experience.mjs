@@ -1,6 +1,6 @@
 // Career, education and training. Dates are only as precise as the verified source allows.
 // See docs/CONTENT-FACT-CHECK.md for where each line comes from.
-// Deliberately absent: performance ratings, user counts, internal systems or team names, clients.
+// Deliberately absent: user counts, internal systems or team names, clients, metrics.
 //
 // Employment titles, promotion history and team assignments are separate on purpose:
 // the title changed once (Sep 2026); the team changed twice; neither caused the other.
@@ -21,7 +21,7 @@ export const fenergo = {
     {
       id: "platform",
       name: "Platform engineering",
-      when: "Sep 2025 – early 2026",
+      when: "Sep 2025 – Jan 2026",
       status: "past",
       short: "Event-driven C# and .NET services for the core client lifecycle platform.",
       summary:
@@ -31,12 +31,12 @@ export const fenergo = {
     {
       id: "ai",
       name: "AI initiative",
-      when: "2026, a few months",
+      when: "From Jan 2026, for several months",
       status: "complete",
-      short: "A temporary, CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
+      short: "A CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
       summary:
         "One of three engineers on a temporary, CTO-led initiative. We built an enterprise AI application and delivered it to beta, then the assignment ended.",
-      skills: ["C#/.NET", "TypeScript/React", "LLM integration", "Requirements through release testing"],
+      skills: ["C#/.NET", "TypeScript/React", "LLM integration", "MCP tooling"],
     },
     {
       id: "current",
@@ -87,20 +87,13 @@ export const education = [
     period: "2021 – 2024",
     notes: "Web, mobile, data structures, networks and cloud computing.",
   },
-  {
-    org: "Ó Fiaich Institute of Further Education",
-    title: "Fine Art and Graphic Design (QQI)",
-    detail: "",
-    period: "2020 – 2021",
-    notes: "",
-  },
 ];
 
 // Courses and certificates of completion. These are training, not professional certifications.
 export const training = [
   { title: "Career Essentials in Generative AI", issuer: "Microsoft and LinkedIn", date: "Jul 2026" },
   { title: "Microsoft Azure AI Essentials Professional Certificate", issuer: "Microsoft and LinkedIn", date: "Jun 2026" },
-  { title: "Exam-prep course: AWS Machine Learning – Specialty (MLS-C01)", issuer: "Amazon Web Services · not a certification", date: "Jan 2026", cv: false },
+  { title: "Exam preparation: AWS Machine Learning – Specialty (MLS-C01)", issuer: "Course · Amazon Web Services", date: "Jan 2026", cv: false },
   { title: "React Essential Training", issuer: "LinkedIn Learning", date: "Oct 2025" },
 ];
 

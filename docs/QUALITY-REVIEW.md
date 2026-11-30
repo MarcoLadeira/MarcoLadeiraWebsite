@@ -114,3 +114,119 @@ The design reviewer found no WCAG 2.2 AA failures and no horizontal overflow fro
 - **Native video controls** on the Oddlings clip stay because they are accessible. A custom single button would be prettier.
 - **Content edges between page types** (articles, case studies, About) still differ by design: reading pages keep a narrower centred column.
 - **A public code sample** from Vesta or ONE: both repositories are private. That is Marco's decision.
+
+## Phase 3 (30 November 2026)
+
+The brief asked for the definitive version of the site: research, a scored audit, and implementation with independent review until each page passes. The baseline audit is in `PHASE3-AUDIT.md`. The reviewers worked from the running local build, screenshots at 320–2560 px, real browser interaction (menu, focus, video, view transitions, reduced motion, no JavaScript) and the source, and they had not seen the work being made. Their reports are on the `design-artifacts` branch under `phase3/reviews/`.
+
+### Scorecard (creative-director review)
+
+Scores are as each round gave them, before the fixes that followed it.
+
+| # | Category | Baseline | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|---|---|
+| 1 | First impression | 6 | 7 | 8 | 8 |
+| 2 | Art direction | 5 | 6 | 7 | 7 |
+| 3 | Typography | 7 | 7 | 7 | 7 |
+| 4 | Colour | 5 | 6 | 7 | 8 |
+| 5 | Layout | 6 | 6 | 7 | 7 |
+| 6 | Composition | 5 | 6 | 7 | 8 |
+| 7 | Hierarchy | 5 | 6 | 7 | 7 |
+| 8 | Whitespace | 6 | 6 | 7 | 7 |
+| 9 | Navigation | 7 | 7 | 8 | 8 |
+| 10 | Information architecture | 6 | 6 | 7 | 8 |
+| 11 | Personal branding | 4 | 5 | 6 | 6 |
+| 12 | Personality | 4 | 5 | 5 | 5 |
+| 13 | Credibility | 7 | 7 | 7 | 8 |
+| 14 | Project presentation | 6 | 7 | 8 | 8 |
+| 15 | Case studies | 7 | 7 | 7 | 7 |
+| 16 | Readability | 7 | 7 | 8 | 8 |
+| 17 | Accuracy | 8 | 8 | 8 | 9 |
+| 18 | Repetition | 3 | 4 | 6 | 7 |
+| 19 | Recruiter experience | 6 | 7 | 8 | 8 |
+| 20 | Mobile | 6 | 6 | 7 | 8 |
+| 21 | Tablet | 5 | 6 | 7 | 7 |
+| 22 | Desktop | 7 | 7 | 8 | 8 |
+| 23 | Animation | 5 | 6 | 7 | 7 |
+| 24 | Interaction feedback | 4 | 7 | 7 | 7 |
+| 25 | Accessibility | 8 | 8 | 9 | 9 |
+| 26 | Performance | 9 | 9 | 9 | 9 |
+| 27 | Cross-browser | 6? | 6? | 6? | 6? |
+| 28 | Consistency | 7 | 6 | 6 | 7 |
+| 29 | Memorability | 4 | 5 | 6 | 6 |
+| 30 | Craftsmanship | 7 | 7 | 7 | 7 |
+| | **Average** | **5.9** | **6.4** | **7.1** | **7.4** |
+
+Cross-browser stays a question mark: only Chromium was available here.
+
+### Hiring panel and fact-check
+
+| Reader | Round 1 | Round 2 |
+|---|---|---|
+| Engineering manager | 7.5 | 7 |
+| Technical recruiter | 7 | 8 |
+| CTO | 7 | 7 |
+| Product manager | 6 | 7 |
+| International employer | 6 | 6.5 |
+| Startup founder | 6.5 | 7.5 |
+| **Average** | **6.7** | **7.2** |
+
+Round 3 checked the facts again and found no regressions; its copy findings are in the table below.
+
+### Page gate (pass at 8)
+
+| Page | Round 2 | Round 3 |
+|---|---|---|---|
+| Home | 8 | 8 |
+| Work | 8 | 8 |
+| Engineering at Fenergo | 6 | 7 |
+| Vesta | 7 | 7 |
+| ONE Oddlings | 8 | 8 |
+| SaveThePlanet | 7 | 8 |
+| Experience | 7 | 8 |
+| About | 7 | 7 |
+| Contact | 8 | 8 |
+| Writing | 7 | 8 |
+| Lab | 8 | 8 |
+| 404 | 6 | 8 |
+
+Fenergo, Vesta and About, the three pages that failed round 3, were fixed in `f12eb48` (see below). A round-4 re-check was started and then stopped, so they have not been re-scored by an independent reviewer.
+
+### What each round changed
+
+- **Round 1 → fixes:**
+  - The Fenergo story is told once per page, and the "Three / Beta / Associate / Exceeding" stat strip is replaced by one sentence.
+  - Unsourced lines are removed: a pull quote, About's three principles and two hackathon anecdotes.
+  - The team photo alt text is now accurate, and the story section moves onto stone.
+  - SaveThePlanet gets its own green field.
+  - The list reset now uses `:where()`, and focus inside the masthead no longer scrolls the page.
+  - View transitions no longer double-expose.
+  - The Vesta clip fits the viewport and has one Play/Pause button.
+  - The decisions table stacks on phones, the wordmark ink is on the grid, the landscape menu fits, and the 320 px CTAs match.
+- **Round 2 → fixes:**
+  - Copy is sourced only: Fenergo, the SaveThePlanet role in the team README's words, and lessons restated as facts. The team is "Current team" everywhere, and the initiative lasted "several months".
+  - Vesta opens on its recording, and each case-study opening uses the project's own colour.
+  - The homepage morph names the picture that was clicked.
+  - The homepage bands sit edge to edge.
+  - Landscape and tablet heroes are fixed, and without JavaScript "Menu" becomes a link.
+  - Code is set at 13 px, and `/updates/` forwards to Writing.
+- **Round 3 → fixes:**
+  - The Vesta opening plays on laptop screens (it needs 35 % visible).
+  - Case studies use two measures, the 38 rem text measure and the full column.
+  - The Fenergo promotion is set in display type as the page's focal point, with each stack listed once, a `dd` reset, and a morph from the homepage tile.
+  - The "Selected work" label and "All work" link sit inside the bands.
+  - Vesta's cover line shows the work log.
+  - About's headline is the h1 and the portrait is sized for its source.
+  - The Vesta summary shot, whose sample numbers didn't agree with each other, is removed (Vesta's length: 8,888 → 7,560 px at 1440).
+
+### Recorded but not changed
+
+- **Positioning line.** "Software engineer and product builder." was called generic in rounds 1 and 2. It is Marco's own line from the brief, so it stays.
+- **Fenergo diagram.** Round 2 suggested an event-flow diagram for the Fenergo page. It isn't drawn, because it would describe the employer's internal architecture. The page's focal point is the promotion instead.
+- **Personality (5/10) and branding (6/10).** Both are limited by having one 460 px portrait and no further personal material. Anything more would have to come from Marco; nothing was invented.
+- **AWS line.** Round 2 suggested deleting it. It stays as a neutral course entry ("Exam preparation …", "Course · Amazon Web Services"), off the CV.
+- **Owner items** are listed in `HANDOFF.md`: current team start month, STP specifics, the CV technology names, work authorisation, portrait resolution and Oddlings art rights.
+
+### Owner change after round 3
+
+Marco asked not to mention the art background. The homepage story section, the About paragraph and the Experience timeline entry are removed (ledger #94). The homepage now runs hero → Fenergo → selected work → what I work on → contact.

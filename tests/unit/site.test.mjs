@@ -54,7 +54,7 @@ test("the site has the expected pages", () => {
   for (const p of [
     "index.html", "work/index.html", "work/fenergo/index.html", "work/vesta/index.html", "work/oddlings/index.html",
     "work/savetheplanet/index.html", "experience/index.html", "about/index.html", "contact/index.html", "lab/index.html",
-    "writing/index.html", "updates/index.html", "404.html",
+    "writing/index.html", "404.html",
   ]) {
     assert.ok(existsSync(join(ROOT, p)), p);
   }
@@ -62,7 +62,7 @@ test("the site has the expected pages", () => {
 
 test("legacy URLs still exist (as pages or redirects)", () => {
   for (const p of [
-    "now/index.html", "updates/portfolio-redesign-march-2026/index.html", "updates/fenergo-ai-initiative/index.html",
+    "now/index.html", "updates/index.html", "updates/portfolio-redesign-march-2026/index.html", "updates/fenergo-ai-initiative/index.html",
     "updates/first-months-at-fenergo/index.html", "updates/aws-ml-specialty-and-current-ai-focus/index.html",
     "writing/hybrid-workflow-cli-mcp-agents/index.html", "writing/software-engineering-in-the-age-of-ai/index.html",
     "assets/cv.pdf",
@@ -138,8 +138,11 @@ test("structured data parses and describes the current role", () => {
 
 test("images have alt text and intrinsic size; video is muted, has controls and never autoplays by attribute", () => {
   for (const p of content) {
+    // Decorative images (alt="") are only allowed inside an aria-hidden wrapper, next to text that names the link.
+    const decorative = [...p.html.matchAll(/aria-hidden="true">\s*<img\b[^>]*>/g)].map((m) => m[0].slice(m[0].indexOf("<img")));
     for (const [tag] of p.html.matchAll(/<img\b[^>]*>/g)) {
-      assert.match(tag, /\salt="[^"]{8,}"/, `${p.rel}: ${tag.slice(0, 80)}`);
+      if (!decorative.includes(tag)) assert.match(tag, /\salt="[^"]{8,}"/, `${p.rel}: ${tag.slice(0, 80)}`);
+      else assert.match(tag, /\salt=""/, p.rel);
       assert.match(tag, /\swidth="\d+"/, p.rel);
       assert.match(tag, /\sheight="\d+"/, p.rel);
     }
@@ -207,7 +210,8 @@ test("no AWS certification is claimed anywhere — only the exam-prep course, an
   assert.doesNotMatch(all, /AWS Certified/i);
   assert.doesNotMatch(text(all).replace(/not a certification/gi, ""), /AWS[^.]{0,60}\bcertif(ied|ication)\b/i);
   const aws = training.find((t) => /AWS/.test(t.title));
-  assert.match(aws.title, /^Exam-prep course:/);
+  assert.match(aws.title, /^Exam preparation:/);
+  assert.match(aws.issuer, /^Course\b/);
   assert.equal(aws.cv, false, "the exam-prep course is left off the CV");
   assert.doesNotMatch(cvHtml(), /AWS Machine Learning/);
   // The retired note now redirects, and is in neither the feed nor the sitemap.
@@ -245,11 +249,13 @@ test("project statuses are explicit and honest", () => {
   assert.doesNotMatch(stp, /Microsoft (employee|partner|endorse|invest)/i, "no Microsoft relationship implied");
 });
 
-test("homepage copy stays lean (≈40% less than the 832-word baseline)", () => {
+// Phase 3 asked for a homepage a recruiter can read without leaving it (Fenergo outcomes, three showcases),
+// so the cap moved from 560 to 650 words. It still guards against padding.
+test("homepage copy stays lean (no more than 650 words in <main>)", () => {
   const html = page("index.html").html;
   const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
   const words = text(main).split(" ").filter(Boolean).length;
-  assert.ok(words <= 560, `homepage has ${words} words`);
+  assert.ok(words <= 650, `homepage has ${words} words`);
 });
 
 test("sitemap lists only real, indexable pages under the base path", () => {

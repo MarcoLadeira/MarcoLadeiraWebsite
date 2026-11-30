@@ -43,12 +43,6 @@ export function writingIndex() {
     <header class="section__side"><h2 class="section__label" id="notes">Notes</h2><p class="section__text">Short checkpoints, kept as they were written. Each describes its date, not today.</p></header>
     <div class="section__main">${list(notes)}</div>
   </div>
-</section>
-<section class="section section--tight" aria-labelledby="lab-title">
-  <div class="wrap section__grid">
-    <header class="section__side"><h2 class="section__label" id="lab-title">Lab</h2></header>
-    <div class="section__main"><p class="section__text section__text--main"><a href="${url("lab/")}">Capacity Lab</a> is an interactive back-of-the-envelope sizing tool: traffic in, tiers out, and switches to break the cache, lose a node or fail over the database.</p></div>
-  </div>
 </section>`;
   return layout({
     path: "writing/",
@@ -59,16 +53,6 @@ export function writingIndex() {
   });
 }
 
-export function updatesIndex() {
-  const body = html`
-<section class="page-head"><div class="wrap">
-  <p class="crumb"><a href="${url("writing/")}">Writing</a> <span aria-hidden="true">/</span> Notes</p>
-  <h1 class="page-head__title">Notes</h1>
-  <p class="page-head__lede">Short checkpoints from work, kept as they were written. Essays are on the <a href="${url("writing/")}">writing page</a>.</p>
-</div></section>
-<section class="section section--first"><div class="wrap section__grid"><div class="section__main section__main--flush">${list(notes, 2)}</div></div></section>`;
-  return layout({ path: "updates/", section: "writing/", title: "Notes", description: "Short, dated notes from Marco Ladeira's work at Fenergo and on AI systems.", body });
-}
 
 export function article(e, kind) {
   const all = kind === "Essay" ? essays : notes;

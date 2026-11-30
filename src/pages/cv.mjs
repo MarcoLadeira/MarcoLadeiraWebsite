@@ -15,14 +15,14 @@ const FONTS = `
 // CV wording for each team: shorter than the site, same facts.
 const teamLine = {
   current: ["Current team (2026 – present)", "Full-stack delivery in a different product area: building features, reviewing pull requests, integrating APIs and fixing production issues. C#/.NET, TypeScript/React, AWS, Docker."],
-  ai: ["AI initiative (2026, completed)", "One of three engineers on a temporary, CTO-led initiative that built an enterprise AI application and delivered it to beta: requirements, full-stack C#/.NET and TypeScript/React, LLM integration, testing and release validation."],
-  platform: ["Platform engineering (Sep 2025 – early 2026)", "Event-driven back-end services for client lifecycle management (KYC/AML) software: CQRS, optimistic concurrency and idempotent processing on EventStoreDB and DynamoDB."],
+  ai: ["AI initiative (from Jan 2026, for several months; completed)", "One of three engineers on a temporary, CTO-led initiative that built an enterprise AI application and delivered it to beta. Full-stack C#/.NET and TypeScript/React, including LLM integration."],
+  platform: ["Platform engineering (Sep 2025 – Jan 2026)", "Event-driven back-end services for client lifecycle management (KYC/AML) software: CQRS, optimistic concurrency and idempotent processing on EventStoreDB and DynamoDB."],
 };
 
 const projects = [
-  ["Vesta", "AI coding workspace · private alpha", "2026", "Sole developer, AI-assisted: a desktop app and CLI (Python, PySide6, JavaScript) with cost-aware model routing, a live activity log, cancellation that ends the whole process tree, and spending limits."],
-  ["ONE Oddlings", "browser puzzle game · in development", "2026", "Sole developer, AI-assisted (TypeScript, React, Vite). Built a seeded board generator with an independent verifier (60,000 boards checked, zero failures), on-device adaptive difficulty, daily runs and streaks."],
-  ["SaveThePlanet", "Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Team Lead of a four-person team. A prototype that replays curtailment forecasts on historical EirGrid data and plans charging for a simulated EV fleet, with every figure labelled by source."],
+  ["Vesta", "AI coding workspace · private alpha", "2026", "Sole developer of a desktop app and CLI (Python, PySide6, JavaScript) with cost-aware model routing, a live activity log, cancellation that ends the whole process tree, and spending limits."],
+  ["ONE Oddlings", "browser puzzle game · in development", "2026", "Sole developer (TypeScript, React, Vite). Built a seeded board generator checked by an independent verifier, on-device adaptive difficulty, daily runs and streaks."],
+  ["SaveThePlanet", "Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Team Lead of a four-person team. A prototype that replays curtailment forecasts on recorded EirGrid data and plans charging for a simulated EV fleet, with every figure labelled by source."],
 ];
 
 const skills = [
@@ -48,6 +48,7 @@ h1{margin:0;font:600 23pt/1 MLD,Arial,sans-serif;font-stretch:112.5%;letter-spac
 .contact{text-align:right;font-size:8.6pt;line-height:1.55;color:#3a3a40}
 h2{font:600 8pt/1 Inst,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a6440;margin:4.2mm 0 2mm;padding-bottom:1.2mm;border-bottom:.5pt solid #d6d2ca}
 .summary{margin:3.5mm 0 0;font-size:9.6pt;line-height:1.48}
+.aside { margin: 0 0 4px; color: #555; font-size: 9pt; }
 .item{margin-bottom:2.6mm;break-inside:avoid}
 .head{display:flex;justify-content:space-between;gap:4mm;align-items:baseline}
 .item h3{margin:0;font:600 9.6pt/1.3 Inst,sans-serif}
@@ -70,17 +71,18 @@ footer{margin-top:4mm;font-size:8pt;color:#4a4a50}
   <div><h1>${site.name}</h1><p class="role">${site.role}, ${site.employer}</p></div>
   <div class="contact">${site.location}<br><a href="mailto:${site.email}">${site.email}</a><br><a href="${site.linkedin}">linkedin.com/in/marco-ladeira</a> · <a href="${site.github}">github.com/MarcoLadeira</a><br><a href="${absUrl("")}">marcoladeira.github.io/MarcoLadeiraWebsite</a></div>
 </header>
-<p class="summary">${site.role} at ${site.employer}, with experience across enterprise software, full-stack development and AI systems. Since joining as a graduate engineer in September 2025, I have worked in three engineering teams, including a temporary AI initiative that delivered an enterprise application to beta.</p>
+<p class="summary">Since joining Fenergo as a graduate in September 2025, I have worked in three teams, including a CTO-led AI initiative that took an enterprise AI application to beta. Outside work, I build products of my own.</p>
 
 <h2>Experience</h2>
 <div class="item">
   <div class="head"><h3>${fenergo.org} <span>· ${fenergo.place}</span></h3><span class="when">Sep 2025 – present</span></div>
   <p class="titles">${fenergo.titles.slice().reverse().map((t, i) => html`${i ? " · " : ""}<b>${t.title}</b> (${t.period})`)}</p>
-  <ul>${current.map((t) => html`<li><b>${teamLine[t.id][0]}:</b> ${teamLine[t.id][1]}</li>`)}</ul>
+  <ul>${current.map((t) => html`<li><b>${teamLine[t.id][0]}:</b> ${teamLine[t.id][1]}</li>`)}<li><b>Outcomes:</b> promoted from Graduate to Associate a year after joining; rated Exceeding in my performance review.</li></ul>
 </div>
 ${otherRoles.map((r) => html`<div class="item"><div class="head"><h3>${r.title} <span>· ${r.org}, ${r.place}</span></h3><span class="when">${r.period}</span></div><p>${r.summary}</p></div>`)}
 
 <h2>Selected projects</h2>
+<p class="aside">Vesta and ONE Oddlings are my own products, built with AI coding agents under my direction.</p>
 ${projects.map(([n, k, w, d]) => html`<div class="item"><div class="head"><h3>${n} <span>· ${k}</span></h3><span class="when">${w}</span></div><p>${d}</p></div>`)}
 
 <div class="cols">
@@ -117,7 +119,7 @@ p{margin:22px 0 0;font:400 30px/1.35 Inst;color:#d6d1c7;max-width:980px}
 body.has-side .text{max-width:${raw(image ? "560px" : "720px")}}
 body.has-side h1{font-size:${raw(title.length > 16 ? "64px" : title.length > 10 ? "64px" : "92px")};font-stretch:${raw(title.length > 10 ? "100%" : "112.5%")}}
 body.has-side p{font-size:26px}
-.side{position:absolute;${raw(image ? "left:690px;top:150px;width:760px;border-radius:14px;box-shadow:0 0 0 1px rgba(242,239,232,.2)" : "right:72px;top:150px;width:300px;height:300px;object-fit:cover;filter:grayscale(1);border-radius:8px")}}
+.side{position:absolute;${raw(image ? "left:690px;top:150px;width:760px;border-radius:14px;box-shadow:0 0 0 1px rgba(242,239,232,.2)" : "right:72px;top:130px;width:264px;height:330px;object-fit:cover;filter:grayscale(1);border-radius:2px")}}
 </style></head><body class="${side ? "has-side" : ""}">
 <div class="top">MARCO LADEIRA<span>${kicker}</span></div>
 <div class="text"><div class="rule"></div><h1 style="margin-top:28px">${title}</h1>${sub ? html`<p>${sub}</p>` : ""}</div>
