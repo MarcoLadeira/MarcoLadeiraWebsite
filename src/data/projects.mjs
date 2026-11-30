@@ -344,18 +344,95 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
       },
     ],
   },
+  {
+    slug: "nasa",
+    glance: [
+      ["The idea", "One place to browse NASA's open data: the Picture of the Day, Mars rover photos, Earth from deep space, near-Earth objects and NASA's image library."],
+      ["What I built", "A React and TypeScript front end and a TypeScript Express back end that wraps five NASA APIs, shipped as one Docker image."],
+      ["My role", "Sole developer: design, front end, back end and deployment."],
+      ["Where it stands", "Built in June 2025. The hosted demo has been retired; the source is public."],
+    ],
+    name: "NASA Space Explorer",
+    kind: "Full-stack web",
+    category: "Personal project",
+    status: "Source only",
+    statusLong: "Personal project · demo retired, source public",
+    year: "2025",
+    role: "Sole developer: design, front end, back end and deployment",
+    roleShort: "Sole developer",
+    team: "Solo",
+    stack: ["React", "TypeScript", "React Query", "Tailwind CSS", "Node.js", "Express", "Docker", "Railway"],
+    card: "A React and TypeScript app over five NASA open APIs, with its own Express back end.",
+    lede: "A full-stack app for exploring NASA's open data. React and TypeScript in the browser, a TypeScript Express server in front of five NASA APIs, and one Docker image that serves both.",
+    stage: { kind: "window", main: "nasa/home", alt: "NASA Space Explorer's home screen: the headline 'Journey Beyond the Stars', an Explore Imagery button and links to APOD, Mars Rover, NEO, EPIC, videos and photos" },
+    blocks: [
+      {
+        t: "text",
+        id: "what",
+        h: "What it is",
+        body: [
+          "Six sections over five of NASA's public APIs: the Astronomy Picture of the Day for any past date, photos from the Curiosity and Perseverance rovers by Martian day and camera, EPIC images of the whole Earth from the DSCOVR satellite, near-Earth asteroids and comets with their sizes and speeds, and searches of NASA's image and video library.",
+          "The browser never talks to NASA directly. Every request goes through my Express server, which holds the API key, validates the parameters and turns NASA's errors into consistent responses.",
+        ],
+      },
+      {
+        t: "challenge",
+        id: "deploy",
+        h: "From two hosts to one",
+        body: "I first deployed the front end on Vercel and the back end on Render. Two origins meant cross-origin requests, and even with CORS configured and logged, images and API calls kept failing in production. So I changed the shape of the deployment instead of adding more configuration: one Docker image builds the React app, compiles the server, and lets Express serve both the API and the static front end from the same origin on Railway, with a fallback route for client-side navigation. The CORS problem disappeared because there was no second origin left.",
+        code: {
+          lang: "dockerfile",
+          label: "Dockerfile, excerpt",
+          text: `# Install backend dependencies
+RUN cd backend && npm ci --only=production
+
+# Install frontend dependencies and build
+RUN cd frontend && npm ci && npm run build
+
+# Build backend TypeScript
+RUN cd backend && npm run build
+
+# Create a directory for the frontend build in the backend
+RUN mkdir -p backend/public && cp -r frontend/build/* backend/public/
+
+CMD ["node", "backend/dist/index.js"]`,
+        },
+      },
+      {
+        t: "decisions",
+        id: "decisions",
+        h: "Decisions and trade-offs",
+        rows: [
+          ["NASA access", "A server in between", "Calling NASA from the browser", "Keeps the API key off the client and errors consistent. Costs a server to host."],
+          ["Hosting", "One Docker image on Railway", "Vercel front end, Render back end", "One origin, so no CORS. Gives up a CDN-first front end."],
+          ["Data fetching", "React Query", "Hand-written fetch and state", "Caching, retries and loading states for free. One more dependency."],
+          ["Styling", "Tailwind CSS", "Hand-written CSS", "Fast to build consistently. Markup gets busier."],
+        ],
+      },
+      {
+        t: "notes",
+        id: "engineering",
+        h: "How it's built",
+        body: [
+          "The front end is React with TypeScript, React Router and React Query, styled with Tailwind. The back end is TypeScript on Express, with one router per NASA API and Helmet setting security headers, including a Content Security Policy that allows NASA's image domains.",
+          "The APOD route validates dates before calling NASA: an invalid or future date gets a clear 400 instead of a confusing upstream error. Route tests cover a successful response, an invalid date, an upstream failure and passing a chosen date through.",
+          "A health endpoint reports the server's status for the host's checks.",
+        ],
+      },
+      {
+        t: "status",
+        id: "status",
+        h: "Status",
+        body: "I built it in June 2025 and added the route tests in June 2026. The hosted demo has since been retired, and the repository keeps the Docker and Railway setup so it can be redeployed from source.",
+        links: [["Source on GitHub", "https://github.com/MarcoLadeira/NasaAPI"]],
+      },
+    ],
+  },
 ];
 
 export const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
 export const archive = [
-  {
-    name: "NASA Space Explorer",
-    year: "2025",
-    kind: "Full-stack web",
-    text: "React, TypeScript and an Express API over five NASA open APIs, with caching and route tests. The hosted demo has been retired; the source remains.",
-    links: [["Source", "https://github.com/MarcoLadeira/NasaAPI"]],
-  },
   {
     name: "ORO patient app",
     year: "2025",

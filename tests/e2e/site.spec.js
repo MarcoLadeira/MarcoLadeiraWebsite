@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const PAGES = [
-  "", "work/", "work/fenergo/", "work/vesta/", "work/oddlings/", "work/savetheplanet/", "experience/", "about/", "contact/",
+  "", "work/", "work/fenergo/", "work/vesta/", "work/oddlings/", "work/savetheplanet/", "work/nasa/", "experience/", "about/", "contact/",
   "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/fenergo-ai-initiative/",
 ];
 const BASE = "http://localhost:4173/MarcoLadeiraWebsite/";
