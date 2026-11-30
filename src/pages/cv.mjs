@@ -14,7 +14,7 @@ const FONTS = `
 
 // CV wording for each team: shorter than the site, same facts.
 const teamLine = {
-  current: ["Current team (2026 – present)", "Full-stack product engineering (C#/.NET, TypeScript/React, AWS). Now on the AI-PDLC initiative, bringing AI tools into how Fenergo builds software."],
+  current: ["Current team (2026 – present)", "Full-stack product engineering (C#/.NET, TypeScript/React, AWS). Now heavily involved in AI at Fenergo and Fenergo's AI transformation."],
   ai: ["AI initiative under the CTO (from Jan 2026, for several months; completed)", "One of three engineers reporting to the CTO. Built an enterprise AI application full-stack with Claude ahead of company-wide adoption; demoed it live to the C-suite weekly. The CTO presented it at the client council."],
   platform: ["Domain engineering (Sep 2025 – Jan 2026)", "Core platform domains (event-driven C#/.NET, CQRS, EventStoreDB, DynamoDB). Built an MCP server and tools on a VP-led project, demoed to the CTO."],
 };

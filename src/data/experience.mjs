@@ -43,9 +43,9 @@ export const fenergo = {
       name: "Current team",
       when: "2026 – present",
       status: "current",
-      short: "Product engineering, and now the AI-PDLC initiative.",
+      short: "Product engineering, and heavily involved in AI at Fenergo.",
       summary:
-        "A product engineering team, working across the stack: features, pull request reviews, API integrations and production fixes. Promoted to Associate here, and now part of the AI product development lifecycle (AI-PDLC) initiative, bringing AI tools into how Fenergo builds software.",
+        "A product engineering team, working across the stack: features, pull request reviews, API integrations and production fixes. Promoted to Associate here, and now heavily involved in AI at Fenergo and Fenergo's AI transformation.",
       skills: ["C#/.NET", "TypeScript/React", "AWS", "Docker", "AI coding tools"],
     },
   ],
