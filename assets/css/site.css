@@ -929,6 +929,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .case__stage--recording .clip { max-width: min(100%, 77.5rem, calc((100svh - var(--masthead) - 8rem) * 1.58)); margin-inline: auto; }
 .case__stage--recording .caption { color: #9aa3b2; }
 /* ONE Oddlings: the game's own paper, edge to edge, with the phone standing on it. */
+.case--nasa .case__stage { padding-block: clamp(1.5rem, 0.5rem + 4vw, 4.5rem); background: #0b1230; border-block: 1px solid rgb(150 170 240 / 0.12); }
 .case__stage--duo { padding-block: clamp(1.5rem, 0.5rem + 4vw, 4.5rem); background: #062620; border-block: 1px solid rgb(168 220 200 / 0.1); --subtle: #93aca3; --muted: #a8bfb7; }
 .case__stage--play { padding-block: clamp(1.5rem, 0.5rem + 4vw, 5rem) clamp(2.5rem, 1rem + 6vw, 7.5rem); background: #f3ebdd; }
 .case__stage--play .stage--play { background: none; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; }
@@ -1309,6 +1310,7 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .case--oddlings .case__stage .stage__desk { view-transition-name: vt-oddlings; }
   .case--savetheplanet .case__stage .stage__window { view-transition-name: vt-savetheplanet; }
   .case--fenergo .case__stage--prog .prog__titles { view-transition-name: vt-fenergo; }
+  .case--nasa .case__stage .stage__window { view-transition-name: vt-nasa; }
   /* The homepage clip is a live frame and the case opening shows the poster: let the old one go quickly so they never double-expose. */
   ::view-transition-old(vt-vesta) { animation: vt-leave 120ms ease-in both; }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }

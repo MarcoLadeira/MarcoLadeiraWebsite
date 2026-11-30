@@ -3,7 +3,7 @@ import { layout, personJsonLd } from "../lib/layout.mjs";
 import { site, url, absUrl } from "../data/site.mjs";
 import { projects } from "../data/projects.mjs";
 import { fenergo } from "../data/experience.mjs";
-import { showcase, nasaShowcase } from "../components/showcase.mjs";
+import { showcase } from "../components/showcase.mjs";
 import { capabilities } from "../components/capabilities.mjs";
 import { emailBlock } from "../components/contact.mjs";
 import { img } from "../components/media.mjs";
@@ -113,7 +113,7 @@ ${fenergoSummary()}
   ${showcase(byslug.vesta)}
   ${showcase(byslug.oddlings)}
   ${showcase(byslug.savetheplanet)}
-  ${nasaShowcase()}
+  ${showcase(byslug.nasa)}
   <div class="work-section__more"><div class="wrap"><p><a class="link" href="${url("work/")}">All work, including earlier projects ${raw(icon("arrow-right"))}</a></p></div></div>
 </section>
 

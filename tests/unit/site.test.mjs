@@ -243,6 +243,7 @@ test("project statuses are explicit and honest", () => {
   assert.match(status.vesta, /not publicly released/i);
   assert.match(status.oddlings, /not yet released/i);
   assert.match(status.savetheplanet, /hackathon prototype/i);
+  assert.match(status.nasa, /demo retired/i);
   const stp = text(page("work/savetheplanet/index.html").html);
   assert.match(stp, /Product Owner and Team Lead/);
   assert.doesNotMatch(stp, /\b(won|winner|winning|first place|award-winning)\b/i, "no victory implied");

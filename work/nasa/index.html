@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NASA Space Explorer — case study — Marco Ladeira</title>
+<meta name="description" content="A full-stack app for exploring NASA&#39;s open data. React and TypeScript in the browser, a TypeScript Express server in front of five NASA APIs, and one Docker image that serves both.">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-cu4JfGhBPXrNrIQxKvnpUat1wFoTMkulStMGMgakneg=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; media-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<link rel="canonical" href="https://marcoladeira.github.io/MarcoLadeiraWebsite/work/nasa/">
+<meta name="author" content="Marco Ladeira">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Marco Ladeira">
+<meta property="og:locale" content="en_IE">
+<meta property="og:title" content="NASA Space Explorer — case study — Marco Ladeira">
+<meta property="og:description" content="A full-stack app for exploring NASA&#39;s open data. React and TypeScript in the browser, a TypeScript Express server in front of five NASA APIs, and one Docker image that serves both.">
+<meta property="og:url" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/work/nasa/">
+<meta property="og:image" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/og/nasa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NASA Space Explorer: Personal project, source only. Case study by Marco Ladeira.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NASA Space Explorer — case study — Marco Ladeira">
+<meta name="twitter:description" content="A full-stack app for exploring NASA&#39;s open data. React and TypeScript in the browser, a TypeScript Express server in front of five NASA APIs, and one Docker image that serves both.">
+<meta name="twitter:image" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/og/nasa.png">
+<meta name="theme-color" content="#0e0d0b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/MarcoLadeiraWebsite/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/MarcoLadeiraWebsite/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/MarcoLadeiraWebsite/apple-touch-icon.png">
+<link rel="manifest" href="/MarcoLadeiraWebsite/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="Marco Ladeira — Writing" href="/MarcoLadeiraWebsite/feed.xml">
+<link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/ml-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+
+<script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=93b3642d0d">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=f646fcd5d5"></script>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"NASA Space Explorer","description":"A full-stack app for exploring NASA's open data. React and TypeScript in the browser, a TypeScript Express server in front of five NASA APIs, and one Docker image that serves both.","author":{"@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"},"url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/nasa/","keywords":"React, TypeScript, React Query, Tailwind CSS, Node.js, Express, Docker, Railway"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"NASA Space Explorer","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/nasa/"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead" data-masthead>
+  <div class="wrap masthead__inner">
+    <a class="masthead__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark" aria-hidden="true">MARCO LADEIRA</span></a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="/MarcoLadeiraWebsite/work/" aria-current="page">Work</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/about/">About</a></li><li><a class="nav__link" href="/MarcoLadeiraWebsite/contact/">Contact</a></li>
+      </ul>
+      <a class="nav__cv" href="/MarcoLadeiraWebsite/assets/marco-ladeira-cv.pdf" download aria-label="Download CV (PDF)"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>CV</span></a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="nav__toggle-label">Menu</span>
+        <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+      <a class="nav__fallback" href="#site-links">Menu</a>
+    </nav>
+  </div>
+</header>
+  <div class="menu" id="menu" data-menu hidden>
+  <div class="wrap menu__inner">
+    <ul class="menu__list">
+      <li style="--i:0"><a class="menu__link" href="/MarcoLadeiraWebsite/work/" aria-current="page">Work</a></li><li style="--i:1"><a class="menu__link" href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li style="--i:2"><a class="menu__link" href="/MarcoLadeiraWebsite/about/">About</a></li><li style="--i:3"><a class="menu__link" href="/MarcoLadeiraWebsite/contact/">Contact</a></li>
+    </ul>
+    <ul class="menu__meta">
+      <li><a href="/MarcoLadeiraWebsite/assets/marco-ladeira-cv.pdf" download><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg> Download CV (PDF)</a></li>
+      <li><a href="mailto:marcoladeirawork@gmail.com">marcoladeirawork@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/marco-ladeira/" rel="me noopener">LinkedIn</a> · <a href="https://github.com/MarcoLadeira" rel="me noopener">GitHub</a></li>
+    </ul>
+  </div>
+</div>
+<main id="main" tabindex="-1">
+
+<article class="case case--nasa">
+  <header class="case__head">
+    <div class="wrap">
+      <p class="crumb"><a href="/MarcoLadeiraWebsite/work/">Work</a> <span aria-hidden="true">/</span> Full-stack web</p>
+      <h1 class="case__title">NASA Space Explorer</h1>
+      <p class="case__lede">A full-stack app for exploring NASA’s open data. React and TypeScript in the browser, a TypeScript Express server in front of five NASA APIs, and one Docker image that serves both.</p>
+    </div>
+    <div class="case__stage case__stage--window"><div class="wrap"><div class="stage stage--window" data-reveal="media">
+  <div class="stage__window"><img class="" src="/MarcoLadeiraWebsite/assets/img/nasa/home-1440-a4320cd4db.webp" srcset="/MarcoLadeiraWebsite/assets/img/nasa/home-320-da6c197d19.webp 320w, /MarcoLadeiraWebsite/assets/img/nasa/home-720-a82f76afa2.webp 720w, /MarcoLadeiraWebsite/assets/img/nasa/home-1080-1004bad287.webp 1080w, /MarcoLadeiraWebsite/assets/img/nasa/home-1440-a4320cd4db.webp 1440w" sizes="(min-width: 1500px) 1380px, 94vw" width="1440" height="900" alt="NASA Space Explorer&#39;s home screen: the headline &#39;Journey Beyond the Stars&#39;, an Explore Imagery button and links to APOD, Mars Rover, NEO, EPIC, videos and photos" fetchpriority="high" decoding="async"></div>
+</div></div></div>
+    <div class="wrap">
+      <dl class="glance">
+        <div class="glance__item"><dt>The idea</dt><dd>One place to browse NASA’s open data: the Picture of the Day, Mars rover photos, Earth from deep space, near-Earth objects and NASA’s image library.</dd></div><div class="glance__item"><dt>What I built</dt><dd>A React and TypeScript front end and a TypeScript Express back end that wraps five NASA APIs, shipped as one Docker image.</dd></div><div class="glance__item"><dt>My role</dt><dd>Sole developer: design, front end, back end and deployment.</dd></div><div class="glance__item"><dt>Where it stands</dt><dd>Built in June 2025. The hosted demo has been retired; the source is public.</dd></div>
+      </dl>
+      <p class="glance__meta"><span>2025</span><span aria-hidden="true"> · </span><span>React, TypeScript, React Query, Tailwind CSS, Node.js, Express, Docker, Railway</span></p>
+    </div>
+  </header>
+
+  <div class="wrap case__body">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc__title">On this page</p>
+      <ol><li><a href="#what">What it is</a></li><li><a href="#deploy">From two hosts to one</a></li><li><a href="#decisions">Decisions and trade-offs</a></li><li><a href="#engineering">How it’s built</a></li><li><a href="#status">Status</a></li></ol>
+    </nav>
+    <div class="case__content">
+      <section class="block block--text" id="what" aria-labelledby="h-what"><h2 class="block__title" id="h-what">What it is</h2><div class="prose"><p>Six sections over five of NASA’s public APIs: the Astronomy Picture of the Day for any past date, photos from the Curiosity and Perseverance rovers by Martian day and camera, EPIC images of the whole Earth from the DSCOVR satellite, near-Earth asteroids and comets with their sizes and speeds, and searches of NASA’s image and video library.</p><p>The browser never talks to NASA directly. Every request goes through my Express server, which holds the API key, validates the parameters and turns NASA’s errors into consistent responses.</p></div></section><section class="block block--challenge" id="deploy" aria-labelledby="h-deploy"><h2 class="block__title" id="h-deploy">From two hosts to one</h2><div class="prose"><p>I first deployed the front end on Vercel and the back end on Render. Two origins meant cross-origin requests, and even with CORS configured and logged, images and API calls kept failing in production. So I changed the shape of the deployment instead of adding more configuration: one Docker image builds the React app, compiles the server, and lets Express serve both the API and the static front end from the same origin on Railway, with a fallback route for client-side navigation. The CORS problem disappeared because there was no second origin left.</p></div>
+  
+  <figure class="code"><figcaption>Dockerfile, excerpt</figcaption><pre tabindex="0" aria-label="Dockerfile, excerpt"><code class="lang-dockerfile"># Install backend dependencies
+RUN cd backend &amp;&amp; npm ci --only=production
+
+# Install frontend dependencies and build
+RUN cd frontend &amp;&amp; npm ci &amp;&amp; npm run build
+
+# Build backend TypeScript
+RUN cd backend &amp;&amp; npm run build
+
+# Create a directory for the frontend build in the backend
+RUN mkdir -p backend/public &amp;&amp; cp -r frontend/build/* backend/public/
+
+CMD [&quot;node&quot;, &quot;backend/dist/index.js&quot;]</code></pre></figure>
+</section><section class="block block--decisions" id="decisions" aria-labelledby="h-decisions"><h2 class="block__title" id="h-decisions">Decisions and trade-offs</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Decisions and trade-offs: table">
+    <table class="decisions"><thead><tr><th scope="col">Decision</th><th scope="col">Chose</th><th scope="col">Instead of</th><th scope="col">Trade-off</th></tr></thead>
+    <tbody><tr><th scope="row">NASA access</th><td data-label="Chose">A server in between</td><td data-label="Instead of">Calling NASA from the browser</td><td data-label="Trade-off">Keeps the API key off the client and errors consistent. Costs a server to host.</td></tr><tr><th scope="row">Hosting</th><td data-label="Chose">One Docker image on Railway</td><td data-label="Instead of">Vercel front end, Render back end</td><td data-label="Trade-off">One origin, so no CORS. Gives up a CDN-first front end.</td></tr><tr><th scope="row">Data fetching</th><td data-label="Chose">React Query</td><td data-label="Instead of">Hand-written fetch and state</td><td data-label="Trade-off">Caching, retries and loading states for free. One more dependency.</td></tr><tr><th scope="row">Styling</th><td data-label="Chose">Tailwind CSS</td><td data-label="Instead of">Hand-written CSS</td><td data-label="Trade-off">Fast to build consistently. Markup gets busier.</td></tr></tbody></table>
+  </div>
+</section><section class="block block--notes" id="engineering" aria-labelledby="h-engineering"><h2 class="block__title" id="h-engineering">How it’s built</h2><div class="prose prose--small"><p>The front end is React with TypeScript, React Router and React Query, styled with Tailwind. The back end is TypeScript on Express, with one router per NASA API and Helmet setting security headers, including a Content Security Policy that allows NASA’s image domains.</p><p>The APOD route validates dates before calling NASA: an invalid or future date gets a clear 400 instead of a confusing upstream error. Route tests cover a successful response, an invalid date, an upstream failure and passing a chosen date through.</p><p>A health endpoint reports the server’s status for the host’s checks.</p></div></section><section class="block block--status" id="status" aria-labelledby="h-status"><h2 class="block__title" id="h-status">Status</h2>
+  <div class="prose"><p>I built it in June 2025 and added the route tests in June 2026. The hosted demo has since been retired, and the repository keeps the Docker and Railway setup so it can be redeployed from source.</p></div>
+  <ul class="link-list"><li><a class="link" href="https://github.com/MarcoLadeira/NasaAPI" rel="noopener">Source on GitHub <svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li></ul>
+</section>
+    </div>
+  </div>
+
+  <nav class="next" aria-label="Next case study">
+    <div class="wrap">
+      <a href="/MarcoLadeiraWebsite/work/vesta/" class="next__link">
+        <span class="next__label">Next case study</span>
+        <span class="next__name">Vesta <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </nav>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <a class="footer__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark wordmark--footer" aria-hidden="true">MARCO LADEIRA</span></a>
+    <nav class="footer__col footer__col--site" id="site-links" aria-label="Site">
+      <p class="footer__head">Site</p>
+      <ul>
+        <li><a href="/MarcoLadeiraWebsite/work/">Work</a></li><li><a href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a href="/MarcoLadeiraWebsite/about/">About</a></li><li><a href="/MarcoLadeiraWebsite/contact/">Contact</a></li><li><a href="/MarcoLadeiraWebsite/writing/">Writing</a></li><li><a href="/MarcoLadeiraWebsite/lab/">Lab</a></li>
+      </ul>
+    </nav>
+    <div class="footer__col footer__col--elsewhere">
+      <p class="footer__head">Elsewhere</p>
+      <ul>
+        <li><a href="mailto:marcoladeirawork@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/marco-ladeira/" rel="me noopener">LinkedIn <svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li>
+        <li><a href="https://github.com/MarcoLadeira" rel="me noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a></li>
+        <li><a href="/MarcoLadeiraWebsite/assets/marco-ladeira-cv.pdf" download>CV (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="footer__meta">
+      <p>Dublin, Ireland</p>
+      <p>Updated <time datetime="2026-11-29">November 2026</time> · <a href="/MarcoLadeiraWebsite/feed.xml">RSS</a> · <a href="https://github.com/MarcoLadeira/MarcoLadeiraWebsite" rel="noopener">Source</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
