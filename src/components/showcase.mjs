@@ -8,6 +8,7 @@ import { icon } from "./icons.mjs";
 //   Vesta          a product-launch band: the product running, then legible close-ups
 //   ONE Oddlings   the game's own paper and colour, desktop and phone together
 //   SaveThePlanet  people first: the team, the problem in four steps, then the screen
+//   NASA Space Explorer  an earlier full-stack project, on its own deep blue; no case study, so it links to the source
 
 const go = (p, label = "Read the case study") =>
   html`<a class="show__go" href="${url(`work/${p.slug}/`)}">${label} <span class="visually-hidden">: ${p.name}</span>${raw(icon("arrow-right"))}</a>`;
@@ -90,6 +91,32 @@ function savetheplanet(p, H) {
 }
 
 const builders = { vesta, oddlings, savetheplanet };
+
+// An earlier, public full-stack project, shown after the three main ones.
+export function nasaShowcase({ headingLevel = 3 } = {}) {
+  const H = `h${headingLevel}`;
+  const src = "https://github.com/MarcoLadeira/NasaAPI";
+  return html`<article class="show show--nasa" aria-labelledby="show-nasa">
+  <div class="wrap show__grid">
+    <div class="show__text">
+      <header class="show__head">
+        <p class="show__kicker">Full-stack web · 2025</p>
+        ${raw(`<${H} class="show__name" id="show-nasa">`)}<a class="show__link" href="${src}">NASA Space Explorer</a>${raw(`</${H}>`)}
+        <p class="show__line">A React and TypeScript app over five NASA open APIs, with its own Express back end.</p>
+      </header>
+      <ul class="show__points">
+        <li>Picture of the Day, Mars rover photos, EPIC Earth images, near-Earth objects and the NASA image library, through one typed API layer.</li>
+        <li>React Query caching, route tests on the back end, and one Docker image deployed on Railway.</li>
+      </ul>
+      <a class="show__go" href="${src}">Source on GitHub <span class="visually-hidden">: NASA Space Explorer</span>${raw(icon("arrow-ne"))}</a>
+    </div>
+    <div class="show__media">
+      <div class="show__screen" data-reveal="media">${img("nasa/home", { alt: "NASA Space Explorer's home screen: the headline 'Journey Beyond the Stars', an Explore Imagery button and links to APOD, Mars Rover, NEO, EPIC, videos and photos", sizes: "(min-width: 960px) 56vw, 92vw" })}</div>
+      <p class="caption">The hosted demo has been retired; the source remains.</p>
+    </div>
+  </div>
+</article>`;
+}
 
 export function showcase(p, { headingLevel = 3 } = {}) {
   return builders[p.slug](p, `h${headingLevel}`);

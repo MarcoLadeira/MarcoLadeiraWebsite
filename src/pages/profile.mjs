@@ -157,7 +157,7 @@ export function about() {
         <div><dt>Now</dt><dd>${site.role}, ${site.employer}</dd></div>
         <div><dt>Based in</dt><dd>${site.location}</dd></div>
         <div><dt>Studied</dt><dd>BSc (Hons) in Software Development, DkIT, 2025</dd></div>
-        <div><dt>Languages</dt><dd>English and Portuguese (native), some Spanish</dd></div>
+        <div><dt>Languages</dt><dd>English and Portuguese (native), some Chinese</dd></div>
       </dl>
       <p class="aboutx__actions"><a class="button" href="${url(site.cv)}" download>${raw(icon("download"))} CV (PDF)</a> <a class="link" href="${url("contact/")}">Get in touch ${raw(icon("arrow-right"))}</a></p>
     </aside>
