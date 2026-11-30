@@ -210,7 +210,7 @@ test("no AWS certification is claimed anywhere — only the exam-prep course, an
   assert.doesNotMatch(all, /AWS Certified/i);
   assert.doesNotMatch(text(all).replace(/not a certification/gi, ""), /AWS[^.]{0,60}\bcertif(ied|ication)\b/i);
   const aws = training.find((t) => /AWS/.test(t.title));
-  assert.match(aws.title, /^Exam-prep course:/);
+  assert.match(aws.title, /exam-prep course \(not a certification\)$/);
   assert.equal(aws.cv, false, "the exam-prep course is left off the CV");
   assert.doesNotMatch(cvHtml(), /AWS Machine Learning/);
   // The retired note now redirects, and is in neither the feed nor the sitemap.

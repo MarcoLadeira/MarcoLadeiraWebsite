@@ -56,9 +56,46 @@ A running record so another session can continue without repeating work. Newest 
   - Decorative images inside `aria-hidden` wrappers may have empty alt text.
   - The homepage word cap moved to 650 words (see the test's comment).
 
+## Done after review round 1 (30 Nov)
+
+Review 1 scored design 6.4/10 (baseline 5.9) and the hiring panel 6.7. Reports: `/home/claude/work/view/p3-review1/` (sandbox only; summarised in `QUALITY-REVIEW.md`).
+
+- **Facts and copy** (ledger #71–80):
+  - The hero uses Marco's own positioning line.
+  - "What I work on" says what is past and what is current.
+  - Unsourced statements are removed: the Fenergo pull quote, About's three principles, and two STP anecdotes.
+  - The team photo alt is accurate, and Microsoft's campus is named twice.
+  - STP now says "recorded EirGrid data" everywhere.
+  - The AWS course title says "not a certification".
+  - CV dates match the site.
+  - "Temporary" appears once per page, and "exactly one place" once.
+- **Structure:**
+  - Each page gets the Fenergo story once: home has titles, teams and one proof sentence; the case study has titles, a team map and prose; Experience has the full entries.
+  - The "Three / Beta / Associate / Exceeding" stat strip is gone.
+  - The story section is typographic, on the palette's stone, with no second portrait.
+  - SaveThePlanet has its own green field.
+  - The work-section head is one slim line.
+  - About keeps the photo and facts in one rail.
+  - The Work index uses the dated Fenergo tile.
+  - Lab moves under Work.
+- **Bugs and behaviour:**
+  - The list reset now uses `:where()`, so component padding applies.
+  - Anchor offset now uses `scroll-margin`, so focus in the masthead no longer scrolls the page (e2e test added).
+  - View transitions no longer double-expose: the old page leaves in 90 ms, and titles are shared per project.
+  - Off-screen elements are unnamed on `pageswap`.
+  - The case-study contents list tracks by scroll and clears at the top.
+  - The Vesta clip fits the viewport and has a single Play/Pause button instead of native controls (e2e test added).
+  - The decisions table stacks under 600 px and has a unique region name.
+  - The STP case-study photo sits beside the dashboard instead of over it.
+  - The wordmark ink fits the grid exactly (11.18cqi; 21.7cqi stacked).
+  - The landscape menu fits in two columns.
+  - Short landscape gets a slimmer masthead.
+  - At 320 px the CTAs are equal width.
+  - The lesson counters are removed.
+
 ## In progress / next
 
-1. Two independent review rounds, one design and one recruiter/fact, with fixes after each (`/home/claude/work/view/p3-review*/`).
+1. Review round 2 (fresh reviewers), then fixes.
 2. A microscopic polish pass at 320–2560 px, including landscape and short viewports.
 3. Lighthouse on every route, mobile and desktop. Check the homepage with its video, and the cover-line thumbnails.
 4. Docs:
@@ -72,7 +109,8 @@ A running record so another session can continue without repeating work. Newest 
 
 - **The portrait is not set inside the name.** Marco asked for this on 29 Nov. It has its own grid column in the hero, cols 1–2, as a 4:5 crop of the only portrait available, which is 460 px.
 - **Fenergo comes straight after the hero.** The brief's order is followed, and work still appears in the first screen through the cover lines.
-- **Two light sections.** One is the Oddlings band, in the game's colour. The other is the story, on art paper. They are separated by dark sections, so the rhythm alternates.
+- **Each project keeps its own field.** Vesta's near-black, Oddlings' paper and SaveThePlanet's sidebar green. The story uses the palette's stone (`#d7d1c6`), so it doesn't echo the Oddlings paper.
+- **Positioning line kept as Marco wrote it.** Review 1 called "Software engineer and product builder." generic. It is Marco's own suggested line, so it stays; the proof next to it is now in body colour rather than grey.
 - **The Vesta band uses Vesta's own near-black** (`#07090e`). Project colour stays with the project.
 - **No animation library.** CSS, a little vanilla JS, and view transitions as progressive enhancement.
 

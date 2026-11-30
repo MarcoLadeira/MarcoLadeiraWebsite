@@ -15,7 +15,7 @@ export function lab() {
   const body = html`
 <section class="page-head">
   <div class="wrap">
-    <p class="crumb"><a href="${url("writing/")}">Writing</a> <span aria-hidden="true">/</span> Lab</p>
+    <p class="crumb"><a href="${url("work/")}">Work</a> <span aria-hidden="true">/</span> Lab</p>
     <h1 class="page-head__title">Capacity Lab</h1>
     <p class="page-head__lede">A small experiment: back-of-the-envelope system sizing with the maths showing. Give it traffic and per-node assumptions, and it sizes each tier, shows where the load lands and lets you break things to see what fails first.</p>
     <p class="page-head__note">It doesn't design systems and it isn't a benchmark. Think of it as the first hour of a design review, made interactive. Every formula is listed at the bottom, and every default can be changed.</p>
@@ -111,7 +111,7 @@ export function lab() {
 </section>`;
   return layout({
     path: "lab/",
-    section: "writing/",
+    section: "work/",
     title: "Capacity Lab",
     description: "An interactive back-of-the-envelope capacity calculator: size app, cache and database tiers from traffic assumptions, then simulate a cold cache, a lost node or a database failover.",
     body,

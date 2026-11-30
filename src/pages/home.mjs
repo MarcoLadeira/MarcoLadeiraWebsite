@@ -28,7 +28,7 @@ function heroIndex() {
   <ol>
     ${items.map(
       (it) => html`<li><a class="cover" href="${url(it.href)}">
-      <span class="cover__thumb${it.thumb ? "" : " cover__thumb--type"}" aria-hidden="true">${it.thumb ? img(it.thumb, { decorative: true, sizes: "(min-width: 960px) 160px, 112px" }) : html`<span>2025</span><span>→ now</span>`}</span>
+      <span class="cover__thumb${it.thumb ? "" : " cover__thumb--type"}" aria-hidden="true">${it.thumb ? img(it.thumb, { decorative: true, sizes: "(min-width: 960px) 23vw, (min-width: 600px) 30vw, 112px" }) : html`<span>2025</span><span>→ now</span>`}</span>
       <span class="cover__text"><span class="cover__name">${it.name}</span><span class="cover__line">${it.line}</span></span>
     </a></li>`
     )}
@@ -60,10 +60,8 @@ function fenergoSummary() {
         </li>`
         )}
       </ol>
+      <p class="fen__proof">Promoted a year after joining, and rated Exceeding in my performance review.</p>
     </div>
-    <ul class="fen__outcomes" aria-label="Outcomes so far" data-reveal="list">
-      ${fenergo.outcomes.map((o) => html`<li><span class="fen__figure">${o.figure}</span><span class="fen__label">${o.label}</span></li>`)}
-    </ul>
   </div>
 </section>`;
 }
@@ -97,9 +95,9 @@ export function home() {
       <figure class="hero__portrait">${img("marco/portrait-tall", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 14vw, (min-width: 600px) 176px, 120px", eager: true })}</figure>
       <p class="hero__statement">Software engineer and product builder.</p>
       <div class="hero__intro">
-        <p class="hero__lead"><strong>Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.</strong> I build enterprise software and AI systems at work, and products of my own outside it.</p>
+        <p class="hero__lead"><strong>Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.</strong> Building enterprise software, AI systems and products of my own.</p>
         <div class="hero__actions">
-          <a class="button button--primary" href="#work">See the work ${raw(icon("arrow-right"))}</a>
+          <a class="button button--primary" href="#contact">Get in touch ${raw(icon("arrow-right"))}</a>
           <a class="button" href="${url(site.cv)}" download>${raw(icon("download"))} Download CV</a>
         </div>
       </div>
@@ -125,17 +123,16 @@ ${capabilityList()}
 
 <section class="story" aria-labelledby="story-title">
   <div class="wrap story__grid">
-    <figure class="story__portrait" data-reveal="media">${img("marco/portrait", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 340px, 60vw" })}</figure>
+    <p class="section__label story__label">About</p>
+    <h2 class="story__title" id="story-title">From fine art to software.</h2>
     <div class="story__text">
-      <p class="section__label">About</p>
-      <h2 class="story__title" id="story-title">From fine art to software.</h2>
       <p class="story__body">Before computing, I spent a year studying fine art and graphic design. It still shapes how I work: I care how software looks and feels as much as how it runs, so I like building products end to end.</p>
       <p class="story__more"><a class="link" href="${url("about/")}">More about me ${raw(icon("arrow-right"))}</a></p>
     </div>
   </div>
 </section>
 
-<section class="section closer" aria-labelledby="contact-title">
+<section class="section closer" id="contact" aria-labelledby="contact-title">
   <div class="wrap closer__grid">
     <div class="closer__head">
       <p class="section__label">Contact</p>

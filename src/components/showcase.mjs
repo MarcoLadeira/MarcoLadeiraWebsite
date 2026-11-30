@@ -47,7 +47,7 @@ function oddlings(p, H) {
     <div class="show__text">
       ${head(p, `${p.category} · ${p.status}`, H)}
       <ul class="show__points">
-        <li>Every board is broken in exactly one place, and an independent checker confirms one swap fixes it.</li>
+        <li>Every board is one swap from its goal, and a checker written separately from the game confirms it.</li>
         <li>A daily run that's the same for everyone. Free runs adapt to you, on your device.</li>
       </ul>
       ${go(p)}
@@ -75,7 +75,7 @@ function savetheplanet(p, H) {
       ${head(p, `${p.category} · ${p.roleShort}`, H)}
       <figure class="show__team" data-reveal="media">
         ${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 960px) 360px, 92vw" })}
-        <figcaption class="caption">The team at Hack the Climate 2026, Microsoft's Dublin campus.</figcaption>
+        <figcaption class="caption">Hack the Climate 2026, Dublin.</figcaption>
       </figure>
       ${go(p)}
     </div>

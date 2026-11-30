@@ -15,14 +15,14 @@ const FONTS = `
 // CV wording for each team: shorter than the site, same facts.
 const teamLine = {
   current: ["Current team (2026 – present)", "Full-stack delivery in a different product area: building features, reviewing pull requests, integrating APIs and fixing production issues. C#/.NET, TypeScript/React, AWS, Docker."],
-  ai: ["AI initiative (2026, completed)", "One of three engineers on a temporary, CTO-led initiative that built an enterprise AI application and delivered it to beta: requirements, full-stack C#/.NET and TypeScript/React, LLM integration, testing and release validation."],
-  platform: ["Platform engineering (Sep 2025 – early 2026)", "Event-driven back-end services for client lifecycle management (KYC/AML) software: CQRS, optimistic concurrency and idempotent processing on EventStoreDB and DynamoDB."],
+  ai: ["AI initiative (Jan 2026, for a few months; completed)", "One of three engineers on a temporary, CTO-led initiative that built an enterprise AI application and delivered it to beta: requirements, full-stack C#/.NET and TypeScript/React, LLM integration, testing and release validation."],
+  platform: ["Platform engineering (Sep 2025 – Jan 2026)", "Event-driven back-end services for client lifecycle management (KYC/AML) software: CQRS, optimistic concurrency and idempotent processing on EventStoreDB and DynamoDB."],
 };
 
 const projects = [
   ["Vesta", "AI coding workspace · private alpha", "2026", "Sole developer of a desktop app and CLI (Python, PySide6, JavaScript) with cost-aware model routing, a live activity log, cancellation that ends the whole process tree, and spending limits."],
   ["ONE Oddlings", "browser puzzle game · in development", "2026", "Sole developer (TypeScript, React, Vite). Built a seeded board generator with an independent verifier (60,000 boards checked, zero failures), on-device adaptive difficulty, daily runs and streaks."],
-  ["SaveThePlanet", "Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Team Lead of a four-person team. A prototype that replays curtailment forecasts on historical EirGrid data and plans charging for a simulated EV fleet, with every figure labelled by source."],
+  ["SaveThePlanet", "Hack the Climate 2026, Dublin", "Sep 2026", "Product Owner and Team Lead of a four-person team. A prototype that replays curtailment forecasts on recorded EirGrid data and plans charging for a simulated EV fleet, with every figure labelled by source."],
 ];
 
 const skills = [
@@ -70,7 +70,7 @@ footer{margin-top:4mm;font-size:8pt;color:#4a4a50}
   <div><h1>${site.name}</h1><p class="role">${site.role}, ${site.employer}</p></div>
   <div class="contact">${site.location}<br><a href="mailto:${site.email}">${site.email}</a><br><a href="${site.linkedin}">linkedin.com/in/marco-ladeira</a> · <a href="${site.github}">github.com/MarcoLadeira</a><br><a href="${absUrl("")}">marcoladeira.github.io/MarcoLadeiraWebsite</a></div>
 </header>
-<p class="summary">${site.role} at ${site.employer}, with experience across enterprise software, full-stack development and AI systems. Since joining as a graduate engineer in September 2025, I have worked in three engineering teams, including a temporary AI initiative that delivered an enterprise application to beta.</p>
+<p class="summary">Engineer with experience across enterprise software, full-stack development and AI systems. Since joining Fenergo as a graduate in September 2025, I have worked in three engineering teams, including an AI initiative that delivered an enterprise application to beta.</p>
 
 <h2>Experience</h2>
 <div class="item">

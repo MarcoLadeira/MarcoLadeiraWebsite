@@ -30,7 +30,7 @@ function initMenu() {
     toggle.setAttribute("aria-expanded", "true");
     label.textContent = "Close";
     document.body.style.overflow = "hidden";
-    menu.querySelector("a")?.focus();
+    menu.querySelector("a")?.focus({ preventScroll: true });
   };
   const close = ({ restoreFocus = true } = {}) => {
     if (!isOpen()) return;
@@ -47,7 +47,7 @@ function initMenu() {
       menu.setAttribute("data-closing", "");
       closing = setTimeout(done, 200);
     }
-    if (restoreFocus) toggle.focus();
+    if (restoreFocus) toggle.focus({ preventScroll: true });
   };
   toggle.addEventListener("click", () => (isOpen() ? close() : open()));
   document.addEventListener("keydown", (e) => {
@@ -127,7 +127,39 @@ function initCopy() {
 /* ---------- Clips: muted, play while visible, a viewer's pause sticks, never with reduced motion ---------- */
 function initClips() {
   const vids = document.querySelectorAll("video[data-clip]");
-  if (!vids.length || reduceMotion.matches || !("IntersectionObserver" in window)) return;
+  if (!vids.length) return;
+  // One Play/Pause button replaces the native controls (five tab stops, drawn over the recording).
+  vids.forEach((v) => {
+    const fig = v.closest(".clip");
+    const btn = fig?.querySelector("[data-clip-toggle]");
+    if (!btn) return;
+    const label = btn.querySelector(".clip__label");
+    const sync = () => {
+      const playing = !v.paused;
+      label.textContent = playing ? "Pause" : "Play";
+      btn.setAttribute("aria-label", `${playing ? "Pause" : "Play"} the recording`);
+      fig.toggleAttribute("data-playing", playing);
+    };
+    const toggle = () => {
+      if (v.paused) {
+        delete v.dataset.userPaused;
+        v.preload = "auto";
+        v.play().catch(() => {});
+      } else {
+        v.dataset.userPaused = "1";
+        v.pause();
+      }
+    };
+    v.removeAttribute("controls");
+    btn.hidden = false;
+    btn.addEventListener("click", toggle);
+    v.addEventListener("click", toggle);
+    v.addEventListener("play", sync);
+    v.addEventListener("pause", sync);
+    sync();
+  });
+  // Muted autoplay only while at least 60 % visible, never under reduced motion; a viewer's pause sticks.
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -135,48 +167,54 @@ function initClips() {
         if (v.dataset.userPaused) return;
         if (e.isIntersecting) {
           v.preload = "auto";
-          v.dataset.auto = "1";
           v.play().catch(() => {});
-        } else if (!v.paused) {
-          v.dataset.auto = "";
-          v.pause();
-        }
+        } else if (!v.paused) v.pause();
       }),
     { threshold: 0.6 }
   );
-  vids.forEach((v) => {
-    v.addEventListener("pause", () => {
-      const r = v.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < window.innerHeight && !document.hidden) v.dataset.userPaused = "1";
-    });
-    io.observe(v);
-  });
+  vids.forEach((v) => io.observe(v));
 }
 
 /* ---------- Case-study contents: mark the section being read ---------- */
 function initToc() {
   const links = [...document.querySelectorAll(".toc a")];
-  if (!links.length || !("IntersectionObserver" in window)) return;
-  const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        links.forEach((a) => a.removeAttribute("aria-current"));
-        map.get(e.target.id)?.setAttribute("aria-current", "true");
-      });
-    },
-    { rootMargin: "-25% 0px -65% 0px" }
-  );
-  map.forEach((_, id) => {
-    const el = document.getElementById(id);
-    if (el) io.observe(el);
+  if (!links.length) return;
+  const items = links.map((a) => [document.getElementById(a.getAttribute("href").slice(1)), a]).filter(([el]) => el);
+  let current = null;
+  let queued = false;
+  // The section being read is the last one whose top has passed 35 % of the viewport. Above the first, nothing is marked.
+  const update = () => {
+    queued = false;
+    const line = innerHeight * 0.35;
+    let next = null;
+    for (const [el, a] of items) if (el.getBoundingClientRect().top <= line) next = a;
+    if (next === current) return;
+    current?.removeAttribute("aria-current");
+    next?.setAttribute("aria-current", "true");
+    current = next;
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update, { passive: true });
+  update();
+}
+
+/* ---------- View transitions: only morph what the reader can see ---------- */
+function initTransitions() {
+  // A shared element that is off screen when the reader leaves would fly in from far away. Unname it.
+  addEventListener("pageswap", (e) => {
+    if (!e.viewTransition) return;
+    document.querySelectorAll(".show__screen, .show__desk, .show__name").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) el.style.viewTransitionName = "none";
+    });
   });
+  // Coming back from the back/forward cache, the names apply again.
+  addEventListener("pageshow", () => document.querySelectorAll(".show__screen, .show__desk, .show__name").forEach((el) => el.style.removeProperty("view-transition-name")));
 }
 
 // Each feature is independent: one failing must not take the others, or the content, down with it.
 let failed = false;
-for (const init of [initReveals, initMasthead, initMenu, initCopy, initClips, initToc]) {
+for (const init of [initReveals, initMasthead, initMenu, initCopy, initClips, initToc, initTransitions]) {
   try {
     init();
   } catch (err) {

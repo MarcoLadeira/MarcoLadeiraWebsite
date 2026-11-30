@@ -11,7 +11,7 @@ import { fenergo } from "../data/experience.mjs";
  */
 const statusWord = { past: "", complete: "Completed", current: "Current" };
 
-export function progression({ compact = false, headingLevel = 3 } = {}) {
+export function progression({ compact = false, headingLevel = 3, teams = true } = {}) {
   const H = `h${headingLevel}`;
   return html`<div class="prog${compact ? " prog--compact" : ""}">
   <div class="prog__track">
@@ -22,7 +22,7 @@ export function progression({ compact = false, headingLevel = 3 } = {}) {
       )}
     </ol>
   </div>
-  <div class="prog__track">
+  ${teams ? html`<div class="prog__track">
     <p class="prog__label">Teams</p>
     <ol class="prog__teams" aria-label="Engineering teams at Fenergo, in order">
       ${fenergo.teams.map(
@@ -34,6 +34,6 @@ export function progression({ compact = false, headingLevel = 3 } = {}) {
       </li>`
       )}
     </ol>
-  </div>
+  </div>` : ""}
 </div>`;
 }

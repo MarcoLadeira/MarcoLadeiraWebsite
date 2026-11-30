@@ -43,7 +43,7 @@ test("homepage: who, what and where in the first viewport, with work and CV one 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Marco\s+Ladeira/);
   await expect(page.locator(".hero__lead")).toContainText("Associate Software Engineer at Fenergo");
   await expect(page.locator(".hero__lead")).toBeInViewport();
-  for (const name of ["See the work", "Download CV"]) await expect(page.getByRole("link", { name }).first()).toBeInViewport();
+  for (const name of ["Get in touch", "Download CV"]) await expect(page.getByRole("link", { name }).first()).toBeInViewport();
   await expect(page.locator('a[href^="mailto:"]').first()).toHaveAttribute("href", "mailto:marcoladeirawork@gmail.com");
   // The work itself starts in the first viewport on desktop: the index of four pieces of work.
   if (!(page.viewportSize().width < 700)) await expect(page.locator(".hero__index .cover").first()).toBeInViewport();
@@ -61,10 +61,13 @@ test("homepage: the completed AI initiative is shown as completed and the curren
   await expect(teams.nth(1)).toContainText("AI initiative");
   await expect(teams.nth(1)).toContainText("Completed");
   await expect(teams.nth(1)).not.toContainText("Current");
-  await expect(teams.nth(2)).toContainText("Current team");
+  await expect(teams.nth(2)).toContainText("A different team");
   await expect(teams.nth(2)).toContainText("Current");
   await expect(teams.nth(2)).not.toContainText(/three|beta/i);
   await expect(page.locator(".fen__role.is-current")).toContainText("Associate Software Engineer");
+  // Outcomes are a sentence, not a strip of headline "stats".
+  await expect(page.locator(".fen__outcomes")).toHaveCount(0);
+  await expect(page.locator(".fen__proof")).toContainText("Exceeding");
 });
 
 test("primary navigation marks the current section and the CV is a separate action", async ({ page, isMobile }) => {
@@ -234,4 +237,36 @@ test("the wordmark is always visible and always leads home", async ({ page }) =>
     await expect(brand).toBeVisible();
     await expect(brand).toHaveAttribute("href", "/MarcoLadeiraWebsite/");
   }
+});
+
+test("the recording has one Play/Pause button instead of native controls", async ({ page }) => {
+  await page.goto("");
+  const fig = page.locator(".show--vesta .clip");
+  const video = fig.locator("video");
+  await expect(video).not.toHaveAttribute("controls", /.*/);
+  const btn = fig.getByRole("button", { name: /the recording/ });
+  await expect(btn).toBeVisible();
+  await btn.scrollIntoViewIfNeeded();
+  await btn.click();
+  await expect(btn).toHaveAccessibleName(/Pause the recording|Play the recording/);
+  const pausedAfterFirst = await video.evaluate((v) => v.paused);
+  await btn.click();
+  expect(await video.evaluate((v) => v.paused)).toBe(!pausedAfterFirst);
+});
+
+test("focus moving into the masthead never scrolls the page", async ({ page, isMobile }) => {
+  await page.goto("work/vesta/");
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  await page.waitForTimeout(100);
+  const before = await page.evaluate(() => window.scrollY);
+  if (isMobile) {
+    await page.locator(".nav__toggle").click();
+    await page.locator(".nav__toggle").click();
+  } else {
+    await page.locator(".nav__list a").first().focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+  }
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });

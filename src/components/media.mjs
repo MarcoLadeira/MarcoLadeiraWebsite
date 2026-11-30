@@ -1,5 +1,6 @@
 import { html, raw } from "../lib/html.mjs";
 import { url } from "../data/site.mjs";
+import { icon } from "./icons.mjs";
 import { readFileSync } from "node:fs";
 
 const media = JSON.parse(readFileSync(new URL("../data/media.json", import.meta.url), "utf8"));
@@ -50,5 +51,6 @@ export function clip(v, { label }) {
     <video class="clip__video" src="${url(v.src)}" poster="${url(poster)}" width="${v.width}" height="${v.height}" muted playsinline loop preload="none" controls aria-label="${label}" data-clip></video>
   </div>
   <figcaption class="caption">${v.caption}</figcaption>
+  <button class="clip__toggle" type="button" hidden data-clip-toggle><span class="clip__icon clip__icon--pause">${raw(icon("pause"))}</span><span class="clip__icon clip__icon--play">${raw(icon("play"))}</span><span class="clip__label">Pause</span></button>
 </figure>`;
 }

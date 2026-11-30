@@ -24,7 +24,7 @@ export function notFound() {
   <div class="wrap">
     <p class="crumb">404</p>
     <h1 class="page-head__title">This page isn't here.</h1>
-    <p class="page-head__lede">The site was rebuilt and a few addresses changed. One of these is probably what you were after:</p>
+    <p class="page-head__lede">That page isn't here. One of these is probably what you were after:</p>
     <ul class="notfound__links">
       <li><a class="link" href="${url("")}">Home ${raw(icon("arrow-right"))}</a></li>
       <li><a class="link" href="${url("work/")}">Work ${raw(icon("arrow-right"))}</a></li>

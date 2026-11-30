@@ -15,7 +15,7 @@ export const projects = [
     statusLong: "Private alpha · v0.2.1 Alpha.1 · not publicly released",
     glance: [
       ["The problem", "AI coding tools spend tokens you can't see, take actions that are hard to inspect, and are hard to stop."],
-      ["What I built", "A desktop app and CLI on one Python core: model routing, a live work log, cost tracking and a Stop that really stops."],
+      ["What I built", "A desktop app and CLI on one Python core: model routing, a live work log, cost tracking and a Stop button that ends the whole task."],
       ["My role", "Sole developer: product, design and engineering."],
       ["Where it stands", "Private alpha, v0.2.1. Not publicly released."],
     ],
@@ -29,7 +29,7 @@ export const projects = [
     team: "Solo",
     stack: ["Python", "PySide6 / QtWebEngine", "JavaScript", "SQLite", "pytest", "Vitest", "Playwright"],
     card: "A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.",
-    lede: "A desktop workspace and command line for AI-assisted coding: pick a model or let it choose, watch each step as it runs, stop it at any point, and see what it cost.",
+    lede: "A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.",
     stage: { kind: "window", main: "vesta/running", alt: "Vesta's desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer" },
     blocks: [
       {
@@ -57,10 +57,10 @@ export const projects = [
         id: "product",
         h: "The product",
         items: [
-          { key: "vesta/models", title: "Choose a model, or let Auto decide", body: "Auto tries cheaper routes first (deterministic tools, then local models), and paid cloud models only run once you confirm. You can still override the model for any task." },
-          { key: "vesta/finished", title: "See what actually happened", body: "A finished run ends with a short summary, the checks that passed and the files that changed, each with its diff." },
-          { key: "vesta/usage", title: "Know what it costs", body: "Spending today and this month, budgets, and a threshold that asks before a task that would cost more. Costs are estimates and are labelled as estimates." },
-          { key: "vesta/safety", title: "Stay in control", body: "Run modes and permissions decide what an agent may do. Edits run in isolated Git worktrees, and pushing needs explicit consent that you can revoke." },
+          { key: "vesta/models", alt: "Vesta's model menu: Auto marked Recommended, then Claude, Codex, Copilot and Gemini models and a local Qwen coder, above a search box", title: "Choose a model, or let Auto decide", body: "Auto tries cheaper routes first (deterministic tools, then local models), and paid cloud models only run once you confirm. You can still override the model for any task." },
+          { key: "vesta/finished", alt: "A finished Vesta run: a one-line summary, a table of checks that passed, and the changed file with its added and removed lines", title: "See what actually happened", body: "A finished run ends with a short summary, the checks that passed and the files that changed, each with its diff." },
+          { key: "vesta/usage", alt: "Vesta's Usage screen: spending today and this month, what remains of a daily limit, a monthly limit and an ask-before threshold of $0.50", title: "Know what it costs", body: "Spending today and this month, budgets, and a threshold that asks before a task that would cost more. Costs are estimates and are labelled as estimates." },
+          { key: "vesta/safety", alt: "Vesta's Safety and Privacy screen: permissions, a Use local only button, a switch to ask before using cloud models, and privacy guarantees", title: "Stay in control", body: "Run modes and permissions decide what an agent may do. Edits run in isolated Git worktrees, and pushing needs explicit consent that you can revoke." },
         ],
         note: "Screens rendered from Vesta's real front-end with its test fixtures, so names and amounts are sample data.",
       },
@@ -147,7 +147,7 @@ export const projects = [
   {
     slug: "oddlings",
     glance: [
-      ["The idea", "A five-minute puzzle: every board breaks its pattern in exactly one place, and one swap fixes it."],
+      ["The idea", "A five-minute puzzle: fix each board's pattern with one swap, then the next board drops in."],
       ["What I built", "The game, a seeded board generator, an independent checker and an on-device difficulty model."],
       ["My role", "Sole developer: game design, engineering and production."],
       ["Where it stands", "In development, in a private preview. Not released."],
@@ -181,7 +181,7 @@ export const projects = [
         id: "game",
         h: "The game",
         body: [
-          "Circle, Square, Triangle and friends stand on a 3×3 board. The board's goal is broken in exactly one place, and one swap fixes it. Fix as many boards as you can in five minutes. The goals start simple (same shape across each row) and work up to mirrors, weaves and shifts.",
+          "Circle, Square, Triangle and friends stand on a 3×3 board, under a goal such as “same shape across each row”. Swap two of them to meet it. Fix as many boards as you can in five minutes. The goals start simple and work up to mirrors, weaves and shifts.",
           "There's a daily run with the same boards for everyone and one try a day, so streaks mean something. Practice mode has no clock. A wrong swap puts the board back and costs fifteen seconds, which keeps beginners moving while still rewarding accuracy.",
         ],
       },
@@ -268,7 +268,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
     slug: "savetheplanet",
     glance: [
       ["The problem", "Ireland sometimes turns wind and solar down because the grid can't use the power. Could EV charging use it instead?"],
-      ["What we built", "A prototype that replays curtailment forecasts on real EirGrid data and plans charging for a simulated fleet."],
+      ["What we built", "A prototype that replays curtailment forecasts on recorded EirGrid data and plans charging for a simulated fleet."],
       ["My role", "Product Owner and Team Lead of a four-person team at Hack the Climate 2026."],
       ["Where it stands", "Complete, as a hackathon prototype. A pilot would need live data and a partner charging site."],
     ],
@@ -282,9 +282,9 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
     roleShort: "Product Owner and Team Lead",
     team: "Four people",
     stack: ["Python", "JavaScript", "Forecasting model (GridToEv)", "Constraint-based optimisation"],
-    card: "I led a team of four. Our prototype replays curtailment forecasts on real EirGrid data and plans charging for a simulated EV fleet around the energy that would be wasted.",
-    lede: "Can we predict renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype: forecasts replayed on historical EirGrid data, charging planned for a simulated fleet.",
-    stage: { kind: "duo", main: "savetheplanet/forecast", photo: "savetheplanet/team", alt: "SaveThePlanet's Forecast screen: a replay of a past day comparing the model's predicted curtailment with what EirGrid observed", photoAlt: "Four team members working at laptops at Hack the Climate 2026", photoCaption: "The team at Hack the Climate 2026, Microsoft's Dublin campus." },
+    card: "I led a team of four. Our prototype replays curtailment forecasts on recorded EirGrid data and plans charging for a simulated EV fleet around the energy that would be wasted.",
+    lede: "Can we predict renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype: forecasts replayed on recorded EirGrid data, charging planned for a simulated fleet.",
+    stage: { kind: "duo", main: "savetheplanet/forecast", photo: "savetheplanet/team", alt: "SaveThePlanet's Forecast screen: a replay of a past day comparing the model's predicted curtailment with what EirGrid observed", photoAlt: "Marco and teammates at laptops around a table at Hack the Climate 2026, the event's banner behind them", photoCaption: "Hack the Climate 2026, Dublin." },
     blocks: [
       {
         t: "text",
@@ -298,7 +298,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         t: "flow",
         id: "solution",
         h: "What we built",
-        intro: "One product flow that a judge could follow in seven minutes:",
+        intro: "One product flow, the spine of the seven-minute demo:",
         steps: [
           ["Forecast", "Predict renewable energy at risk of being turned down, 30 minutes ahead."],
           ["Recover", "Decide how much a charging site could realistically absorb."],
@@ -322,7 +322,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         t: "provenance",
         id: "real",
         h: "What's real, and what isn't",
-        intro: "Every value on screen carries a label for where it came from, and the judges' questions were about the data rather than whether it was real.",
+        intro: "Every value on screen carries a label for where it came from.",
         items: [
           ["Recorded", "EirGrid dispatch-down records, for example a full curtailment day in May 2026."],
           ["Predicted", "Historical replays of the team's GridToEv model, 30 and 60 minutes ahead. These are not live forecasts."],
@@ -381,8 +381,8 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
         id: "lessons",
         h: "What I learned",
         items: [
-          "As a lead, the most useful thing I made was the shared product flow: it let four people build towards the same seven minutes.",
-          "Labelling every number as recorded, predicted or simulated took an evening, and it meant the judges asked about the data instead of whether it was real.",
+          "As a lead, the most useful thing I made was the shared product flow: it let four people build towards the same demo.",
+          "With little time, we agreed one order for decisions: a working end-to-end demo first, then what the judges would see, then reliability, then polish.",
         ],
       },
     ],

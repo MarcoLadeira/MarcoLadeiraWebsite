@@ -94,7 +94,7 @@ ${p.noindex ? "" : html`<meta property="og:url" content="${canonical}">`}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${p.ogAlt || `${site.name}: ${site.role} at ${site.employer}`}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${p.path === "" ? `${site.name} — ${site.role} at ${site.employer}` : p.title}">
+<meta name="twitter:title" content="${p.path === "" ? `${site.name} — ${site.role} at ${site.employer}` : `${p.title} — ${site.name}`}">
 <meta name="twitter:description" content="${p.description}">
 <meta name="twitter:image" content="${og}">
 <meta name="theme-color" content="#0e0d0b">

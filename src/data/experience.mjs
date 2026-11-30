@@ -40,14 +40,14 @@ export const fenergo = {
       name: "AI initiative",
       when: "Jan 2026, for a few months",
       status: "complete",
-      short: "A temporary, CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
+      short: "A CTO-led initiative: three engineers, an enterprise AI application delivered to beta.",
       summary:
         "One of three engineers on a temporary, CTO-led initiative. We built an enterprise AI application and delivered it to beta, then the assignment ended.",
       skills: ["C#/.NET", "TypeScript/React", "LLM integration", "Requirements through release testing"],
     },
     {
       id: "current",
-      name: "Current team",
+      name: "A different team",
       when: "2026 – present",
       status: "current",
       short: "A different team and product area, working across the stack.",
@@ -107,7 +107,7 @@ export const education = [
 export const training = [
   { title: "Career Essentials in Generative AI", issuer: "Microsoft and LinkedIn", date: "Jul 2026" },
   { title: "Microsoft Azure AI Essentials Professional Certificate", issuer: "Microsoft and LinkedIn", date: "Jun 2026" },
-  { title: "Exam-prep course: AWS Machine Learning – Specialty (MLS-C01)", issuer: "Amazon Web Services", date: "Jan 2026", cv: false },
+  { title: "AWS Machine Learning – Specialty exam-prep course (not a certification)", issuer: "Amazon Web Services", date: "Jan 2026", cv: false },
   { title: "React Essential Training", issuer: "LinkedIn Learning", date: "Oct 2025" },
 ];
 

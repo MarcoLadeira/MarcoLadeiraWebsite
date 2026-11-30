@@ -10,12 +10,12 @@ export const capabilities = [
   },
   {
     title: "AI systems and developer tooling",
-    text: "Language models in workflows with a person in control, and coding agents you can watch and stop.",
+    text: "An enterprise AI application taken to beta at Fenergo, and coding agents you can watch, budget and stop in Vesta.",
     seen: [["Fenergo", "work/fenergo/"], ["Vesta", "work/vesta/"]],
   },
   {
     title: "Full-stack and product development",
-    text: "React and TypeScript front ends, Python back ends and desktop apps, from a blank page to a product.",
+    text: "React and TypeScript front ends, Python back ends and a desktop app, in products I designed and built myself.",
     seen: [["ONE Oddlings", "work/oddlings/"], ["Vesta", "work/vesta/"]],
   },
   {

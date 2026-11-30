@@ -52,13 +52,11 @@ ${pageHead("Experience", "A promotion and three engineering teams at Fenergo, a 
       <p class="section__label">Now</p>
       <h2 class="xpf__org" id="xp-fen">Fenergo</h2>
       <p class="xpf__meta">${fenergo.place} · Sep 2025 – present</p>
-      <p class="xpf__about">${fenergo.about}</p>
+      <p class="xpf__about">Client lifecycle management software for banks and other financial institutions.</p>
+      <p class="xpf__proof">Promoted to Associate a year after joining. Rated Exceeding in my performance review.</p>
       <p class="section__more"><a class="link" href="${url("work/fenergo/")}">Read the case study ${raw(icon("arrow-right"))}</a></p>
     </header>
     <div class="xpf__body">${progression({ headingLevel: 3 })}</div>
-    <ul class="xpf__outcomes fen__outcomes" aria-label="Outcomes so far" data-reveal="list">
-      ${fenergo.outcomes.map((o) => html`<li><span class="fen__figure">${o.figure}</span><span class="fen__label">${o.label}</span></li>`)}
-    </ul>
   </div>
 </section>
 
@@ -135,7 +133,7 @@ export function about() {
     <figure class="aboutx__portrait" data-reveal="media">${img("marco/portrait-tall", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 300px, 60vw", eager: true })}</figure>
     <div class="aboutx__intro">
       <h1 class="aboutx__title">About</h1>
-      <p class="aboutx__lead">I'm Marco, a software engineer in Dublin. I studied fine art before computing, and I still like to build things whole, from the rules underneath to the details on screen.</p>
+      <p class="aboutx__lead">I'm Marco, a software engineer in Dublin, working where platform engineering meets product clarity.</p>
     </div>
   </div>
 </section>
@@ -149,22 +147,18 @@ export function about() {
       <h2>Work</h2>
       <p>I joined Fenergo as a Graduate Software Engineer in September 2025 and was promoted to Associate a year later. I've worked in three engineering teams there so far; <a href="${url("experience/")}">the detail is on Experience</a>.</p>
       <h2>What I build</h2>
-      <p>Outside work, I build products of my own. <a href="${url("work/vesta/")}">Vesta</a> started because I use AI coding tools every day and wanted to see and control what they do. <a href="${url("work/oddlings/")}">ONE Oddlings</a> is a game, which is a harsher test: if it isn't fun in the first ten seconds, people leave.</p>
+      <p>Outside work, I build products of my own. <a href="${url("work/vesta/")}">Vesta</a> started because I use AI coding tools every day and wanted to see and control what they do. <a href="${url("work/oddlings/")}">ONE Oddlings</a> is a puzzle game I designed and built, from the board rules to the screens.</p>
+      <h2>What I care about</h2>
+      <p>I like software that feels composed, in the architecture as much as on screen: readable, restrained, with a clear hierarchy, and not trying to impress through noise.</p>
+      <p>It shows in small decisions. Vesta marks its costs as estimates, SaveThePlanet labels every number as recorded, predicted or simulated, and ONE Oddlings tests its generated boards with a checker written separately from the game.</p>
     </div>
-    <figure class="aboutx__photo" data-reveal="media">
-      ${img("savetheplanet/team", { alt: "Marco's four-person team working at laptops at Hack the Climate 2026", sizes: "(min-width: 960px) 420px, 92vw" })}
-      <figcaption class="caption">Hack the Climate 2026, at Microsoft's Dublin campus, where I led a team of four on <a href="${url("work/savetheplanet/")}">SaveThePlanet</a>.</figcaption>
-    </figure>
-    <div class="prose prose--large aboutx__text">
-      <h2>How I like to work</h2>
-      <ul>
-        <li><strong>Show where claims come from.</strong> If software states a cost, a forecast or a fix, it should be able to show its source. I'd rather label an estimate than oversell it.</li>
-        <li><strong>Design the failure path.</strong> Stop buttons that stop, fallbacks that keep a demo alive, and retries that can't do the same thing twice.</li>
-        <li><strong>Care about the last ten per cent.</strong> Copy, motion, keyboard support and the first ten seconds of use are where people decide whether to trust software.</li>
-      </ul>
-    </div>
-    <aside class="aboutx__side" aria-label="Facts">
-      <dl class="facts facts--stack">
+    <div class="aboutx__rail">
+      <figure class="aboutx__photo" data-reveal="media">
+        ${img("savetheplanet/team", { alt: "Marco and teammates at laptops around a table at Hack the Climate 2026, the event's banner behind them", sizes: "(min-width: 960px) 420px, 92vw" })}
+        <figcaption class="caption">Hack the Climate 2026, where I led a team of four on <a href="${url("work/savetheplanet/")}">SaveThePlanet</a>.</figcaption>
+      </figure>
+      <aside class="aboutx__side" aria-label="Facts">
+        <dl class="facts facts--stack">
         <div><dt>Now</dt><dd>${site.role}, ${site.employer}</dd></div>
         <div><dt>Based in</dt><dd>${site.location}</dd></div>
         <div><dt>Studied</dt><dd>BSc (Hons) in Software Development, DkIT, 2025</dd></div>
@@ -172,6 +166,7 @@ export function about() {
       </dl>
       <p class="aboutx__actions"><a class="button" href="${url(site.cv)}" download>${raw(icon("download"))} CV (PDF)</a> <a class="link" href="${url("contact/")}">Get in touch ${raw(icon("arrow-right"))}</a></p>
     </aside>
+    </div>
   </div>
 </section>`;
   return layout({

@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ONE Oddlings: Browser puzzle game, in development. Case study by Marco Ladeira.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ONE Oddlings — case study">
+<meta name="twitter:title" content="ONE Oddlings — case study — Marco Ladeira">
 <meta name="twitter:description" content="A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.">
 <meta name="twitter:image" content="https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/og/oddlings.png">
 <meta name="theme-color" content="#0e0d0b">
@@ -33,8 +33,8 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=3e5d0c58b9">
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=6db8c31431"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=3e965427e1">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=6c2ace6fd6"></script>
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/verifier.js?v=4dec2a1133"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"ONE Oddlings","description":"A five-minute browser puzzle game. Every board breaks its pattern in exactly one place: swap two characters to fix it, and the next one drops in.","author":{"@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"},"url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/oddlings/","keywords":"TypeScript, React, Vite, CSS Modules, Web Audio, Vitest, Playwright"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"ONE Oddlings","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/oddlings/"}]}</script>
 </head>
@@ -82,7 +82,7 @@
 </div></div></div>
     <div class="wrap">
       <dl class="glance">
-        <div class="glance__item"><dt>The idea</dt><dd>A five-minute puzzle: every board breaks its pattern in exactly one place, and one swap fixes it.</dd></div><div class="glance__item"><dt>What I built</dt><dd>The game, a seeded board generator, an independent checker and an on-device difficulty model.</dd></div><div class="glance__item"><dt>My role</dt><dd>Sole developer: game design, engineering and production.</dd></div><div class="glance__item"><dt>Where it stands</dt><dd>In development, in a private preview. Not released.</dd></div>
+        <div class="glance__item"><dt>The idea</dt><dd>A five-minute puzzle: fix each board’s pattern with one swap, then the next board drops in.</dd></div><div class="glance__item"><dt>What I built</dt><dd>The game, a seeded board generator, an independent checker and an on-device difficulty model.</dd></div><div class="glance__item"><dt>My role</dt><dd>Sole developer: game design, engineering and production.</dd></div><div class="glance__item"><dt>Where it stands</dt><dd>In development, in a private preview. Not released.</dd></div>
       </dl>
       <p class="glance__meta"><span>2026</span><span aria-hidden="true"> · </span><span>TypeScript, React, Vite, CSS Modules, Web Audio, Vitest, Playwright</span></p>
     </div>
@@ -94,11 +94,12 @@
       <ol><li><a href="#game">The game</a></li><li><a href="#play">Play</a></li><li><a href="#try">Try the rules</a></li><li><a href="#fair">Every board has to be fair</a></li><li><a href="#adaptive">Difficulty that adapts, privately</a></li><li><a href="#feel">Feel</a></li><li><a href="#engineering">Engineering notes</a></li><li><a href="#status">Status</a></li><li><a href="#lessons">What I learned</a></li></ol>
     </nav>
     <div class="case__content">
-      <section class="block block--text" id="game" aria-labelledby="h-game"><h2 class="block__title" id="h-game">The game</h2><div class="prose"><p>Circle, Square, Triangle and friends stand on a 3×3 board. The board’s goal is broken in exactly one place, and one swap fixes it. Fix as many boards as you can in five minutes. The goals start simple (same shape across each row) and work up to mirrors, weaves and shifts.</p><p>There’s a daily run with the same boards for everyone and one try a day, so streaks mean something. Practice mode has no clock. A wrong swap puts the board back and costs fifteen seconds, which keeps beginners moving while still rewarding accuracy.</p></div></section><section class="block block--wide" id="play" aria-labelledby="h-play"><h2 class="block__title" id="h-play">Play</h2><figure class="clip" data-reveal="media">
+      <section class="block block--text" id="game" aria-labelledby="h-game"><h2 class="block__title" id="h-game">The game</h2><div class="prose"><p>Circle, Square, Triangle and friends stand on a 3×3 board, under a goal such as “same shape across each row”. Swap two of them to meet it. Fix as many boards as you can in five minutes. The goals start simple and work up to mirrors, weaves and shifts.</p><p>There’s a daily run with the same boards for everyone and one try a day, so streaks mean something. Practice mode has no clock. A wrong swap puts the board back and costs fifteen seconds, which keeps beginners moving while still rewarding accuracy.</p></div></section><section class="block block--wide" id="play" aria-labelledby="h-play"><h2 class="block__title" id="h-play">Play</h2><figure class="clip" data-reveal="media">
   <div class="clip__frame">
     <video class="clip__video" src="/MarcoLadeiraWebsite/assets/video/oddlings-gameplay-a28e4b5896.mp4" poster="/MarcoLadeiraWebsite/assets/img/oddlings/poster-1280-c66f29eb98.webp" width="1280" height="800" muted playsinline loop preload="none" controls aria-label="ONE Oddlings gameplay recording" data-clip></video>
   </div>
   <figcaption class="caption">An automated playthrough of a seeded run in the preview build, at 1.25× speed and without sound. It shows two fixes, then a wrong swap (the board is restored and the clock loses 15 seconds), then two more fixes.</figcaption>
+  <button class="clip__toggle" type="button" hidden data-clip-toggle><span class="clip__icon clip__icon--pause"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></span><span class="clip__icon clip__icon--play"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span><span class="clip__label">Pause</span></button>
 </figure></section><section class="block block--demo" id="try" aria-labelledby="h-try"><h2 class="block__title" id="h-try">Try the rules</h2>
   <div class="prose"><p>A simplified version of the game’s board rules, with plain shapes instead of the characters. Each board starts broken. The checker, a direct port of the game’s independent verifier, counts the swaps that would fix it and judges yours. Tap or press two pieces to swap them.</p></div>
   <p class="vf-fallback" data-vf-fallback>This interactive demo needs JavaScript.</p>
