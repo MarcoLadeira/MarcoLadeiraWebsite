@@ -10,7 +10,7 @@ export const capabilities = [
   },
   {
     title: "AI systems and developer tooling",
-    text: "An MCP server, an AI application for the CTO and Fenergo's AI transformation, and coding agents you can watch, budget and stop in Vesta.",
+    text: "Fenergo SaaS and AI integration work, including Fenergo's AI transformation, and coding agents you can watch, budget and stop in Vesta.",
     seen: [["Fenergo", "work/fenergo/"], ["Vesta", "work/vesta/"]],
   },
   {

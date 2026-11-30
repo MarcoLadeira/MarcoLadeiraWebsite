@@ -23,7 +23,7 @@ export const fenergo = {
       name: "Domain engineering",
       when: "Sep 2025 – Jan 2026",
       status: "past",
-      short: "Core platform domains, plus an MCP server project demoed to the CTO.",
+      short: "Building core parts of the Fenergo SaaS platform.",
       summary:
         "Joined as a graduate on a team that owns several of the platform's core domains: event-driven C#/.NET. Alongside it, built MCP back-end server and tools for Fenergo on a project led by a VP of Engineering, demoed to the CTO.",
       skills: ["C#/.NET", "CQRS and event sourcing", "EventStoreDB", "DynamoDB", "MCP servers and tools"],
@@ -33,7 +33,7 @@ export const fenergo = {
       name: "AI initiative, under the CTO",
       when: "From Jan 2026, for several months",
       status: "complete",
-      short: "Three engineers under the CTO, with live demos to the C-suite every week.",
+      short: "AI integration for the Fenergo SaaS platform.",
       summary:
         "One of three engineers in a specialised team reporting to the CTO. I demoed the application live to the CTO and the C-suite every week, and we built it with Claude and other AI coding tools before the company had adopted them, to test whether they were ready. The application reached beta and the CTO presented it at Fenergo's client council.",
       skills: ["C#/.NET", "TypeScript/React", "LLM integration", "MCP", "Claude and AI coding tools"],

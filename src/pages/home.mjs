@@ -19,7 +19,7 @@ const byslug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
 function heroIndex() {
   const items = [
-    { href: "work/fenergo/", name: "Engineering at Fenergo", line: "Three teams, weekly demos to the CTO" },
+    { href: "work/fenergo/", name: "Engineering at Fenergo", line: "Building Fenergo SaaS and AI integration" },
     { href: "work/vesta/", name: "Vesta", line: "AI coding workspace", thumb: "vesta/detail-log", alt: "Vesta's desktop app running a task" },
     { href: "work/oddlings/", name: "ONE Oddlings", line: "Browser puzzle game", thumb: "oddlings/run", alt: "A ONE Oddlings board of shape characters" },
     { href: "work/savetheplanet/", name: "SaveThePlanet", line: "Product Owner and Team Lead", thumb: "savetheplanet/forecast", alt: "SaveThePlanet's forecast dashboard" },
