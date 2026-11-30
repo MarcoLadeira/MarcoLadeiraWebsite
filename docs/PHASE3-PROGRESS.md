@@ -100,6 +100,10 @@ Review 1 scored design 6.4/10 (baseline 5.9) and the hiring panel 6.7. Reports: 
 - **Lighthouse** scored 99–100 on every route, mobile and desktop (`TESTING-REPORT.md`).
 - **Before and after screenshots**, the comparisons and all review reports are on `design-artifacts` under `phase3/`.
 
+## Owner change (30 Nov)
+
+- Marco asked not to mention the art background. The homepage story section, the About paragraph, the Experience timeline entry and the lede mentions are gone (ledger #94).
+
 ## Next
 
 1. A round-4 gate check on Fenergo, Vesta and About, the pages that failed round 3.

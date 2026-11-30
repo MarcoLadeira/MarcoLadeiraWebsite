@@ -155,3 +155,4 @@ Internal architecture, metrics, user counts, client names, screenshots of Fenerg
 | 91 | About headline "where platform engineering meets product clarity" | Marco's March 2026 About page | ⚠️ dated, abstract | "I'm Marco, a software engineer at Fenergo in Dublin." His original wording stays in the "What I care about" paragraph |
 | 92 | AWS line | row 48 | ✅ | "Exam preparation: AWS Machine Learning – Specialty (MLS-C01)", issuer "Course · Amazon Web Services". Still off the CV |
 | 93 | `/updates/` index | duplicated the Writing notes | — | Now forwards to `/writing/#notes`; every note page keeps its address |
+| 94 | Fine art and graphic design year (row 22) | Marco, 30 Nov: "I'd rather not mention it" | — | Removed everywhere: the homepage story section, About, Experience timeline and lede, About meta description |

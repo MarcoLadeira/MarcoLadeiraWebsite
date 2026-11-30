@@ -53,7 +53,6 @@ python3 scripts/prepare-media.py    # only when replacing screenshots; prunes un
   - Fenergo straight after: titles, three dated teams and one proof sentence.
   - Three showcases, each in its project's own colour field: Vesta with a muted recording, the Oddlings paper, SaveThePlanet's green.
   - Where each kind of work can be seen.
-  - The fine-art story on stone.
   - Contact.
 - **Inner pages:**
   - Experience is a timeline with skills mapped to evidence.

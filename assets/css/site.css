@@ -396,7 +396,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 /* ---------------------------------------------------------------- Fenergo summary (homepage) */
 .fen { padding-top: var(--section); }
 .fen__grid { display: grid; gap: var(--s-6) var(--gap); }
-.fen__title, .work-section__title, .story__title {
+.fen__title, .work-section__title {
   font-family: var(--display); font-stretch: 100%; font-weight: 600; color: var(--text);
   font-size: clamp(2.25rem, 1.35rem + 3.2vw, 4.25rem); line-height: 0.98; letter-spacing: -0.032em; text-wrap: balance;
 }
@@ -578,23 +578,6 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .cap__title { grid-column: 1 / span 4; }
   .cap__text { grid-column: 5 / span 5; }
   .cap__seen { grid-column: 10 / -1; justify-self: end; text-align: right; }
-}
-
-/* ---------------------------------------------------------------- Story: the one light section */
-.story { margin-top: var(--section); padding-block: clamp(4rem, 3rem + 5vw, 8rem); background: #d7d1c6; color: #1d1912; }
-.story .section__label { color: #3f392f; border-top-color: rgb(29 25 18 / 0.25); margin-bottom: 0; }
-.story__grid { display: grid; gap: var(--s-6) var(--gap); align-items: end; }
-.story .story__title { color: #15120d; max-width: 11ch; font-size: clamp(2.75rem, 1.5rem + 5vw, 6.5rem); line-height: 0.95; letter-spacing: -0.04em; font-stretch: 112.5%; }
-.story__body { font-size: var(--fs-lead); line-height: 1.5; color: #2b261e; max-width: 36ch; text-wrap: pretty; }
-.story__more { margin-top: var(--s-5); }
-.story .link { color: #1d1912; text-decoration-color: rgb(29 25 18 / 0.35); }
-@media (hover: hover) and (pointer: fine) { .story .link:hover { text-decoration-color: #1d1912; } }
-.story :focus-visible { outline-color: #1d1912; }
-@media (min-width: 960px) {
-  .story__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .story__label { grid-column: 1 / -1; }
-  .story__title { grid-column: 1 / span 7; }
-  .story__text { grid-column: 8 / -1; padding-bottom: 0.4rem; }
 }
 
 /* ---------------------------------------------------------------- Contact closer */

@@ -44,7 +44,7 @@ export function experience() {
   ];
   const years = [...new Set(earlier.map((e) => e.year))];
   const body = html`
-${pageHead("Experience", "A promotion and three engineering teams at Fenergo, a hackathon team I led, and the degrees and the year of fine art before them.")}
+${pageHead("Experience", "A promotion and three engineering teams at Fenergo, a hackathon team I led, and the degrees before them.")}
 
 <section class="xpf" aria-labelledby="xp-fen">
   <div class="wrap xpf__grid">
@@ -141,8 +141,7 @@ export function about() {
 <section class="section section--tight">
   <div class="wrap aboutx__body">
     <div class="prose prose--large aboutx__text">
-      <h2>Art, then computing</h2>
-      <p>I spent a year on fine art and graphic design at Ó Fiaich Institute of Further Education before computing.</p>
+      <h2>Education</h2>
       <p>From 2021 I studied at Dundalk Institute of Technology: a BSc in Computing, then an honours degree in Software Development, which I finished in 2025. In my final year I led front-end development of our team's smart pill-dispenser app and did freelance work for a start-up.</p>
       <h2>Work</h2>
       <p>I joined Fenergo as a Graduate Software Engineer in September 2025 and was promoted to Associate a year later. I've worked in three engineering teams there so far; <a href="${url("experience/")}">the detail is on Experience</a>.</p>
@@ -169,7 +168,7 @@ export function about() {
     path: "about/",
     section: "about/",
     title: "About",
-    description: "About Marco Ladeira: from fine art and graphic design to software engineering at Fenergo, and why he builds his own products.",
+    description: "About Marco Ladeira: software engineering at Fenergo, his education, and why he builds his own products.",
     body,
     jsonLd: [personJsonLd()],
   });

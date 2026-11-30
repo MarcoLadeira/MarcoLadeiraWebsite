@@ -74,7 +74,6 @@ Rules:
   - *SaveThePlanet* runs on the deep green of its own sidebar (`#062620`) and is people first: the team photo under the text, then the four steps and the dashboard.
   - On phones the picture always comes before the bullet points and the link.
 - **What I work on:** four ruled rows: capability, one line, and links to where it can be seen.
-- **Story:** the one light section that isn't a project, on the palette's stone (`#d7d1c6`). It is typographic: a large display line, "From fine art to software.", two sentences and a link to About. There is no second portrait.
 - **Closer:** a short invitation in display type, the email as one large link with a copy button (JS only), and LinkedIn and GitHub.
 - **Progression** (`components/progression.mjs`, on Experience and the Fenergo case study): two labelled tracks, deliberately separate so a title change is never read as a team change. Team entries lead with dates; the completed initiative is tagged and the current team's dates are in the accent.
 - **Experience:**
@@ -99,7 +98,7 @@ Rules:
 
 ## Homepage order
 
-Hero (with the four cover lines) → Fenergo → Selected work (Vesta, ONE Oddlings, SaveThePlanet, then all work) → What I work on → Story → Contact. The page reads at four speeds:
+Hero (with the four cover lines) → Fenergo → Selected work (Vesta, ONE Oddlings, SaveThePlanet, then all work) → What I work on → Contact. The page reads at four speeds:
 
 | Time | What the reader gets |
 |---|---|

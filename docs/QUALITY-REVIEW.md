@@ -175,22 +175,22 @@ Round 3 checked the facts again and found no regressions; its copy findings are 
 
 ### Page gate (pass at 8)
 
-| Page | Round 2 | Round 3 | Round 4 |
+| Page | Round 2 | Round 3 |
 |---|---|---|---|
-| Home | 8 | 8 | ROUND4_HOME |
-| Work | 8 | 8 | — |
-| Engineering at Fenergo | 6 | 7 | ROUND4_FEN |
-| Vesta | 7 | 7 | ROUND4_VESTA |
-| ONE Oddlings | 8 | 8 | — |
-| SaveThePlanet | 7 | 8 | — |
-| Experience | 7 | 8 | — |
-| About | 7 | 7 | ROUND4_ABOUT |
-| Contact | 8 | 8 | — |
-| Writing | 7 | 8 | — |
-| Lab | 8 | 8 | — |
-| 404 | 6 | 8 | — |
+| Home | 8 | 8 |
+| Work | 8 | 8 |
+| Engineering at Fenergo | 6 | 7 |
+| Vesta | 7 | 7 |
+| ONE Oddlings | 8 | 8 |
+| SaveThePlanet | 7 | 8 |
+| Experience | 7 | 8 |
+| About | 7 | 7 |
+| Contact | 8 | 8 |
+| Writing | 7 | 8 |
+| Lab | 8 | 8 |
+| 404 | 6 | 8 |
 
-Round 4 re-checked only the pages that failed round 3, plus Home for regressions.
+Fenergo, Vesta and About, the three pages that failed round 3, were fixed in `f12eb48` (see below). A round-4 re-check was started and then stopped, so they have not been re-scored by an independent reviewer.
 
 ### What each round changed
 
@@ -226,3 +226,7 @@ Round 4 re-checked only the pages that failed round 3, plus Home for regressions
 - **Personality (5/10) and branding (6/10).** Both are limited by having one 460 px portrait and no further personal material. Anything more would have to come from Marco; nothing was invented.
 - **AWS line.** Round 2 suggested deleting it. It stays as a neutral course entry ("Exam preparation …", "Course · Amazon Web Services"), off the CV.
 - **Owner items** are listed in `HANDOFF.md`: current team start month, STP specifics, the CV technology names, work authorisation, portrait resolution and Oddlings art rights.
+
+### Owner change after round 3
+
+Marco asked not to mention the art background. The homepage story section, the About paragraph and the Experience timeline entry are removed (ledger #94). The homepage now runs hero → Fenergo → selected work → what I work on → contact.

@@ -12,7 +12,7 @@ import { icon } from "../components/icons.mjs";
 // The homepage reads at four speeds:
 //   5 s    the hero: name, role, employer, one line of why, two actions, and the work index
 //   30 s   Fenergo in one screen, then three named projects with a line each
-//   2 min  the showcases, what I work on, the story
+//   2 min  the showcases and what I work on
 //   5 min  the case studies behind every link
 
 const byslug = Object.fromEntries(projects.map((p) => [p.slug, p]));
@@ -118,16 +118,6 @@ ${fenergoSummary()}
 
 ${capabilityList()}
 
-<section class="story" aria-labelledby="story-title">
-  <div class="wrap story__grid">
-    <p class="section__label story__label">About</p>
-    <h2 class="story__title" id="story-title">From fine art to software.</h2>
-    <div class="story__text">
-      <p class="story__body">Before computing, I spent a year studying fine art and graphic design. It's where my interest in how software looks comes from.</p>
-      <p class="story__more"><a class="link" href="${url("about/")}">More about me ${raw(icon("arrow-right"))}</a></p>
-    </div>
-  </div>
-</section>
 
 <section class="section closer" id="contact" aria-labelledby="contact-title">
   <div class="wrap closer__grid">

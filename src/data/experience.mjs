@@ -87,13 +87,6 @@ export const education = [
     period: "2021 – 2024",
     notes: "Web, mobile, data structures, networks and cloud computing.",
   },
-  {
-    org: "Ó Fiaich Institute of Further Education",
-    title: "Fine Art and Graphic Design (QQI)",
-    detail: "",
-    period: "2020 – 2021",
-    notes: "",
-  },
 ];
 
 // Courses and certificates of completion. These are training, not professional certifications.
