@@ -371,6 +371,13 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .hero__row { margin-top: var(--s-5); }
 }
 
+/* Keep the titles of the work covers visible below the larger portrait on laptops. */
+@media (min-width: 1200px) and (min-height: 700px) and (max-height: 960px) {
+  .hero { padding-top: clamp(1.75rem, 3.8vh, 2.5rem); }
+  .hero__row { margin-top: clamp(1.5rem, 3.2vh, 2rem); }
+  .hero .hero__index { margin-top: 1.5rem; }
+}
+
 /* Hero index: the four pieces of work as cover lines, so work is visible in the first screen. */
 .hero__index { margin-top: clamp(2rem, 1rem + 3vw, 3.75rem); border-top: 1px solid var(--line); }
 .hero__index ol { display: grid; gap: 0 var(--gap); list-style: none; padding: 0; }
@@ -522,7 +529,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* Vesta — the running screenshot doubles as the registration plate for all three crops. */
-.run { grid-column: 1 / -1; margin-top: clamp(3rem, 7vw, 8rem); border-top: 1px solid #252833; }
+.run { scroll-margin-top: var(--masthead); grid-column: 1 / -1; margin-top: clamp(3rem, 7vw, 8rem); border-top: 1px solid #252833; }
 .run__stage { padding-block: var(--s-6); }
 .run h4 { font: 560 clamp(1.7rem, 2.7vw, 3rem)/1.08 var(--display); letter-spacing: -.03em; }
 .run__view { padding-block: 5%; perspective: var(--scene-depth); }
@@ -562,7 +569,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   }
 }
 @media (max-width: 599px) and (max-height: 710px) {
-  .run__stage { padding-block: 1rem; }
+  .run__stage { padding-block: .75rem; }
   .run__notes { margin-top: 0; }
   .run__notes li { padding-block: 0 .5rem; }
   .run__notes p { font-size: 1rem; line-height: 1.35; }
