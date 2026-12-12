@@ -496,6 +496,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 /* Wide screens: the copy beside the recording rather than above it. */
 @media (min-width: 1200px) {
   .show--vesta .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+  .show--vesta .show__name { font-size: min(10vw, 9.75rem); letter-spacing: -.06em; }
   .show--vesta .show__top { grid-column: 1 / span 4; grid-template-columns: minmax(0, 1fr); align-self: center; }
   .show--vesta .show__top .show__head, .show--vesta .show__top .show__go { grid-column: 1 / -1; }
   .show--vesta .show__screen { grid-column: 5 / -1; margin-top: 0; }
@@ -555,7 +556,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 .run__guide {
   position: absolute; width: 1px; bottom: 0; transform-origin: bottom; transform: rotateX(-90deg);
-  background: repeating-linear-gradient(#d5e7f2ab 0 3px,transparent 3px 6px);
+  background: repeating-linear-gradient(#b6d3e2 0 4px,transparent 4px 7px);
   opacity: var(--lift);
 }
 .run__guide::after {
@@ -568,7 +569,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   content:""; position:absolute; inset: 0; box-shadow: 2.4cqw 4cqw 3cqw #000b; border-radius: inherit;
 }
 .run[data-focus] .run__cut::after { display: none; }
-.run[data-focus] .run__screen > img { opacity: .14; }
+.run[data-focus] .run__screen > img { filter: brightness(.27); }
 .run[data-focus] .run__socket { visibility: hidden; }
 .run__notes { padding: 0; list-style: none; counter-reset: step; margin-top: var(--s-4); }
 .run__notes li { border-top: 1px solid #2a2e39; padding-block: 4px 14px; counter-increment: step; }
@@ -590,8 +591,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .run[data-hold] .run__stage { position: sticky; top: var(--masthead); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .run[data-focus] :is(.run__cut, .run__screen, .run__screen > img) {
-    transition: transform var(--t-focus) var(--ease-out), opacity 260ms ease;
+  .run[data-inspecting] :is(.run__cut, .run__screen, .run__screen > img) {
+    transition: transform var(--t-focus) var(--ease-out), opacity 260ms ease, filter 300ms ease;
   }
 }
 @media (max-width: 959px) { .run h4 { max-width: none; } }

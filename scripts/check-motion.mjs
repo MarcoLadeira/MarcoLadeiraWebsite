@@ -67,7 +67,7 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await canvas.waitFor({ state: "detached" });
   await centre();
-  await page.waitForFunction(() => getComputedStyle(document.querySelector(".run__cut")).opacity === "0");
+  await page.waitForFunction(() => getComputedStyle(document.querySelector(".run__cut")).opacity === "1");
   assert.equal(await photo.evaluate(el => getComputedStyle(el).opacity), "1");
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await page.emulateMedia({ reducedMotion: "no-preference" });

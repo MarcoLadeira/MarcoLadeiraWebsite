@@ -76,7 +76,7 @@ function runDiagram(scene) {
     return cut;
   });
 
-  let selected = -1;
+  let selected = -1, settle;
   const buttons = labels.map((label, i) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -87,6 +87,9 @@ function runDiagram(scene) {
       selected = selected === i ? -1 : i;
       buttons.forEach((b, n) => b.setAttribute("aria-pressed", String(n === selected)));
       scene.toggleAttribute("data-focus", selected !== -1);
+      scene.setAttribute("data-inspecting", "");
+      clearTimeout(settle);
+      settle = setTimeout(() => scene.removeAttribute("data-inspecting"), 520);
       schedule();
     });
     label.replaceWith(button);
@@ -101,14 +104,18 @@ function runDiagram(scene) {
   fit();
   const schedule = watch(scene, rect => {
     const travel = (innerHeight - rect.top) / (innerHeight + rect.height);
-    const open = selected >= 0 ? 1 : reduced.matches ? 1 :
-      ease((travel - .18) / .26) * ease((.78 - travel) / .24);
-    const tilt = selected >= 0 ? 0 : open;
-    plate.style.transform = `perspective(195cqw) translate3d(${-4*tilt}%,${tilt*3}%,0) scale(${1-.18*tilt}) rotateX(${tilt*34}deg) rotateY(${tilt*-17}deg) rotateZ(${tilt*-7}deg)`;
+    // Where the whole assembly fits, let it seat before the camera starts its orbit.
+    const hold = scene.hasAttribute("data-hold");
+    const approach = ease((travel - (hold ? .27 : .14)) / (hold ? .19 : .31));
+    const retreat = ease(((hold ? .69 : .84) - travel) / (hold ? .17 : .3));
+    const open = reduced.matches ? 1 : approach * retreat;
+    const tilt = selected >= 0 ? 0 : ease(open * 1.18);
+    const yaw = reduced.matches ? -17 : -17 + 22 * (travel - .5);
+    plate.style.transform = `perspective(195cqw) translate3d(${-4*tilt}%,${tilt*3}%,0) scale(${1-.18*tilt}) rotateX(${tilt*34}deg) rotateY(${tilt*yaw}deg) rotateZ(${tilt*-7}deg)`;
     layers.forEach((layer, i) => {
       const [x,y,w,h,depth] = parts[i];
       const focus = selected === i;
-      const lift = selected >= 0 ? Number(focus) : ease(open * 1.4 - i * .2);
+      const lift = selected >= 0 ? Number(focus) : ease(open * 1.7 - .19 - i * .25);
       layer.style.setProperty("--lift", lift);
       const socket = layer.previousElementSibling;
       socket.style.setProperty("--lift", lift);

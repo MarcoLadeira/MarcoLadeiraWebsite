@@ -32,7 +32,7 @@ function vesta(p, H) {
         <h4 id="run-heading">Inside a Vesta task</h4>
         <div class="run__view">
           <div class="run__screen">
-            ${img(p.stage.main, { alt: p.stage.alt, sizes: "(min-width: 960px) 82vw, 155vw" })}
+            ${img(p.stage.main, { alt: p.stage.alt, sizes: "(min-width: 960px) 144vw, 190vw" })}
           </div>
         </div>
         <ol class="run__notes">
