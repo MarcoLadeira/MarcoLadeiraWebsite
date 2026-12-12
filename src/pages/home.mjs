@@ -92,7 +92,7 @@ export function home() {
   <div class="wrap">
     <h1 class="hero__name" id="hero-name"><span class="hero__word">Marco</span> <span class="hero__word">Ladeira</span></h1>
     <div class="hero__row">
-      <figure class="hero__portrait">${img("marco/portrait-tall", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 14vw, (min-width: 600px) 176px, 120px", eager: true })}</figure>
+      <figure class="hero__portrait">${img("marco/portrait-tall", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 23vw, (min-width: 600px) 210px, 36vw", eager: true })}</figure>
       <p class="hero__statement">Software engineer and product builder.</p>
       <div class="hero__intro">
         <p class="hero__lead"><strong>Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.</strong> Building enterprise software, AI systems and products of my own.</p>
@@ -140,6 +140,7 @@ ${capabilityList()}
     description: site.description,
     body,
     bodyClass: "page-home",
+    scripts: ["assets/js/portrait.js"],
     jsonLd: [personJsonLd(), { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: absUrl("") }],
   });
 }

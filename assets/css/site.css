@@ -314,21 +314,25 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .hero__word { display: block; }
 @container (min-width: 700px) { .hero__name { flex-wrap: nowrap; font-size: 11.18cqi; } }
 
-.hero__row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s-5) var(--s-5); margin-top: clamp(1.75rem, 1rem + 3vw, 3.5rem); padding-top: var(--s-5); border-top: 1px solid var(--line-2); align-items: start; }
-.hero__portrait { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; background: var(--surface); }
-.hero__portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.hero__row { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: var(--s-5); margin-top: clamp(1.75rem, 1rem + 3vw, 3.5rem); padding-top: var(--s-5); border-top: 1px solid var(--line-2); align-items: start; }
+.hero__portrait { margin: 0; position: relative; aspect-ratio: 1; align-self: start; }
+.hero__portrait canvas { position: absolute; inset: -6% -10%; width: 120%; height: 112%; pointer-events: none; }
+.hero__portrait:has(canvas) img { opacity: 0; }
+.hero__portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) contrast(1.05); }
 .hero__intro { grid-column: 1 / -1; }
 /* Tablet: the portrait sits beside the line and the intro runs full width below, so there is no empty corner under the photo. */
-@media (min-width: 600px) and (max-width: 959px) { .hero__row { grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; } .hero__statement { max-width: 15ch; } }
+@media (min-width: 600px) and (max-width: 959px) { .hero__row { grid-template-columns: 30% minmax(0, 1fr); align-items: center; } .hero__statement { max-width: 15ch; } }
 @media (max-width: 399px) {
-  .hero__row { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--s-4); }
-  .hero__statement { font-size: 1.5rem; max-width: none; }
+  .hero__row { gap: var(--s-4); }
   .hero .hero__actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero .hero__actions .button { justify-content: center; }
 }
 .hero__statement {
   font-family: var(--display); font-stretch: 100%; font-weight: 560; color: var(--text);
   font-size: clamp(2rem, 1.25rem + 2.6vw, 3.5rem); line-height: 1.03; letter-spacing: -0.028em; max-width: 13ch; text-wrap: balance;
+}
+@media (max-width: 599px) {
+  .hero__statement { font-size: clamp(1.5rem, 7.6vw, 2.25rem); max-width: none; align-self: center; }
 }
 .hero__lead { font-size: var(--fs-lead); line-height: 1.45; letter-spacing: -0.006em; color: var(--body); max-width: 34ch; text-wrap: pretty; }
 .hero__lead strong { font-weight: 500; color: var(--text); }
@@ -338,12 +342,12 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 
 @media (min-width: 960px) {
   .hero__row { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
-  .hero__portrait { grid-column: 1 / span 2; }
-  .hero__statement { grid-column: 3 / span 5; }
+  .hero__portrait { grid-column: 1 / span 3; }
+  .hero__statement { grid-column: 4 / span 4; }
   .hero__intro { grid-column: 8 / -1; }
 }
 @media (min-width: 1200px) {
-  .hero__statement { grid-column: 4 / span 5; }
+  .hero__statement { grid-column: 4 / span 5; padding-left: var(--gap); }
   .hero__intro { grid-column: 9 / -1; }
 }
 /* Phones on their side: a smaller name and the row in three columns, so the actions and the first cover lines fit the first screen. */
@@ -1274,8 +1278,8 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   /* The name settles into place on first paint; it is never hidden (it is the LCP on mobile). */
   html.js .hero__word { animation: rise 900ms var(--ease-out) both; }
   html.js .hero__word:last-child { animation-delay: 90ms; }
-  html.js .hero__portrait { animation: unveil 1000ms var(--ease-out) 160ms both; }
-  html.js .hero__portrait img { animation: settle 1400ms var(--ease-out) 160ms both; }
+  html.js .hero__portrait img { animation: appear 650ms ease 180ms backwards; }
+  html.js .hero__portrait:has(canvas) img { animation: none; }
   html.js .hero__statement, html.js .hero__intro { animation: appear 600ms ease 260ms both; }
 
   /* Motion by role. Text never travels: it fades in place, quickly. Pictures unmask. Lists arrive in order. */
@@ -1320,8 +1324,6 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .ld-down .ld-flow { animation-play-state: paused; }
 }
 @keyframes rise { from { opacity: 0; transform: translate3d(0, 0.28em, 0); } }
-@keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes settle { from { transform: scale(1.12); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes menu-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
