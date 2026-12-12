@@ -36,13 +36,11 @@ function watch(scene, paint, { interactive = false } = {}) {
   return schedule;
 }
 
-// Bounds measured on the 720 × 456 running capture. Absolute crops share
-// one responsive image resource and register exactly at zero displacement.
+// Pixel bounds from vesta/running, then elevation as a percentage of the screen width.
 const parts = [
-  // left, top, width, height, travel X/Y (% of crop), magnification
-  [539, 109, 176, 90, -7, -34, 1.48],
-  [165, 160, 349, 156, -31, -8, 1.27],
-  [165, 356, 352, 88, 8, 16, 1.21],
+  [892, 64, 302, 252, 19],
+  [276, 277, 586, 248, 30],
+  [274, 592, 589, 149, 14],
 ];
 
 function runDiagram(scene) {
@@ -56,15 +54,25 @@ function runDiagram(scene) {
     cut.dataset.index = String(i + 1).padStart(2, "0");
     cut.setAttribute("aria-hidden", "true");
     Object.assign(cut.style, {
-      left: x / 7.2 + "%", top: y / 4.56 + "%", width: w / 7.2 + "%", height: h / 4.56 + "%",
+      left: x / 12 + "%", top: y / 7.6 + "%", width: w / 12 + "%", height: h / 7.6 + "%",
     });
+    if (i === 2) cut.style.setProperty("--r", "2.3cqw");
+    const socket = cut.cloneNode();
+    socket.className = "run__socket";
+    for (const left of ["4%", "96%"]) {
+      const pin = document.createElement("i");
+      pin.className = "run__guide";
+      pin.style.left = left;
+      pin.style.bottom = "6%";
+      socket.append(pin);
+    }
     const copy = photo.cloneNode();
     copy.alt = "";
     Object.assign(copy.style, {
-      width: 72000 / w + "%", height: 45600 / h + "%", left: -100 * x / w + "%", top: -100 * y / h + "%",
+      width: 120000 / w + "%", height: 76000 / h + "%", left: -100 * x / w + "%", top: -100 * y / h + "%",
     });
     cut.appendChild(document.createElement("span")).append(copy);
-    plate.append(cut);
+    plate.append(socket, cut);
     return cut;
   });
 
@@ -86,29 +94,30 @@ function runDiagram(scene) {
   });
 
   function fit() {
-    scene.toggleAttribute("data-hold", stage.offsetHeight < innerHeight - 80);
+    scene.toggleAttribute("data-hold", stage.offsetHeight <= innerHeight - 72);
   }
   new ResizeObserver(fit).observe(stage);
   window.addEventListener("resize", fit);
   fit();
   const schedule = watch(scene, rect => {
     const travel = (innerHeight - rect.top) / (innerHeight + rect.height);
-    const open = selected >= 0 ? 1 : reduced.matches ? 0 :
+    const open = selected >= 0 ? 1 : reduced.matches ? 1 :
       ease((travel - .18) / .26) * ease((.78 - travel) / .24);
-    const tilt = reduced.matches || selected >= 0 ? 0 : open;
-    plate.style.transform = "scale(" + (1 - .21 * open) + ") rotateX(" + 8 * tilt + "deg) rotateY(" + -11 * tilt + "deg)";
-    photo.style.opacity = 1 - .77 * open;
+    const tilt = selected >= 0 ? 0 : open;
+    plate.style.transform = `perspective(195cqw) translate3d(${-4*tilt}%,${tilt*3}%,0) scale(${1-.18*tilt}) rotateX(${tilt*34}deg) rotateY(${tilt*-17}deg) rotateZ(${tilt*-7}deg)`;
     layers.forEach((layer, i) => {
-      const [x, y, w, h, travelX, travelY, scale] = parts[i];
-      // Isolating a layer also levels and enlarges it, especially useful on phones.
-      const dx = selected === i ? (360 - x) * 100 / w - 50 : travelX;
-      const dy = selected === i ? (228 - y) * 100 / h - 50 : travelY;
-      const zoom = selected === i ? 810 / w : scale;
-      const lift = selected >= 0 ? Number(selected === i) : ease(open * 1.35 - i * .17);
+      const [x,y,w,h,depth] = parts[i];
+      const focus = selected === i;
+      const lift = selected >= 0 ? Number(focus) : ease(open * 1.4 - i * .2);
       layer.style.setProperty("--lift", lift);
-      layer.style.opacity = clamp(lift * 6);
-      layer.style.transform = `translate3d(${dx * lift}%, ${dy * lift}%, ${40 * lift * tilt}px) scale(${1 + (zoom - 1) * lift})`;
-      layer.style.boxShadow = `0 0 0 1px rgba(189,206,244,${.42 * lift}), 0 24px 48px rgba(0,0,0,${.65 * lift})`;
+      const socket = layer.previousElementSibling;
+      socket.style.setProperty("--lift", lift);
+      for (const pin of socket.children) pin.style.height = lift*depth + "cqw";
+      layer.style.opacity = clamp(lift * 9);
+      const zoom = Math.min(1080/w, 610/h);
+      layer.style.transform = focus ?
+        `translate3d(${(600-x-w/2)*100/w}%, ${(380-y-h/2)*100/h}%, 1px) scale(${zoom})` :
+        `translateZ(${lift*depth}cqw)`;
     });
   }, { interactive: true });
 }
