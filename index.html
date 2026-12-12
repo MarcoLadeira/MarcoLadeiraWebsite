@@ -33,9 +33,9 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=5e21ded929">
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=abb6376d5f">
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=f646fcd5d5"></script>
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/portrait.js?v=f2f4e82391"></script>
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/portrait.js?v=f2f4e82391"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/showcase.js?v=d9509eff16"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/","image":"https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/marco/portrait-460-1e0b1430f2.webp","jobTitle":"Associate Software Engineer","worksFor":{"@type":"Organization","name":"Fenergo","url":"https://www.fenergo.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Dundalk Institute of Technology"},"email":"mailto:marcoladeirawork@gmail.com","sameAs":["https://www.linkedin.com/in/marco-ladeira/","https://github.com/MarcoLadeira"],"knowsLanguage":["en","pt"],"knowsAbout":["Software engineering","C#",".NET","TypeScript","React","Python","LLM integration","Event-driven architecture"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"}</script>
 </head>
 <body class="page-home">
@@ -155,16 +155,21 @@
   <figcaption class="caption">Recorded from Vesta’s own front end with sample events: a task runs, the work log fills in, and Stop ends it.</figcaption>
   <button class="clip__toggle" type="button" hidden data-clip-toggle><span class="clip__icon clip__icon--pause"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></span><span class="clip__icon clip__icon--play"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg></span><span class="clip__label">Pause</span></button>
 </figure></div>
-    <div class="show__details">
-      <figure class="show__detail show__detail--wide" data-reveal="media">
-        <div class="show__crop"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/detail-log-1168-153ae96d29.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/detail-log-584-25d303cf56.webp 584w, /MarcoLadeiraWebsite/assets/img/vesta/detail-log-1168-153ae96d29.webp 1168w" sizes="(min-width: 960px) 584px, 92vw" width="1168" height="492" alt="Close-up of Vesta&#39;s work log: three files read, a git command, an edited file, and a test command still running" loading="lazy" decoding="async"></div>
-        <figcaption class="caption">Every file read, command and edit appears as it happens.</figcaption>
-      </figure>
-      <figure class="show__detail" data-reveal="media">
-        <div class="show__crop"><img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/detail-panel-624-4b50b6e7e1.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/detail-panel-312-2034815126.webp 312w, /MarcoLadeiraWebsite/assets/img/vesta/detail-panel-624-4b50b6e7e1.webp 624w" sizes="(min-width: 960px) 312px, 92vw" width="624" height="500" alt="Close-up of Vesta&#39;s chat details: the model and mode set to Auto, and $0.42 of a $2.00 daily budget spent" loading="lazy" decoding="async"></div>
-        <figcaption class="caption">The model, the mode and today’s spend, beside the chat.</figcaption>
-      </figure>
-    </div>
+    <section class="run" aria-labelledby="run-heading">
+      <div class="run__stage">
+        <h4 id="run-heading">Inside a Vesta task</h4>
+        <div class="run__view">
+          <div class="run__screen">
+            <img class="" src="/MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp" srcset="/MarcoLadeiraWebsite/assets/img/vesta/running-320-0f6a4fce11.webp 320w, /MarcoLadeiraWebsite/assets/img/vesta/running-720-1c5b4d5bba.webp 720w, /MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp 1200w, /MarcoLadeiraWebsite/assets/img/vesta/running-1800-9ca548e36b.webp 1800w, /MarcoLadeiraWebsite/assets/img/vesta/running-2400-fc32521be7.webp 2400w" sizes="(min-width: 960px) 82vw, 155vw" width="2400" height="1520" alt="Vesta&#39;s desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <ol class="run__notes">
+          <li><strong>Model routing</strong><p>Auto favours local tools. Paid calls need approval.</p></li>
+          <li><strong>Work log</strong><p>Follow file reads, edits and commands live.</p></li>
+          <li><strong>Stop</strong><p>The Qt bridge signals cancellation. The runner ends the process tree. Late replies are ignored.</p></li>
+        </ol>
+      </div>
+    </section>
   </div>
 </article>
   <article class="show show--oddlings" aria-labelledby="show-oddlings">

@@ -140,7 +140,7 @@ ${capabilityList()}
     description: site.description,
     body,
     bodyClass: "page-home",
-    scripts: ["assets/js/portrait.js"],
+    scripts: ["assets/js/portrait.js", "assets/js/showcase.js"],
     jsonLd: [personJsonLd(), { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: absUrl("") }],
   });
 }

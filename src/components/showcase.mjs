@@ -27,16 +27,21 @@ function vesta(p, H) {
       ${go(p)}
     </div>
     <div class="show__screen" data-vt="${p.slug}">${clip(p.recording, { label: "Vesta running a task, then stopped" })}</div>
-    <div class="show__details">
-      <figure class="show__detail show__detail--wide" data-reveal="media">
-        <div class="show__crop">${img("vesta/detail-log", { alt: "Close-up of Vesta's work log: three files read, a git command, an edited file, and a test command still running", sizes: "(min-width: 960px) 584px, 92vw" })}</div>
-        <figcaption class="caption">Every file read, command and edit appears as it happens.</figcaption>
-      </figure>
-      <figure class="show__detail" data-reveal="media">
-        <div class="show__crop">${img("vesta/detail-panel", { alt: "Close-up of Vesta's chat details: the model and mode set to Auto, and $0.42 of a $2.00 daily budget spent", sizes: "(min-width: 960px) 312px, 92vw" })}</div>
-        <figcaption class="caption">The model, the mode and today's spend, beside the chat.</figcaption>
-      </figure>
-    </div>
+    <section class="run" aria-labelledby="run-heading">
+      <div class="run__stage">
+        <h4 id="run-heading">Inside a Vesta task</h4>
+        <div class="run__view">
+          <div class="run__screen">
+            ${img(p.stage.main, { alt: p.stage.alt, sizes: "(min-width: 960px) 82vw, 155vw" })}
+          </div>
+        </div>
+        <ol class="run__notes">
+          <li><strong>Model routing</strong><p>Auto favours local tools. Paid calls need approval.</p></li>
+          <li><strong>Work log</strong><p>Follow file reads, edits and commands live.</p></li>
+          <li><strong>Stop</strong><p>The Qt bridge signals cancellation. The runner ends the process tree. Late replies are ignored.</p></li>
+        </ol>
+      </div>
+    </section>
   </div>
 </article>`;
 }
