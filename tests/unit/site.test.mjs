@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { site } from "../../src/data/site.mjs";
 import { fenergo, training } from "../../src/data/experience.mjs";
@@ -20,7 +20,7 @@ function htmlFiles(dir = ROOT) {
     return f.endsWith(".html") ? [p] : [];
   });
 }
-const pages = htmlFiles().map((file) => ({ file, rel: file.slice(ROOT.length + 1), html: readFileSync(file, "utf8") }));
+const pages = htmlFiles().map((file) => ({ file, rel: file.slice(ROOT.length + 1).split(sep).join("/"), html: readFileSync(file, "utf8") }));
 const isRedirect = (p) => p.html.includes('http-equiv="refresh"');
 const content = pages.filter((p) => !isRedirect(p));
 const page = (rel) => content.find((p) => p.rel === rel);
