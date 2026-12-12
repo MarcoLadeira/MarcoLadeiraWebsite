@@ -64,17 +64,19 @@ function oddlings(p, H) {
         <div class="handset" data-vt="${p.slug}">
           <span class="handset__key" aria-hidden="true"></span>
           ${img(phone, { alt: phoneAlt, sizes })}
+          <video class="handset__swap" src="${url("assets/video/one-swap.mp4")}" muted playsinline preload="none" aria-label="The top-right diamond trades places with the middle-left square. All three rows match and the game awards one fix."></video>
           <div class="handset__board" aria-hidden="true">${img(phone, { decorative: true, sizes })}</div>
-          ${["square","triangle"].map(shape => html`<span class="tile tile--${shape}" aria-hidden="true">
+          ${["square","diamond"].map(shape => html`<span class="tile tile--${shape}" aria-hidden="true">
             <img src="${url("assets/img/oddlings/tile-" + shape + ".webp")}" width="192" height="192" alt="" loading="lazy">
           </span>`)}
         </div>
         <div class="cast">
           ${["diamond","square","triangle","circle"].map(shape => html`<div class="cast__piece cast__piece--${shape}" aria-hidden="true">
-            <img src="${url("assets/img/oddlings/" + shape + ".webp")}" width="512" height="512" loading="lazy" decoding="async" alt="">
+            <img src="${url("assets/img/oddlings/tile-" + shape + ".webp")}" width="192" height="192" loading="lazy" decoding="async" alt="">
           </div>`)}
         </div>
       </div>
+      <button class="swap-control" type="button" hidden>Watch the swap</button>
     </div>
   </div>
 </article>`;

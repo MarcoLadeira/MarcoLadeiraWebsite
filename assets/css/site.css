@@ -533,7 +533,7 @@ main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw));
 .run__view { position: relative; container-type: inline-size; padding-block: 7%; }
 .run__view::before {
   content: ""; pointer-events: none; position: absolute; inset: -10% -18%; z-index: -1;
-  background: radial-gradient(ellipse at 55% 48%, #657489 0%, #293849 31%, #101620 49%, transparent 68%);
+  background: radial-gradient(ellipse at 55% 48%, #394452 0%, #1c232e 31%, #101620 45%, transparent 65%);
 }
 .run__screen {
   position: relative; margin: auto; width: 100%; aspect-ratio: 1200/760;
@@ -591,7 +591,7 @@ main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw));
   content:""; position:absolute; inset: 0; box-shadow: 2.4cqw 4cqw 3cqw #000b; border-radius: inherit;
 }
 .run[data-focus] .run__cut::after { display: none; }
-.run[data-focus] .run__screen > img { filter: brightness(.27); }
+.run[data-focus] .run__screen > img { filter: brightness(.16) saturate(.28); }
 .run[data-focus] .run__socket { visibility: hidden; }
 .run__notes { padding: 0; list-style: none; counter-reset: step; margin-top: var(--s-4); }
 .run__notes li { border-top: 1px solid #2a2e39; padding-block: 4px 14px; counter-increment: step; }
@@ -676,18 +676,46 @@ main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw));
 .tile { position: absolute; width: 30%; transform: translateZ(9cqw); }
 .tile img { width: 100%; filter: drop-shadow(.3cqw .65cqw 0 var(--edge)) drop-shadow(1cqw 1.8cqw 1.2cqw #1d28557a); }
 .tile--square { top: 51.8%; left: 7%; --edge: #4a6f9c; }
-.tile--triangle { top: 65%; left: 64%; --edge: #b36150; }
-.cast__piece { position: absolute; aspect-ratio: 1; }
-.cast__piece img { width: 100%; transform: rotate(var(--angle)); filter: drop-shadow(.75cqw 1.6cqw 1.5cqw #48281533); }
-.cast__piece--diamond { width: 19%; left: 15%; top: 6%; --angle: -23deg; }
-.cast__piece--square { width: 32%; left: 71%; top: 15%; --angle: 14deg; }
-.cast__piece--triangle { width: 28%; left: 69%; top: 61%; --angle: 13deg; }
-.cast__piece--circle { width: 36%; left: -2%; top: 35%; --angle: -19deg; }
+.tile--diamond { top: 37.5%; left: 64%; --edge: #6f9346; }
+/* Light and a stepped bevel follow the alpha of the actual board sprites. */
+.cast__piece { position: absolute; aspect-ratio: 1; transform: rotate(var(--angle)) rotateX(27deg); transform-style: preserve-3d; }
+.handset__swap { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4.65cqw; opacity: 0; }
+[data-swap] .handset__swap { opacity: 1; }
+[data-swap] :is(.handset__board,.tile) { visibility: hidden; }
+[data-swap] .handset { transform: scale(.94) translateZ(3cqw) rotateX(9deg) rotateY(-7deg) rotateZ(5deg); }
+.swap-control {
+  display: block; min-height: 44px; margin: max(1rem, 5cqw) auto 0; padding: 0 1.25rem;
+  color: #281e13; border: 1px solid #67563e; background: #fffcf044; border-radius: 2rem;
+  cursor: pointer; font-size: .94rem;
+}
+.swap-control:hover { background: #fffcf0; }
+.swap-control[hidden] { display: none; }
+.cast__piece img {
+  width: 100%; filter: saturate(1.38) contrast(1.09)
+    drop-shadow(.1cqw .38cqw 0 var(--edge))
+    drop-shadow(.15cqw .62cqw 0 var(--edge))
+    drop-shadow(.12cqw .87cqw 0 var(--base))
+    drop-shadow(.8cqw 2.4cqw 1cqw #61472a4d);
+}
+.cast__piece::after {
+  content: ""; position: absolute; inset: 0;
+  mask: var(--mask) center / contain no-repeat;
+  background: radial-gradient(ellipse 66% 38% at 35% 12%,#fffffff2,transparent 58%),
+    linear-gradient(147deg,#ffffffad 9%,transparent 34%,#ffffff0d 55%,#19132038 84%,#fff5);
+}
+.cast__piece--diamond { width: 20%; left: 12%; top: 7%; --angle: -9deg;
+  --edge: #76a341; --base: #587d2a; --mask:url(../img/oddlings/tile-diamond.webp); }
+.cast__piece--square { width: 26%; left: 74%; top: 18%; --angle: 14deg;
+  --edge: #5485c0; --base: #2f5388; --mask:url(../img/oddlings/tile-square.webp); }
+.cast__piece--triangle { width: 25%; left: 71%; top: 61%; --angle: 13deg;
+  --edge: #bf6348; --base: #903e30; --mask:url(../img/oddlings/tile-triangle.webp); }
+.cast__piece--circle { width: 28%; left: 1%; top: 40%; --angle: -19deg;
+  --edge: #d09327; --base: #a76e15; --mask:url(../img/oddlings/tile-circle.webp); }
 @media (min-width: 960px) {
   .show--oddlings { padding-block: clamp(2.5rem,5vw,6rem); }
   .show--oddlings .show__grid { align-items: center; }
   .show--oddlings .show__text { position: static; grid-column: 1 / span 4; }
-  .show--oddlings .show__media { grid-column: 5 / -1; width: min(100%,89svh); justify-self: center; }
+  .show--oddlings .show__media { grid-column: 5 / -1; width: min(100%,78svh); justify-self: center; }
   .show--oddlings .show__name { font-size: 24cqi; line-height: .92; letter-spacing: -.052em; }
 }
 @media (max-width: 959px) {
@@ -1447,18 +1475,21 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .show--nasa .show__media { perspective: var(--scene-depth); }
   /* The handset banks very little. Its lighter pieces travel furthest. */
   .show--oddlings .show__media { --lean: 0; --pitch: 0; --sweep: 0; }
-  .handset, .cast__piece, .tile { transition: transform 280ms var(--ease-out); }
+  .handset, .cast__piece, .tile { transition: transform 240ms var(--ease-out); }
+  [data-swap] .cast__piece { translate: 0 -1cqw; }
   .handset {
     transform: rotateX(calc(34deg - 4deg * var(--pitch) + 6deg * var(--sweep)))
                rotateY(calc(-19deg + 6deg * var(--lean))) rotateZ(calc(28deg - 5deg * var(--sweep)));
   }
   .tile { transform: translateZ(calc(9cqw + 3cqw * var(--sweep) - 1.5cqw * var(--pitch))); }
-  .tile--triangle { transform: translateZ(calc(9cqw - 2cqw * var(--sweep) + 2cqw * var(--lean))); }
-  .cast__piece { transform: translate3d(calc(var(--lean) * var(--drift)), calc((var(--pitch) - var(--sweep) * 2) * var(--drift)), 0) rotate(calc(8deg * var(--sweep))); }
+  .tile--diamond { transform: translateZ(calc(9cqw - 2cqw * var(--sweep) + 2cqw * var(--lean))); }
+  .cast__piece { transform:
+    translate3d(calc(var(--lean) * var(--drift)),calc((var(--pitch) - var(--sweep) * 3.4) * var(--drift)),calc(var(--drift) * 3))
+    rotate(calc(var(--angle) + 13deg * var(--sweep))) rotateX(calc(24deg + 15deg * var(--sweep))) rotateY(calc(var(--lean) * 11deg)); }
   .cast__piece--diamond { --drift: -1.6cqw; }
-  .cast__piece--square { --drift: 2cqw; }
+  .cast__piece--square { --drift: 1.6cqw; }
   .cast__piece--triangle { --drift: -1.2cqw; }
-  .cast__piece--circle { --drift: 2.4cqw; }
+  .cast__piece--circle { --drift: 2.8cqw; }
   html.js .show .show__media .show__screen[data-reveal] {
     transition: opacity 600ms ease, clip-path var(--t-reveal) var(--ease-out), transform var(--t-hover) ease-out;
   }

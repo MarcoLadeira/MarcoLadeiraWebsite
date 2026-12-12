@@ -130,7 +130,39 @@ function runDiagram(scene) {
 }
 
 // The handset and cast share the same camera. Touch supplies depth through scroll.
+function swap(scene) {
+  const film = scene.querySelector(".handset__swap");
+  const button = scene.querySelector(".swap-control");
+  if (!film || !button || !film.canPlayType("video/mp4")) return;
+  let seen = false;
+  function reset() {
+    film.pause();
+    scene.removeAttribute("data-swap");
+    button.textContent = "Watch the swap";
+  }
+  function play() {
+    seen = true;
+    film.currentTime = 0;
+    film.play().catch(reset);
+  }
+  film.addEventListener("playing", () => {
+    scene.setAttribute("data-swap","");
+    button.textContent = "Stop replay";
+  });
+  film.addEventListener("ended",reset);
+  film.addEventListener("error",()=>{reset(); button.hidden = true;});
+  button.hidden = false;
+  button.addEventListener("click", () => film.paused ? play() : reset());
+  reduced.addEventListener("change",reset);
+  document.addEventListener("visibilitychange",()=>{ if (document.hidden) reset(); });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) reset();
+    else if (!seen && !document.hidden && !reduced.matches && entry.intersectionRatio >= .84) play();
+  },{threshold:[0,.84]}).observe(scene.querySelector(".show__desk"));
+}
+
 function devices(scene) {
+  swap(scene);
   let pointer = null;
   const schedule = watch(scene, rect => {
     const scroll = 2 * ease((innerHeight - rect.top) / (innerHeight + rect.height)) - 1;
