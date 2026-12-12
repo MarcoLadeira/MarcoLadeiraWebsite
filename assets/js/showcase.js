@@ -129,8 +129,7 @@ function runDiagram(scene) {
   }, { interactive: true });
 }
 
-// Only the two device planes respond to the pointer. Relative scroll supplies
-// the same separation on touch devices without taking over a gesture.
+// The handset and cast share the same camera. Touch supplies depth through scroll.
 function devices(scene) {
   let pointer = null;
   const schedule = watch(scene, rect => {

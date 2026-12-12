@@ -387,6 +387,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   font-family: var(--display); font-stretch: 100%; font-weight: 600; color: var(--text);
   font-size: clamp(2.25rem, 1.35rem + 3.2vw, 4.25rem); line-height: 0.98; letter-spacing: -0.032em; text-wrap: balance;
 }
+.fen__title em, .closer__title em { font-family: var(--sans); font-weight: 450; color: var(--accent); }
 .fen__intro { margin-top: var(--s-5); color: var(--muted); max-width: 40ch; text-wrap: pretty; }
 .fen__more { margin-top: var(--s-5); }
 .fen__titles { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-3) var(--s-5); padding-bottom: var(--s-5); border-bottom: 1px solid var(--line-2); }
@@ -486,7 +487,11 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .show--vesta .show__go { margin-top: 0; }
 .show__screen { margin-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
 .show--vesta .clip { margin: 0 auto; max-width: min(100%, calc((100svh - var(--masthead) - 8rem) * 1.58)); color: #c9d0dc; }
-.show--vesta .clip__frame { border-radius: 10px; background: #05070c; box-shadow: 0 0 0 1px rgb(170 195 235 / 0.16), 0 40px 100px -40px rgb(0 0 0 / 0.9); }
+.show--vesta .clip__frame {
+  border-radius: 12px; background: #05070c;
+  box-shadow: 0 0 0 1px #878e9d, 0 0 0 4px #2c343e, 0 5px 0 1px #555d6c,
+    0 35px 70px -20px #000b, 0 0 100px 15px #8aaed01a;
+}
 .show--vesta .caption { color: #9ea6b6; }
 @media (min-width: 960px) {
   .show__top { grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -609,7 +614,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* ONE Oddlings: the game's warm paper and ink. */
-.show--oddlings { padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem); background: #f3ebdd; color: #2a2418; }
+.show--oddlings { padding-block: clamp(2.5rem, 2rem + 3vw, 6rem); color: #2a2418; }
 .show--oddlings .show__kicker { color: #5f5546; }
 .show--oddlings .show__name { color: #1d1912; }
 .show--oddlings .show__line { color: #2f281d; }
@@ -665,7 +670,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .show--oddlings { padding-block: clamp(2.5rem,5vw,6rem); }
   .show--oddlings .show__grid { align-items: center; }
   .show--oddlings .show__text { position: static; grid-column: 1 / span 4; }
-  .show--oddlings .show__media { grid-column: 5 / -1; width: min(100%,95svh); justify-self: center; }
+  .show--oddlings .show__media { grid-column: 5 / -1; width: min(100%,89svh); justify-self: center; }
   .show--oddlings .show__name { font-size: 24cqi; line-height: .92; letter-spacing: -.052em; }
 }
 @media (max-width: 959px) {
@@ -722,15 +727,15 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* ---------------------------------------------------------------- Contact closer */
-.closer__grid { display: grid; gap: var(--s-6) var(--gap); }
-.closer__main { container-type: inline-size; }
-.closer__main .email__address { font-size: min(clamp(1.375rem, 0.75rem + 2.9vw, 3.25rem), 6.4cqi); }
-.closer__title { font-family: var(--display); font-stretch: 100%; font-weight: 560; font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem); line-height: 1.12; letter-spacing: -0.022em; color: var(--text); max-width: 24ch; text-wrap: balance; }
-@media (min-width: 960px) {
-  .closer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
-  .closer__head { grid-column: 1 / span 6; }
-  .closer__main { grid-column: 7 / -1; }
+.closer__grid { container-type: inline-size; }
+.closer__title {
+  margin-block: clamp(1.75rem,4vw,4rem); max-width: 22ch; text-wrap: balance;
+  font: 520 clamp(2rem,6.1cqi,6rem)/1.01 var(--display); letter-spacing: -.05em;
 }
+.closer__title em { white-space: nowrap; }
+.closer__main { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
+.closer__main .email__address { font-size: min(6.7cqi, 2.4rem); }
+.closer .closer__more { margin-top: 0; }
 
 /* ---------------------------------------------------------------- Experience page */
 .xpf { padding-top: clamp(1rem, 0.5rem + 2vw, 2.5rem); }
@@ -1423,6 +1428,20 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 
   /* Reserve depth for the products. Text and controls stay in the page plane. */
   .show--nasa .show__media { perspective: var(--scene-depth); }
+  /* The handset banks very little. Its lighter pieces travel furthest. */
+  .show--oddlings .show__media { --lean: 0; --pitch: 0; --sweep: 0; }
+  .handset, .cast__piece, .tile { transition: transform 280ms var(--ease-out); }
+  .handset {
+    transform: rotateX(calc(34deg - 4deg * var(--pitch) + 6deg * var(--sweep)))
+               rotateY(calc(-19deg + 6deg * var(--lean))) rotateZ(calc(28deg - 5deg * var(--sweep)));
+  }
+  .tile { transform: translateZ(calc(9cqw + 3cqw * var(--sweep) - 1.5cqw * var(--pitch))); }
+  .tile--triangle { transform: translateZ(calc(9cqw - 2cqw * var(--sweep) + 2cqw * var(--lean))); }
+  .cast__piece { transform: translate3d(calc(var(--lean) * var(--drift)), calc((var(--pitch) - var(--sweep) * 2) * var(--drift)), 0) rotate(calc(8deg * var(--sweep))); }
+  .cast__piece--diamond { --drift: -1.6cqw; }
+  .cast__piece--square { --drift: 2cqw; }
+  .cast__piece--triangle { --drift: -1.2cqw; }
+  .cast__piece--circle { --drift: 2.4cqw; }
   html.js .show .show__media .show__screen[data-reveal] {
     transition: opacity 600ms ease, clip-path var(--t-reveal) var(--ease-out), transform var(--t-hover) ease-out;
   }

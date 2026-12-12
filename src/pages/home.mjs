@@ -29,7 +29,7 @@ function fenergoSummary() {
   <div class="wrap fen__grid">
     <header class="fen__head">
       <p class="section__label">Experience</p>
-      <h2 class="fen__title" id="fen-title">Engineering at Fenergo</h2>
+      <h2 class="fen__title" id="fen-title">Engineering at <em>Fenergo</em></h2>
       <p class="fen__intro">${fenergo.about}</p>
       <p class="fen__more"><a class="link" href="${url("work/fenergo/")}">Read the case study ${raw(icon("arrow-right"))}</a></p>
     </header>
@@ -116,7 +116,7 @@ ${capabilityList()}
   <div class="wrap closer__grid">
     <div class="closer__head">
       <p class="section__label">Contact</p>
-      <h2 class="closer__title" id="contact-title">For engineering roles, AI systems or developer tools, email me.</h2>
+      <h2 class="closer__title" id="contact-title">For engineering roles, AI systems or developer tools, <em>email me.</em></h2>
     </div>
     <div class="closer__main">
       ${emailBlock()}
