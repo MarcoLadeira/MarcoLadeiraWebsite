@@ -1,25 +1,22 @@
 # Digital Architect development checkpoint
 
-12 December 2026 · Phase 6 complete for the local build on `feature/digital-architect`.
-Latest validated implementation is `d5b712d`, based on `origin/master` at `1f6a65a`. No push or deployment.
+12 December 2026 · Reference-led redesign · Local visual review and responsive pass complete.
+Latest validated implementation is `efb0710` on `feature/digital-architect`. Recovery branch `checkpoint/print-portrait` retains the rejected implementation at `73e1f93`. No push or deployment.
 
-## Completed
+## Implemented
 
-- The November reconstruction and redesign are already merged. See `HANDOFF.md` for the older work. Keep the existing editorial hierarchy, project palettes, recording and case studies.
-- Phase 2 · `assets/js/portrait.js` samples the existing 368 × 460 photograph using WebGL2 points. The square crop matches the HTML fallback. The renderer caps density, sleeps after assembly and spring recovery, and releases resources on motion preference changes, context loss and page exit.
-- Phase 3 · The Vesta figure uses three measured crops from `vesta/running`. Scroll separates and reunites them. The buttons isolate a crop for reading. If replacing the capture, update the 720 × 456 coordinates in `assets/js/showcase.js`. Routing and cancellation follow `src/data/projects.mjs`.
-- Phase 4 · Oddlings separates two device planes. NASA settles into a front view. SaveThePlanet stays still. No new runtime dependencies or scroll interception.
-- Phases 5–6 · Improved small screens, handset shadows and desktop work-title visibility. Windows builds now produce consistent asset hashes and test paths.
+- Hero · The name, portrait and work links share one viewport. `scripts/sculpt.mjs` samples Marco’s 460 px portrait into 34,710 vertices. It models depth around the eye line, nose, jaw, hand and collar. The original crops through the hair, so the top contour is inferred. Keep any orbit small. Run `node scripts/sculpt.mjs` to rebuild both the static still and the packed vertex file together.
+- Motion · `assets/js/portrait.js` projects these points with WebGL2. The still remains for reduced motion, unavailable WebGL, a lost context or disabled scripts. The portrait stops drawing when settled or out of view. The camera and object choreography in `assets/js/showcase.js` uses ordinary scrolling.
+- Vesta · The base and three extruded crops share one perspective. The seats and guides show how they fit. Buttons level individual parts for inspection. The labels follow the case study. Keep coordinates aligned to the 1200 × 760 desktop capture when changing assets.
+- Oddlings · Local ONE preview at `52588c5`, using `VITE_FIX_PROTOTYPE=1` and `VITE_PUBLISH=preview`. Recaptured Today and the first run at 390 × 844 and 1320 × 840, plus the Meet page. The board used `/oddlings?v=3&seed=stage-capture`. Cast poses and matte pieces are from that revision’s `src/experiments/fix/art`. The handset crops depend on the 390 px capture. The existing gameplay clip is explicitly historical.
+- Supporting sections · Repeated italic accents, a larger contact close, a framed Vesta recording and restrained NASA approach. No new runtime dependency. The active source is in `src/` and `assets/`. Commit generated root HTML after rebuilding.
 
 ## Validation
 
-- Run `npm ci`, `npm run build` and `npm test`. Run `node scripts/check-motion.mjs` with `npm run serve` listening on 4173. Commit generated root HTML with source edits.
-- 29 unit checks passed. Chromium desktop and mobile passed 61 checks with three device-specific skips. Targeted Firefox and WebKit checks passed with one desktop skip after an isolated rerun of the WebKit menu test.
-- Checked 320, 390, 430, 768, 1024, 1440 and 1920 px, keyboard selection, touch recovery, idle and off-screen rendering, reduced motion, disabled JavaScript, unavailable WebGL and lost context.
-- One cold local Chromium sample per viewport before the final spacing pass. At 1440 × 900, LCP was 104 ms. At 390 × 844 with 4× CPU throttling, LCP was 332 ms. Both recorded zero layout shift, about 60 portrait draws per second during assembly and zero in a 400 ms idle window. These are local observations. Field INP, network performance, physical GPU frame delivery and battery use remain unmeasured.
+- `npm run build` then `npm test`. All 29 unit checks passed. Chromium desktop and mobile passed 61 checks with three device skips. Targeted Firefox and WebKit passed 15 with one skip. A final Chromium subset after mobile spacing adjustments passed nine with one skip.
+- With `npm run serve` on port 4173 run `node scripts/check-motion.mjs`. Checked touch, idle, off-screen pause, keyboard selection, seven widths from 320 to 1920, 844 × 390 landscape, reduced motion and unavailable or lost WebGL.
+- Local Chromium samples on the redesigned hero, one run each. 1440 × 900 recorded LCP 144 ms and 59 draws/s. At 390 × 844 with 4× CPU throttling, LCP was 376 ms and 58 draws/s. Both recorded zero layout shift and zero draws in the 400 ms idle check. Frame gaps reached 43 and 59 ms respectively. These are local observations of draw submissions. Real GPU frame delivery, network performance, battery use and field INP remain unverified.
 
-## Quality and next action
+## Next
 
-Editorial judgement under the brief’s weights is **8.4/10**. First impression 8.7, originality 8.1, art direction 8.6, portrait 8.4, storytelling 8.5, motion 8.3, performance 8.0, mobile 8.1 and accessibility 8.5. The face remains clear and the work stays easy to reach. The small source photograph limits close detail and the three Vesta crops need individual inspection on phones.
-
-Next, check the portrait and Vesta controls on physical iOS and Android devices, especially a lower-power phone. Prioritise any measured regressions. Obtain permission before publishing.
+Review the new walkthrough and screenshots in the sibling `exhibition` folder. Check the fine point field and Vesta detail readability on physical iOS and Android phones, particularly a lower-power device. The overview establishes spatial relationships and the controls expose readable crops. A higher-resolution uncropped source photo could improve the crown and hair detail. Obtain permission before publishing.
