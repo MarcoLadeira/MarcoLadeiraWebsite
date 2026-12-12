@@ -47,7 +47,7 @@ test("homepage: who, what and where in the first viewport, with work and CV one 
   await expect(page.locator('a[href^="mailto:"]').first()).toHaveAttribute("href", "mailto:marcoladeirawork@gmail.com");
   // The work itself starts in the first viewport on desktop: the index of four pieces of work.
   if (!(page.viewportSize().width < 700)) await expect(page.locator(".hero__index .cover").first()).toBeInViewport();
-  // The portrait has its own place in the grid, outside the name.
+  // Overlap is visual only. Keep the photograph out of the accessible heading.
   await expect(page.locator(".hero__name img")).toHaveCount(0);
   await expect(page.locator(".hero__portrait img")).toBeVisible();
   // The wordmark is the full name in capitals, as text.

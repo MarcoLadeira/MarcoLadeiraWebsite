@@ -8,7 +8,7 @@ Output: assets/img/<group>/<name>-<width>-<hash>.webp and src/data/media.json
 Every source is an authentic capture of the real software (or a real photograph). Nothing is
 generated, retouched or composited here: images are only resized and re-encoded.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 from PIL import Image
 
 HOME = os.environ.get("SOURCES_HOME", "/home/claude")
@@ -80,7 +80,8 @@ def main():
         folder = os.path.join(root, "assets/img", group)
         for fn in os.listdir(folder):
             rel = f"assets/img/{group}/{fn}"
-            if fn.endswith(".webp") and rel not in used:
+            # Standalone artwork (portrait still and cast) shares these folders.
+            if re.fullmatch(r".+-[0-9]+-[0-9a-f]{10}\.webp", fn) and rel not in used:
                 os.remove(os.path.join(folder, fn))
                 print("removed", rel)
 

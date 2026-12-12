@@ -64,6 +64,12 @@ try {
     }
   }
 
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  assert.ok(await overflow() <= 0, "Landscape phone");
+  const actions = await page.locator(".hero__actions").boundingBox();
+  assert.ok(actions.y + actions.height <= 390, "Actions stay in the landscape viewport");
+
   await page.emulateMedia({ reducedMotion: "reduce" });
   await canvas.waitFor({ state: "detached" });
   await centre();
