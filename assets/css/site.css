@@ -442,7 +442,13 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .fen__body { grid-column: 7 / -1; padding-top: var(--s-4); border-top: 1px solid var(--line-2); }
 }
 
-/* ---------------------------------------------------------------- Selected work: three showcases */
+/* Shared pigment boundary. Keep a safe margin around controls on both shores. */
+main[data-current] { position: relative; --shore: max(6.75rem, min(22svh, 18vw)); }
+.current { position: absolute; width: 100%; left: 0; pointer-events: none; }
+[data-current] .show--vesta { padding-bottom: var(--shore); }
+[data-current] .show--oddlings { padding-top: var(--shore); }
+
+/* ---------------------------------------------------------------- Selected work */
 .work-section { padding-top: var(--section); }
 /* The label opens the Vesta band and the "All work" link closes the SaveThePlanet one, so the three bands read as one block. */
 .work-section__head { padding-top: clamp(2.5rem, 2rem + 2vw, 4rem); background: #07090e; border-top: 1px solid rgb(160 185 225 / 0.1); }
