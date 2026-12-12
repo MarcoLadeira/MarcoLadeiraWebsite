@@ -443,10 +443,16 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* Shared pigment boundary. Keep a safe margin around controls on both shores. */
-main[data-current] { position: relative; --shore: max(6.75rem, min(22svh, 18vw)); }
+main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw)); }
 .current { position: absolute; width: 100%; left: 0; pointer-events: none; }
-[data-current] .show--vesta { padding-bottom: var(--shore); }
-[data-current] .show--oddlings { padding-top: var(--shore); }
+[data-current] .fen { padding-top: calc(var(--shore) * 1.65); }
+[data-current] .work-section { padding-top: var(--shore); }
+[data-current] :is(.show--vesta, .work-section__more) { padding-bottom: var(--shore); }
+[data-current] :is(.work-section__head, .caps-section) { padding-top: var(--shore); }
+[data-current] :is(.show--oddlings,.show--stp,.show--nasa) {
+  padding-block: var(--shore); min-height: 100svh; display: grid; align-items: center;
+}
+[data-current] .show--nasa { padding-bottom: var(--s-6); }
 
 /* ---------------------------------------------------------------- Selected work */
 .work-section { padding-top: var(--section); }

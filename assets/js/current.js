@@ -12,7 +12,7 @@ precision highp float;
 in vec2 uv;
 out vec4 color;
 uniform vec3 upper, lower, mineral;
-uniform float phase, direction, aspect, intensity;
+uniform float phase, direction, aspect, intensity, strength;
 uniform sampler2D plate;
 
 // Opposing eddies shear the same sheet. Integrating backwards from each
@@ -27,9 +27,11 @@ void main() {
   float t = phase*2.-1.;
   float x = .5+(uv.x-.5)*direction;
   vec2 p = vec2((x-.5)*aspect, uv.y-.5);
-  float k = 1.-t*t;
+  float k = (1.-t*t)*strength;
   vec2 q = p;
-  q.y += .058*q.x+.091*sin(q.x*3.2+t*3.)+.044*cos(q.x*5.-t*4.)+.06*t;
+  float offset = (1.-strength)*9.;
+  q.y += .058*q.x+.091*sin(q.x*3.2+t*3.+offset)+.044*cos(q.x*5.-t*4.)+.06*t;
+  q.x += (1.-strength)*.36*sin(offset+t);
   q = roll(q,vec2(.18*aspect-.26*t,.052), 5.79*k, 10.);
   q = roll(q,vec2(-.23*aspect+.22*t,-.05),-2.7*k,20.);
   q = roll(q,vec2(.03*aspect,-.1+.08*t), 3.2*k,42.);
@@ -38,7 +40,8 @@ void main() {
     q += .064/a * sin(q.yx*(5.+a*4.)+vec2(a*2.,a)+t*2.);
     q.y += .03/a*cos(q.x*a*9.+a+t*3.);
   }
-  float h = mix(q.y,p.y,smoothstep(.22,.47,abs(p.y)));
+  q.y = mix(.36*q.y+.64*p.y,q.y,smoothstep(.38,1.,strength));
+  float h = mix(q.y,p.y,smoothstep(.22,.47,abs(p.y)))/strength;
   float band = exp(-abs(h)*10.);
   float lines = .5+.5*sin(90.*h+3.*sin(24.*h+q.x*3.));
   float edge = h + .032*lines + .034*sin(q.x*13.+h*31.);
@@ -51,19 +54,25 @@ void main() {
   tone = mix(tone,mineral,band*(.36+.51*vein+.12*frost));
   vec2 lens = vec2(uv.x, .95-uv.y)+.65*(q-p);
   vec3 reflection = texture(plate, lens, .8).rgb;
-  tone += intensity*reflection*band*(.93-.54*ink);
-  tone += (.19*vein+.14*frost)*band*vec3(.91,.9,.86);
-  float alpha = 1.-smoothstep(.31,.498,abs(p.y));
+  tone += intensity*reflection*band*(.65-.48*ink)*strength;
+  tone += strength*(.19*vein+.14*frost)*band*vec3(.91,.9,.86);
+  float alpha = (1.-smoothstep(.31,.498,abs(p.y)))*smoothstep(.0,.32,1.-abs(t));
   color = vec4(tone*alpha,alpha);
 }`;
 
 const seams = [
-  [".show--oddlings", "07090e","f8efd9","c69555", 1, ".run__screen > img"],
+  [".fen", "090a0b","090a0b","999083", -1, ".hero__portrait img", .36],
+  [".work-section__head", "090a0b","07090e","637c91", 1, null, .58],
+  [".show--oddlings", "07090e","f8efd9","c69555", 1, ".run__screen > img", 1],
+  [".show--stp", "eedec4","062620","9ca577", -1, ".handset > img", .78],
+  [".show--nasa", "062620","0b1230","549cba", 1, ".show--stp .show__screen img", .66],
+  [".caps-section", "0b1230","090a0b","6575ad", -1, ".show--nasa .show__screen img", .46],
 ];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const rgb = hex => hex.match(/../g).map(n => parseInt(n,16)/255);
 const main = document.querySelector("main");
 let controller;
+
 
 function mount() {
   if (controller || reduced.matches || !window.IntersectionObserver || !window.ResizeObserver) return;
@@ -71,7 +80,7 @@ function mount() {
   canvas.setAttribute("aria-hidden","true");
   canvas.className = "current";
   const gl = canvas.getContext("webgl2",{antialias:false,depth:false,powerPreference:"low-power"});
-  if (!gl) return;
+  if (!gl) return stop();
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]) {
     const shader = gl.createShader(type);
@@ -83,10 +92,10 @@ function mount() {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
     gl.deleteProgram(program);
-    return;
+    return stop();
   }
   gl.useProgram(program);
-  const u = Object.fromEntries(["upper","lower","mineral","phase","aspect","direction","intensity"]
+  const u = Object.fromEntries(["strength","upper","lower","mineral","phase","aspect","direction","intensity"]
     .map(name => [name,gl.getUniformLocation(program,name)]));
   const map = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D,map);
@@ -96,8 +105,8 @@ function mount() {
 
   controller = new AbortController();
   const {signal} = controller;
-  const joins = seams.map(([selector,a,b,c,dir,photo]) => ({
-    el:main.querySelector(selector), a:rgb(a), b:rgb(b), c:rgb(c), dir,
+  const joins = seams.map(([selector,a,b,c,dir,photo,strength]) => ({
+    el:main.querySelector(selector), strength, a:rgb(a), b:rgb(b), c:rgb(c), dir,
     img:photo && main.querySelector(photo),
   }));
   let frame = 0, uploaded, height, width;
@@ -106,17 +115,18 @@ function mount() {
     if (document.hidden) return;
     let nearest, distance = Infinity;
     for (const join of joins) {
-      const y = join.el.getBoundingClientRect().top;
+      const y = join.el.getBoundingClientRect().top + (join === joins[0] ? height*.34 : 0);
       if (Math.abs(y-innerHeight/2)<Math.abs(distance-innerHeight/2)) {
         nearest = join;
         distance = y;
       }
     }
-    canvas.hidden = distance < -height/2 || distance > innerHeight + height/2;
+    canvas.hidden = distance <= 0 || distance >= innerHeight;
     if (canvas.hidden) return;
-    const {a,b,c,dir,img} = nearest;
+    const {a,b,c,dir,img,strength} = nearest;
+    gl.uniform1f(u.strength,strength);
     canvas.style.top = (distance-main.getBoundingClientRect().top-height/2)+"px";
-    if (img?.naturalWidth && uploaded !== img.currentSrc) {
+    if (img?.complete && img.naturalWidth && uploaded !== img.currentSrc) {
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
       gl.generateMipmap(gl.TEXTURE_2D);
       uploaded = img.currentSrc;
@@ -138,6 +148,7 @@ function mount() {
     height = Math.round(Math.max(240,Math.min(innerHeight*.54,width*.42)));
     const ratio = Math.min(1.45,devicePixelRatio,(width<700 ? 680 : 1600)/width);
     canvas.style.height = height+"px";
+
     canvas.width = Math.round(width*ratio);
     canvas.height = Math.round(height*ratio);
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -145,7 +156,6 @@ function mount() {
   }
   canvas.hidden = true;
   main.append(canvas);
-  main.setAttribute("data-current","");
   resize();
   const observer = new ResizeObserver(schedule);
   observer.observe(main);
@@ -163,14 +173,24 @@ function mount() {
     gl.deleteTexture(map);
     gl.deleteProgram(program);
     canvas.remove();
-    main.removeAttribute("data-current");
+
   });
 }
 function stop() {
+  window.removeEventListener("scroll", mount);
+  main.removeAttribute("data-current");
   controller?.abort();
   controller = null;
 }
 reduced.addEventListener("change",()=>reduced.matches ? stop() : mount());
 window.addEventListener("pagehide",stop);
-window.addEventListener("pageshow",mount);
-mount();
+// Do not compile a second program while the hero is assembling.
+function prepare() {
+  if (!reduced.matches && window.IntersectionObserver && window.ResizeObserver) {
+    main.setAttribute("data-current","");
+    if (scrollY > 0) mount();
+    else window.addEventListener("scroll",mount,{once:true,passive:true});
+  }
+}
+window.addEventListener("pageshow",prepare);
+prepare();
