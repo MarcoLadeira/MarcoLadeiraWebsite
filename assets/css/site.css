@@ -364,7 +364,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .hero__stage { padding-block: min(68cqi,39svh) 1.6rem; }
   .hero__portrait { width: min(128cqi,64svh); top: -2cqi; right: 0; }
   .hero__portrait canvas { filter: blur(.34px); }
-  .hero__statement { font-size: 5.35cqi; }
+  .hero__statement { font-size: min(5.35cqi,1.8rem); }
   .hero__lead { font-size: clamp(.94rem,4.25cqi,1.1rem); margin-top: .65rem; }
   .hero__index { display: block; padding-block: .5rem; }
   .hero__scroll { display: none; }
@@ -373,11 +373,12 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   :root { --masthead: 3.25rem; }
-  .hero__stage { min-height: 25rem; padding-block: 1.5rem; align-items: center; }
-  .hero__portrait { width: 70cqi; top: 0; right: -5cqi; transform: none; }
-  .hero__name { font-size: 13cqi; }
-  .hero__statement { font-size: 2.8cqi; }
-  .hero__lead { max-width: 48cqi; font-size: 1rem; }
+  .hero__stage { min-height: max(20rem, 55cqi); padding-block: 1rem; align-items: start; }
+  .hero__portrait { width: 60cqi; top: 0; right: 0; transform: none; }
+  .hero__name { font-size: min(13cqi,19svh); }
+  .hero__statement { margin-top: 1rem; font-size: max(1rem, 2.6cqi); }
+  .hero__lead { max-width: 54cqi; margin-top: .5rem; font-size: .94rem; }
+  .hero__actions { margin-top: .4rem; }
 }
 
 /* ---------------------------------------------------------------- Fenergo summary (homepage) */
