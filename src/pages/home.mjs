@@ -6,7 +6,6 @@ import { fenergo } from "../data/experience.mjs";
 import { showcase } from "../components/showcase.mjs";
 import { capabilities } from "../components/capabilities.mjs";
 import { emailBlock } from "../components/contact.mjs";
-import { img } from "../components/media.mjs";
 import { icon } from "../components/icons.mjs";
 
 // The homepage reads at four speeds:
@@ -18,22 +17,11 @@ import { icon } from "../components/icons.mjs";
 const byslug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
 function heroIndex() {
-  const items = [
-    { href: "work/fenergo/", name: "Engineering at Fenergo", line: "Building Fenergo SaaS and AI integration" },
-    { href: "work/vesta/", name: "Vesta", line: "AI coding workspace", thumb: "vesta/detail-log", alt: "Vesta's desktop app running a task" },
-    { href: "work/oddlings/", name: "ONE Oddlings", line: "Browser puzzle game", thumb: "oddlings/run", alt: "A ONE Oddlings board of shape characters" },
-    { href: "work/savetheplanet/", name: "SaveThePlanet", line: "Product Owner and Team Lead", thumb: "savetheplanet/forecast", alt: "SaveThePlanet's forecast dashboard" },
-  ];
+  const links = [["fenergo", "Fenergo"], ...projects.slice(0, 3).map(p => [p.slug, p.name])];
   return html`<nav class="hero__index" aria-label="Work">
-  <ol>
-    ${items.map(
-      (it) => html`<li><a class="cover" href="${url(it.href)}">
-      <span class="cover__thumb${it.thumb ? "" : " cover__thumb--type"}" data-vt="${it.href.split("/")[1]}" aria-hidden="true">${it.thumb ? img(it.thumb, { decorative: true, sizes: "(min-width: 960px) 23vw, (min-width: 600px) 30vw, 112px" }) : html`<span>Graduate</span><span>→ Associate</span>`}</span>
-      <span class="cover__text"><span class="cover__name">${it.name}</span><span class="cover__line">${it.line}</span></span>
-    </a></li>`
-    )}
-  </ol>
-</nav>`;
+    <a class="hero__scroll" href="#experience">${raw(icon("arrow-right"))} Scroll</a>
+    <ol>${links.map(([slug, name], i) => html`<li><a class="cover" href="${url("work/" + slug + "/")}"><span aria-hidden="true">0${i + 1}</span> ${name}</a></li>`)}</ol>
+  </nav>`;
 }
 
 function fenergoSummary() {
@@ -90,15 +78,19 @@ export function home() {
   const body = html`
 <section class="hero" aria-labelledby="hero-name">
   <div class="wrap">
-    <h1 class="hero__name" id="hero-name"><span class="hero__word">Marco</span> <span class="hero__word">Ladeira</span></h1>
-    <div class="hero__row">
-      <figure class="hero__portrait">${img("marco/portrait-tall", { alt: "Marco Ladeira, in a white shirt and black tie, resting his chin on his hand", sizes: "(min-width: 960px) 23vw, (min-width: 600px) 210px, 36vw", eager: true })}</figure>
-      <p class="hero__statement">Software engineer and product builder.</p>
-      <div class="hero__intro">
-        <p class="hero__lead"><strong>Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.</strong> Building enterprise software, AI systems and products of my own.</p>
-        <div class="hero__actions">
-          <a class="button button--primary" href="#contact">Get in touch ${raw(icon("arrow-right"))}</a>
-          <a class="button" href="${url(site.cv)}" download>${raw(icon("download"))} Download CV</a>
+    <div class="hero__stage">
+      <figure class="hero__portrait">
+        <img src="${url("assets/img/marco/relief.webp")}" width="1380" height="1380" fetchpriority="high" alt="Marco Ladeira in a shirt and tie, leaning on his hand, rendered in points of light">
+      </figure>
+      <div class="hero__copy">
+        <h1 class="hero__name" id="hero-name"><span class="hero__word">Marco</span> <span class="hero__word">Ladeira</span></h1>
+        <p class="hero__statement">Software engineer <em>and product builder.</em></p>
+        <div class="hero__intro">
+          <p class="hero__lead">Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.<br>Building enterprise software, AI systems and products of my own.</p>
+          <div class="hero__actions">
+            <a href="#contact">Get in touch ${raw(icon("arrow-right"))}</a>
+            <a href="${url(site.cv)}" download>Download CV ${raw(icon("download"))}</a>
+          </div>
         </div>
       </div>
     </div>
@@ -140,7 +132,7 @@ ${capabilityList()}
     description: site.description,
     body,
     bodyClass: "page-home",
-    scripts: ["assets/js/portrait.js", "assets/js/showcase.js"],
+    scripts: ["assets/js/showcase.js"],
     jsonLd: [personJsonLd(), { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: absUrl("") }],
   });
 }
