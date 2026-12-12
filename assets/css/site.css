@@ -619,13 +619,59 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .show--oddlings .show__go { color: #1d1912; text-decoration-color: rgb(29 25 18 / 0.35); }
 @media (hover: hover) and (pointer: fine) { .show--oddlings .show__go:hover { text-decoration-color: #1d1912; } }
 .show--oddlings :focus-visible { outline-color: #1d1912; }
-.show--oddlings .show__media { position: relative; }
-.show__desk { overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 1px 0 rgb(40 32 20 / 0.08), 0 30px 60px -30px rgb(60 45 20 / 0.45); }
-.show__desk img, .show__phone img { width: 100%; }
-.show__phone { display: none; }
-@media (min-width: 600px) {
-  .show--oddlings .show__media { padding-right: 16%; padding-bottom: 7%; }
-  .show__phone { display: block; position: absolute; right: 0; bottom: 0; width: 25%; overflow: hidden; border-radius: clamp(14px, 1.5vw, 22px); background: #fff; box-shadow: 0 0 0 clamp(3px, 0.35vw, 6px) #1f1c17, 0 24px 48px -16px rgb(40 30 10 / 0.55); }
+.show--oddlings { scroll-margin-top: var(--masthead); overflow: clip; background: radial-gradient(ellipse at 68% 32%,#fffdf4,#f8efd9 46%,#eedec4); }
+.show--oddlings .show__media { position: relative; container-type: inline-size; }
+.show__desk { position: relative; width: 100%; aspect-ratio: 1.07; perspective: 172cqw; }
+.show__desk::before {
+  content: ""; position: absolute; width: 84%; height: 23%; bottom: 1%; left: 3%;
+  background: radial-gradient(ellipse,#61432978,transparent 68%); transform: rotate(-12deg); filter: blur(1.7cqw);
+}
+.handset {
+  position: absolute; top: 3%; left: 30%; width: 40%; aspect-ratio: 390 / 844; transform-style: preserve-3d;
+  transform: rotateX(34deg) rotateY(-19deg) rotateZ(28deg);
+}
+.handset::before, .handset::after { content: ""; position: absolute; inset: -1.65cqw; border-radius: 6.2cqw; }
+.handset::before {
+  transform: translateZ(-.35cqw);
+  background: linear-gradient(118deg,#64615c,#f7f4e8 11%,#50483d 24%,#d1c9b9 52%,#fff9ed 83%,#655f53);
+  box-shadow: .15cqw .15cqw .1cqw #fff9eb, .3cqw .58cqw #7c766b, .4cqw 1cqw #b2a898,
+    .48cqw 1.4cqw #a1988b, .56cqw 1.8cqw #786e60,.6cqw 2cqw .08cqw #ede8d7, .67cqw 2.15cqw #4e4539,
+    1.5cqw 5cqw 5cqw #6b512f61, 2cqw 12cqw 10cqw #75511a26;
+}
+.handset::after { inset: -1.32cqw; border-radius: 5.85cqw; background: #191816; transform: translateZ(-.12cqw); }
+.handset > img { width: 100%; border-radius: 4.65cqw; }
+.handset__board {
+  position: absolute; top: 37.91%; left: 4.1%; width: 91.8%; height: 43.13%; overflow: hidden;
+  border-radius: 2.2cqw; box-shadow: 0 .2cqw #222f6c, 0 .65cqw #384783, 0 .83cqw #1d2852, 0 2cqw 3cqw #10163685;
+  transform: translate3d(3%, 3.5%, 2.45cqw);
+}
+.handset__board img { position: absolute; max-width: none; width: 108.94%; left: -4.47%; top: -87.91%; }
+.handset__key {
+  position: absolute; width: .56cqw; height: 12%; right: -2.04cqw; top: 31%;
+  transform: translateZ(-1.3cqw); border-radius: .25cqw; background: linear-gradient(90deg,#645944,#f7edda 70%,#615747);
+  box-shadow: .1cqw 0 .1cqw #4a3f3090;
+}
+.tile { position: absolute; width: 30%; transform: translateZ(9cqw); }
+.tile img { width: 100%; filter: drop-shadow(.3cqw .65cqw 0 var(--edge)) drop-shadow(1cqw 1.8cqw 1.2cqw #1d28557a); }
+.tile--square { top: 51.8%; left: 7%; --edge: #4a6f9c; }
+.tile--triangle { top: 65%; left: 64%; --edge: #b36150; }
+.cast__piece { position: absolute; aspect-ratio: 1; }
+.cast__piece img { width: 100%; transform: rotate(var(--angle)); filter: drop-shadow(.75cqw 1.6cqw 1.5cqw #48281533); }
+.cast__piece--diamond { width: 19%; left: 15%; top: 6%; --angle: -23deg; }
+.cast__piece--square { width: 32%; left: 71%; top: 15%; --angle: 14deg; }
+.cast__piece--triangle { width: 28%; left: 69%; top: 61%; --angle: 13deg; }
+.cast__piece--circle { width: 36%; left: -2%; top: 35%; --angle: -19deg; }
+@media (min-width: 960px) {
+  .show--oddlings { padding-block: clamp(2.5rem,5vw,6rem); }
+  .show--oddlings .show__grid { align-items: center; }
+  .show--oddlings .show__text { position: static; grid-column: 1 / span 4; }
+  .show--oddlings .show__media { grid-column: 5 / -1; width: min(100%,95svh); justify-self: center; }
+  .show--oddlings .show__name { font-size: 24cqi; line-height: .92; letter-spacing: -.052em; }
+}
+@media (max-width: 959px) {
+  .show--oddlings .show__media { width: min(100%,35rem); justify-self: center; }
+  .show--oddlings .show__name { font-size: 12.6vw; }
+  .show--oddlings .show__grid { row-gap: 1.25rem; }
 }
 
 /* NASA Space Explorer: an earlier full-stack project on the deep blue of its own app. */
@@ -1376,18 +1422,11 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   html.js :is(.hero, .case__head) [data-reveal] img { transform: none; }
 
   /* Reserve depth for the products. Text and controls stay in the page plane. */
-  .show--oddlings .show__media, .show--nasa .show__media { perspective: var(--scene-depth); }
-  html.js .show .show__media :is(.show__desk, .show__phone, .show__screen)[data-reveal] {
+  .show--nasa .show__media { perspective: var(--scene-depth); }
+  html.js .show .show__media .show__screen[data-reveal] {
     transition: opacity 600ms ease, clip-path var(--t-reveal) var(--ease-out), transform var(--t-hover) ease-out;
   }
-  /* The reveal mask must release the handset bezel and cast shadows. */
   html.js .show__media [data-reveal="media"].is-in { clip-path: inset(-96px); }
-  html.js .show__media .show__desk[data-reveal] {
-    transform: translateY(calc(8px * var(--sweep, 0))) rotateX(calc(-2deg * var(--pitch, 0))) rotateY(calc(3deg * var(--lean, 0)));
-  }
-  html.js .show__media .show__phone[data-reveal] {
-    transform: translate3d(calc(5px * var(--lean, 0)), calc(-18px * var(--sweep, 0)), 24px) rotateY(calc(5deg * var(--lean, 0)));
-  }
   html.js .show--nasa .show__screen[data-reveal] {
     transform: rotateX(calc(7deg * var(--approach, 0))) translateZ(calc(-65px * var(--approach, 0)));
   }

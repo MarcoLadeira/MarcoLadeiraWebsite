@@ -47,20 +47,34 @@ function vesta(p, H) {
 }
 
 function oddlings(p, H) {
-  const s = p.stage;
+  const {phone, phoneAlt} = p.stage.hero;
+  const sizes = "(min-width: 960px) 28vw, 58vw";
   return html`<article class="show show--oddlings" aria-labelledby="show-${p.slug}">
   <div class="wrap show__grid">
     <div class="show__text">
       ${head(p, `${p.category} · ${p.status}`, H)}
       <ul class="show__points">
-        <li>Every board is one swap from its goal, and a checker written separately from the game confirms it.</li>
-        <li>A daily run that's the same for everyone. Free runs adapt to you, on your device.</li>
+        <li>A separate checker verifies that every board is one swap from its goal.</li>
+        <li>The daily run is the same for everyone. Free runs adapt to you on your device.</li>
       </ul>
       ${go(p)}
     </div>
     <div class="show__media">
-      <div class="show__desk" data-reveal="media" data-vt="${p.slug}">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 52vw, 92vw" })}</div>
-      <div class="show__phone" data-reveal="media">${img(s.phone, { alt: s.phoneAlt, sizes: "(min-width: 960px) 13vw, 30vw" })}</div>
+      <div class="show__desk">
+        <div class="handset" data-vt="${p.slug}">
+          <span class="handset__key" aria-hidden="true"></span>
+          ${img(phone, { alt: phoneAlt, sizes })}
+          <div class="handset__board" aria-hidden="true">${img(phone, { decorative: true, sizes })}</div>
+          ${["square","triangle"].map(shape => html`<span class="tile tile--${shape}" aria-hidden="true">
+            <img src="${url("assets/img/oddlings/tile-" + shape + ".webp")}" width="192" height="192" alt="" loading="lazy">
+          </span>`)}
+        </div>
+        <div class="cast">
+          ${["diamond","square","triangle","circle"].map(shape => html`<div class="cast__piece cast__piece--${shape}" aria-hidden="true">
+            <img src="${url("assets/img/oddlings/" + shape + ".webp")}" width="512" height="512" loading="lazy" decoding="async" alt="">
+          </div>`)}
+        </div>
+      </div>
     </div>
   </div>
 </article>`;
