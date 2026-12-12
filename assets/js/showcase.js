@@ -7,9 +7,8 @@ function ease(x) {
   return t * t * (3 - 2 * t);
 }
 
-function watch(scene, paint) {
+function watch(scene, paint, { interactive = false } = {}) {
   let frame = 0, visible = false;
-  const interactive = scene.classList.contains("run");
   function schedule() {
     if (reduced.matches && !interactive) return;
     if (!frame && visible && !document.hidden) {
@@ -74,6 +73,7 @@ function runDiagram(scene) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label.textContent;
+    button.setAttribute("aria-label", label.textContent);
     button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", () => {
       selected = selected === i ? -1 : i;
@@ -110,7 +110,7 @@ function runDiagram(scene) {
       layer.style.transform = `translate3d(${dx * lift}%, ${dy * lift}%, ${40 * lift * tilt}px) scale(${1 + (zoom - 1) * lift})`;
       layer.style.boxShadow = `0 0 0 1px rgba(189,206,244,${.42 * lift}), 0 24px 48px rgba(0,0,0,${.65 * lift})`;
     });
-  });
+  }, { interactive: true });
 }
 
 // Only the two device planes respond to the pointer. Relative scroll supplies

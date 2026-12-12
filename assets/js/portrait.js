@@ -115,17 +115,18 @@ async function start() {
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
     const printer = createPrinter(canvas, photo);
-    if (!printer) return;
+    if (!printer) return stop();
     let visible = false, frame = 0, last = 0, width = 0;
     let x = .5, y = .5, pressure = 0, speed = 0, target = 0;
     const begin = performance.now();
     // Never replay the entrance over an already visible photo on a slow load.
-    const intro = begin < 750 && !location.hash;
+    const intro = begin < 750 && !location.hash && !document.hidden;
     function request() {
       if (visible && !document.hidden && width && !frame) frame = requestAnimationFrame(render);
     }
     function render(now) {
       frame = 0;
+      if (signal.aborted || !visible || document.hidden || !width) return;
       const seconds = intro ? (now - begin) / 1000 : 2;
       const dt = Math.min(.032, (now - last) / 1000);
       last = now;
@@ -142,11 +143,13 @@ async function start() {
       frame = pressure = speed = target = 0;
     }
     const io = new IntersectionObserver(([entry]) => {
+      if (signal.aborted) return;
       visible = entry.isIntersecting;
       if (visible) request();
       else pause();
     });
     const resize = new ResizeObserver(([entry]) => {
+      if (signal.aborted) return;
       width = entry.contentRect.width;
       if (width) printer.size(width);
       request();
@@ -174,7 +177,7 @@ async function start() {
       printer.dispose();
     });
   } catch {
-    stop(); // A decoding or GPU failure must leave the original photograph in place.
+    if (!signal.aborted) stop(); // A decoding or GPU failure must leave the original photograph in place.
   }
 }
 function stop() {
@@ -183,5 +186,5 @@ function stop() {
 }
 reduced.addEventListener("change", () => reduced.matches ? stop() : start());
 window.addEventListener("pagehide", stop);
-window.addEventListener("pageshow", start);
+window.addEventListener("pageshow", event => { if (event.persisted) start(); });
 start();
