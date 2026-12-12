@@ -19,9 +19,9 @@ try {
     // The top of the original cuts through the hair. Continue the contour
     // above the crop and light just the rim of that volume.
     const outline = new Path2D(`M 0 90 Q 18 72 114 74 L 193 75 L 220 65
-      Q 224 26 239 12 Q 233 1 248 -20 Q 253 -44 286 -50
-      Q 322 -66 358 -57 Q 380 -61 411 -38 Q 450 -24 447 18
-      Q 466 70 438 111 Q 426 128 393 125 L 410 140 L 384 131 L 374 136
+      Q 224 26 239 12 Q 232 1 242 -17 Q 249 -33 271 -30 Q 287 -51 312 -45
+      Q 329 -60 355 -46 Q 371 -49 390 -38 Q 409 -39 423 -20 Q 452 -10 445 21
+      Q 460 38 448 61 Q 458 86 431 108 Q 426 128 393 125 L 410 140 L 384 131 L 374 136
       L 372 122 L 342 159 Q 376 186 380 205 L 393 276
       Q 405 326 410 380 L 0 380 Z`);
     c.clearRect(0, 0, 460, 460);
@@ -62,27 +62,41 @@ try {
         let x = a + .17*(random()-.5) + 4*Math.sin(b/44+a/63);
         let y = b + .17*(random()-.5) - 13*bell(a-317,b-40,94,83)
           + 6*Math.sin(a/32+b/57) + 7*Math.sin(a/59-b/25) + .082*z0;
-        if (!inside(x,y)) continue;
+        const crown = smooth(80,0,y) * smooth(216,270,x);
+        const strand = Math.sin(x*.26+y*.09) + .58*Math.sin(x*.56-y*.27);
+        if (!inside(x + crown*2.7*strand, y+crown*(strand*3+random()*5))) continue;
         const z = relief(x,y);
-        const lum = light(x,y);
+        const gaze = Math.max(bell(x-302,y-72,20,13),bell(x-351,y-110,16,12));
+        const lum = light(x,y) * (1 - smooth(2,-8,y));
+        const glint = Math.max(bell(x-300,y-68,1.3,1.4),bell(x-349,y-107,1.4,1.4));
         const key = (relief(x+1,y)-relief(x-1,y))*.25 + (relief(x,y+1)-relief(x,y-1))*.18;
         const hair = smooth(90,65,y-.6*(x-338)) * smooth(235,275,x);
         const edge = !inside(x-2.7,y-2) || !inside(x+2,y+2);
         const focus = smooth(192,139,y) * smooth(174,245,x);
-        const fall = smooth(24,184,x) * smooth(364,207,y);
+        const fall = smooth(50,201,x) * smooth(365,225,y);
         const shirt = smooth(184,216,y) + (1-smooth(175,223,x)) * smooth(219,180,y);
         const flow = .52 + .48*Math.sin(x*.038 + y*.028 + Math.sin(y*.048)*1.6);
         let value = (.75*lum + .25*smooth(.28,.92,lum)) * (.89 + .42*key);
-        value *= 1 - .57*shirt;
-        value = Math.max(value, hair * (.08 + .21 * Math.abs(key)));
-        if (edge) value = Math.max(value, y<0 ? .44 : .57);
-        const fade = fall * (1 - .26*shirt*flow);
+        value *= 1 - .61*shirt;
+        value += gaze * clamp((lum-.12)*2.8) * .46;
+        value += glint * 1.25;
+        const curl = .45 + .22*Math.sin(.28*x+.08*y+2.6*Math.sin(.082*y-.06*x))
+          + .22*Math.sin(.11*x+.18*y+1.6*strand) + .11*Math.sin(.15*y+.043*x);
+        value = Math.max(value, hair*(.03+.32*curl**3+.05*Math.abs(key)));
+        value *= 1 - .16*crown;
+        value *= 1 - .34*bell(x-234,y-49,19,32);
+        if (edge) value = Math.max(value, hair>.3 ? .17 + random()*.23 : .54);
+        if (crown>.2) {
+          x += crown*(1.9*strand+random()*3);
+          y += crown*(3*strand+random()*3);
+        }
+        const fade = fall * (1 - .19*shirt*flow);
         if (random() > .06 + 1.34*fade || fade < .012) continue;
-        const scatter = (1 - fade)**2;
-        x -= scatter * (34*random()+18*flow);
-        y += scatter * (random()-.5)*36;
-        value = clamp((value + .018) * (.44+.73*fade));
-        const radius = (.43 + .37*value + .10*focus) * (.78+.22*random());
+        const scatter = (1 - fade)**3;
+        x -= scatter * (21*random()+20*flow);
+        y += scatter * (random()-.5)*14;
+        value = clamp((value + .018) * (.32+.81*fade));
+        const radius = (.43 + .32*value + .04*focus + .12*gaze) * (.9+.1*random());
         if (x>0 && value > .033) points.push([x,y+80,z,value,radius]);
       }
     }
@@ -90,8 +104,8 @@ try {
     // 8 bytes per vertex. A transparent high-resolution still uses the same points.
     const bytes = new Uint8Array(points.length * 8);
     const packed = new DataView(bytes.buffer);
-    canvas.width = canvas.height = 1380;
-    c.scale(3,3);
+    canvas.width = canvas.height = 1150;
+    c.scale(2.5,2.5);
     points.forEach(([x,y,z,t,r], i) => {
       packed.setUint16(i*8, Math.round(x*128), true);
       packed.setUint16(i*8+2, Math.round(y*128), true);
@@ -103,7 +117,7 @@ try {
     });
     let binary = "";
     for (let i=0; i<bytes.length; i+=8192) binary += String.fromCharCode(...bytes.subarray(i,i+8192));
-    return { data: btoa(binary), still: canvas.toDataURL("image/webp",.94).split(",")[1] };
+    return { data: btoa(binary), still: canvas.toDataURL("image/webp",.84).split(",")[1] };
   }, "data:image/webp;base64," + input.toString("base64"));
   for (const [file, contents] of [["relief.bin",data],["relief.webp",still]]) {
     const bytes = Buffer.from(contents, "base64");

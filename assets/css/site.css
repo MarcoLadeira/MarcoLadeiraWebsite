@@ -309,20 +309,20 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .hero > .wrap { container-type: inline-size; }
 .hero__stage {
   position: relative; isolation: isolate; display: flex; align-items: center;
-  min-height: max(42rem, calc(100svh - var(--masthead) - 5.25rem));
-  padding-block: 4rem;
+  min-height: calc(100svh - var(--masthead) - 5.25rem);
+  padding-block: clamp(1.75rem,4svh,4rem);
 }
 .hero__copy { position: relative; z-index: 1; pointer-events: none; }
 .hero__copy a { pointer-events: auto; }
 .hero__portrait {
-  position: absolute; width: min(74cqi, 111svh); aspect-ratio: 1;
-  right: -3%; top: 50%; transform: translateY(-50%);
+  position: absolute; width: min(68cqi, 92svh); aspect-ratio: 1;
+  right: 0%; top: 52%; transform: translateY(-50%);
 }
 .hero__portrait :is(img,canvas) { position: absolute; width: 100%; height: 100%; inset: 0; }
 .hero__portrait:has(canvas) img { opacity: 0; }
 .hero__name {
-  font: 550 min(14.55cqi, 20.6svh)/.83 var(--display);
-  text-transform: uppercase; letter-spacing: -.062em; margin-left: -.047em;
+  font: 540 min(15.05cqi, 21.5svh)/.86 var(--display);
+  text-transform: uppercase; letter-spacing: -.048em; margin-left: -.047em;
 }
 .hero__word { display: block; }
 .hero__statement { margin-top: clamp(2rem,4.4svh,3.5rem); font-size: clamp(1.5rem,2.4cqi,2.4rem); line-height: 1.15; letter-spacing: -.036em; }
@@ -342,18 +342,27 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .hero a:hover { color: var(--accent); }
 .index__thumb--type { container-type: inline-size; }
 .index__thumb--type span { font-size: min(1.75rem, 15.5cqi); white-space: nowrap; }
+@media (min-width: 960px) and (max-height: 800px) {
+  .hero__portrait { width: min(68cqi, 86svh); right: 3%; }
+  .hero__name { font-size: min(15.05cqi, 23.5svh); }
+}
 @media (max-width: 959px) {
   .hero__stage { min-height: calc(100svh - var(--masthead) - 5rem); align-items: end; padding-block: min(55cqi,47svh) 2rem; }
-  .hero__portrait { width: min(108cqi,78svh); top: -4cqi; right: -6cqi; transform: none; }
-  .hero__name { font-size: 23cqi; }
+  .hero__portrait { width: min(102cqi,76svh); top: -2cqi; right: 0; transform: none; }
+  .hero__name { font-size: 23.6cqi; }
   .hero__statement { margin-top: 1.5rem; }
   .hero__lead { max-width: 45ch; }
   .hero__actions { margin-top: .9rem; }
   .hero__index ol { gap: 2.5cqi; }
 }
+@media (min-width: 700px) and (max-width: 959px) and (max-height: 920px) {
+  .hero__stage { padding-block: 23svh 1.5rem; }
+  .hero__name { font-size: min(16cqi, 17svh); }
+  .hero__portrait { width: 76cqi; }
+}
 @media (max-width: 699px) {
   .hero__stage { padding-block: min(68cqi,39svh) 1.6rem; }
-  .hero__portrait { width: 122cqi; top: -4cqi; right: -3cqi; }
+  .hero__portrait { width: min(128cqi,64svh); top: -2cqi; right: 0; }
   .hero__statement { font-size: 5.35cqi; }
   .hero__lead { font-size: clamp(.94rem,4.25cqi,1.1rem); margin-top: .65rem; }
   .hero__index { display: block; padding-block: .5rem; }
@@ -363,7 +372,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   :root { --masthead: 3.25rem; }
-  .hero__stage { min-height: 28rem; padding-block: 1.5rem; align-items: center; }
+  .hero__stage { min-height: 25rem; padding-block: 1.5rem; align-items: center; }
   .hero__portrait { width: 70cqi; top: 0; right: -5cqi; transform: none; }
   .hero__name { font-size: 13cqi; }
   .hero__statement { font-size: 2.8cqi; }
