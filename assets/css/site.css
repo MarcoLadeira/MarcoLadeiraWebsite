@@ -363,6 +363,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 @media (max-width: 699px) {
   .hero__stage { padding-block: min(68cqi,39svh) 1.6rem; }
   .hero__portrait { width: min(128cqi,64svh); top: -2cqi; right: 0; }
+  .hero__portrait canvas { filter: blur(.34px); }
   .hero__statement { font-size: 5.35cqi; }
   .hero__lead { font-size: clamp(.94rem,4.25cqi,1.1rem); margin-top: .65rem; }
   .hero__index { display: block; padding-block: .5rem; }

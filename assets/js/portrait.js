@@ -1,63 +1,64 @@
-// The image is both the accessible fallback and the texture. A regular print
-// screen preserves fine features; the lower edge breaks into individual grains.
+// The still and the vertex buffer come from the same sitting (scripts/sculpt.mjs).
+// Unproject the sampled surface so a level camera exactly reproduces the still.
 const vertex = `#version 300 es
-uniform sampler2D photo;
-uniform int side;
-uniform float time;
+layout(location=0) in vec3 position;
+layout(location=1) in vec2 ink;
+uniform float time, scale, force;
 uniform vec2 focus;
-uniform float force;
-out vec4 ink;
+out vec4 tint;
 
-vec2 noise2(vec2 p) {
-  vec3 q = fract(p.xyx * vec3(.1031, .1030, .0973));
-  q += dot(q, q.yzx + 33.33);
-  return fract((q.xx + q.yz) * q.zy);
+mat2 turn(float t) {
+  return mat2(cos(t), sin(t), -sin(t), cos(t));
 }
-
 void main() {
-  vec2 cell = vec2(gl_VertexID % side, gl_VertexID / side);
-  vec2 uv = (cell + .5) / float(side);
-  vec2 seed = noise2(cell);
-  vec2 wind = noise2(cell + 17.) - .5;
-  float tone = dot(texture(photo, uv * vec2(1., .8)).rgb, vec3(.213,.715,.072));
-  float depth = seed.x * .65 + tone * .35;
-  float fringe = smoothstep(.69, 1.13, uv.y + .24 * uv.x + .047 * sin(uv.x * 7.));
-  float grain = fringe * fringe * seed.y;
-  vec2 p = uv + wind * (.16 / float(side));
-  p += vec2(.17 + wind.x * .22, -.09 + wind.y * .17) * grain;
+  vec3 point = position / vec3(128.,128.,256.);
+  vec2 uv = point.xy / 460.;
+  vec3 seed = fract(vec3(float(gl_VertexID)) * vec3(.1031,.11369,.13787));
+  seed += dot(seed, seed.yzx + 33.33);
+  seed = fract((seed.xxy + seed.yzz) * seed.zyx);
+  vec2 origin = vec2(317.,191.);
+  float focal = 670.;
+  vec3 p = vec3((point.xy - origin) * (1.-point.z/focal), point.z - 62.);
 
-  // A diagonal front resolves the eyes first. Strands follow arcs, not straight rays.
-  float delay = .34 * uv.y + .16 * (1. - uv.x) + .28 * seed.y;
-  float loose = 1. - smoothstep(delay, delay + .87, time);
-  float curve = sin(uv.y * 8. + loose * 3. + depth);
-  p += loose * vec2(-.28 + curve * .24 + wind.x * .8, .14 + wind.y * .62);
+  // The gaze resolves first. The shoulder comes into register from a lower orbit.
+  float delay = length((uv-vec2(.69,.35))*vec2(.7,.82)) + .19*seed.z;
+  float loose = 1. - smoothstep(delay,delay+.93,time);
+  float sweep = sin(uv.y*8. + loose*3. + seed.y*.28);
+  p.xz = turn(loose * (.4 + seed.x*.35) + force*(focus.x-.6)*.31) * p.xz;
+  p.yz = turn(force*(focus.y-.4)*.22) * p.yz;
+  p += loose * vec3(-45.+78.*sweep,66.*(seed.z-.6)+29.*sweep,-170.*seed.x);
 
-  vec2 delta = uv - focus;
-  float radius = length(delta);
-  float lift = (1. - smoothstep(.015, .235, radius)) * force;
-  p += lift * (.049 * delta / max(.048, radius) + .093 * wind + .047 * vec2(-delta.y,delta.x));
-  gl_Position = vec4((p - .5) * vec2(2./1.2, -2./1.12), 0., 1.);
-  gl_PointSize = max(1., 2. * (1.36 - .45 * loose - .36 * grain + .45 * lift * depth));
-  float value = clamp((tone - .045) * 1.12 + .04 * (seed.y - .5), .025, 1.);
-  ink = vec4(value * vec3(1., .984, .954), (1. - .82 * loose) * (1. - .9 * grain) * (1. - smoothstep(.91, 1.02, uv.y)));
+  vec2 d = uv - focus;
+  float radius = length(d);
+  float push = force * (1.-smoothstep(.0,.135,radius));
+  p.xy += push * (d/max(radius,.045)*12. + (seed.xy-.5)*16.);
+  p.z += push*(10.+26.*seed.z);
+
+  float projection = focal / (focal - 62. - p.z);
+  vec2 screen = origin + p.xy * projection;
+  gl_Position = vec4((screen/460. - .5) * vec2(2.,-2.), 0., 1.);
+  gl_PointSize = max(1.35,2.14*ink.y*scale*projection*(1.-point.z/focal)*(1.+push*.17));
+  tint = vec4(vec3(1.,.973,.93)*ink.x*(1.+push*.16),1.-.88*loose);
 }`;
 const fragment = `#version 300 es
 precision mediump float;
-in vec4 ink;
+in vec4 tint;
 out vec4 color;
 void main() {
-  float r = length(gl_PointCoord - .5);
-  color = vec4(ink.rgb, ink.a * (1. - smoothstep(.35, .54, r)));
+  vec2 d = gl_PointCoord-.5;
+  float r = length(d);
+  float shine = max(0.,1. - length(d+vec2(.1,.13))*2.7);
+  color = vec4(tint.rgb*(.94+.34*shine), tint.a*(1.-smoothstep(.33,.51,r)));
 }`;
 
-function createPrinter(canvas, image) {
+function createPrinter(canvas, data) {
   const gl = canvas.getContext("webgl2", { antialias: false, depth: false, powerPreference: "low-power" });
   if (!gl) return;
   const program = gl.createProgram();
-  const texture = gl.createTexture();
+  const buffer = gl.createBuffer();
   function dispose() {
     gl.useProgram(null);
-    gl.deleteTexture(texture);
+    gl.deleteBuffer(buffer);
     gl.deleteProgram(program);
     canvas.remove();
   }
@@ -71,31 +72,30 @@ function createPrinter(canvas, image) {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return dispose();
   gl.useProgram(program);
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, false, 8, 0);
+  gl.vertexAttribPointer(1, 2, gl.UNSIGNED_BYTE, true, 8, 6);
   if (gl.getError() !== gl.NO_ERROR) return dispose();
   gl.enable(gl.BLEND);
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const uniform = name => gl.getUniformLocation(program, name);
-  const time = uniform("time"), focus = uniform("focus"), force = uniform("force");
-  const side = uniform("side");
-  const modest = navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4;
-  let count;
+  const time = uniform("time"), focus = uniform("focus"), force = uniform("force"), scale = uniform("scale");
   function size(width) {
-    // Two pixels per cell and even margins avoid a beat pattern on the face.
-    count = Math.min(modest ? 156 : 288, Math.round(width * Math.min(devicePixelRatio, 2) * .85));
-    canvas.width = Math.round(count * 1.2) * 2;
-    canvas.height = Math.round(count * 1.12) * 2;
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform1i(side, count);
+    const modest = navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4;
+    const pixels = Math.min(modest ? 1150 : 1536, Math.max(1150, Math.round(width * Math.min(2, Math.max(1.5,devicePixelRatio)))));
+    canvas.width = canvas.height = pixels;
+    gl.viewport(0, 0, pixels, pixels);
+    gl.uniform1f(scale, pixels / 460);
   }
   function draw(seconds, x, y, pressure) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(time, seconds);
     gl.uniform2f(focus, x, y);
     gl.uniform1f(force, pressure);
-    gl.drawArrays(gl.POINTS, 0, count * count);
+    gl.drawArrays(gl.POINTS, 0, data.byteLength / 8);
   }
   return { size, draw, dispose };
 }
@@ -110,17 +110,20 @@ async function start() {
   const controller = active = new AbortController();
   const { signal } = controller;
   try {
-    await photo.decode();
+    const response = await fetch(new URL("relief.bin", photo.src), { signal });
+    if (!response.ok) return stop();
+    const data = await response.arrayBuffer();
+    if (!data.byteLength || data.byteLength % 8) return stop();
     if (signal.aborted) return;
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
-    const printer = createPrinter(canvas, photo);
+    const printer = createPrinter(canvas, data);
     if (!printer) return stop();
     let visible = false, frame = 0, last = 0, width = 0;
-    let x = .5, y = .5, pressure = 0, speed = 0, target = 0;
+    let x = .5, y = .5, px = .5, py = .5, pressure = 0, speed = 0, target = 0;
     const begin = performance.now();
     // Never replay the entrance over an already visible photo on a slow load.
-    const intro = begin < 750 && !location.hash && !document.hidden;
+    const intro = begin < 520 && !location.hash && !document.hidden;
     function request() {
       if (visible && !document.hidden && width && !frame) frame = requestAnimationFrame(render);
     }
@@ -132,11 +135,14 @@ async function start() {
       last = now;
       speed += ((target - pressure) * 210 - speed * 22) * dt;
       pressure += speed * dt;
-      const moving = Math.abs(speed) + Math.abs(target - pressure) > .002;
+      const follow = 1 - Math.exp(-dt * 22);
+      x += (px - x)*follow;
+      y += (py - y)*follow;
+      const moving = Math.abs(px - x) + Math.abs(py - y) + Math.abs(speed) + Math.abs(target - pressure) > .002;
       if (!moving) { pressure = target; speed = 0; }
       printer.draw(seconds, x, y, pressure);
       if (!canvas.isConnected) figure.append(canvas);
-      if (seconds < 1.7 || moving) request();
+      if (seconds < 1.91 || moving) request();
     }
     function pause() {
       cancelAnimationFrame(frame);
@@ -159,10 +165,11 @@ async function start() {
     document.addEventListener("visibilitychange", () => document.hidden ? pause() : request(), { signal });
     function point(event) {
       const box = figure.getBoundingClientRect();
-      x = (event.clientX - box.left) / box.width;
-      y = (event.clientY - box.top) / box.height;
+      px = (event.clientX - box.left) / box.width;
+      py = (event.clientY - box.top) / box.height;
+      if (!pressure) { x = px; y = py; }
       if (event.type === "pointerdown") speed = 16;
-      target = event.buttons ? 1.25 : .76;
+      target = event.buttons ? 1.04 : .52;
       request();
     }
     function release() { target = 0; request(); }
