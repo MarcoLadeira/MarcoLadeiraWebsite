@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 
 // Content-hashed query strings: a changed file always gets a new URL.
 const ROOT = new URL("../../", import.meta.url);
-const hashOf = (path) => createHash("sha256").update(readFileSync(new URL(path, ROOT))).digest("hex").slice(0, 10);
+const hashOf = (path) => createHash("sha256").update(readFileSync(new URL(path, ROOT), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 10);
 const v = (path) => url(`${path}?v=${hashOf(path)}`);
 
 // Marks the document as script-capable before first paint, so reveal styles only ever apply
