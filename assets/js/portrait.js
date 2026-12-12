@@ -3,7 +3,7 @@
 const vertex = `#version 300 es
 layout(location=0) in vec3 position;
 layout(location=1) in vec2 ink;
-uniform float time, scale, force;
+uniform float time, scale, force, departure;
 uniform vec2 focus;
 out vec4 tint;
 
@@ -16,29 +16,34 @@ void main() {
   vec3 seed = fract(vec3(float(gl_VertexID)) * vec3(.1031,.11369,.13787));
   seed += dot(seed, seed.yzx + 33.33);
   seed = fract((seed.xxy + seed.yzz) * seed.zyx);
-  vec2 origin = vec2(317.,191.);
+  vec2 origin = vec2(252.,138.);
   float focal = 670.;
   vec3 p = vec3((point.xy - origin) * (1.-point.z/focal), point.z - 62.);
 
   // The gaze resolves first. The shoulder comes into register from a lower orbit.
-  float delay = length((uv-vec2(.69,.35))*vec2(.7,.82)) + .19*seed.z;
+  float delay = length((uv-vec2(.55,.28))*vec2(.7,.82)) + .19*seed.z;
   float loose = 1. - smoothstep(delay,delay+.93,time);
-  float sweep = sin(uv.y*8. + loose*3. + seed.y*.28);
-  p.xz = turn(loose * (.4 + seed.x*.35) + force*(focus.x-.6)*.31) * p.xz;
-  p.yz = turn(force*(focus.y-.4)*.22) * p.yz;
+  float curl = sin(uv.x*9. + point.z*.04);
+  float sweep = sin(uv.y*8. + loose*3. + seed.y*.28 + curl*.47);
+  float peel = smoothstep(.08+.27*(1.-uv.y)+seed.y*.14,.97,departure);
+  float stream = sin(7.*uv.x+3.*peel+point.z*.05);
+  p.xy += peel * vec2(-74. + 78.*stream + 41.*curl, 146.+48.*stream+seed.z*90.);
+  p.z -= peel*(155.+80.*seed.x);
+  p.xz = turn(loose * (.4 + seed.x*.35) + force*(focus.x-.54)*.35) * p.xz;
+  p.yz = turn(force*(focus.y-.34)*.21) * p.yz;
   p += loose * vec3(-45.+78.*sweep,66.*(seed.z-.6)+29.*sweep,-170.*seed.x);
 
   vec2 d = uv - focus;
   float radius = length(d);
   float push = force * (1.-smoothstep(.0,.135,radius));
-  p.xy += push * (d/max(radius,.045)*12. + (seed.xy-.5)*16.);
+  p.xy += push * (turn(push*1.14)*d/max(radius,.045)*14. + (seed.xy-.5)*15.);
   p.z += push*(10.+26.*seed.z);
 
   float projection = focal / (focal - 62. - p.z);
   vec2 screen = origin + p.xy * projection;
   gl_Position = vec4((screen/460. - .5) * vec2(2.,-2.), 0., 1.);
   gl_PointSize = max(1.35,2.14*ink.y*scale*projection*(1.-point.z/focal)*(1.+push*.17));
-  tint = vec4(vec3(1.,.973,.93)*ink.x*(1.+push*.16),1.-.88*loose);
+  tint = vec4(vec3(1.,.973,.93)*ink.x*(1.+push*.16),(1.-.8*loose)*(1.-peel));
 }`;
 const fragment = `#version 300 es
 precision mediump float;
@@ -90,9 +95,11 @@ function createPrinter(canvas, data) {
     gl.viewport(0, 0, pixels, pixels);
     gl.uniform1f(scale, pixels / 460);
   }
-  function draw(seconds, x, y, pressure) {
+  const departure = uniform("departure");
+  function draw(seconds, x, y, pressure, scroll) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(time, seconds);
+    gl.uniform1f(departure, scroll);
     gl.uniform2f(focus, x, y);
     gl.uniform1f(force, pressure);
     gl.drawArrays(gl.POINTS, 0, data.byteLength / 8);
@@ -140,7 +147,7 @@ async function start() {
       y += (py - y)*follow;
       const moving = Math.abs(px - x) + Math.abs(py - y) + Math.abs(speed) + Math.abs(target - pressure) > .002;
       if (!moving) { pressure = target; speed = 0; }
-      printer.draw(seconds, x, y, pressure);
+      printer.draw(seconds, x, y, pressure, Math.min(1, window.scrollY / innerHeight));
       if (!canvas.isConnected) figure.append(canvas);
       if (seconds < 1.91 || moving) request();
     }
@@ -174,6 +181,7 @@ async function start() {
     }
     function release() { target = 0; request(); }
     const passive = { passive: true, signal };
+    window.addEventListener("scroll", request, passive);
     for (const type of ["pointerdown", "pointermove"]) figure.addEventListener(type, point, passive);
     for (const type of ["pointerleave", "pointerup", "pointercancel"]) figure.addEventListener(type, release, passive);
     canvas.addEventListener("webglcontextlost", stop, { signal });
@@ -184,7 +192,7 @@ async function start() {
       printer.dispose();
     });
   } catch {
-    if (!signal.aborted) stop(); // A decoding or GPU failure must leave the original photograph in place.
+    if (!signal.aborted) stop(); // A decoding or GPU failure must leave the static portrait in place.
   }
 }
 function stop() {

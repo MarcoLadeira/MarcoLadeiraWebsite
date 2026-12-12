@@ -80,7 +80,7 @@ export function home() {
   <div class="wrap">
     <div class="hero__stage">
       <figure class="hero__portrait">
-        <img src="${url("assets/img/marco/relief.webp")}" width="1150" height="1150" fetchpriority="high" alt="Marco Ladeira in a shirt and tie, leaning on his hand, rendered in points of light">
+        <img src="${url("assets/img/marco/relief.webp")}" width="1150" height="1150" fetchpriority="high" alt="Marco Ladeira in a white shirt, head tilted, rendered in points of light">
       </figure>
       <div class="hero__copy">
         <h1 class="hero__name" id="hero-name"><span class="hero__word">Marco</span> <span class="hero__word">Ladeira</span></h1>

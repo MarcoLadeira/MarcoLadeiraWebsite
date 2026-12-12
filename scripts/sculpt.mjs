@@ -1,9 +1,15 @@
-// Bake a view-dependent point set from the repository portrait. Run with
+// Bake a view-dependent point set from the seated portrait. Run with
 // node scripts/sculpt.mjs when the source, relief or sampling changes.
 import { chromium } from "playwright";
 import { readFile, writeFile } from "node:fs/promises";
 const root = new URL("../assets/img/marco/", import.meta.url);
-const input = await readFile(new URL("portrait-460-1e0b1430f2.webp", root));
+// Keep the full sitting outside the published site. Coordinates below are in
+// the supplied 1536 x 1024 WebP. Only the derived points ship.
+import { createHash } from "node:crypto";
+if (!process.argv[2]) throw Error("Usage: node scripts/sculpt.mjs <original seated portrait.webp>");
+const input = await readFile(process.argv[2]);
+if (createHash("sha256").update(input).digest("hex") !== "da8ccf16f87c824e43ba60bc584199646c885703cf74d8f52c3ec2384151bf52")
+  throw Error("This contour requires Marco’s original seated portrait.");
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
@@ -12,93 +18,99 @@ try {
     photo.src = src;
     await photo.decode();
     const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 460;
+    const W = canvas.width = 1536;
+    canvas.height = 1024;
     const c = canvas.getContext("2d", { willReadFrequently: true });
     c.drawImage(photo, 0, 0);
-    const pixels = c.getImageData(0, 0, 460, 460).data;
-    // The top of the original cuts through the hair. Continue the contour
-    // above the crop and light just the rim of that volume.
-    const outline = new Path2D(`M 0 90 Q 18 72 114 74 L 193 75 L 220 65
-      Q 224 26 239 12 Q 232 1 242 -17 Q 249 -33 271 -30 Q 287 -51 312 -45
-      Q 329 -60 355 -46 Q 371 -49 390 -38 Q 409 -39 423 -20 Q 452 -10 445 21
-      Q 460 38 448 61 Q 458 86 431 108 Q 426 128 393 125 L 410 140 L 384 131 L 374 136
-      L 372 122 L 342 159 Q 376 186 380 205 L 393 276
-      Q 405 326 410 380 L 0 380 Z`);
-    c.clearRect(0, 0, 460, 460);
-    c.translate(0, 80);
-    c.fill(outline);
-    const mask = c.getImageData(0, 0, 460, 460).data;
-    const inside = (x, y) => x >= 0 && x < 460 && y >= -80 && y < 380 &&
-      mask[4 * (Math.floor(x) + 460 * Math.floor(y + 80)) + 3] > 128;
-    const light = (x, y) => {
-      const i = 4 * (Math.floor(x) + Math.floor(Math.abs(y)) * 460);
-      return (.25 * pixels[i] + .66 * pixels[i + 1] + .09 * pixels[i + 2]) / 255;
+    const pixels = c.getImageData(0, 0, W, 1024).data;
+    const gray = (x,y) => {
+      const i = 4*(Math.floor(x) + W*Math.floor(y));
+      return (.3*pixels[i] + .6*pixels[i+1] + .1*pixels[i+2])/255;
     };
-    const clamp = t => Math.max(0, Math.min(1, t));
-    const smooth = (a,b,t) => { const f = clamp((t-a)/(b-a)); return f*f*(3-2*f); };
-    const bell = (x,y,w,h) => Math.exp(-x*x/(w*w) - y*y/(h*h));
-    // Model in eye-aligned coordinates. Independent volumes keep a raised
-    // hand in front of the cheek and the collar behind the jaw.
-    function relief(x, y) {
-      const u = .81*(x-326) + .586*(y-91);
-      const v = -.586*(x-326) + .81*(y-91);
-      const head = 88 * Math.sqrt(Math.max(0, 1 - ((u+9)/109)**2 - ((v+18)/141)**2));
-      const features = 28*bell(u,v-32,14,18) + 11*bell(u,v-10,9,38)
-        - 12*bell(Math.abs(u)-33,v,20,10) + 8*bell(Math.abs(u)-38,v+14,24,7)
-        + 11*bell(Math.abs(u)-42,v-25,24,25);
-      const hand = 118 - ((x-302-.36*(y-175))/6.9)**2 - ((y-184)/8.3)**2;
-      const arm = 86 - ((x-336-.15*(y-243))/6.7)**2 - ((y-304)/14)**2;
-      const shirt = 14 + 17 * bell(x-147,y-139,136,138) + 6*Math.sin(x/22+y/23);
-      return Math.max(head + features, hand, arm, shirt);
-    }
-    let seed = 420;
-    const random = () => (seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296;
+    // Trace the jaw, ears and collar. Around the fringe use the actual dark
+    // strands to key out the wall, including the cast shadow behind the head.
+    const outline = new Path2D(`M 884 156 Q 890 45 986 43 Q 1120 49 1100 179 L 1064 212
+      L 1058 228 Q 1048 253 1040 244 L 1030 277 L 1048 312 L 1172 352
+      Q 1200 362 1217 392 L 1290 540 L 1290 620 H 635 L 700 410
+      Q 735 346 767 336 L 890 302 L 904 273 L 909 270 L 910 249 L 905 222
+      Q 896 218 902 196 L 905 177 Z`);
+    const neck = new Path2D("M 904 268 L 934 157 L 1045 200 L 1027 293 Q 1010 332 948 372 Q 902 343 904 268");
+    const clamp = t => Math.max(0,Math.min(1,t));
+    const smooth = t => clamp(t)**2*(3-2*clamp(t));
+    let state = 81973;
+    const random = () => (state = Math.imul(1664525,state)+1013904223 >>> 0) / 4294967296;
     const points = [];
-    // Staggered rows bent around the surface, with finer spacing near the gaze.
-    for (let row = -70; row < 268; row++) {
-      for (let col = -15; col < 312; col++) {
-        const a = (col + (row & 1)*.5)*1.64, b = row*1.52;
-        const z0 = relief(a,b);
-        let x = a + .17*(random()-.5) + 4*Math.sin(b/44+a/63);
-        let y = b + .17*(random()-.5) - 13*bell(a-317,b-40,94,83)
-          + 6*Math.sin(a/32+b/57) + 7*Math.sin(a/59-b/25) + .082*z0;
-        const crown = smooth(80,0,y) * smooth(216,270,x);
-        const strand = Math.sin(x*.26+y*.09) + .58*Math.sin(x*.56-y*.27);
-        if (!inside(x + crown*2.7*strand, y+crown*(strand*3+random()*5))) continue;
-        const z = relief(x,y);
-        const gaze = Math.max(bell(x-302,y-72,20,13),bell(x-351,y-110,16,12));
-        const lum = light(x,y) * (1 - smooth(2,-8,y));
-        const glint = Math.max(bell(x-300,y-68,1.3,1.4),bell(x-349,y-107,1.4,1.4));
-        const key = (relief(x+1,y)-relief(x-1,y))*.25 + (relief(x,y+1)-relief(x,y-1))*.18;
-        const hair = smooth(90,65,y-.6*(x-338)) * smooth(235,275,x);
-        const edge = !inside(x-2.7,y-2) || !inside(x+2,y+2);
-        const focus = smooth(192,139,y) * smooth(174,245,x);
-        const fall = smooth(50,201,x) * smooth(365,225,y);
-        const shirt = smooth(184,216,y) + (1-smooth(175,223,x)) * smooth(219,180,y);
-        const flow = .52 + .48*Math.sin(x*.038 + y*.028 + Math.sin(y*.048)*1.6);
-        let value = (.75*lum + .25*smooth(.28,.92,lum)) * (.89 + .42*key);
-        value *= 1 - .61*shirt;
-        value += gaze * clamp((lum-.12)*2.8) * .46;
-        value += glint * 1.25;
-        const curl = .45 + .22*Math.sin(.28*x+.08*y+2.6*Math.sin(.082*y-.06*x))
-          + .22*Math.sin(.11*x+.18*y+1.6*strand) + .11*Math.sin(.15*y+.043*x);
-        value = Math.max(value, hair*(.03+.32*curl**3+.05*Math.abs(key)));
-        value *= 1 - .16*crown;
-        value *= 1 - .34*bell(x-234,y-49,19,32);
-        if (edge) value = Math.max(value, hair>.3 ? .17 + random()*.23 : .54);
-        if (crown>.2) {
-          x += crown*(1.9*strand+random()*3);
-          y += crown*(3*strand+random()*3);
-        }
-        const fade = fall * (1 - .19*shirt*flow);
-        if (random() > .06 + 1.34*fade || fade < .012) continue;
-        const scatter = (1 - fade)**3;
-        x -= scatter * (21*random()+20*flow);
-        y += scatter * (random()-.5)*14;
-        value = clamp((value + .018) * (.32+.81*fade));
-        const radius = (.43 + .32*value + .04*focus + .12*gaze) * (.9+.1*random());
-        if (x>0 && value > .033) points.push([x,y+80,z,value,radius]);
+    // Variable-radius dart throwing. Keep samples independent of pixel rows.
+    const cells = new Map();
+    function accept(x,y,r) {
+      const cell = Math.floor(x/4)+512*Math.floor(y/4);
+      for (let j=-512; j<=512; j+=512) for (let i=-1; i<=1; i++) {
+        const near = cells.get(cell+j+i);
+        if (near) for (const [a,b,d] of near)
+          if ((x-a)**2+(y-b)**2 < .25*(r+d)**2) return false;
       }
+      if (!cells.has(cell)) cells.set(cell,[]);
+      cells.get(cell).push([x,y,r]);
+      return true;
+    }
+    for (let n=0; n<1450000; n++) {
+      const face = n%3 === 0;
+      const x = face ? 887+random()*196 : 660+random()*570;
+      const y = face ? 108+random()*257 : 16+random()*555;
+      const l = gray(x,y);
+      const inside = c.isPointInPath(outline,x,y);
+      const strand = x>878 && x<1117 && y<210 && l<.29;
+      if (!inside && !strand || y<153 && l>.53 && (x<940 || x>1020 || y<92)) continue;
+      const hair = strand && (y<155 || x>1043 || x<922);
+      const cloth = y>270 && !c.isPointInPath(neck,x,y);
+      if (cloth && l<.76) continue;
+      const detail = !hair && !cloth ? smooth((310-y-.12*(x-966))/54) : 0;
+      const eye = detail ? smooth((42-Math.abs(y-172-.16*(x-974)))/25) : 0;
+      const local = (gray(x-3,y)+gray(x+3,y)+gray(x,y+3)+gray(x,y-3))*.25;
+      const edge = Math.abs(l-local);
+      const wave = Math.sin(.035*x+Math.sin(.04*y)) + .6*Math.sin(.056*y+.017*x);
+      const u = (x-660)/570, v = (y-16)/570;
+      const roll = smooth((y-310+51*wave+90*Math.abs(u-.56))/238);
+      const veil = smooth((u-.04)/.28)*smooth((.99-u)/.15)*smooth((.98-v)/.24);
+      const density = cloth ? veil*(1-.86*roll) : 1;
+      if (random()>density || !accept(x,y,hair ? 1.19 : cloth ? 1.36 + roll*1.55 : 1.29-.50*detail-.23*eye)) continue;
+
+      // Broad depth envelopes follow the tilt and foreshortening of the sitting.
+      // Photometric relief preserves the source features within each envelope.
+      const axis = x-990+.19*(y-120);
+      const dome = Math.sqrt(clamp(1-(axis/112)**2-((y-160)/145)**2));
+      const plane = cloth ? 30+24*Math.cos((x-960)/127)+85*(l-.88) :
+        43+88*dome+21*(l-local)+13*l;
+      let z = plane + (random()-.5)*(cloth ? 22 : hair ? 14 : 4);
+      let value = clamp((l-.37)*1.78+(l-local)*.87+.08+eye*.10);
+      if (!cloth) value *= .56+.44*detail;
+      if (hair) value = .02+clamp(l*2.6+edge*2.4+.12*(1-dome)+.10*Math.max(0,wave));
+      if (cloth) value = (.38 + (l-.9)*3.9 + edge*1.6 + .10*wave) * (1-.8*roll);
+      const rim = !cloth && (!c.isPointInPath(outline,x-3,y-3) || !c.isPointInPath(outline,x+2,y-2));
+      if (rim) value = Math.max(value,.42);
+      // A few detached grains ride a curling crest away from the contour.
+      const mist = random() < (hair ? .075 : cloth ? .16 : rim ? .18 : .003);
+      const drift = mist ? random()**2*(cloth ? 74 : hair ? 38 : 14) : cloth ? roll*32*random() : 0;
+      const a = x + drift*(x<970 ? -1 : 1);
+      const b = y + drift*(.65*Math.sin(a*.024+y*.012) - .46 + random()*.5);
+      z += drift*(random()-.5)*2;
+      if (mist) value = .31+.69*random();
+      const exposure = smooth((a-660)/96)*smooth((1230-a)/79)*smooth((570-b)/100)*smooth((b-16)/25);
+      value *= (detail ? .94+.17*random() : .76+.49*random())*exposure;
+      const radius = (hair ? .57 : cloth ? .79 : .68-.16*detail-.14*eye)*(detail ? .76+.48*random() : .59+.76*random())*(mist ? .87 : 1);
+      if (value>.042) points.push([(a-660)*460/570,(b-16)*460/570,Math.max(1,z*.79),clamp(value),Math.min(1,radius)]);
+    }
+    // Ribbons of particles curl away from the temple.
+    // Vary the thickness along the curve to let the strands fray at the ends.
+    for (let i=0; i<2650; i++) {
+      const t = random(), strand = i%7, phase = strand*.95;
+      const sheet = Math.sin(t*12+phase)*Math.sin(t*Math.PI);
+      const spread = 1.5+random()**3*29+6*Math.sin(t*12+phase);
+      const x = 1064 + 66*t + 27*Math.sin(t*9) + 39*sheet + spread*(random()-.5);
+      const y = 229 - 188*t + 19*Math.sin(12*t) + 23*sheet + spread*(random()-.5);
+      const light = (.18+random()*.68)*smooth((y-20)/52)*smooth((1-t)*4)*smooth(t*7)*(1-.8*spread/39);
+      if (y<20 || x>1226 || light<.065 || (c.isPointInPath(outline,x,y) && random()<.84)) continue;
+      points.push([(x-660)*460/570,(y-16)*460/570,51+37*sheet+random()*21,light,.2+.46*random()]);
     }
     points.sort((a,b)=>a[2]-b[2]);
     // 8 bytes per vertex. A transparent high-resolution still uses the same points.
