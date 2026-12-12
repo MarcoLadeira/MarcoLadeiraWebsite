@@ -135,17 +135,17 @@ export const projects = [
     roleShort: "Sole developer",
     team: "Solo",
     stack: ["TypeScript", "React", "Vite", "CSS Modules", "Web Audio", "Vitest", "Playwright"],
-    card: "A five-minute puzzle game. Swap two characters to fix the pattern and the next board drops in. Every generated board is checked for fairness, and free runs get harder as you improve.",
-    lede: "A five-minute browser puzzle game. Every board is one swap from its goal: swap two characters to fix it, and the next one drops in.",
+    card: "A five-minute puzzle game. Swap two shapes to fix the pattern, then a new board drops into place.",
+    lede: "A five-minute browser puzzle game. Every board is one swap from its goal: swap two shapes to fix it, and the next one drops in.",
     stage: {
       kind: "play", main: "oddlings/run", phone: "oddlings/today-phone",
-      alt: "A ONE Oddlings run: a 3×3 board of shape characters, the goal card 'Row buddies: same shape across each row', the score and the five-minute timer",
-      phoneAlt: "ONE Oddlings' Today screen at phone size: 'Ready. Set. Fix!', a Start run button and today's daily ticket",
+      alt: "A ONE Oddlings run: a 3×3 board of coloured shapes, the goal card 'Same shape across each row', the score and the five-minute timer",
+      phoneAlt: "ONE Oddlings' Today screen at phone size: 'Ready. Set. Fix!', a Start run button and the cast of characters",
       // The case study opens on a different pair, so it doesn't repeat the homepage or the recording below it.
       hero: {
         main: "oddlings/today", phone: "oddlings/run-phone",
-        alt: "ONE Oddlings' Today screen on desktop: 'Ready. Set. Fix!', a Start run button, today's daily ticket and the cast of shape characters",
-        phoneAlt: "A run at phone size: the 3×3 board with the middle row of squares ticked, the goal 'Same shape across each row' and the timer at 4:58",
+        alt: "ONE Oddlings' Today screen on desktop: 'Ready. Set. Fix!', a Start run button and the cast of shape characters",
+        phoneAlt: "A run at phone size: the 3×3 board with the bottom row of triangles ticked, the goal 'Same shape across each row' and the timer at 4:59",
       },
     },
     blocks: [
@@ -167,7 +167,7 @@ export const projects = [
         width: 1280,
         height: 800,
         label: "ONE Oddlings gameplay recording",
-        caption: "An automated playthrough of a seeded run in the preview build, at 1.25× speed and without sound. It shows two fixes, then a wrong swap (the board is restored and the clock loses 15 seconds), then two more fixes.",
+        caption: "An automated playthrough of a seeded run in an earlier preview, at 1.25× speed and without sound. It shows two fixes, then a wrong swap (the board is restored and the clock loses 15 seconds), then two more fixes.",
       },
       { t: "demo", id: "try", h: "Try the rules" },
       {

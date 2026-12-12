@@ -110,127 +110,82 @@
   ]
  },
  "oddlings/today": {
-  "w": 2880,
-  "h": 1800,
+  "w": 2640,
+  "h": 1680,
   "variants": [
    {
-    "w": 720,
-    "h": 450,
-    "src": "assets/img/oddlings/today-720-884fda524e.webp"
+    "w": 1320,
+    "h": 840,
+    "src": "assets/img/oddlings/today-1320-25e10f564f.webp"
    },
    {
-    "w": 1200,
-    "h": 750,
-    "src": "assets/img/oddlings/today-1200-86fe53140c.webp"
-   },
-   {
-    "w": 1800,
-    "h": 1125,
-    "src": "assets/img/oddlings/today-1800-06ee46fa56.webp"
-   },
-   {
-    "w": 2400,
-    "h": 1500,
-    "src": "assets/img/oddlings/today-2400-3eb7664480.webp"
+    "w": 2640,
+    "h": 1680,
+    "src": "assets/img/oddlings/today-2640-bfeeede981.webp"
    }
   ]
  },
  "oddlings/run": {
-  "w": 2880,
-  "h": 1800,
+  "w": 2640,
+  "h": 1680,
   "variants": [
    {
-    "w": 320,
-    "h": 200,
-    "src": "assets/img/oddlings/run-320-d900ae36cc.webp"
+    "w": 1320,
+    "h": 840,
+    "src": "assets/img/oddlings/run-1320-3729d89447.webp"
    },
    {
-    "w": 720,
-    "h": 450,
-    "src": "assets/img/oddlings/run-720-6fbad72ed5.webp"
-   },
-   {
-    "w": 1200,
-    "h": 750,
-    "src": "assets/img/oddlings/run-1200-3ac8c5b683.webp"
-   },
-   {
-    "w": 1800,
-    "h": 1125,
-    "src": "assets/img/oddlings/run-1800-52fcf51dd0.webp"
-   },
-   {
-    "w": 2400,
-    "h": 1500,
-    "src": "assets/img/oddlings/run-2400-41dedc4ede.webp"
+    "w": 2640,
+    "h": 1680,
+    "src": "assets/img/oddlings/run-2640-e752659efc.webp"
    }
   ]
  },
  "oddlings/today-phone": {
-  "w": 1170,
-  "h": 2532,
+  "w": 780,
+  "h": 1688,
   "variants": [
    {
     "w": 390,
     "h": 844,
-    "src": "assets/img/oddlings/today-phone-390-8da3b258bc.webp"
+    "src": "assets/img/oddlings/today-phone-390-88777be071.webp"
    },
    {
     "w": 780,
     "h": 1688,
-    "src": "assets/img/oddlings/today-phone-780-53fe64ca92.webp"
-   },
-   {
-    "w": 1170,
-    "h": 2532,
-    "src": "assets/img/oddlings/today-phone-1170-8a38e4d330.webp"
+    "src": "assets/img/oddlings/today-phone-780-a2091256c8.webp"
    }
   ]
  },
  "oddlings/meet": {
-  "w": 2880,
-  "h": 1800,
+  "w": 2640,
+  "h": 1680,
   "variants": [
    {
-    "w": 720,
-    "h": 450,
-    "src": "assets/img/oddlings/meet-720-58eb617b20.webp"
+    "w": 1320,
+    "h": 840,
+    "src": "assets/img/oddlings/meet-1320-a93a1b4227.webp"
    },
    {
-    "w": 1200,
-    "h": 750,
-    "src": "assets/img/oddlings/meet-1200-5e6bf64ee7.webp"
-   },
-   {
-    "w": 1800,
-    "h": 1125,
-    "src": "assets/img/oddlings/meet-1800-b07d2f3197.webp"
-   },
-   {
-    "w": 2400,
-    "h": 1500,
-    "src": "assets/img/oddlings/meet-2400-97f8ff2cdc.webp"
+    "w": 2640,
+    "h": 1680,
+    "src": "assets/img/oddlings/meet-2640-f827c935e6.webp"
    }
   ]
  },
  "oddlings/run-phone": {
-  "w": 1170,
-  "h": 2532,
+  "w": 780,
+  "h": 1688,
   "variants": [
    {
     "w": 390,
     "h": 844,
-    "src": "assets/img/oddlings/run-phone-390-ce05b91571.webp"
+    "src": "assets/img/oddlings/run-phone-390-c99642f93a.webp"
    },
    {
     "w": 780,
     "h": 1688,
-    "src": "assets/img/oddlings/run-phone-780-f2fff55683.webp"
-   },
-   {
-    "w": 1170,
-    "h": 2532,
-    "src": "assets/img/oddlings/run-phone-1170-dba6ac9ed1.webp"
+    "src": "assets/img/oddlings/run-phone-780-bce9404851.webp"
    }
   ]
  },
