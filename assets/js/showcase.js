@@ -9,7 +9,9 @@ function ease(x) {
 
 function watch(scene, paint) {
   let frame = 0, visible = false;
+  const interactive = scene.classList.contains("run");
   function schedule() {
+    if (reduced.matches && !interactive) return;
     if (!frame && visible && !document.hidden) {
       frame = requestAnimationFrame(() => {
         frame = 0;
@@ -111,6 +113,33 @@ function runDiagram(scene) {
   });
 }
 
+// Only the two device planes respond to the pointer. Relative scroll supplies
+// the same separation on touch devices without taking over a gesture.
+function devices(scene) {
+  let pointer = null;
+  const schedule = watch(scene, rect => {
+    const scroll = 2 * ease((innerHeight - rect.top) / (innerHeight + rect.height)) - 1;
+    const x = pointer ? clamp((pointer.clientX - rect.left) / rect.width) * 2 - 1 : 0;
+    const y = pointer ? clamp((pointer.clientY - rect.top) / rect.height) * 2 - 1 : 0;
+    scene.style.setProperty("--sweep", scroll.toFixed(3));
+    scene.style.setProperty("--lean", x.toFixed(3));
+    scene.style.setProperty("--pitch", y.toFixed(3));
+  });
+  scene.addEventListener("pointermove", event => {
+    if (reduced.matches || event.pointerType !== "mouse") return;
+    pointer = event;
+    schedule();
+  });
+  scene.addEventListener("pointerleave", () => { pointer = null; schedule(); });
+}
+
 if (window.IntersectionObserver && window.ResizeObserver) {
+  document.querySelectorAll(".show--oddlings .show__media").forEach(devices);
+  document.querySelectorAll(".show--nasa .show__screen").forEach(screen => {
+    watch(screen, rect => {
+      const approach = 1 - ease((innerHeight - rect.top) / (innerHeight * .5 + rect.height * .5));
+      screen.style.setProperty("--approach", approach.toFixed(3));
+    });
+  });
   document.querySelectorAll(".run").forEach(runDiagram);
 }
