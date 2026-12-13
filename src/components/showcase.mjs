@@ -105,7 +105,11 @@ function savetheplanet(p, H) {
       <ol class="show__flow" aria-label="What the prototype does">
         ${flow.map(([t, d]) => html`<li><span class="show__flow-name">${t}</span><span class="show__flow-text">${d}</span></li>`)}
       </ol>
-      <div class="show__screen" data-reveal="media" data-vt="${p.slug}">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 56vw, 92vw" })}</div>
+      <figure class="forecast">
+        <div class="show__screen" data-reveal="media" data-vt="${p.slug}">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 56vw, 92vw" })}</div>
+        <div class="forecast__detail" aria-hidden="true">${img(s.main, { decorative:true, sizes: "(min-width: 960px) 80vw, 120vw" })}</div>
+        <figcaption class="caption">Predicted and observed curtailment on a replay of EirGrid data.</figcaption>
+      </figure>
     </div>
   </div>
 </article>`;
@@ -124,8 +128,9 @@ function nasa(p, H) {
       ${go(p)}
     </div>
     <div class="show__media">
+      <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="show__screen" data-reveal="media" data-vt="${p.slug}">${img(p.stage.main, { alt: p.stage.alt, sizes: "(min-width: 960px) 56vw, 92vw" })}</div>
-      <p class="caption">The hosted demo has been retired; the source remains.</p>
+      <p class="caption">The hosted demo is retired. The source code is public.</p>
     </div>
   </div>
 </article>`;

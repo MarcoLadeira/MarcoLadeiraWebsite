@@ -401,7 +401,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .fen__role.is-current .fen__role-name { color: var(--text); }
 .fen__role-when { font-size: var(--fs-s); color: var(--subtle); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fen__arrow { color: var(--accent); font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); line-height: 1; margin-right: 0.1rem; }
-.fen__team { display: grid; gap: 0.2rem var(--gap); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.fen__team { padding-block: var(--s-4); position: relative; }
 .fen__team-when { font-size: var(--fs-s); color: var(--subtle); font-variant-numeric: tabular-nums; }
 .fen__team.is-current .fen__team-when { color: var(--accent); }
 .fen__team-name { font-size: var(--fs-h3); font-weight: 560; line-height: 1.3; color: var(--text); }
@@ -435,7 +435,6 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .case__stage--prog .prog__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
 @media (min-width: 760px) { .fen-map { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); } .fen-map__item a { border-bottom: 0; } }
 .fen__proof { margin-top: var(--s-5); color: var(--text); max-width: 46ch; text-wrap: pretty; }
-@media (min-width: 760px) { .fen__team { grid-template-columns: 11.5rem minmax(0, 1fr); } .fen__team-text { grid-column: 2; } }
 @media (min-width: 960px) {
   .fen__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: var(--s-8); }
   .fen__head { grid-column: 1 / span 5; }
@@ -754,6 +753,77 @@ main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw));
 .show--stp .show__screen { overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 80px -30px rgb(0 0 0 / 0.8); }
 .show--stp .show__screen img { width: 100%; }
 @media (min-width: 720px) and (max-width: 959px), (min-width: 1200px) { .show__flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Career narrative. The rail follows the three assignments independently of title. */
+.fen__title { font-size: clamp(2.85rem,6.35vw,7.1rem); line-height: .96; letter-spacing: -.052em; }
+.fen__title em { display: block; }
+.fen__teams { position: relative; margin-block: 1.5rem; padding-left: 1.65rem; }
+.fen__teams::before, .fen__teams::after {
+  content: ""; position: absolute; width: 1px; left: 4px; top: 1.75rem; bottom: 1rem; background: var(--line-2);
+}
+.fen__teams::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--read,1)); }
+.fen__team::before {
+  content: ""; position: absolute; left: -1.65rem; top: 1.5rem; z-index: 1; width: 9px; height: 9px;
+  background: var(--bg); border: 1px solid var(--accent); border-radius: 50%;
+}
+.fen__team.is-current::before { background: var(--accent); }
+.fen__team-name { margin-block: .34rem; font-size: clamp(1.3rem,1.9vw,2rem); letter-spacing: -.025em; }
+.fen__proof { padding-top: 1rem; border-top: 1px solid var(--line-2); }
+.fen__proof em { color: var(--accent); }
+@media(min-width:960px) {
+  .fen__head { align-self: start; }
+  .fen__role-name { font-size: clamp(1.22rem,1.8vw,2rem); }
+}
+
+@media(min-width:960px) and (min-height:720px) {
+  .fen__head { position: sticky; top: calc(var(--masthead) + 2rem); }
+}
+
+/* Pull the actual predicted / observed plot forward from its place on the dashboard. */
+.forecast { position: relative; perspective: 1300px; container-type: inline-size; }
+.forecast .show__screen { transform-origin: right center; }
+.forecast__detail {
+  position: absolute; top: 37%; left: -3%; width: 72%; aspect-ratio: 357/157; overflow: hidden;
+  border-radius: 2cqi; transform: translateZ(40px) rotateY(8deg) rotateZ(-3deg);
+  box-shadow: 0 1px #fff,0 3px #a5bcb4,0 5px #5e7772, 0 4cqi 5cqi #031e18a1;
+}
+.forecast__detail img { position: absolute; max-width: none; width: 201.68%; left: -35.57%; top: -101.27%; }
+.show--stp .show__screen { transform: rotateY(-7deg); filter: brightness(.9); }
+.show--stp .caption { color: #b7d5c9; }
+.show--stp .show__flow { counter-reset: step; }
+.show__flow li { counter-increment: step; }
+.show__flow-name::before { content: counter(step,decimal-leading-zero) "  "; color: #9adebd; font-size: .73em; white-space: pre; }
+.show--stp .show__team { max-width: 20rem; }
+
+/* An eclipse behind Explorer gives the screen a horizon and two orbital planes. */
+.show--nasa { overflow: clip; }
+.show--nasa .show__media { position: relative; isolation: isolate; container-type: inline-size; padding-top: 14%; perspective: 1300px; }
+.orbit { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.orbit::before {
+  content: ""; position: absolute; width: 67%; left: 25%; aspect-ratio: 1; top: 0; border-radius: 50%;
+  background: radial-gradient(circle at 42% 70%,#060b22 48%,#151f4d 62%,#8cafff 74%,white 75%);
+  box-shadow: inset -.6cqi .42cqi 1.3cqi #bcd8ff, inset -2cqi .7cqi 4cqi #525fdc,
+    .4cqi -.2cqi 1cqi #b4e1ff, 2cqi -1cqi 7cqi #6b81d8aa, 3cqi 0 19cqi #245cff5c;
+}
+.orbit i { position: absolute; width: 128%; left: -10%; top: 13%; height: 38%; border-radius: 50%;
+  border: 1px solid #accbff69; transform: rotate(-17deg); }
+.orbit i:nth-child(2) { width: 110%; left: -3%; transform: rotate(-23deg); opacity: .46; }
+.orbit i:last-child { transform: rotate(-11deg); opacity: .28; }
+.orbit i::after {
+  content: ""; position: absolute; width: 1cqi; height: 1cqi; border-radius: 50%; left: 15%; top: 13.8%;
+  background: #e7f2ff; box-shadow: 0 0 1.9cqi #d4e4ff;
+}
+.show--nasa .show__screen { transform: rotateY(-7deg) rotateX(5deg); }
+@media(max-width:959px) {
+  .show--nasa .show__media { margin-top: 10vw; }
+  .forecast__detail { left: 0; }
+  .fen__title { font-size: 10.1vw; }
+}
+@media(min-width:960px) {
+  .show--nasa .show__grid { align-items: center; }
+  .show--nasa .show__text { position: static; }
+  .show--nasa .show__name { font-size: min(18cqi,6.7rem); }
+}
 
 /* ---------------------------------------------------------------- What I work on */
 .caps__head { display: grid; gap: 0 var(--gap); }
@@ -1498,9 +1568,7 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
     transition: opacity 600ms ease, clip-path var(--t-reveal) var(--ease-out), transform var(--t-hover) ease-out;
   }
   html.js .show__media [data-reveal="media"].is-in { clip-path: inset(-96px); }
-  html.js .show--nasa .show__screen[data-reveal] {
-    transform: rotateX(calc(7deg * var(--approach, 0))) translateZ(calc(-65px * var(--approach, 0)));
-  }
+
 
   .menu[data-open] { animation: menu-in 340ms var(--ease-drawer) both; }
   .menu[data-open] .menu__list li { animation: rise 420ms var(--ease-out) both; animation-delay: calc(60ms + var(--i, 0) * 40ms); }

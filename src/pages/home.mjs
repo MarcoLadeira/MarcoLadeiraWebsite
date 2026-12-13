@@ -24,13 +24,19 @@ function heroIndex() {
   </nav>`;
 }
 
+const narrative = {
+  platform: "I worked on core services in C# and .NET and built an MCP server and tools for Fenergo.",
+  ai: "On a team of three, I helped bring an AI application to beta. I demoed our progress to the CTO and executive team every week.",
+  current: "I build product features, integrate APIs, review code and fix production issues. I also work on AI across Fenergo.",
+};
+
 function fenergoSummary() {
   return html`<section class="fen" id="experience" aria-labelledby="fen-title">
   <div class="wrap fen__grid">
     <header class="fen__head">
       <p class="section__label">Experience</p>
-      <h2 class="fen__title" id="fen-title">Engineering at <em>Fenergo</em></h2>
-      <p class="fen__intro">${fenergo.about}</p>
+      <h2 class="fen__title" id="fen-title">From core systems to <em>AI at Fenergo</em></h2>
+      <p class="fen__intro">I joined Fenergo in Dublin as a graduate engineer. A year later, I was promoted to Associate Software Engineer.</p>
       <p class="fen__more"><a class="link" href="${url("work/fenergo/")}">Read the case study ${raw(icon("arrow-right"))}</a></p>
     </header>
     <div class="fen__body">
@@ -43,12 +49,12 @@ function fenergoSummary() {
         ${fenergo.teams.map(
           (t) => html`<li class="fen__team${t.status === "current" ? " is-current" : ""}">
           <span class="fen__team-when">${t.when}</span>
-          <h3 class="fen__team-name">${t.name}${t.status === "complete" ? html` <span class="fen__done">Completed</span>` : ""}</h3>
-          <p class="fen__team-text">${t.short}</p>
+          <h3 class="fen__team-name">${t.status === "current" ? "Current team · Product engineering" : t.name}${t.status === "complete" ? html` <span class="fen__done">Completed</span>` : ""}</h3>
+          <p class="fen__team-text">${narrative[t.id]}</p>
         </li>`
         )}
       </ol>
-      <p class="fen__proof">Promoted a year after joining, and rated Exceeding in my performance review.</p>
+      <p class="fen__proof">I received an <em>Exceeding</em> rating in my performance review.</p>
     </div>
   </div>
 </section>`;
