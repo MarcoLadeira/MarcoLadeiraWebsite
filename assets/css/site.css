@@ -817,21 +817,50 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .show--nasa .show__screen img { width: 100%; }
 .show--nasa .caption { margin-top: var(--s-3); color: var(--subtle); }
 
-/* SaveThePlanet: the people, the problem in four steps, then the screen. */
-/* Its own field: the deep green of the product's sidebar. */
-.show--stp {
-  --muted: #a8bfb7; --subtle: #93aca3; --body: #d9e4df; --line: rgb(168 220 200 / 0.12); --line-2: rgb(168 220 200 / 0.2); --line-3: rgb(168 220 200 / 0.38);
-  padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem); background: #062620; border-block: 1px solid rgb(168 220 200 / 0.1);
+/* A landscape illustration, followed by one measured comparison. */
+.show--oddlings { padding-bottom: max(6rem,13vw); }
+.show--stp::before {
+  content:""; position:absolute; inset:0 0 auto; height:11vw; pointer-events:none; z-index:1;
+  background:linear-gradient(transparent 62%,#052720 96%),url("../img/savetheplanet/range-1.svg") center 59% / 100% 220% no-repeat;
 }
-.show__team { margin: var(--s-6) 0 0; max-width: 24rem; }
-.show__team img { border-radius: 2px; }
-.show__flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gap); padding-top: var(--s-4); border-top: 1px solid var(--line-2); }
-.show__flow li { display: grid; gap: 0.3rem; align-content: start; }
-.show__flow-name { font-weight: 600; color: var(--text); }
-.show__flow-text { color: var(--muted); font-size: var(--fs-s); line-height: 1.5; }
-.show--stp .show__screen { overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 80px -30px rgb(0 0 0 / 0.8); }
-.show--stp .show__screen img { width: 100%; }
-@media (min-width: 720px) and (max-width: 959px), (min-width: 1200px) { .show__flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.show + .show--stp { position:relative; margin-top:-9vw; padding-top:9vw;
+  background:linear-gradient(transparent 8.8vw,#052720 8.8vw);
+  --muted:#c0e0d1; --body:#dcefe4; overflow:clip; }
+.valley { position:relative; isolation:isolate; text-align:center; min-height: max(42rem,92svh); padding: 11svh 0 min(34vw,42svh);
+  background:radial-gradient(ellipse at 38% 89%,#53be90 0%,#156054 39%,#052720 71%); }
+.valley .show__name { font-size: min(12.2vw, 13rem); letter-spacing:-.066em; font-weight:520; }
+.valley .show__line { max-width: 46ch; margin:1.55rem auto 0; font-size:clamp(1.05rem,1.58vw,1.55rem); }
+.valley small { position:absolute; bottom:1rem; left:var(--pad); color:#cee7dc; font-size:.75rem; }
+.terrain { position:absolute; bottom:0; width:100%; height:min(64svh,48vw); z-index:-1; }
+.terrain img { position:absolute; width:112%; max-width:none; left:-6%; bottom:-14%; height:104%; }
+.terrain::after { content:""; position:absolute; inset:65% 0 -18%; background:linear-gradient(transparent,#052720 70%); }
+.fieldwork { position:relative; display:grid; align-items:center; grid-template-columns: 39fr 61fr; gap: 2rem 5%; padding-block: 4rem 8rem; }
+.fieldwork .show__screen { grid-column:2; grid-row:1/3; margin:0; perspective:1350px; }
+.fieldwork .show__screen img { width:100%; border-radius:.64rem; box-shadow:0 2.4rem 4rem -1rem #001813; }
+.reading h4 { font: 520 clamp(1.8rem,3vw,3.8rem)/1.07 var(--display); letter-spacing:-.04em; max-width:16ch; }
+.reading p,.show__team figcaption { margin-top:.8rem; color:#b3d1c5; }
+.reading dl { margin:2rem 0 0; }
+.reading dl div { border-top:1px solid #d5fdec52; display:flex; align-items:center; justify-content:space-between; padding:.75rem 0; gap:.75rem; }
+.reading dd { margin:0; font: 480 clamp(1.5rem,3vw,3rem)/1 var(--display); letter-spacing:-.035em; white-space:nowrap; color:#abf9cb; }
+.reading small { font-size:.45em; letter-spacing:0; }
+.show__team { display:flex; align-items:center; gap:1.25rem; font-size:.94rem; max-width:25rem; }
+.show__team img { width:51%; border-radius:.3rem; }
+@media(max-width:959px) {
+  .fieldwork { grid-template-columns: 1fr; max-width:42rem; padding-block:2.5rem 5rem; }
+  .fieldwork .show__screen { grid-column:auto; grid-row:auto; }
+  .valley { min-height:0; padding-bottom: 36svh; }
+  .valley .show__name { font-size: 11.6vw; }
+  .terrain { height:37svh; width:156%; left:-28%; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .terrain img:first-child { transform:translate3d(calc(-1.6% * var(--camera,0)),calc(4% * var(--pass,0)),0); }
+  .terrain img:last-child { transform:translate3d(calc(3% * var(--camera,0)),calc(-9% * var(--pass,0)),0); }
+  .fieldwork .show__screen img { transform:rotateY(calc(-9deg + 6deg * var(--camera,0))) rotateX(calc(-8deg * var(--pass,0))); }
+  .reading dl div::after { content:""; position:absolute; bottom:-1px; left:0; height:2px; background:#8bf7c1;
+    width:100%; transform:scaleX(var(--measurement,1)); transform-origin:left; }
+  .reading dl div { position:relative; }
+  .reading dl div:first-child::after { width:80.61%; background:#ffbe7c; }
+}
 
 /* Career narrative. The rail follows the three assignments independently of title. */
 .fen__title { font-size: clamp(2.85rem,6.35vw,7.1rem); line-height: .96; letter-spacing: -.052em; }
@@ -857,22 +886,6 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 @media(min-width:960px) and (min-height:720px) {
   .fen__head { position: sticky; top: calc(var(--masthead) + 2rem); }
 }
-
-/* Pull the actual predicted / observed plot forward from its place on the dashboard. */
-.forecast { position: relative; perspective: 1300px; container-type: inline-size; }
-.forecast .show__screen { transform-origin: right center; }
-.forecast__detail {
-  position: absolute; top: 37%; left: -3%; width: 72%; aspect-ratio: 357/157; overflow: hidden;
-  border-radius: 2cqi; transform: translateZ(40px) rotateY(8deg) rotateZ(-3deg);
-  box-shadow: 0 1px #fff,0 3px #a5bcb4,0 5px #5e7772, 0 4cqi 5cqi #031e18a1;
-}
-.forecast__detail img { position: absolute; max-width: none; width: 201.68%; left: -35.57%; top: -101.27%; }
-.show--stp .show__screen { transform: rotateY(-7deg); filter: brightness(.9); }
-.show--stp .caption { color: #b7d5c9; }
-.show--stp .show__flow { counter-reset: step; }
-.show__flow li { counter-increment: step; }
-.show__flow-name::before { content: counter(step,decimal-leading-zero) "  "; color: #9adebd; font-size: .73em; white-space: pre; }
-.show--stp .show__team { max-width: 20rem; }
 
 /* An eclipse behind Explorer gives the screen a horizon and two orbital planes. */
 .show--nasa { overflow: clip; }
@@ -1643,13 +1656,6 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .cast__piece--square { --drift: 1.6cqw; }
   .cast__piece--triangle { --drift: -1.2cqw; }
   .cast__piece--circle { --drift: 2.8cqw; }
-  .show--stp .show__screen {
-    transform: rotateY(calc(-7deg + 4deg * var(--camera,0))) rotateX(calc(8deg * var(--pass,0)));
-  }
-  .forecast__detail {
-    transform: translate3d(calc(3cqi * var(--camera,0)),calc(-9cqi * var(--pass,0)),calc(40px - 22px * var(--pass,0)))
-      rotateY(calc(8deg + 4deg * var(--camera,0))) rotateZ(-3deg);
-  }
   .orbit { transform: translate3d(calc(-1.6cqi * var(--camera,0)),calc(5cqi * var(--pass,0)),0); }
   .orbit i { translate: calc(3cqi * var(--pass,0)) calc(2cqi * var(--look,0)); }
   .show--nasa .show__screen {

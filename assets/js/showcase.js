@@ -250,6 +250,7 @@ function landscape(scene) {
   watch(scene,(box,x,y)=>{
     const progress = 2*ease((innerHeight-box.top)/(innerHeight+box.height))-1;
     scene.style.setProperty("--pass",progress.toFixed(3));
+    if(scene.classList.contains("fieldwork")) scene.style.setProperty("--measurement",ease((innerHeight-box.top)/(.56*innerHeight)));
     scene.style.setProperty("--camera",x.toFixed(3));
     scene.style.setProperty("--look",y.toFixed(3));
   },{camera:true});
@@ -257,7 +258,7 @@ function landscape(scene) {
 
 if (window.IntersectionObserver && window.ResizeObserver) {
   document.querySelectorAll(".show--oddlings .show__media").forEach(devices);
-  document.querySelectorAll(".show--nasa .show__media,.forecast").forEach(landscape);
+  document.querySelectorAll(".show--nasa .show__media,.valley,.fieldwork").forEach(landscape);
   document.querySelectorAll(".fen__teams").forEach(teams=>{
     watch(teams,rect=>teams.style.setProperty("--read",clamp((innerHeight*.76-rect.top)/rect.height)));
   });

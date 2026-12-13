@@ -89,34 +89,32 @@ function oddlings(p, H) {
 
 function savetheplanet(p, H) {
   const s = p.stage;
-  // The case study's four steps, said in a line each.
-  const flow = [
-    ["Forecast", "Predict renewable energy at risk of being turned down, 30 minutes ahead."],
-    ["Recover", "Size what a charging site could absorb."],
-    ["Charge", "Plan charging within site, charger and car limits."],
-    ["Impact", "Make an offer only when it beats ordinary smart charging."],
-  ];
   return html`<article class="show show--stp" aria-labelledby="show-${p.slug}">
-  <div class="wrap show__grid">
-    <div class="show__text">
-      ${head(p, `${p.category} · ${p.roleShort}`, H)}
-      <figure class="show__team" data-reveal="media">
-        ${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 960px) 360px, 92vw" })}
-        <figcaption class="caption">Hack the Climate 2026, Dublin.</figcaption>
-      </figure>
-      ${go(p)}
+    <div class="valley">
+      <div class="wrap">
+        ${head(p, "Hack the Climate · Dublin, 2026", H)}
+        ${go(p)}
+      </div>
+      <div class="terrain" aria-hidden="true">
+        ${[0,1].map(n=>html`<img alt="" width="1600" height="600" src="${url("assets/img/savetheplanet/range-"+n+".svg")}" loading="lazy">`)}
+      </div>
+      <small>Illustrative terrain</small>
     </div>
-    <div class="show__media">
-      <ol class="show__flow" aria-label="What the prototype does">
-        ${flow.map(([t, d]) => html`<li><span class="show__flow-name">${t}</span><span class="show__flow-text">${d}</span></li>`)}
-      </ol>
-      <figure class="forecast">
-        <div class="show__screen" data-reveal="media" data-vt="${p.slug}">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 56vw, 92vw" })}</div>
-        <div class="forecast__detail" aria-hidden="true">${img(s.main, { decorative:true, sizes: "(min-width: 960px) 80vw, 120vw" })}</div>
-        <figcaption class="caption">Forecast versus EirGrid observations.</figcaption>
+    <div class="wrap fieldwork">
+      <div class="reading">
+        <h4>Renewable energy curtailed</h4>
+        <p>Historical replay · 27 January 2026</p>
+        <dl>
+          <div><dt>Model forecast</dt><dd>4,773 <small>MWh</small></dd></div>
+          <div><dt>EirGrid observation</dt><dd>5,921 <small>MWh</small></dd></div>
+        </dl>
+      </div>
+      <div class="show__screen" data-vt="${p.slug}">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 57vw, 92vw" })}</div>
+      <figure class="show__team">
+        ${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 960px) 280px, 45vw" })}
+        <figcaption>Our team at Hack the Climate, Dublin.</figcaption>
       </figure>
     </div>
-  </div>
 </article>`;
 }
 

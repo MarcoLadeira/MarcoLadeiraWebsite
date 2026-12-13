@@ -247,7 +247,7 @@ export function checkedRepairs(grid: readonly Glyph[], goal: Goal): Pair[] {
     roleShort: "Product Owner and Team Lead",
     team: "Four people",
     stack: ["Python", "JavaScript", "Forecasting model (GridToEv)", "Constraint-based optimisation"],
-    card: "I led a team of four. Our prototype replays curtailment forecasts on recorded EirGrid data and plans charging for a simulated EV fleet around the energy that would be wasted.",
+    card: "I led a team of four building a prototype that schedules simulated EV charging when Ireland’s grid expects to turn down renewable power.",
     lede: "Can we predict renewable electricity that's about to be wasted, and turn it into cheaper, better-timed EV charging? A four-person hackathon prototype: forecasts replayed on recorded EirGrid data, charging planned for a simulated fleet.",
     stage: { kind: "duo", main: "savetheplanet/forecast", photo: "savetheplanet/team", alt: "SaveThePlanet's Forecast screen: a replay of a past day comparing the model's predicted curtailment with what EirGrid observed", photoAlt: "Marco and teammates at laptops around a table at Hack the Climate 2026, the event's banner behind them", photoCaption: "Hack the Climate 2026, Dublin." },
     blocks: [
