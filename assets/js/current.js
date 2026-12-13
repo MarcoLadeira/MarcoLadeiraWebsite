@@ -1,3 +1,5 @@
+import { reduced, clamp, ease, request, cancel } from "./director.js";
+
 // The last Vesta plate and first ONE board share a lens. Coordinates are in
 // viewport heights so that a circular meniscus stays circular on a phone.
 const vs = `#version 300 es
@@ -70,14 +72,11 @@ void main(){
   color=vec4(pigment,1.);
 }`;
 
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const main = document.querySelector("main");
 const target = main.querySelector(".show--oddlings");
 const source = main.querySelector(".show--vesta");
 const plate = source.querySelector(".run__screen > img");
 const phone = target.querySelector(".handset > img");
-const clamp = t => Math.max(0, Math.min(1,t));
-const ease = t => clamp(t)**2*(3-2*clamp(t));
 let controller;
 
 function mount() {
@@ -116,7 +115,7 @@ function mount() {
   gl.uniform1i(u.toImage,1);
   controller = new AbortController();
   const {signal} = controller;
-  let frame=0, width, height;
+  let width, height;
   const uploaded = [];
   function rect(el) {
     const b=el.getBoundingClientRect();
@@ -131,7 +130,6 @@ function mount() {
     target.removeAttribute("data-entering");
   }
   function paint() {
-    frame=0;
     if(document.hidden) return;
     const top=target.getBoundingClientRect().top;
     const t=clamp((1.28-top/height)/1.56);
@@ -161,7 +159,7 @@ function mount() {
     canvas.hidden=false;
   }
   function schedule() {
-    if (!frame && !document.hidden) frame=requestAnimationFrame(paint);
+    request(paint);
   }
   function resize() {
     width=main.clientWidth;
@@ -184,7 +182,7 @@ function mount() {
   canvas.addEventListener("webglcontextlost",stop,{signal});
   signal.addEventListener("abort",()=>{
     observer.disconnect();
-    cancelAnimationFrame(frame);
+    cancel(paint);
     release();
     for(const map of maps) gl.deleteTexture(map);
     gl.deleteProgram(program);

@@ -1644,10 +1644,11 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .case--oddlings .case__stage .stage__desk { view-transition-name: vt-oddlings; }
   .case--savetheplanet .case__stage .stage__window { view-transition-name: vt-savetheplanet; }
   .case--fenergo .case__stage--prog .prog__titles { view-transition-name: vt-fenergo; }
+  .case--nasa .case__title { view-transition-name: vt-nasa-title; }
   .case--nasa .case__stage .stage__window { view-transition-name: vt-nasa; }
   /* The homepage clip is a live frame and the case opening shows the poster: let the old one go quickly so they never double-expose. */
   ::view-transition-old(vt-vesta) { animation: vt-leave 120ms ease-in both; }
-  ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
+  ::view-transition-group(*) { animation-duration: 610ms; animation-timing-function: var(--ease-out); }
   ::view-transition-group(root) { animation-duration: 280ms; }
   ::view-transition-old(masthead), ::view-transition-new(masthead) { animation: none; }
   .ld-flow { animation: flow var(--flow, 1.6s) linear 5; }

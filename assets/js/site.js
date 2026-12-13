@@ -208,9 +208,9 @@ function initTransitions() {
   };
   // Leaving for a case study: name the first on-screen picture and title of that project (a cover line or its showcase),
   // so they become the case study's opening. Anything off screen stays unnamed and simply cross-fades.
-  addEventListener("pageswap", (e) => {
-    if (!e.viewTransition) return;
-    const slug = (e.activation?.entry?.url || "").match(/\/work\/([a-z]+)\/?(?:[?#].*)?$/)?.[1];
+  function connect(transition, entry) {
+    if (!transition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const slug = (entry?.url || "").match(/\/work\/([a-z]+)\/?(?:[?#].*)?$/)?.[1];
     if (!slug) return;
     const pic = [...document.querySelectorAll(`[data-vt="${slug}"]`)].find(visible);
     const title = [...document.querySelectorAll(`[data-vt-title="${slug}"]`)].find(visible);
@@ -219,9 +219,15 @@ function initTransitions() {
       el.style.viewTransitionName = name;
       named.push(el);
     }
+    const shared = named.splice(0);
+    transition.finished.finally(() => shared.forEach(el=>el.style.removeProperty("view-transition-name")));
+  }
+  addEventListener("pageswap",e=>connect(e.viewTransition,e.activation?.entry));
+  addEventListener("pagereveal",e=>{
+    if (window.navigation?.activation?.navigationType==="traverse") {
+      connect(e.viewTransition,window.navigation.activation.from);
+    }
   });
-  // Coming back from the back/forward cache, nothing stays named.
-  addEventListener("pageshow", () => named.splice(0).forEach((el) => el.style.removeProperty("view-transition-name")));
 }
 
 // Each feature is independent: one failing must not take the others, or the content, down with it.

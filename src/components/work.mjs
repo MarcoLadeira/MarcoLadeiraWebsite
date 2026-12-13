@@ -59,13 +59,14 @@ export function projectRow(p, i, { headingLevel = 3, eager = false } = {}) {
 
 /** A compact index row for the work page: title, what it is, role, year and a thumbnail. */
 export function indexRow({ href, name, kind, sub, role, year, status, thumb, thumbAlt, tile }) {
+  const slug = href.split("/")[1];
   return html`<li class="index__row">
   <a class="index__link" href="${url(href)}">
-    <span class="index__name">${name}</span>
+    <span class="index__name" data-vt-title="${slug}">${name}</span>
     <span class="index__kind">${kind}<span class="visually-hidden">, </span><span class="index__sub">${sub}</span></span>
     <span class="index__role">${role}</span>
     <span class="index__year">${year}<span class="visually-hidden">, </span><span class="index__sub">${status}</span></span>
-    ${thumb ? html`<span class="index__thumb">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span class="index__thumb index__thumb--type" aria-hidden="true"><span>${tile[0]}</span><span>${tile[1]}</span></span>`}
+    ${thumb ? html`<span class="index__thumb" data-vt="${slug}">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span class="index__thumb index__thumb--type" aria-hidden="true"><span>${tile[0]}</span><span>${tile[1]}</span></span>`}
   </a>
 </li>`;
 }

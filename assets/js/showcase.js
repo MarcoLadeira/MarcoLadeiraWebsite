@@ -1,58 +1,4 @@
-// No scroll interception. Only scenes in view get a frame, and the static
-// markup is the complete reading order even if enhancement never starts.
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const clamp = x => Math.min(1, Math.max(0, x));
-function ease(x) {
-  const t = clamp(x);
-  return t * t * (3 - 2 * t);
-}
-
-function watch(scene, paint, { interactive = false, camera = false } = {}) {
-  let frame = 0, visible = false, pointer = null, x = 0, y = 0, last = 0;
-  if (camera) {
-    scene.addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse" || reduced.matches) return;
-      pointer = e;
-      schedule();
-    });
-    scene.addEventListener("pointerleave", () => { pointer = null; schedule(); });
-  }
-  function schedule() {
-    if (reduced.matches && !interactive) return;
-    if (!frame && visible && !document.hidden) {
-      frame = requestAnimationFrame(now => {
-        frame = 0;
-        const rect = scene.getBoundingClientRect();
-        const active = pointer && !reduced.matches;
-        const px = active ? 2*clamp((pointer.clientX-rect.left)/rect.width)-1 : 0;
-        const py = active ? 2*clamp(pointer.clientY/innerHeight)-1 : 0;
-        const blend = 1-Math.exp(-Math.min(now-last,32)/85);
-        last = now;
-        x += (px-x)*blend;
-        y += (py-y)*blend;
-        paint(rect, x, y);
-        if (Math.abs(x-px)+Math.abs(y-py) > .002) schedule();
-      });
-    }
-  }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) {
-      window.addEventListener("scroll", schedule, { passive: true });
-      schedule();
-    } else {
-      window.removeEventListener("scroll", schedule);
-      cancelAnimationFrame(frame);
-      frame = x = y = 0;
-      pointer = null;
-    }
-  }).observe(scene);
-  new ResizeObserver(schedule).observe(scene);
-  window.addEventListener("resize", schedule);
-  document.addEventListener("visibilitychange", schedule);
-  reduced.addEventListener("change", schedule);
-  return schedule;
-}
+import { reduced, clamp, ease, watch, request } from "./director.js";
 
 // Pixel bounds from vesta/running, then elevation as a percentage of the screen width.
 const parts = [
@@ -227,16 +173,14 @@ function chapters() {
     target.setAttribute("tabindex","-1");
     target.focus({preventScroll:true});
   });
-  let frame = 0;
   function refresh() {
-    frame = 0;
     const index = Math.max(0,sections.findLastIndex(el => el.getBoundingClientRect().top <= innerHeight*.42));
     if (document.activeElement !== picker && picker.selectedIndex !== index) picker.selectedIndex = index;
     const number = String(index).padStart(2,"0");
     if (label.textContent !== number) label.textContent = number;
     header.parentElement.style.setProperty("--progress",clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
   }
-  function queue() { if (!frame) frame = requestAnimationFrame(refresh); }
+  function queue() { request(refresh); }
   refresh();
   window.addEventListener("scroll",queue,{passive:true});
   picker.addEventListener("blur",queue);
