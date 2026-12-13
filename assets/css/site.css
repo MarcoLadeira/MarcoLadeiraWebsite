@@ -1,7 +1,6 @@
 /* ==========================================================================
    MARCO LADEIRA — design system
-   Dark Swiss editorial. One display face (ML Display = renamed Mona Sans subset),
-   one text face (Instrument Sans), one accent (champagne). See docs/DESIGN-SYSTEM.md.
+   Daylight Exhibition. Mona Sans display subset and Instrument Sans.
    ========================================================================== */
 
 @font-face {
@@ -26,29 +25,21 @@
 }
 
 :root {
-  color-scheme: dark;
-
-  /* Surfaces: warm near-blacks, separated by hairlines rather than fills. */
-  --bg: #0e0d0b;
-  --bg-2: #13120f;
-  --surface: #181613;
-  --raised: #1f1d19;
-  --line: rgb(242 234 220 / 0.11);
-  --line-2: rgb(242 234 220 / 0.2);
-  --line-3: rgb(242 234 220 / 0.36);
-
-  /* Text: warm off-white and warm greys (never cool grey next to warm text). */
-  --text: #f3efe7;     /* headings      16.9:1 on --bg */
-  --body: #d7d1c6;     /* paragraphs    12.8:1 */
-  --muted: #aea89d;    /* meta           8.1:1 */
-  --subtle: #928c82;   /* captions       5.7:1 */
-
-  /* One accent, used for focus, "current" and link hover only. */
-  --accent: #c9a978;   /* 8.8:1 */
-  --accent-ink: #0b0b0c;
-
-  /* Status tones (text only, never decoration). */
-  --ok: #9cc9a3;
+  color-scheme: light;
+  --bg: #f7f6f2;
+  --bg-2: #eeede8;
+  --surface: #fff;
+  --raised: #e6e5df;
+  --line: rgb(18 24 31 / .16);
+  --line-2: rgb(18 24 31 / .27);
+  --line-3: rgb(18 24 31 / .48);
+  --text: #121419;
+  --body: #2f343b;
+  --muted: #4a505a;
+  --subtle: #565c65;
+  --accent: #244bce;
+  --accent-ink: white;
+  --ok: #146043;
 
   --display: "ML Display", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -211,7 +202,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .button:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .button:hover { border-color: var(--line-3); background: rgb(242 239 232 / 0.05); } }
 .button--primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-@media (hover: hover) and (pointer: fine) { .button--primary:hover { background: #fff; border-color: #fff; } }
+@media (hover: hover) and (pointer: fine) { .button--primary:hover { background: var(--accent); border-color: var(--accent); } }
 .button--small { min-height: 2.5rem; padding: 0 0.9rem; font-size: var(--fs-s); }
 
 .status { color: var(--text); }
@@ -355,7 +346,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* ---------------------------------------------------------------- Hero */
-.page-home { --bg: #090a0b; }
+.hero { overflow: clip; }
 .hero > .wrap { container-type: inline-size; }
 .hero__stage {
   position: relative; isolation: isolate; display: flex; align-items: center;
@@ -377,15 +368,15 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .hero__word { display: block; }
 .hero__portrait:has(canvas) { cursor:crosshair; }
 @media (min-width:960px) and (min-height:501px) {
-  .hero__stage .hero__portrait { width:min(73cqi,98svh); right:clamp(-3.1cqi,32cqi - 52svh,2.4cqi); top:51%; }
+  .hero__stage .hero__portrait { width:min(74cqi,94svh); right:clamp(-3.1cqi,32cqi - 52svh,2.4cqi); top:56%; }
   .hero__copy .hero__name { font-size:min(clamp(14.9cqi,21cqi - 8.6svh,15.85cqi),23svh); line-height:.855; }
-  .hero__word:last-child { padding-left:clamp(3.25cqi,12cqi - 9svh,6.25cqi); text-shadow:0 2px 17px #090a0b99; }
+  .hero__word:last-child { padding-left:clamp(3.25cqi,12cqi - 9svh,6.25cqi); text-shadow: 0 0 .11em var(--bg); }
   .hero__copy .hero__statement { margin-top:clamp(1.7rem,4svh,3rem); }
 }
 @media (max-width:699px) and (min-height:600px) {
   .hero__stage .hero__portrait { width:min(135cqi,63svh); right:-3cqi; }
   .hero__name .hero__word:first-child { padding-left:5.25cqi; }
-  .hero__word { text-shadow:0 1px 14px #090a0b88; }
+  .hero__word { text-shadow: 0 0 .11em var(--bg); }
 }
 .hero__statement { margin-top: clamp(2rem,4.4svh,3.5rem); font-size: clamp(1.5rem,2.4cqi,2.4rem); line-height: 1.15; letter-spacing: -.036em; }
 .hero__statement em { color: var(--accent); }
@@ -521,7 +512,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
     translate: calc(-130% * var(--exit,0)) 0;
     opacity: calc(1 - var(--exit,0));
   }
-  [data-current] .run__notes:has(:focus-visible) { background:#07090e; }
+  [data-current] .run__notes:has(:focus-visible) { background:var(--bg); }
 }
 [data-current] .run__stage { z-index: 2; }
 [data-current] .show--oddlings > .wrap { position: relative; z-index: 2; }
@@ -544,10 +535,10 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 /* ---------------------------------------------------------------- Selected work */
 .work-section { padding-top: var(--section); }
 /* The label opens the Vesta band and the "All work" link closes the SaveThePlanet one, so the three bands read as one block. */
-.work-section__head { padding-top: clamp(2.5rem, 2rem + 2vw, 4rem); background: #07090e; border-top: 1px solid rgb(160 185 225 / 0.1); }
-.work-section__head .section__label { margin-bottom: 0; color: #9ea6b6; border-top-color: rgb(160 185 225 / 0.18); }
+.work-section__head { padding-top: clamp(2.5rem, 2rem + 2vw, 4rem); background: #e5e9ec; border-top: 1px solid rgb(160 185 225 / 0.1); }
+.work-section__head .section__label { margin-bottom: 0; color: var(--muted); border-top-color: rgb(160 185 225 / 0.18); }
 .work-section__head + .show { margin-top: 0; border-top: 0; }
-.work-section__more { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); background: #030609; border-bottom: 1px solid rgb(150 170 240 / 0.12); }
+.work-section__more { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); background: #e9edf0; border-bottom: 1px solid rgb(150 170 240 / 0.12); }
 .work-section__more .link { color: var(--text); }
 .show--nasa:has(+ .work-section__more) { border-bottom: 0; padding-bottom: var(--s-6); }
 /* The three bands sit edge to edge: no strips of page colour between them. */
@@ -585,18 +576,18 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* Vesta: a product launch on Vesta's own near-black. */
-.show--vesta { overflow: clip; padding-block: clamp(3rem, 2rem + 4vw, 6.5rem); background: #07090e; border-block: 1px solid rgb(160 185 225 / 0.1); }
-.show--vesta .show__kicker { color: #9ea6b6; }
+.show--vesta { overflow: clip; padding-block: clamp(3rem, 2rem + 4vw, 6.5rem); background: linear-gradient(125deg,#d9dfe6,#fafbfa 38%,#e0e5ec 68%,#f3f5f7); border-block:1px solid var(--line); }
+.show--vesta .show__kicker { color: var(--muted); }
 .show__top { display: grid; gap: var(--s-4) var(--gap); align-items: end; }
 .show--vesta .show__go { margin-top: 0; }
 .show__screen { margin-top: clamp(2rem, 1rem + 3vw, 3.5rem); }
-.show--vesta .clip { margin: 0 auto; max-width: min(100%, calc((100svh - var(--masthead) - 8rem) * 1.58)); color: #c9d0dc; }
+.show--vesta .clip { margin: 0 auto; max-width: min(100%, calc((100svh - var(--masthead) - 8rem) * 1.58)); color: var(--body); }
 .show--vesta .clip__frame {
   border-radius: 12px; background: #05070c;
   box-shadow: 0 0 0 1px #878e9d, 0 0 0 4px #2c343e, 0 5px 0 1px #555d6c,
     0 35px 70px -20px #000b, 0 0 100px 15px #8aaed01a;
 }
-.show--vesta .caption { color: #9ea6b6; }
+.show--vesta .caption { color: var(--muted); }
 /* Vesta opens like a widescreen product title. */
 .show--vesta .show__name { font-size: min(23vw,13.4rem); line-height: .87; letter-spacing: -.065em; margin-left: -.04em; }
 .show--vesta .show__screen { position: relative; z-index: 3; margin-top: clamp(2.5rem,5vw,5rem); }
@@ -627,7 +618,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .run__view { position: relative; container-type: inline-size; padding-block: 7%; }
 .run__view::before {
   content: ""; pointer-events: none; position: absolute; inset: -10% -18%; z-index: -1;
-  background: radial-gradient(ellipse 54% 60% at var(--light,55%) 48%, #394452 0%, #1c232e 31%, #101620 45%, transparent 65%);
+  background: radial-gradient(ellipse 54% 60% at var(--light,55%) 48%, #fff 0%, #ffffff73 40%, transparent 78%);
 }
 .run__screen {
   position: relative; margin: auto; width: 100%; aspect-ratio: 1200/760;
@@ -640,7 +631,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .run__screen::before {
   transform: translateZ(-.32cqw);
   background: linear-gradient(114deg,#414856,#c2cbd8 12%,#3c4755 40%,#8494a2 74%,#202638);
-  box-shadow: 0 2px #5e6974, 0 5px #292f38, 0 8px #111620, 0 9px #72808d, 0 11px #10141a, 0 3cqw 6cqw #010206dd;
+  box-shadow: 0 2px #5e6974, 0 5px #292f38, 0 8px #111620, 0 9px #72808d, 0 11px #10141a, 0 3cqw 6cqw #24334542;
 }
 .run__screen::after { background: linear-gradient(125deg,#d9e3ff21,transparent 35%,transparent 75%,#c6ebff10); }
 .run__cut, .run__socket {
@@ -705,18 +696,18 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .run__screen > img { filter: brightness(var(--chassis,1)); }
 .run[data-focus] .run__cut::after { display: none; }
 .run[data-focus] .run__cut { box-shadow: 0 2cqw 6cqw #0009, 0 0 0 1px #fff5; }
-.run[data-focus] .run__notes li:has([aria-pressed=false]) p { color: #919ba9; }
+.run[data-focus] .run__notes li:has([aria-pressed=false]) p { color: var(--muted); }
 .run[data-focus] .run__screen > img { filter: brightness(.23) saturate(.36) blur(.21cqw); }
 .run[data-focus] .run__socket { visibility: hidden; }
 .run__notes { padding: 0; list-style: none; counter-reset: step; margin-top: var(--s-4); }
 .run__notes li { border-top: 1px solid #2a2e39; padding-block: 4px 14px; counter-increment: step; }
 .run__notes :is(strong, button) { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: var(--fs-lead); font-weight: 550; color: var(--text); }
-.run__notes :is(strong, button)::before { content: counter(step, decimal-leading-zero); font-size: .8125rem; color: #b6bfd3; font-variant-numeric: tabular-nums; }
+.run__notes :is(strong, button)::before { content: counter(step, decimal-leading-zero); font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .run__notes button { width: 100%; background: none; border: 0; padding: 0; cursor: pointer; }
 .run__notes button::after { content: "+" / ""; margin-left: auto; font-size: 1.25rem; }
 .run__notes button[aria-pressed="true"]::after { content: "−" / ""; }
 .run__notes button:is(:hover, [aria-pressed="true"]) { color: var(--accent); }
-.run__notes p { color: #bcc4d3; line-height: 1.45; max-width: 46ch; }
+.run__notes p { color: var(--muted); line-height: 1.45; max-width: 46ch; }
 @media (min-width: 960px) {
   .run__stage { display: grid; min-height: calc(100svh - var(--masthead) - 1rem); grid-template-columns: minmax(0, 27fr) minmax(0, 70fr); gap: var(--s-7) 3%; align-items: center; }
   .run h4 { align-self: end; }
@@ -1051,7 +1042,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 .fen__team-text { line-height:1.58; max-width:48ch; font-size:clamp(1rem,1.3vw,1.225rem); }
 .fen__body .fen__team { padding-block:1.2rem 2rem; }
 .fen__teams .fen__team[data-reached]::before { background:var(--accent); box-shadow:0 0 0 4px #dca85521; }
-.fen__team[data-reached] .fen__team-name { color:#ebc58c; }
+.fen__team[data-reached] .fen__team-name { color:var(--accent); }
 .fen__team-name,.fen__team::before { transition:color .25s,background-color .25s,box-shadow .25s; }
 .fen__team-when { letter-spacing:.03em; }
 .fen__teams { position: relative; margin-block: 1.5rem; padding-left: 1.65rem; }
@@ -1103,15 +1094,15 @@ html:has(.exposure[open]) { overflow:hidden; }
     color:var(--subtle); font:400 1rem var(--mono); }
   .fen__teams .fen__team-name { font-size:clamp(1.62rem,2.65vw,3rem); line-height:1.09; margin-block:.68rem; }
   .fen__team-text { font-size:clamp(1rem,1.22vw,1.2rem); }
-  .fen__done { display:inline; margin-left:.45rem; color:#c8c0b9; }
+  .fen__done { display:inline; margin-left:.45rem; color:var(--muted); }
   .fen__proof { grid-column:2; margin:0 0 0 3.1rem; }
 }
 @media(max-width:959px) { .fen__title { font-size: 13.55vw; } }
 
 /* ---------------------------------------------------------------- What I work on */
-.caps-section { position:relative; overflow:clip; background:linear-gradient(#030609,transparent 58%); }
+.caps-section { position:relative; overflow:clip; background:linear-gradient(#e9edf0,transparent 58%); }
 .caps__head { position:relative; }
-.tracks { position:absolute; width:52%; right:-5%; bottom:1.75rem; pointer-events:none; color:#e7bc82; }
+.tracks { position:absolute; width:52%; right:-5%; bottom:1.75rem; pointer-events:none; color:var(--accent); }
 .tracks path { stroke:#9fbad6; stroke-opacity:.47; stroke-width:1.1; }
 .tracks circle { fill:currentColor; }
 @media(prefers-reduced-motion:no-preference) {
@@ -1148,7 +1139,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 .evidence--oddlings { background:#f6e8cd; }
 .evidence--oddlings img { rotate:5deg; }
 .evidence--savetheplanet img { width:100%; height:100%; object-fit:cover; object-position:50% 47%; top:0; rotate:0deg; }
-.evidence--fenergo { background:radial-gradient(ellipse at 15% 130%,#7a5137,#15100e 74%); }
+.evidence--fenergo { background:radial-gradient(ellipse at 15% 130%,#c3ceea,#ecebe6 74%); }
 .evidence--fenergo::before { content:""; position:absolute; inset:-20%; opacity:.55;
   background:radial-gradient(circle,#fff 1px,transparent 1.4px) center/7px 7px;
   mask:radial-gradient(ellipse at 38% 102%,transparent 45%,black 50%,transparent 54%),
@@ -1183,7 +1174,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 .closer__top a { color:var(--accent); display:inline-flex; align-items:center; min-height:44px; }
 .closer {
   min-height:94svh; display:grid; align-items:center;
-  background:radial-gradient(ellipse at 50% 46%,#29231c66,transparent 58%);
+  background:radial-gradient(ellipse at 50% 46%,transparent,transparent 58%);
 }
 .closer__portrait {
   position:relative; height:min(33cqi,43svh); pointer-events:none; isolation:isolate;
@@ -1196,7 +1187,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 .closer__title {
   position:relative; font:520 min(20.3cqi,30svh)/.92 var(--display);
   letter-spacing:-.061em; text-align:center; margin:-.23em auto .19em; white-space:nowrap;
-  text-shadow:0 2px 32px #090a0b;
+  text-shadow:0 0 .11em var(--bg);
 }
 .closer__title em { letter-spacing:-.065em; }
 .closer__main { position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:1.55rem; justify-content:space-between; }
@@ -1542,7 +1533,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 .case__stage--window { padding-block: clamp(1.5rem, 0.5rem + 4vw, 5rem); background: var(--bg-2); border-block: 1px solid var(--line); }
 .case__stage--window .stage__window { max-width: 1240px; margin-inline: auto; }
 /* Vesta opens on its recording, in Vesta's own near-black (the homepage band), so the clip carries over unchanged. */
-.case__stage--recording { padding-block: clamp(1.5rem, 0.5rem + 4vw, 4.5rem); background: #07090e; border-block: 1px solid rgb(150 170 210 / 0.1); color: #c9d0dc; }
+.case__stage--recording { padding-block: clamp(1.5rem, 0.5rem + 4vw, 4.5rem); background: #07090e; border-block: 1px solid rgb(150 170 210 / 0.1); color: var(--body); }
 .case__stage--recording .clip { max-width: min(100%, 77.5rem, calc((100svh - var(--masthead) - 8rem) * 1.58)); margin-inline: auto; }
 .case__stage--recording .caption { color: #9aa3b2; }
 /* ONE Oddlings: the game's own paper, edge to edge, with the phone standing on it. */
@@ -2002,4 +1993,17 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   html, body { background: #fff; color: #000; }
   :root { --text: #000; --body: #111; --muted: #333; --subtle: #444; }
   [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+/* Daylight — keep the interaction legend in the margin of the print. */
+.portrait-sweep {
+  position:absolute; z-index:2; bottom:1rem; right:0; border:0; padding:0 .4rem;
+  background:var(--bg); color:var(--accent); cursor:pointer; font:500 .84rem var(--sans); min-height:44px;
+}
+.portrait-sweep::before { content:"↔" / ""; margin-right:.6em; display:inline-block; font-size:1.24em; }
+.portrait-sweep:hover { text-decoration:underline; text-underline-offset:.32em; }
+.hero__portrait { touch-action:pan-y pinch-zoom; }
+@media(max-width:899px),(max-height:560px) {
+  .portrait-sweep { top:.4rem; bottom:auto; right:auto; left:0; font-size:.75rem; background:transparent; }
+  .portrait-sweep::before { display:block; text-align:left; }
+  .portrait-sweep { max-width:6em; text-align:left; padding:0; }
 }

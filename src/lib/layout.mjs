@@ -97,8 +97,8 @@ ${p.noindex ? "" : html`<meta property="og:url" content="${canonical}">`}
 <meta name="twitter:title" content="${p.path === "" ? `${site.name} — ${site.role} at ${site.employer}` : `${p.title} — ${site.name}`}">
 <meta name="twitter:description" content="${p.description}">
 <meta name="twitter:image" content="${og}">
-<meta name="theme-color" content="#0e0d0b">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f7f6f2">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="${url("favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="${url("favicon-32.png")}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${url("apple-touch-icon.png")}">

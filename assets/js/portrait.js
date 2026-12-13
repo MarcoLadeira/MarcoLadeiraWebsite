@@ -44,8 +44,8 @@ void main() {
   vec2 d = uv - focus;
   float radius = length(d);
   float push = force * (1.-smoothstep(.0,.104,radius));
-  p.xy += push * (turn(push*1.14)*d/max(radius,.045)*10. + (seed.xy-.5)*12.);
-  p.z += push*(10.+26.*seed.z);
+  p.xy += push * (turn(push*1.78)*d/max(radius,.045)*10. + (seed.xy-.5)*12.);
+  p.z += push*(20.+46.*seed.z);
   float reach=force*exp(-radius*9.);
   p.xy += reach*(impulse*24.-d*37.);
   p.z += reach*12.;
@@ -59,10 +59,11 @@ void main() {
   float glint=step(.974,seed.x)*(rim+.12+.42*grazing+push);
   float halo=exp(-abs(radius-.108)*43.)*force;
   gl_PointSize=max(1.25,2.18*ink.y*scale*projection*(1.-point.z/focal)*(.91+.19*seed.z+push*.26+glint*1.15+halo*.17));
-  vec3 metal=mix(vec3(.84,.9,1.),vec3(1.,.98,.93),smoothstep(20.,100.,point.z));
-  vec3 lit=metal*ink.x*(key+push*.21)+vec3(1.,.72,.39)*(rim*.48+glint*.75+peel*.24+halo*.27);
-  lit+=vec3(.18,.17,.15)*ink.x*grazing;
-  lit=mix(lit,vec3(.94,.70,.38),settle*.9);
+  // The press lifts grains into a blue caustic along the moving contact ring.
+  float graphite=pow(1.-ink.x,2.)*.61;
+  vec3 lit=vec3(.039,.052,.079)+graphite*key;
+  lit=mix(lit,vec3(.095,.255,.89),clamp(halo*.88+push*.43+peel*.75,0.,1.));
+  lit+=vec3(.68,.77,.94)*glint*.65;
   float lower=1.-smoothstep(382.,438.,screen.y);
   tint=vec4(lit, lower*smoothstep(0.,.062,min(1.-uv.y,1.-uv.x))*(1.-.77*loose)*(1.-.86*settle)*(1.-smoothstep(.68,.87,departure)));
 }`;
@@ -174,6 +175,17 @@ async function start() {
     let visible = false, frame = 0, last = 0, width = 0;
     let x = .5, y = .5, px = .5, py = .5, pressure = 0, speed = 0, target = 0;
     let vx=0, vy=0, previous=0;
+    // Keyboard and tap equivalent of a sustained drag across the relief.
+    const sweep=document.createElement("button");
+    sweep.className="portrait-sweep";
+    sweep.type="button";
+    sweep.textContent="Sweep the portrait";
+    let launched=null;
+    sweep.addEventListener("click",()=>{
+      launched=performance.now();
+      request();
+    },{signal});
+    figure.after(sweep);
     const begin = performance.now();
     // Never replay the entrance over an already visible photo on a slow load.
     const intro = begin < 800 && !location.hash && !document.hidden;
@@ -187,6 +199,13 @@ async function start() {
       const seconds = intro ? (now - begin) / 1000 + lead : 2;
       const dt = Math.min(.032, (now - last) / 1000);
       last = now;
+      if (launched!==null) {
+        const u=Math.min(1,(now-launched)/1080);
+        px=.29+.5*u;
+        py=.46-.16*Math.sin(u*3.14);
+        target=1.15*Math.sin(u*3.14);
+        if(u===1) launched=null;
+      }
       speed += ((target - pressure) * 210 - speed * 22) * dt;
       pressure += speed * dt;
       const follow = 1 - Math.exp(-dt * 22);
@@ -201,10 +220,11 @@ async function start() {
       if (scroll || canvas.style.translate) canvas.style.translate=scroll ? "0 "+(scroll*scroll*14)+"%" : "";
       printer.draw(seconds,x,y,pressure,scroll,vx,vy);
       if (!canvas.isConnected) figure.append(canvas);
-      if (seconds < 1.91 || moving) request();
+      if (seconds < 1.91 || moving || launched!==null) request();
     }
     function pause() {
       cancelAnimationFrame(frame);
+      launched=null;
       frame = pressure = speed = target = 0;
     }
     const io = new IntersectionObserver(([entry]) => {
@@ -223,6 +243,7 @@ async function start() {
     resize.observe(figure);
     document.addEventListener("visibilitychange", () => document.hidden ? pause() : request(), { signal });
     function point(event) {
+      launched=null;
       const box = figure.getBoundingClientRect();
       const dt=event.timeStamp-previous;
       if (dt>0 && dt<75) {
@@ -248,6 +269,7 @@ async function start() {
       pause();
       io.disconnect();
       resize.disconnect();
+      sweep.remove();
       printer.dispose();
     });
   } catch {

@@ -80,7 +80,7 @@ try {
       const roll = smooth((y-310+51*wave+90*Math.abs(u-.56))/238);
       const veil = smooth((u-.04)/.28)*smooth((.99-u)/.15)*smooth((.98-v)/.24);
       const density = cloth ? veil*(1-.86*roll) : 1;
-      if (random()>density || !accept(x,y,hair ? 1.19 : cloth ? 1.36 + roll*1.55 : 1.29-.50*detail-.23*eye)) continue;
+      if (random()>density || !accept(x,y,hair ? 1.04 : cloth ? 1.36 + roll*1.55 : 1.29-.50*detail-.23*eye)) continue;
 
       // Use the source depth slopes for a grazing light across the curls and collar.
       const axis = x-990+.19*(y-120);
@@ -89,14 +89,15 @@ try {
       const slope=sample(u+.009,v+.006)-sample(u-.009,v-.006);
       const plane=Math.max(22, (height-79)*1.48) + (cloth ? 0 : 11*dome);
       let z = plane + (random()-.5)*(cloth ? 22 : hair ? 14 : 4);
-      let value = clamp((l-.37)*1.78+(l-local)*.87+.08+eye*.10);
-      if (!cloth) value *= .56+.44*detail;
-      if (hair) value = .025+clamp(l*2.95+edge*2.4+.08*(1-dome)+.075*Math.max(0,wave));
-      value *= 1+.17*Math.tanh(slope/8);
-      if (cloth) value = (.38 + (l-.9)*3.9 + edge*1.6 + .10*wave) * (1-.8*roll);
-      if (cloth) value*=.94+.49*Math.tanh(slope/5);
-      const rim = !cloth && (!c.isPointInPath(outline,x-3,y-3) || !c.isPointInPath(outline,x+2,y-2));
-      if (rim) value = Math.max(value,.42);
+      // Graphite accumulates on the shadow side of each change in slope.
+      const contour = !c.isPointInPath(outline,x-4,y-4) || !c.isPointInPath(outline,x+4,y+2);
+      const rim = !cloth && contour;
+      const crease = Math.tanh(-slope/6);
+      let value = clamp((.79-l)*1.58+(local-l)*.87+.09+.085*crease);
+      if (hair) value = clamp(.97-l*1.52-.08*wave-.15*(1-dome));
+      if (cloth) value = clamp(.15+(.96-l)*3.95+edge+.10*wave+.15*crease+.22*Number(contour))*(1-.66*roll);
+      if (!hair && !cloth) value=Math.max(.12,value);
+      if (rim) value = Math.max(value,.57);
       // A few detached grains ride a curling crest away from the contour.
       const mist = random() < (hair ? .075 : cloth ? .16 : rim ? .18 : .003);
       const drift = mist ? random()**2*(cloth ? 74 : hair ? 38 : 14) : cloth ? roll*32*random() : 0;
@@ -106,7 +107,7 @@ try {
       if (mist) value = .31+.69*random();
       const exposure = smooth((a-660)/96)*smooth((1230-a)/79)*smooth((570-b)/100)*smooth((b-16)/25);
       value *= (detail ? .94+.17*random() : .76+.49*random())*exposure;
-      const radius = (hair ? .57 : cloth ? .79 : .68-.16*detail-.14*eye)*(detail ? .76+.48*random() : .59+.76*random())*(mist ? .87 : 1);
+      const radius = (hair ? .69 : cloth ? .86 : .74-.19*detail-.16*eye)*(.61+.51*value)*(detail ? .76+.48*random() : .59+.76*random())*(mist ? .87 : 1);
       if (value>.042) points.push([(a-660)*460/570,(b-16)*460/570,Math.max(1,z*.96),clamp(value),Math.min(1,radius)]);
     }
     // Lift a sparse second skin from the actual contour. Avoid any new
@@ -134,7 +135,7 @@ try {
       packed.setUint16(i*8+4, Math.round(z*256), true);
       bytes[i*8+6] = Math.round(t*255);
       bytes[i*8+7] = Math.round(r*255);
-      c.fillStyle = 'rgb('+[255,247,233].map(k=>Math.round(k*t)).join(',')+')';
+      c.fillStyle = 'rgb('+[12,17,26].map(k=>Math.round(k+146*(1-t)**2)).join(',')+')';
       c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();
     });
     let binary = "";

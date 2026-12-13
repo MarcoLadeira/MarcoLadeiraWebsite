@@ -112,7 +112,7 @@ test("every page has a title, description, canonical under the base path, social
     assert.ok(og && existsSync(join(ROOT, og.slice((site.origin + site.base).length))), `${p.rel} og:image ${og}`);
     assert.equal((p.html.match(/<h1[\s>]/g) || []).length, 1, `${p.rel} h1 count`);
     assert.match(p.html, /<html lang="en-IE"/, p.rel);
-    assert.match(p.html, /<meta name="color-scheme" content="dark">/, p.rel);
+    assert.match(p.html, /<meta name="color-scheme" content="light">/, p.rel);
   }
 });
 
