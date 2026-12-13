@@ -64,6 +64,28 @@ try {
     }
   }
 
+  const flow = page.locator("canvas.current");
+  const join = async (selector, fraction = .5) => {
+    await page.locator(selector).evaluate((el, f) => {
+      scrollBy({ top: el.getBoundingClientRect().top - innerHeight*f, behavior: "instant" });
+    }, fraction);
+    await page.waitForTimeout(140);
+    await flow.waitFor();
+    assert.ok(await overflow() <= 0, "Transition at " + selector);
+    const box = await flow.boundingBox();
+    assert.ok(Math.abs(box.y + box.height/2 - fraction*900) < 3, "The canvas tracks " + selector);
+  };
+  for (const selector of [".work-section__head", ".show--oddlings", ".show--stp", ".show--nasa", ".caps-section", ".show--oddlings"]) {
+    await join(selector);
+  }
+  const resting = await count();
+  await page.waitForTimeout(350);
+  assert.equal(await count(), resting, "The liquid stops when the reader stops");
+  await join(".show--oddlings", .66);
+  assert.ok(await count() > resting, "Reversing scroll repaints the field");
+  await flow.evaluate(el => el.getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
+  await flow.waitFor({ state: "detached" });
+
   await page.setViewportSize({ width: 844, height: 390 });
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   assert.ok(await overflow() <= 0, "Landscape phone");
@@ -72,6 +94,16 @@ try {
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await canvas.waitFor({ state: "detached" });
+  const picker = page.locator(".chapters");
+  await picker.selectOption("show-oddlings");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "show-oddlings");
+  assert.equal(await flow.count(), 0);
+  const film = page.locator(".handset__swap");
+  assert.ok(await film.evaluate(el => el.paused), "Replay waits for explicit input");
+  await page.locator(".swap-control").press("Enter");
+  await page.waitForFunction(() => document.querySelector(".handset__swap").currentTime > .1);
+  await page.locator(".swap-control").press("Space");
+  assert.ok(await film.evaluate(el => el.paused));
   await centre();
   await page.waitForFunction(() => getComputedStyle(document.querySelector(".run__cut")).opacity === "1");
   assert.equal(await photo.evaluate(el => getComputedStyle(el).opacity), "1");
@@ -86,7 +118,7 @@ try {
   assert.equal(await canvas.count(), 0);
   assert.equal(await photo.evaluate(el => getComputedStyle(el).opacity), "1");
   assert.deepEqual(errors, []);
-  console.log("Passed portrait lifecycle, touch, seven widths, keyboard, reduced motion and WebGL loss/fallback.");
+  console.log("Passed portrait, touch, seven widths, chapter navigation, liquid reversal, replay, reduced motion and WebGL loss/fallback.");
 } finally {
   await browser.close();
 }
