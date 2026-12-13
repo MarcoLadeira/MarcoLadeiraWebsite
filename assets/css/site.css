@@ -533,7 +533,7 @@ main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw));
 .run__view { position: relative; container-type: inline-size; padding-block: 7%; }
 .run__view::before {
   content: ""; pointer-events: none; position: absolute; inset: -10% -18%; z-index: -1;
-  background: radial-gradient(ellipse at 55% 48%, #394452 0%, #1c232e 31%, #101620 45%, transparent 65%);
+  background: radial-gradient(ellipse 54% 60% at var(--light,55%) 48%, #394452 0%, #1c232e 31%, #101620 45%, transparent 65%);
 }
 .run__screen {
   position: relative; margin: auto; width: 100%; aspect-ratio: 1200/760;
@@ -590,7 +590,11 @@ main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw));
 .run__socket::after {
   content:""; position:absolute; inset: 0; box-shadow: 2.4cqw 4cqw 3cqw #000b; border-radius: inherit;
 }
+.run__cut > span { filter: brightness(var(--shade,1)); }
+.run__screen > img { filter: brightness(var(--chassis,1)); }
 .run[data-focus] .run__cut::after { display: none; }
+.run[data-focus] .run__cut { box-shadow: 0 2cqw 6cqw #0009, 0 0 0 1px #fff5; }
+.run[data-focus] .run__notes li:has([aria-pressed=false]) p { color: #919ba9; }
 .run[data-focus] .run__screen > img { filter: brightness(.16) saturate(.28); }
 .run[data-focus] .run__socket { visibility: hidden; }
 .run__notes { padding: 0; list-style: none; counter-reset: step; margin-top: var(--s-4); }

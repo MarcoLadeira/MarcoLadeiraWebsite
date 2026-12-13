@@ -7,14 +7,31 @@ function ease(x) {
   return t * t * (3 - 2 * t);
 }
 
-function watch(scene, paint, { interactive = false } = {}) {
-  let frame = 0, visible = false;
+function watch(scene, paint, { interactive = false, camera = false } = {}) {
+  let frame = 0, visible = false, pointer = null, x = 0, y = 0, last = 0;
+  if (camera) {
+    scene.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse" || reduced.matches) return;
+      pointer = e;
+      schedule();
+    });
+    scene.addEventListener("pointerleave", () => { pointer = null; schedule(); });
+  }
   function schedule() {
     if (reduced.matches && !interactive) return;
     if (!frame && visible && !document.hidden) {
-      frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(now => {
         frame = 0;
-        paint(scene.getBoundingClientRect());
+        const rect = scene.getBoundingClientRect();
+        const active = pointer && !reduced.matches;
+        const px = active ? 2*clamp((pointer.clientX-rect.left)/rect.width)-1 : 0;
+        const py = active ? 2*clamp(pointer.clientY/innerHeight)-1 : 0;
+        const blend = 1-Math.exp(-Math.min(now-last,32)/85);
+        last = now;
+        x += (px-x)*blend;
+        y += (py-y)*blend;
+        paint(rect, x, y);
+        if (Math.abs(x-px)+Math.abs(y-py) > .002) schedule();
       });
     }
   }
@@ -26,7 +43,8 @@ function watch(scene, paint, { interactive = false } = {}) {
     } else {
       window.removeEventListener("scroll", schedule);
       cancelAnimationFrame(frame);
-      frame = 0;
+      frame = x = y = 0;
+      pointer = null;
     }
   }).observe(scene);
   new ResizeObserver(schedule).observe(scene);
@@ -102,20 +120,31 @@ function runDiagram(scene) {
   new ResizeObserver(fit).observe(stage);
   window.addEventListener("resize", fit);
   fit();
-  const schedule = watch(scene, rect => {
+  const schedule = watch(scene, (rect, pan, pitch) => {
     const travel = (innerHeight - rect.top) / (innerHeight + rect.height);
     // Where the whole assembly fits, let it seat before the camera starts its orbit.
     const hold = scene.hasAttribute("data-hold");
     const approach = ease((travel - (hold ? .27 : .14)) / (hold ? .19 : .31));
     const retreat = ease(((hold ? .69 : .84) - travel) / (hold ? .17 : .3));
     const open = reduced.matches ? 1 : approach * retreat;
+    // Allow inspection to finish at either end of the sticky stage.
+    if (selected >= 0 && !reduced.matches && (travel > .79 || travel < .13)) {
+      buttons[selected].setAttribute("aria-pressed", "false");
+      scene.removeAttribute("data-focus");
+      selected = -1;
+    }
     const tilt = selected >= 0 ? 0 : ease(open * 1.18);
-    const yaw = reduced.matches ? -17 : -17 + 22 * (travel - .5);
-    plate.style.transform = `perspective(195cqw) translate3d(${-4*tilt}%,${tilt*3}%,0) scale(${1-.18*tilt}) rotateX(${tilt*34}deg) rotateY(${tilt*yaw}deg) rotateZ(${tilt*-7}deg)`;
+    const yaw = reduced.matches ? -17 : -17 + 38 * (travel - .5) + pan*4;
+    const elevation = reduced.matches ? 35 : 35 + pitch*3.5 + (travel-.5)*18;
+    plate.style.setProperty("--chassis",1-.27*tilt);
+    stage.style.setProperty("--light", (50+pan*11)+"%");
+    plate.style.transform = `perspective(195cqw) translate3d(${-4*tilt}%,${tilt*3}%,0) scale(${1-.18*tilt}) rotateX(${tilt*elevation}deg) rotateY(${tilt*yaw}deg) rotateZ(${tilt*-7}deg)`;
     layers.forEach((layer, i) => {
       const [x,y,w,h,depth] = parts[i];
       const focus = selected === i;
       const lift = selected >= 0 ? Number(focus) : ease(open * 1.7 - .19 - i * .25);
+      const shift = [-1.4,-3.6,2][i] * tilt;
+      layer.style.setProperty("--shade", focus ? 1 : .87 + .13*lift);
       layer.style.setProperty("--lift", lift);
       const socket = layer.previousElementSibling;
       socket.style.setProperty("--lift", lift);
@@ -124,12 +153,12 @@ function runDiagram(scene) {
       const zoom = Math.min(1080/w, 610/h);
       layer.style.transform = focus ?
         `translate3d(${(600-x-w/2)*100/w}%, ${(380-y-h/2)*100/h}%, 1px) scale(${zoom})` :
-        `translateZ(${lift*depth}cqw)`;
+        `translate3d(${shift}cqw,0,${lift*depth}cqw) rotateY(${tilt*shift*.85}deg)`;
     });
-  }, { interactive: true });
+  }, { interactive: true, camera: true });
 }
 
-// The handset and cast share the same camera. Touch supplies depth through scroll.
+// The swap is an actual first-board solve from the ONE preview, slowed for legibility.
 function swap(scene) {
   const film = scene.querySelector(".handset__swap");
   const button = scene.querySelector(".swap-control");
@@ -163,21 +192,12 @@ function swap(scene) {
 
 function devices(scene) {
   swap(scene);
-  let pointer = null;
-  const schedule = watch(scene, rect => {
+  watch(scene, (rect,x,y) => {
     const scroll = 2 * ease((innerHeight - rect.top) / (innerHeight + rect.height)) - 1;
-    const x = pointer ? clamp((pointer.clientX - rect.left) / rect.width) * 2 - 1 : 0;
-    const y = pointer ? clamp((pointer.clientY - rect.top) / rect.height) * 2 - 1 : 0;
     scene.style.setProperty("--sweep", scroll.toFixed(3));
     scene.style.setProperty("--lean", x.toFixed(3));
     scene.style.setProperty("--pitch", y.toFixed(3));
-  });
-  scene.addEventListener("pointermove", event => {
-    if (reduced.matches || event.pointerType !== "mouse") return;
-    pointer = event;
-    schedule();
-  });
-  scene.addEventListener("pointerleave", () => { pointer = null; schedule(); });
+  }, {camera:true});
 }
 
 if (window.IntersectionObserver && window.ResizeObserver) {
