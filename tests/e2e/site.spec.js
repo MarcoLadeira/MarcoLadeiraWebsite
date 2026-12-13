@@ -270,3 +270,43 @@ test("focus moving into the masthead never scrolls the page", async ({ page, isM
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
+test("forecast comparison, Earth zoom and evidence links work with the keyboard", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("#show-savetheplanet");
+  const study = page.locator(".study");
+  await study.press("Enter");
+  await expect(page.locator(".insight")).toContainText("19%");
+  await expect(page.locator(".insight")).toBeVisible();
+  await study.press("Space");
+  await expect(page.locator(".insight")).toBeHidden();
+  const earth = page.locator("[data-epic]");
+  await earth.press("Enter");
+  await expect(page.locator(".return-orbit")).toBeFocused();
+  await page.locator(".magnify").press("Space");
+  await expect(page.locator(".magnify")).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await expect(earth).toBeFocused();
+  const entries = page.locator(".cap__title button");
+  await entries.nth(1).press("ArrowDown");
+  await expect(entries.nth(2)).toBeFocused();
+  await expect(page.locator(".cap__panel:visible .evidence")).toHaveAttribute("href", /work\/oddlings\/$/);
+  await entries.nth(2).press("End");
+  await expect(entries.last()).toHaveAttribute("aria-expanded", "true");
+  await page.locator(".cap__panel:visible .evidence").press("Enter");
+  await expect(page).toHaveURL(/work\/savetheplanet\/$/);
+  await page.goBack();
+  await expect(page.locator(".cap__panel:visible")).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
+test("interrupt Earth inspection and resume the chapter", async ({ page }) => {
+  await page.goto("#show-nasa");
+  const trigger = page.locator("[data-epic]");
+  await trigger.press("Enter");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await trigger.press("Enter");
+  await page.locator(".return-orbit").press("Enter");
+  await expect(trigger).toBeFocused();
+});
