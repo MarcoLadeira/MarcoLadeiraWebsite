@@ -371,10 +371,11 @@ if (window.IntersectionObserver && window.ResizeObserver) {
   document.querySelectorAll(".fen__teams").forEach(teams=>{
     const roles=[...teams.children];
     watch(teams,rect=>{
-      const pos=innerHeight*.75-rect.top;
-      teams.style.setProperty("--read",clamp(pos/rect.height));
+      const pos=innerHeight*.79-rect.top;
+      teams.style.setProperty("--read",clamp((pos-28)/Math.max(1,rect.height-80)));
+      teams.closest(".fen").style.setProperty("--progression",ease(pos/rect.height));
       for(const row of roles){
-        row.toggleAttribute("data-reached",pos>=row.offsetTop+rect.height*(row.offsetLeft/rect.width));
+        row.toggleAttribute("data-reached",pos>=row.offsetTop+28);
       }
     });
   });

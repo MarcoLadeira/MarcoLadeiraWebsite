@@ -1073,20 +1073,38 @@ html:has(.exposure[open]) { overflow:hidden; }
 }
 
 @media(min-width:960px) {
-  .fen .fen__grid { grid-template-columns: 1.15fr 1fr; align-items:center; row-gap: 2rem; }
-  .fen__head,.fen__body { display:contents; }
-  .fen__head .section__label { grid-column:1/-1; margin:0; }
-  .fen__title { grid-row:2/4; grid-column:1; font-size:min(7.5vw,8.35rem); }
-  .fen__intro { align-self:end; margin:0; }
-  .fen__more { margin:0; align-self:start; }
-  .fen__titles { grid-column:1/-1; padding: 1.2rem 0 0; border:0; }
-  .fen__teams { grid-column:1/-1; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:5%; }
-  .fen__teams::before,.fen__teams::after { top:0; left:0; right:0; height:1px; width:auto; transform-origin:left; }
-  .fen__teams::after { transform:scaleX(var(--read,1)); }
-  .fen__team::before { left:0; top:-4px; }
-  .fen__teams .fen__team-name { font-size:clamp(1.35rem,1.76vw,1.85rem); line-height:1.15; }
+  .fen .fen__grid { grid-template-columns: 48fr 52fr; gap:0 6%; align-items:start; }
+  .fen .fen__head { grid-column:1; grid-row:1; }
+  .fen .fen__body { display:contents; }
+  .fen__head .section__label { margin:0 0 2rem; }
+  .fen__title { font-size:min(7vw,7.8rem); line-height:.97; }
+  .fen__title em { letter-spacing:-.07em; }
+  .fen__intro { margin-top:1.55rem; font-size:clamp(1.05rem,1.5vw,1.45rem); }
+  .fen__more { margin-top:1.25rem; }
+  .fen__titles { grid-column:1; grid-row:2/4; align-self:end; position:relative; flex-direction:column;
+    gap:1.8rem; padding:2.2rem 0 0 1.6rem; border:0; }
+  .fen__titles::before { content:""; position:absolute; width:1px; top:3rem; bottom:1.5rem; left:3px;
+    background:linear-gradient(#6f685c,var(--accent)); }
+  .fen__role { position:relative; flex-direction:column-reverse; gap:.3rem; }
+  .fen__role::before { content:""; position:absolute; top:.5rem; left:-1.6rem; width:7px; height:7px;
+    border-radius:50%; background:#8b867a; }
+  @media(prefers-reduced-motion:no-preference) {
+    .fen__role.is-current { translate:0 calc((1 - var(--progression,1))*1.12rem); }
+    .fen__title { translate:0 calc((var(--progression,.5) - .5)*-2rem); }
+  }
+  .fen__role.is-current::before { background:var(--accent); box-shadow:0 0 0 4px #dca85524; }
+  .fen__role.is-current .fen__role-name { font-size:clamp(1.45rem,2.4vw,2.8rem); letter-spacing:-.04em; }
+  .fen__arrow { display:none; }
+  .fen__teams { grid-area:1/2/3/3; margin:0; padding-left:3.1rem; counter-reset:assignment; }
+  .fen__body .fen__team { counter-increment:assignment; padding:1.45rem 0 2rem; border-top:1px solid var(--line-2); }
+  .fen__team::before { left:-3.1rem; top:1.95rem; }
+  .fen__teams::before,.fen__teams::after { top:2rem; bottom:4rem; }
+  .fen__team::after { content:"0" counter(assignment); position:absolute; right:0; top:1rem;
+    color:var(--subtle); font:400 1rem var(--mono); }
+  .fen__teams .fen__team-name { font-size:clamp(1.62rem,2.65vw,3rem); line-height:1.09; margin-block:.68rem; }
+  .fen__team-text { font-size:clamp(1rem,1.22vw,1.2rem); }
   .fen__done { display:inline; margin-left:.45rem; color:#c8c0b9; }
-  .fen__proof { grid-column: 1/-1; margin:0; }
+  .fen__proof { grid-column:2; margin:0 0 0 3.1rem; }
 }
 @media(max-width:959px) { .fen__title { font-size: 13.55vw; } }
 
