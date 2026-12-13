@@ -1,22 +1,17 @@
 # Digital Architect development checkpoint
 
-12 December 2026 · Reference-led redesign · Local visual review and responsive pass complete.
-Latest validated implementation is `efb0710` on `feature/digital-architect`. Recovery branch `checkpoint/print-portrait` retains the rejected implementation at `73e1f93`. No push or deployment.
+13 December 2026 · Fluid Worlds · Phase 8, local review. Branch `feature/digital-architect`. Latest validated implementation `902e0b3`. Previous direction preserved at `5e7b78c`. Nothing pushed or deployed.
 
 ## Implemented
 
-- Hero · The name, portrait and work links share one viewport. `scripts/sculpt.mjs` samples Marco’s 460 px portrait into 34,710 vertices. It models depth around the eye line, nose, jaw, hand and collar. The original crops through the hair, so the top contour is inferred. Keep any orbit small. Run `node scripts/sculpt.mjs` to rebuild both the static still and the packed vertex file together.
-- Motion · `assets/js/portrait.js` projects these points with WebGL2. The still remains for reduced motion, unavailable WebGL, a lost context or disabled scripts. The portrait stops drawing when settled or out of view. The camera and object choreography in `assets/js/showcase.js` uses ordinary scrolling.
-- Vesta · The base and three extruded crops share one perspective. The seats and guides show how they fit. Buttons level individual parts for inspection. The labels follow the case study. Keep coordinates aligned to the 1200 × 760 desktop capture when changing assets.
-- Oddlings · Local ONE preview at `52588c5`, using `VITE_FIX_PROTOTYPE=1` and `VITE_PUBLISH=preview`. Recaptured Today and the first run at 390 × 844 and 1320 × 840, plus the Meet page. The board used `/oddlings?v=3&seed=stage-capture`. Cast poses and matte pieces are from that revision’s `src/experiments/fix/art`. The handset crops depend on the 390 px capture. The existing gameplay clip is explicitly historical.
-- Supporting sections · Repeated italic accents, a larger contact close, a framed Vesta recording and restrained NASA approach. No new runtime dependency. The active source is in `src/` and `assets/`. Commit generated root HTML after rebuilding.
+- Hero · The new seated photograph is the source. Run `node scripts/sculpt.mjs <original.webp>` with the exact 1536 × 1024 upload, then `node src/build.mjs`. The source stays outside the site. Its hash is checked before sampling. The art is a head-and-shoulders crop with approximate depth from one view. Keep the camera close to the original angle. The matching still and depth-sorted buffer ship together. 43,060 points on desktop, 35,566 on compact devices.
+- Motion · `assets/js/current.js` reuses a single WebGL surface across six joins. Scroll controls the folds and UV distortion. The shader samples existing artwork. Semantic text and controls stay in HTML. Reduced motion, context loss and no WebGL retain the content. The separate portrait renderer sleeps after settling. The chapter picker, inspection controls, replay and parallax live in `assets/js/showcase.js`.
+- Products · Vesta crops come from the 1200 × 760 running capture. Keep the component coordinates in sync. ONE assets match preview `52588c5`. The slowed handset replay comes from a real solution in `/oddlings?v=3&seed=stage-capture` with VITE_FIX_PROTOTYPE=1 and VITE_PUBLISH=preview. Select the top-right diamond and the middle-left square. The case study retains its labelled historical footage.
+- Stories · Fenergo separates title history from the three teams. SaveThePlanet lifts its forecast chart from the real screen. NASA uses an original orbital environment around the archived app. Source lives in `src/` and `assets/`. Commit regenerated HTML alongside source changes.
 
-## Validation
+## Checks and next action
 
-- `npm run build` then `npm test`. All 29 unit checks passed. Chromium desktop and mobile passed 61 checks with three device skips. Targeted Firefox and WebKit passed 15 with one skip. A final Chromium subset after mobile spacing adjustments passed nine with one skip.
-- With `npm run serve` on port 4173 run `node scripts/check-motion.mjs`. Checked touch, idle, off-screen pause, keyboard selection, seven widths from 320 to 1920, 844 × 390 landscape, reduced motion and unavailable or lost WebGL.
-- Local Chromium samples on the redesigned hero, one run each. 1440 × 900 recorded LCP 144 ms and 59 draws/s. At 390 × 844 with 4× CPU throttling, LCP was 376 ms and 58 draws/s. Both recorded zero layout shift and zero draws in the 400 ms idle check. Frame gaps reached 43 and 59 ms respectively. These are local observations of draw submissions. Real GPU frame delivery, network performance, battery use and field INP remain unverified.
-
-## Next
-
-Review the new walkthrough and screenshots in the sibling `exhibition` folder. Check the fine point field and Vesta detail readability on physical iOS and Android phones, particularly a lower-power device. The overview establishes spatial relationships and the controls expose readable crops. A higher-resolution uncropped source photo could improve the crown and hair detail. Obtain permission before publishing.
+- Run `node --test tests/unit/*.test.mjs` and `node node_modules/playwright/cli.js test`. With port 4173 serving the built site, run `node scripts/check-motion.mjs`. It covers seven widths, landscape, touch, keyboard, rapid and reverse jumps, suspension, replay, reduced motion and WebGL loss.
+- 29 unit checks passed. Chromium desktop and mobile passed 61 checks with three skips. The targeted Firefox and WebKit pass before final shader tuning passed 15 with one skip. Screenshots and the walkthrough are in the sibling fluid-worlds directory.
+- Local headless Chromium draw submissions per second were 58 for the portrait at both 1440 × 900 and 390 × 844 (4× CPU slowdown on mobile). Liquid measured 44 and 46 respectively on a scripted 1.75 s scroll. Zero idle portrait draws over 400 ms. LCP 180 and 528 ms, CLS zero. Field performance remains unverified.
+- Next · Profile frame delivery on real iOS and Android hardware, especially at the navy-to-cream boundary. Tune transition resolution against GPU time if needed. Review the crop and motion with Marco before publication.
