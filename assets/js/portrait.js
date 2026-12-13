@@ -18,20 +18,23 @@ void main() {
   seed = fract((seed.xxy + seed.yzz) * seed.zyx);
   vec2 origin = vec2(252.,138.);
   float focal = 670.;
-  vec3 p = vec3((point.xy - origin) * (1.-point.z/focal), point.z - 62.);
+  vec3 p = vec3((point.xy - origin) * (1.-point.z/focal), point.z - 100.);
 
-  // The gaze resolves first. The shoulder comes into register from a lower orbit.
-  float delay = length((uv-vec2(.55,.28))*vec2(.7,.82)) + .19*seed.z;
-  float loose = 1. - smoothstep(delay,delay+.93,time);
-  float curl = sin(uv.x*9. + point.z*.04);
-  float sweep = sin(uv.y*8. + loose*3. + seed.y*.28 + curl*.47);
-  float peel = smoothstep(.08+.27*(1.-uv.y)+seed.y*.14,.97,departure);
-  float stream = sin(7.*uv.x+3.*peel+point.z*.05);
-  p.xy += peel * vec2(-74. + 78.*stream + 41.*curl, 146.+48.*stream+seed.z*90.);
-  p.z -= peel*(155.+80.*seed.x);
-  p.xz = turn(loose * (.4 + seed.x*.35) + force*(focus.x-.54)*.35) * p.xz;
-  p.yz = turn(force*(focus.y-.34)*.21) * p.yz;
-  p += loose * vec3(-45.+78.*sweep,66.*(seed.z-.6)+29.*sweep,-170.*seed.x);
+  // A tilted sheet of light unfolds out of the picture plane. The front
+  // resolves first. On departure the same grains converge on a single curve.
+  float delay=length((uv-vec2(.55,.29))*vec2(.96,.85))+.13*seed.z;
+  float loose=1.-smoothstep(delay,delay+.95,time);
+  float peel=smoothstep(.04+.27*(1.-uv.y)+seed.y*.12,.91,departure);
+  float curl=sin(uv.y*8.+loose*4.+point.z*.018);
+  float azimuth=loose*(.48+.85*seed.y)+force*(focus.x-.55)*.63-.36*peel;
+  p.xz=turn(azimuth)*p.xz;
+  p.yz=turn(force*(focus.y-.34)*.35+.19*loose)*p.yz;
+  p.xy=turn(-.23*loose)*p.xy;
+  p+=loose*vec3(127.*curl-81.,65.*curl+44.*(seed.z-.5),136.*sin(uv.x*6.+curl));
+  float arc=uv.x*5.+uv.y*2.+peel*3.+point.z*.006;
+  vec3 arrival=vec3(118.*sin(arc)-30.,200.+cos(arc)*25.+seed.z*23.,40.*cos(arc));
+  p.z+=66.*sin(peel*3.);
+  p=mix(p,arrival,peel);
 
   vec2 d = uv - focus;
   float radius = length(d);
@@ -39,11 +42,17 @@ void main() {
   p.xy += push * (turn(push*1.14)*d/max(radius,.045)*14. + (seed.xy-.5)*15.);
   p.z += push*(10.+26.*seed.z);
 
-  float projection = focal / (focal - 62. - p.z);
+  float projection = focal / (focal - 100. - p.z);
   vec2 screen = origin + p.xy * projection;
-  gl_Position = vec4((screen/460. - .5) * vec2(2.,-2.), 0., 1.);
-  gl_PointSize = max(1.35,2.14*ink.y*scale*projection*(1.-point.z/focal)*(1.+push*.17));
-  tint = vec4(vec3(1.,.973,.93)*ink.x*(1.+push*.16),(1.-.8*loose)*(1.-peel));
+  gl_Position = vec4((screen/460. - .5) * vec2(2.,-2.), -p.z/420., 1.);
+  float rim=exp(-abs(time*1.03-uv.x-uv.y*.8-.35)*15.);
+  float key=clamp(.65+point.z*.0034+force*.23*(focus.x-uv.x),.68,1.22);
+  float glint=step(.979,seed.x)*(rim+.205+push);
+  gl_PointSize=max(1.25,2.18*ink.y*scale*projection*(1.-point.z/focal)*(1.+push*.25+glint*1.28));
+  vec3 metal=mix(vec3(.84,.9,1.),vec3(1.,.98,.93),smoothstep(20.,100.,point.z));
+  vec3 lit=metal*ink.x*(key+push*.21)+vec3(1.,.72,.39)*(rim*.48+glint*.75+peel*.24);
+  float lower=1.-smoothstep(382.,438.,screen.y);
+  tint=vec4(lit, lower*smoothstep(0.,.062,min(1.-uv.y,1.-uv.x))*(1.-.77*loose)*(1.-smoothstep(.43,.88,peel)));
 }`;
 const fragment = `#version 300 es
 precision mediump float;
@@ -53,11 +62,12 @@ void main() {
   vec2 d = gl_PointCoord-.5;
   float r = length(d);
   float shine = max(0.,1. - length(d+vec2(.1,.13))*2.7);
-  color = vec4(tint.rgb*(.94+.34*shine), tint.a*(1.-smoothstep(.33,.51,r)));
+  if(r>.5) discard;
+  color=vec4(tint.rgb*(.92+.48*shine-.19*(d.x+d.y)), tint.a*(1.-smoothstep(.33,.51,r)));
 }`;
 
 function createPrinter(canvas, data) {
-  const gl = canvas.getContext("webgl2", { antialias: false, depth: false, powerPreference: "low-power" });
+  const gl = canvas.getContext("webgl2", { antialias: false, depth: true, powerPreference: "low-power" });
   if (!gl) return;
   const program = gl.createProgram();
   const buffer = gl.createBuffer();
@@ -102,6 +112,8 @@ function createPrinter(canvas, data) {
   gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, false, 8, 0);
   gl.vertexAttribPointer(1, 2, gl.UNSIGNED_BYTE, true, 8, 6);
   if (gl.getError() !== gl.NO_ERROR) return dispose();
+  gl.enable(gl.DEPTH_TEST);
+  gl.depthFunc(gl.LEQUAL);
   gl.enable(gl.BLEND);
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const uniform = name => gl.getUniformLocation(program, name);
@@ -116,7 +128,7 @@ function createPrinter(canvas, data) {
   }
   const departure = uniform("departure");
   function draw(seconds, x, y, pressure, scroll) {
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(time, seconds);
     gl.uniform1f(departure, scroll);
     gl.uniform2f(focus, x, y);

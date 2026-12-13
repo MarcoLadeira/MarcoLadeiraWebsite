@@ -10,10 +10,11 @@ if (!process.argv[2]) throw Error("Usage: node scripts/sculpt.mjs <original seat
 const input = await readFile(process.argv[2]);
 if (createHash("sha256").update(input).digest("hex") !== "da8ccf16f87c824e43ba60bc584199646c885703cf74d8f52c3ec2384151bf52")
   throw Error("This contour requires Marco’s original seated portrait.");
+const depth = await readFile(new URL("seated.depth",import.meta.url));
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
-  const { data, still } = await page.evaluate(async src => {
+  const { data, still } = await page.evaluate(async ([src,map]) => {
     const photo = new Image();
     photo.src = src;
     await photo.decode();
@@ -40,6 +41,12 @@ try {
     let state = 81973;
     const random = () => (state = Math.imul(1664525,state)+1013904223 >>> 0) / 4294967296;
     const points = [];
+    // Bilinear sampling in the same 570 px crop as estimate-depth.mjs.
+    function sample(u,v) {
+      const x=Math.min(257.99,Math.max(0,259*u-.5)), y=Math.min(257.99,Math.max(0,259*v-.5));
+      const i=Math.floor(x)+259*Math.floor(y), a=x%1, b=y%1;
+      return (map[i]*(1-a)+map[i+1]*a)*(1-b)+(map[i+259]*(1-a)+map[i+260]*a)*b;
+    }
     // Variable-radius dart throwing. Keep samples independent of pixel rows.
     const cells = new Map();
     function accept(x,y,r) {
@@ -75,17 +82,19 @@ try {
       const density = cloth ? veil*(1-.86*roll) : 1;
       if (random()>density || !accept(x,y,hair ? 1.19 : cloth ? 1.36 + roll*1.55 : 1.29-.50*detail-.23*eye)) continue;
 
-      // Broad depth envelopes follow the tilt and foreshortening of the sitting.
-      // Photometric relief preserves the source features within each envelope.
+      // Use the source depth slopes for a grazing light across the curls and collar.
       const axis = x-990+.19*(y-120);
       const dome = Math.sqrt(clamp(1-(axis/112)**2-((y-160)/145)**2));
-      const plane = cloth ? 30+24*Math.cos((x-960)/127)+85*(l-.88) :
-        43+88*dome+21*(l-local)+13*l;
+      const height=sample(u,v);
+      const slope=sample(u+.009,v+.006)-sample(u-.009,v-.006);
+      const plane=Math.max(22, (height-79)*1.48) + (cloth ? 0 : 11*dome);
       let z = plane + (random()-.5)*(cloth ? 22 : hair ? 14 : 4);
       let value = clamp((l-.37)*1.78+(l-local)*.87+.08+eye*.10);
       if (!cloth) value *= .56+.44*detail;
-      if (hair) value = .02+clamp(l*2.6+edge*2.4+.12*(1-dome)+.10*Math.max(0,wave));
+      if (hair) value = .025+clamp(l*2.95+edge*2.4+.08*(1-dome)+.075*Math.max(0,wave));
+      value *= 1+.17*Math.tanh(slope/8);
       if (cloth) value = (.38 + (l-.9)*3.9 + edge*1.6 + .10*wave) * (1-.8*roll);
+      if (cloth) value*=.94+.49*Math.tanh(slope/5);
       const rim = !cloth && (!c.isPointInPath(outline,x-3,y-3) || !c.isPointInPath(outline,x+2,y-2));
       if (rim) value = Math.max(value,.42);
       // A few detached grains ride a curling crest away from the contour.
@@ -98,19 +107,20 @@ try {
       const exposure = smooth((a-660)/96)*smooth((1230-a)/79)*smooth((570-b)/100)*smooth((b-16)/25);
       value *= (detail ? .94+.17*random() : .76+.49*random())*exposure;
       const radius = (hair ? .57 : cloth ? .79 : .68-.16*detail-.14*eye)*(detail ? .76+.48*random() : .59+.76*random())*(mist ? .87 : 1);
-      if (value>.042) points.push([(a-660)*460/570,(b-16)*460/570,Math.max(1,z*.79),clamp(value),Math.min(1,radius)]);
+      if (value>.042) points.push([(a-660)*460/570,(b-16)*460/570,Math.max(1,z*.96),clamp(value),Math.min(1,radius)]);
     }
-    // Ribbons of particles curl away from the temple.
-    // Vary the thickness along the curve to let the strands fray at the ends.
-    for (let i=0; i<2650; i++) {
-      const t = random(), strand = i%7, phase = strand*.95;
-      const sheet = Math.sin(t*12+phase)*Math.sin(t*Math.PI);
-      const spread = 1.5+random()**3*29+6*Math.sin(t*12+phase);
-      const x = 1064 + 66*t + 27*Math.sin(t*9) + 39*sheet + spread*(random()-.5);
-      const y = 229 - 188*t + 19*Math.sin(12*t) + 23*sheet + spread*(random()-.5);
-      const light = (.18+random()*.68)*smooth((y-20)/52)*smooth((1-t)*4)*smooth(t*7)*(1-.8*spread/39);
-      if (y<20 || x>1226 || light<.065 || (c.isPointInPath(outline,x,y) && random()<.84)) continue;
-      points.push([(x-660)*460/570,(y-16)*460/570,51+37*sheet+random()*21,light,.2+.46*random()]);
+    // Lift a sparse second skin from the actual contour. Avoid any new
+    // silhouette or uniform halo. A few grains sit very close to the camera.
+    const count=points.length;
+    for(let i=0;i<count;i++){
+      const [x,y,z,light]=points[i];
+      if (random()>.135 || (y<245 && x>186 && x<309 && y>100)) continue;
+      const distance=3+random()**3*37;
+      const a=x+distance*((x-255)/125+.75*Math.sin(.06*y+.015*z));
+      const b=y+distance*(Math.sin(.067*x+.023*y)-.7);
+      if (a<8 || a>452 || b<10 || b>451) continue;
+      const tone=(.13+light*.57)*smooth((460-a)/50)*smooth((460-b)/81);
+      points.push([a,b,Math.max(3,Math.min(220,z+distance*(2*random()-.6))),tone,.3+.58*random()]);
     }
     points.sort((a,b)=>a[2]-b[2]);
     // 8 bytes per vertex. A transparent high-resolution still uses the same points.
@@ -130,7 +140,7 @@ try {
     let binary = "";
     for (let i=0; i<bytes.length; i+=8192) binary += String.fromCharCode(...bytes.subarray(i,i+8192));
     return { data: btoa(binary), still: canvas.toDataURL("image/webp",.84).split(",")[1] };
-  }, "data:image/webp;base64," + input.toString("base64"));
+  }, ["data:image/webp;base64," + input.toString("base64"), Array.from(depth)]);
   for (const [file, contents] of [["relief.bin",data],["relief.webp",still]]) {
     const bytes = Buffer.from(contents, "base64");
     await writeFile(new URL(file, root), bytes);

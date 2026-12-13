@@ -1635,11 +1635,12 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 /* ---------------------------------------------------------------- Motion (progressive, once) */
 @media (prefers-reduced-motion: no-preference) {
   /* The name settles into place on first paint; it is never hidden (it is the LCP on mobile). */
-  html.js .hero__word { animation: rise 900ms var(--ease-out) both; }
+  html.js .hero__word { animation: typeset 950ms var(--ease-out) backwards; }
   html.js .hero__word:last-child { animation-delay: 90ms; }
   html.js .hero__portrait img { animation: appear 650ms ease 180ms backwards; }
   html.js .hero__portrait:has(canvas) img { animation: none; }
-  html.js .hero__statement, html.js .hero__intro { animation: appear 600ms ease 260ms both; }
+  html.js .hero__statement, html.js .hero__intro { animation: resolve 720ms ease backwards; }
+  @keyframes resolve { from { opacity:.76; transform:translateY(.4rem); } }
 
   /* Motion by role. Text never travels: it fades in place, quickly. Pictures unmask. Lists arrive in order. */
   html.js [data-reveal] { opacity: 0; transition: opacity 420ms ease; transition-delay: var(--delay, 0ms); }
@@ -1708,7 +1709,11 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .ld-flow { animation: flow var(--flow, 1.6s) linear 5; }
   .ld-down .ld-flow { animation-play-state: paused; }
 }
-@keyframes rise { from { opacity: 0; transform: translate3d(0, 0.28em, 0); } }
+@keyframes typeset {
+    from { transform: translateY(.135em); clip-path: inset(0 -5% 22%); letter-spacing: -.075em; }
+    to { transform: none; clip-path: inset(-8% -5%); letter-spacing: -.048em; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translate3d(0, 0.28em, 0); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes menu-out { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
