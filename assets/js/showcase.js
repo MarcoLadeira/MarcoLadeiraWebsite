@@ -18,16 +18,23 @@ function handoff(chapter) {
     if (innerWidth<960 || reduced.matches) { film.inert=false; return; }
     const a=film.parentElement.getBoundingClientRect();
     const b=view.getBoundingClientRect();
-    const y=b.top + plate.offsetTop;
+    // The receiving view is translated while the two frames meet. Reading
+    // its transformed top here would feed the previous frame back into FLIP.
+    const y=view.offsetParent.getBoundingClientRect().top + view.offsetTop + plate.offsetTop;
     const travel = clamp((innerHeight*.148-a.top)/Math.max(1,y-a.top));
     const t=ease(travel*1.6);
     const dx=b.left-a.left-film.offsetLeft, dy=y-a.top;
     const sx=b.width/film.offsetWidth, sy=plate.offsetHeight/shell.offsetHeight;
     const blend=chapter.querySelector(".run[data-focus]") ? 1 : ease((travel-.66)/.26);
     film.parentElement.style.setProperty("--flight", `translate3d(${dx*t}px,${dy*travel}px,0) scale(${1+(sx-1)*t},${1+(sy-1)*t})`);
-    film.parentElement.style.setProperty("--film",1-blend);
-    film.inert=blend>.98;
-    view.style.setProperty("--still",blend);
+    // Lock the plate to the same corners during a narrow reveal. This keeps
+    // the two sets of interface text from ghosting through each other.
+    film.parentElement.style.setProperty("--edge", (104 - blend*106)+"%");
+    film.parentElement.style.setProperty("--caption", 1-ease((travel-.44)/.21));
+    const covered=travel>.64 || blend===1;
+    if (film.inert!==covered) film.inert=covered;
+    view.style.setProperty("--dock", -dy*(1-travel)*ease((travel-.48)/.18)+"px");
+    view.style.setProperty("--still", Number(travel>=.655 || blend===1));
   },{interactive:true});
 }
 

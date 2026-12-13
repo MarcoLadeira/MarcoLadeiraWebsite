@@ -503,7 +503,13 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   [data-current] .show--oddlings { padding-top: 48svh; }
 }
 @media(min-width:960px) {
-  [data-current] .run__notes { background: linear-gradient(90deg,#07090e 45%,transparent); }
+  /* Move the notes clear before the expanding screen reaches their column.
+     Keep the controls present when someone tabs back into the diagram. */
+  [data-current] .run__stage:not(:has(:focus-visible)) > :is(h4,.run__notes) {
+    translate: calc(-130% * var(--exit,0)) 0;
+    opacity: calc(1 - var(--exit,0));
+  }
+  [data-current] .run__notes:has(:focus-visible) { background:#07090e; }
 }
 [data-current] .run__stage { z-index: 2; }
 [data-current] .show--oddlings > .wrap { position: relative; z-index: 2; }
@@ -594,10 +600,12 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 @media (min-width:960px) and (prefers-reduced-motion:no-preference) {
   html.js .show--vesta .clip[data-reveal].is-in {
     clip-path: none; transform-origin: 0 0; transform: var(--flight); transition: none;
-    opacity: var(--film,1);
+    mask-image: linear-gradient(90deg, black calc(var(--edge,104%) - 2%), transparent var(--edge,104%));
   }
+  .show--vesta .clip :is(figcaption,.clip__toggle) { opacity:var(--caption,1); }
+  .show--vesta .clip:focus-within :is(figcaption,.clip__toggle) { opacity:1; }
+  .show--vesta .run__view { translate: 0 var(--dock,0); }
   .show--vesta .run__screen { opacity: var(--still); }
-  html.js .show--vesta .clip[data-reveal].is-in:focus-visible { opacity: 1; }
 }
 /* Vesta. Local coordinates are relative to the 1200 × 760 desktop capture.
    The chassis, recesses and extracted controls share a single camera. */

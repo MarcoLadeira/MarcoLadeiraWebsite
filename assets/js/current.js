@@ -56,7 +56,7 @@ void main(){
   vec4 outRect=plate;
   vec4 inRect=phone;
   inRect.z=phone.w*390./844.;
-  outRect.xy=mix(plate.xy,extent*vec2(.50,.54),smoothstep(.09,.40,t));
+  outRect.xy=mix(plate.xy,extent*vec2(.50,.54),smoothstep(.055,.327,t));
   inRect.xy=mix(extent*vec2(.51,.52),phone.xy,smoothstep(.57,.89,t));
   vec3 dark=vec3(.027,.035,.055)+vec3(.054,.09,.13)*lens*exp(-reach*2.);
   vec3 paper=mix(vec3(.94,.877,.76),vec3(1.,.992,.944),1.-smoothstep(.06,1.3,reach));
@@ -154,6 +154,7 @@ function mount() {
   function release(){
     canvas.hidden=true;
     source.style.removeProperty("--plate");
+    source.style.removeProperty("--exit");
     target.style.removeProperty("--arrival");
     target.style.removeProperty("--lens");
     target.style.removeProperty("--cover");
@@ -172,6 +173,7 @@ function mount() {
     target.style.setProperty("--cover", ease((.86-t)/.025));
     if (!target.hasAttribute("data-entering")) target.setAttribute("data-entering","");
     source.style.setProperty("--plate", 1-ease(t/.1));
+    source.style.setProperty("--exit",ease((t-.05)/.135));
     target.style.setProperty("--arrival", ease((t-.67)/.21));
     gl.uniform4fv(u.plate,rect(plate));
     gl.uniform4fv(u.phone,rect(phone));

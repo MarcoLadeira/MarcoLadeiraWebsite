@@ -64,6 +64,20 @@ try {
     }
   }
 
+  await page.setViewportSize({width:1440,height:900});
+  const recording = page.locator(".show--vesta .clip");
+  await recording.evaluate(el => el.parentElement.scrollIntoView({block:"center",behavior:"instant"}));
+  await page.waitForFunction(() => !document.querySelector(".show--vesta video").paused);
+  await diagram.evaluate(el => scrollBy({top:el.getBoundingClientRect().top-innerHeight*.22,behavior:"instant"}));
+  await page.waitForFunction(() => {
+    const fig = document.querySelector(".show--vesta .clip");
+    return fig.inert && fig.querySelector("video").paused;
+  });
+  const a = await recording.locator(".clip__frame").boundingBox();
+  const b = await diagram.locator(".run__screen").boundingBox();
+  for (const key of ["x","y","width","height"]) {
+    assert.ok(Math.abs(a[key]-b[key])<2, "Vesta handoff must align " + key);
+  }
   const flow = page.locator("canvas.current");
   const join = async (selector, fraction = .5) => {
     await page.locator(selector).evaluate((el, f) => {
