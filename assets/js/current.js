@@ -1,7 +1,6 @@
 import { reduced, clamp, ease, request, cancel } from "./director.js";
 
-// The last Vesta plate and first ONE board share a lens. Coordinates are in
-// viewport heights so that a circular meniscus stays circular on a phone.
+// Vesta and ONE share a scroll-driven, two-texture pigment field.
 const vs = `#version 300 es
 out vec2 uv;
 void main(){
@@ -33,43 +32,55 @@ vec3 surface(sampler2D art,vec2 ray,vec4 rect,float scale,float angle,float curv
   vec3 pixel = texture(art,clamp(st,.002,.998)).rgb;
   vec3 frame = vec3(.08,.1,.13)+bevel*vec3(.69,.74,.78)*(.35+.56*abs(sin(st.x*9.+st.y*3.)));
   pixel = mix(pixel,frame,smoothstep(-aa,aa,edge));
-  room *= 1.-.33*exp(-abs(edge-.027)*13.);
+  room *= 1.-.19*exp(-abs(edge-.022)*21.);
   return mix(pixel,room,smoothstep(.007-aa,.007+aa,edge));
 }
 
+// Advect a diagonal pigment front through two shear regions. The field is
+// indexed by the scroll playhead, so reversing retraces exactly the same folds.
+vec2 shear(vec2 p,vec2 origin,float power,float falloff) {
+  vec2 q=p-origin;
+  float weight=exp(-dot(q,q)*falloff);
+  return origin+turn(power*weight)*q;
+}
+float front(vec2 p,float t,float strength) {
+  vec2 q=p-vec2(.5,.5);
+  q.x*=min(aspect,1.35);
+  q=shear(q,vec2(.11-.54*(t-.5),-.11),2.52*strength,17.);
+  q=shear(q,vec2(-.28,.22-.75*(t-.5)),-1.89*strength,20.);
+  return dot(q,vec2(.64,.76)) + .12*strength*sin(5.3*q.x-2.7*q.y+6.*t)
+    + mix(-1.04,1.04,smoothstep(.15,.83,t));
+}
 void main(){
   float t=time;
-  float lens = smoothstep(.08,.47,t)*(1.-smoothstep(.52,.92,t));
-  vec2 extent = vec2(aspect,1.);
+  float wet=smoothstep(.09,.44,t)*(1.-smoothstep(.53,.87,t));
+  vec2 extent=vec2(aspect,1.);
   vec2 p=uv*extent;
-  vec2 eye = vec2(mix(.71,.46,t),.57-.16*t)*extent;
-  vec2 d=p-eye;
-  float a=atan(d.y,d.x);
-  float reach=length(d);
-  float wave = .097*sin(3.*a+5.*t)+.048*sin(5.*a-3.*t+.9*sin(2.*a));
-  float radius = mix(-.14,length(extent)*.89,smoothstep(.28,.82,t));
-  float edge=reach*(1.+wave)-radius;
-  float band = exp(-abs(edge)*7.)*lens;
-  float fold = lens*.43*exp(-reach*1.65)+band*.46;
-  vec2 flow=turn(fold)*(d*(1.-.32*band));
-  vec2 ray=eye+flow+band*.055*vec2(sin(a*4.+t),cos(a*3.));
-  vec4 outRect=plate;
-  vec4 inRect=phone;
-  inRect.z=phone.w*390./844.;
-  outRect.xy=mix(plate.xy,extent*vec2(.50,.54),smoothstep(.055,.327,t));
-  inRect.xy=mix(extent*vec2(.51,.52),phone.xy,smoothstep(.57,.89,t));
-  vec3 dark=vec3(.027,.035,.055)+vec3(.054,.09,.13)*lens*exp(-reach*2.);
-  vec3 paper=mix(vec3(.94,.877,.76),vec3(1.,.992,.944),1.-smoothstep(.06,1.3,reach));
-  vec3 old=surface(fromImage,ray,outRect,1.+.95*lens*smoothstep(.19,.37,t),.27*lens,.017,dark);
-  vec3 next=surface(toImage,eye+(ray-eye)*(.99+.12*band),inRect,1.+1.58*lens*(1.-smoothstep(.54,.77,t)),-.36*lens,.124,paper);
-  float blend = 1.-smoothstep(-.014,.012,edge);
-  vec3 pigment=mix(old,next,blend);
-  // A single refracting rim, with a bright key and a shadow on the far side.
-  float key=pow(.5+.5*cos(a+2.2),3.);
-  pigment += band*(.09+.78*key)*vec3(.87,.93,1.)*exp(-abs(edge)*59.);
-  pigment += band*.12*vec3(.57,.74,.86);
-  pigment *= 1.-.23*band*(1.-key);
-  color=vec4(pigment,1.);
+  float edge=front(uv,t,wet);
+  float aa=max(.0006,fwidth(edge));
+  vec2 normal=normalize(vec2(dFdx(edge),dFdy(edge))+vec2(.000001));
+  float seam=abs(edge)/max(1.,aa*430.);
+  float band=wet*exp(-seam*13.);
+  vec2 drift=vec2(.08,.14)*wet*sin(uv.y*3.+uv.x*2.+t*4.);
+  vec2 ray=p+drift+band*(normal*.047+vec2(.031,.084));
+  vec4 a=plate,b=phone;
+  b.z=phone.w*390./844.;
+  a.xy=mix(a.xy,extent*vec2(.48,.52),smoothstep(.01,.226,t));
+  a.xy-=extent*vec2(.23,.15)*smoothstep(.30,.66,t);
+  b.xy=mix(extent*vec2(.68,.57),phone.xy,smoothstep(.57,.837,t));
+  b.x-=extent.x*.15*smoothstep(.5,.71,t)*(1.-smoothstep(.71,.837,t));
+  vec3 navy=vec3(.027,.035,.055)+wet*vec3(.044,.075,.112)*uv.x;
+  vec3 paper=mix(vec3(.94,.878,.764),vec3(1.,.992,.944),1.-smoothstep(.05,1.,length(uv-.59)));
+  vec3 old=surface(fromImage,ray,a,1.+.38*wet,.17*wet,.017,navy);
+  vec3 next=surface(toImage,ray-drift*1.25,b,1.+.64*wet,-.25*wet,.124,paper);
+  float mixIn=smoothstep(-aa*1.4,aa*1.4,edge);
+  vec3 ink=mix(old,next,mixIn);
+  // Translucent meniscus, lit only on the edge facing the key.
+  float key=clamp(dot(normal,vec2(.8,.6)),0.,1.);
+  ink=mix(ink,vec3(.12,.22,.33),band*(.45-.25*key));
+  ink+=band*vec3(.38,.51,.64)*(.25+.74*key)*exp(-seam*145.);
+  ink+=vec3(.09,.08,.063)*band*mixIn*key;
+  color=vec4(ink,1.);
 }`;
 
 const main = document.querySelector("main");
@@ -170,7 +181,7 @@ function mount() {
     }
     const alpha=ease(t/.10)*ease((.91-t)/.06);
     target.style.setProperty("--lens", ease((.97-t)/.07));
-    target.style.setProperty("--cover", ease((.86-t)/.025));
+    target.style.setProperty("--cover", t<.836 ? 1 : 0);
     if (!target.hasAttribute("data-entering")) target.setAttribute("data-entering","");
     source.style.setProperty("--plate", 1-ease(t/.1));
     source.style.setProperty("--exit",ease((t-.05)/.135));
