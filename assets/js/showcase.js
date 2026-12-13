@@ -167,9 +167,53 @@ function swap(scene) {
   const group=scene.querySelector(".pair");
   const pair=[...group.querySelectorAll("button")];
   const status=scene.querySelector(".pair-status");
-  const hint="Select the diamond and square to fix the rows.";
+  const hint="Swap the two raised pieces to match each row.";
+  let drag;
+  function clearDrag() {
+    drag?.ghost?.remove();
+    drag=null;
+    pair.forEach(el=>el.removeAttribute("data-target"));
+  }
+  // Drag with a mouse or pen. Touch keeps native vertical scrolling and
+  // uses the same two taps as keyboard activation, in either order.
+  pair.forEach((el,i)=>{
+    const dest=pair[1-i];
+    function over(e) {
+      const r=dest.getBoundingClientRect();
+      return e.clientX>r.left && e.clientX<r.right && e.clientY>r.top && e.clientY<r.bottom;
+    }
+    el.addEventListener("pointerdown",e=>{
+      if (e.pointerType==="touch" || e.button!==0 || !e.isPrimary || chosen) return;
+      el.setPointerCapture(e.pointerId);
+      drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+    });
+    el.addEventListener("pointermove",e=>{
+      if (e.pointerId!==drag?.id || !e.buttons) return;
+      if (!drag.ghost) {
+        if (Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) return;
+        const ghost=scene.querySelectorAll(".tile img")[i?0:1].cloneNode();
+        ghost.className="carried";
+        ghost.style.width=el.getBoundingClientRect().width+"px";
+        document.body.append(ghost);
+        drag.ghost=ghost;
+      }
+      drag.ghost.style.translate=`${e.clientX}px ${e.clientY}px`;
+      dest.toggleAttribute("data-target",over(e));
+    });
+    el.addEventListener("pointerup",e=>{
+      if (drag?.id!==e.pointerId) return;
+      const match=drag.ghost && over(e);
+      clearDrag();
+      if (match) {
+        el.click();
+        dest.click();
+      }
+    });
+    el.addEventListener("lostpointercapture",clearDrag);
+  });
   let chosen=null, solved=false, attempt=0;
   function reset(){
+    clearDrag();
     attempt++;
     film.pause();
     chosen=null;
