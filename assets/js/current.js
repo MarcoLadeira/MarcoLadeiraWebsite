@@ -97,7 +97,7 @@ function mount() {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
     gl.deleteProgram(program);
-    return;
+    return stop();
   }
   gl.useProgram(program);
   const u = Object.fromEntries(["plate","phone","time","aspect","fromImage","toImage"]
@@ -116,7 +116,37 @@ function mount() {
   controller = new AbortController();
   const {signal} = controller;
   let width, height;
-  const uploaded = [];
+  // Prepare each plate as it approaches. Keep the high-resolution DOM image
+  // for inspection, but cap the texture used behind moving glass.
+  const uploaded = [], pending = [];
+  async function prepare(img,i) {
+    const src = img.currentSrc;
+    if (!img.complete || !img.naturalWidth || !src || pending[i]===src || uploaded[i]===src) return;
+    pending[i]=src;
+    const limit = i ? 480 : 1440;
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(img);
+      if (bitmap.width>limit) {
+        const small = await createImageBitmap(bitmap,{resizeWidth:limit,resizeQuality:"high"});
+        bitmap.close();
+        bitmap=small;
+      }
+    } catch {
+      // Some engines only support the HTML image upload path.
+    }
+    try {
+      if (signal.aborted || pending[i]!==src || img.currentSrc!==src) return;
+      gl.activeTexture(gl.TEXTURE0+i);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bitmap || img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      uploaded[i]=src;
+      schedule();
+    } finally {
+      bitmap?.close();
+      if (pending[i]===src) pending[i]=null;
+    }
+  }
   function rect(el) {
     const b=el.getBoundingClientRect();
     return [(b.x+b.width/2)/height,(b.y+b.height/2)/height,b.width/height,b.height/height];
@@ -133,16 +163,9 @@ function mount() {
     if(document.hidden) return;
     const top=target.getBoundingClientRect().top;
     const t=clamp((1.28-top/height)/1.56);
-    if(t===0 || t>=.97 || images.some(img=>!img.complete || !img.naturalWidth)){
+    if(t===0 || t>=.97 || images.some((img,i)=>!uploaded[i] || uploaded[i]!==img.currentSrc)){
       if(!canvas.hidden) release();
       return;
-    }
-    for (const [i,img] of images.entries()) {
-      if(uploaded[i]===img.currentSrc) continue;
-      gl.activeTexture(gl.TEXTURE0+i);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      uploaded[i]=img.currentSrc;
     }
     const alpha=ease(t/.10)*ease((.91-t)/.06);
     target.style.setProperty("--lens", ease((.97-t)/.07));
@@ -175,7 +198,11 @@ function mount() {
   main.setAttribute("data-current","");
   const observer=new ResizeObserver(schedule);
   observer.observe(main);
-  for (const el of images) el.addEventListener("load",schedule,{signal});
+  for (const [i,img] of images.entries()) {
+    img.addEventListener("load",()=>prepare(img,i),{signal});
+    img.loading="eager";
+    prepare(img,i);
+  }
   window.addEventListener("resize",resize,{signal});
   window.addEventListener("scroll",schedule,{signal,passive:true});
   document.addEventListener("visibilitychange",schedule,{signal});

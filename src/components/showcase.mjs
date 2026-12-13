@@ -3,12 +3,8 @@ import { url } from "../data/site.mjs";
 import { img, clip, srcFor } from "./media.mjs";
 import { icon } from "./icons.mjs";
 
-// Homepage showcases. One frame (kicker, name, one line, a link) and three different compositions,
-// because the three projects are different kinds of work:
-//   Vesta          a product-launch band: the product running, then legible close-ups
-//   ONE Oddlings   the game's own paper and colour, desktop and phone together
-//   SaveThePlanet  people first: the team, the problem in four steps, then the screen
-//   NASA Space Explorer  an earlier full-stack project, on the deep blue of its own app
+// The chapters share project data and case-study URLs. Each owns its opening
+// composition and the actual product evidence that follows it.
 
 const go = (p, label = "Read the case study") =>
   html`<a class="show__go" href="${url(`work/${p.slug}/`)}">${label} <span class="visually-hidden">: ${p.name}</span>${raw(icon("arrow-right"))}</a>`;
