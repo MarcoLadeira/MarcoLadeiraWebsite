@@ -380,12 +380,32 @@ function chapters() {
 function compare(scene) {
   const button=scene.querySelector(".study");
   const hint=scene.querySelector(".insight");
+  // Rounded probabilities printed above the seven pairs in the saved replay.
+  const chances=[89,1,100,85,94,0,3];
+  const week=scene.querySelector(".week");
+  const input=week.querySelector("input");
+  const mark=scene.querySelector(".day-mark");
+  function scrub() {
+    const day=input.valueAsNumber, i=day-25;
+    const label=day+" Jan · "+chances[i]+"%";
+    week.querySelector("output").value=label;
+    input.setAttribute("aria-valuetext",label);
+    // The chart is magnified around a fixed point. Translate the selected
+    // pair under the same registration mark, stopping at the image edges.
+    const x=(369+89.6*i)/1440;
+    const shift=Math.min(.31*1.64,.5-.31-(x-.31)*2.64);
+    scene.style.setProperty("--track",shift*100+"%");
+    mark.style.left=(.31+(x-.31)*2.64+shift)*100+"%";
+    hint.hidden=day!==27;
+  }
+  input.addEventListener("input",scrub);
   button.hidden=false;
   button.addEventListener("click",()=>{
     const active=scene.toggleAttribute("data-comparing");
     button.setAttribute("aria-pressed",String(active));
     button.textContent=active ? "Full forecast" : "Compare the bars";
-    hint.hidden=!active;
+    week.hidden=mark.hidden=hint.hidden=!active;
+    if (active) scrub();
   });
 }
 

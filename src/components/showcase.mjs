@@ -118,9 +118,14 @@ function savetheplanet(p, H) {
           <div><dt>EirGrid observation</dt><dd>5,921 <small>MWh</small></dd>${ridge(1)}</div>
         </dl>
         <button class="study" type="button" aria-pressed="false" hidden>Compare the bars</button>
+        <label class="week" hidden>
+          <span>Chance of curtailment</span>
+          <output></output>
+          <input type="range" min="25" max="31" value="27" aria-label="Forecast day in January 2026">
+        </label>
         <p class="insight" hidden>The model underestimated curtailed renewable energy by 19%.</p>
       </div>
-      <div class="show__screen" data-vt="${p.slug}"><div class="forecast">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 57vw, 92vw" })}</div></div>
+      <div class="show__screen" data-vt="${p.slug}"><div class="forecast"><span class="day-mark" hidden></span>${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 57vw, 92vw" })}</div></div>
       <figure class="show__team">
         ${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 960px) 280px, 45vw" })}
         <figcaption>Our team at Hack the Climate, Dublin.</figcaption>

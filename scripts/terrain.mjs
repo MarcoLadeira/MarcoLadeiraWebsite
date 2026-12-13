@@ -2,9 +2,9 @@
 import { writeFile } from "node:fs/promises";
 const {sin,cos,exp,round}=Math;
 for (const layer of [0,1]) {
-  const paths=[];
-  for(let row=0; row<=52; row++){
-    const z=row/52;
+  const paths=[], lighting=[];
+  for(let row=0; row<=31; row++){
+    const z=row/31;
     const points=[];
     for(let i=0;i<=160;i++){
       const x=i/160;
@@ -18,10 +18,18 @@ for (const layer of [0,1]) {
       points.push(round(y));
     }
     const line=points.slice(1).map((y,i)=>y-points[i]).map(d=>"10 "+d).join(" ");
-    paths.push(`<path opacity="1" stroke-opacity="${(.96-.72*z).toFixed(2)}" d="M0 ${points[0]}l${line}V600H0Z"/>`);
+    // Raking light across each paper edge, with a deeper shadow on the near ridge.
+    const stops=[];
+    for (let i=0;i<points.length;i+=3) {
+      const slope=(points[Math.min(160,i+3)]-points[Math.max(0,i-3)])/60;
+      const light=round(84-16*layer-16*z-22*Math.tanh(2*slope));
+      stops.push(`<stop offset="${i/160}" stop-color="hsl(${149+layer*11},18%,${light}%)"/>`);
+    }
+    lighting.push(`<linearGradient id="l${row}">${stops.join("")}</linearGradient>`);
+    paths.push(`<path fill="url(#l${row})" d="M0 ${points[0]}l${line}V600H0Z"/>`);
   }
   await writeFile(new URL(`../assets/img/savetheplanet/range-${layer}.svg`,import.meta.url),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="none">
-<defs><linearGradient id="l"><stop stop-color="#128778"/><stop offset=".23" stop-color="#c1ffbd"/><stop offset=".55" stop-color="#249583"/><stop offset=".86" stop-color="#a1ffd2"/><stop offset="1" stop-color="#288f93"/></linearGradient></defs>
-<g fill="${layer ? "#052720":"#083931"}" stroke="url(#l)" stroke-width="1.15">${paths.join("\n")}</g></svg>\n`);
+<defs>${lighting.join("")}</defs>
+<g stroke="#f6fff1" stroke-opacity=".72" stroke-width="1.55">${paths.join("\n")}</g></svg>\n`);
 }
