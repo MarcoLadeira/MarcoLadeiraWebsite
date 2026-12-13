@@ -66,6 +66,12 @@ void main(){
   vec2 tangent=vec2(-normal.y,normal.x);
   float curl=sin(9.*uv.y+6.*uv.x-8.*t);
   vec2 ray=p+drift+band*(normal*.033+tangent*.042*curl+vec2(.028,.073));
+  // Back surface of the fold is offset in the tangent direction. Its
+  // refracted highlight thins as the front straightens at either end.
+  float lens=edge-.051*wet*(1.+.42*curl);
+  float caustic=exp(-abs(lens)*64.)*wet;
+  float lip=wet*exp(-abs(edge+.014)*190.);
+  ray+=normal*(.019*caustic-.011*lip)+tangent*caustic*.023*curl;
   vec4 a=plate,b=phone;
   b.z=phone.w*390./844.;
   a.xy=mix(a.xy,extent*vec2(.48,.52),smoothstep(.01,.226,t));
@@ -84,6 +90,8 @@ void main(){
   ink=mix(ink,vec3(.12,.22,.33),band*(.34-.18*key));
   ink+=band*vec3(.38,.51,.64)*(.25+.74*key)*exp(-seam*145.);
   ink+=vec3(.09,.08,.063)*band*mixIn*key;
+  ink+=caustic*(vec3(.18,.19,.23)*key-vec3(.079,.067,.041));
+  ink=mix(ink,vec3(.83,.94,1.),lip*.42*key);
   color=vec4(ink,1.);
 }`;
 

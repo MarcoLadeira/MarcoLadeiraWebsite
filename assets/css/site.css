@@ -538,8 +538,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 [data-current] .handset { opacity: calc(1 - var(--cover,0)); }
 [data-current] .show--oddlings[data-entering] .show__media:where(:not([data-playing],[data-selecting])) .handset {
   transition: none;
-  transform: rotateX(calc((1 - var(--lens)) * (27deg + 6deg * var(--sweep))))
-    rotateY(calc((1 - var(--lens)) * -15deg)) rotateZ(calc((1 - var(--lens)) * (22deg - 5deg * var(--sweep))));
+  transform: scale(calc(1 - (1 - var(--lens))*.074*var(--sweep))) rotateX(calc((1 - var(--lens)) * (19deg - 16deg * var(--sweep))))
+    rotateY(calc((1 - var(--lens)) * -15deg)) rotateZ(calc((1 - var(--lens)) * (16deg - 16deg * var(--sweep))));
 }
 [data-current] .show--oddlings[data-entering] :is(.tile,.handset__board) {
   opacity: calc(1 - var(--lens));
@@ -2264,4 +2264,27 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .epic { top:auto; bottom:9%; left:auto; right:var(--pad); }
   .exposure[open] { padding-block:4.5rem 1rem; grid-template-columns:48% 52%; }
   .globe { width:116vw; }
+}
+/* Across the edits, a ruled line becomes a lit edge, then an orbital rim. */
+.work-section__head { position:relative; padding:2.2rem 0 1.65rem; background:var(--bg); }
+.work-section__head .section__label { border:0; padding:0; }
+.work-section__head::after {
+  content:""; position:absolute; left:0; bottom:0; width:100%; height:2px;
+  background:linear-gradient(90deg,transparent 4%,#3463e6 50%,transparent 96%);
+  transform:scaleX(var(--line,1));
+}
+[data-current] .show--oddlings[data-entering] .pair { opacity:calc(1 - var(--lens)); }
+.work-section__more { padding-block:2rem; background:linear-gradient(#050b16,#0a1422); }
+.work-section__more .link { color:#e3eeff; }
+.show + .show--nasa { border:0; }
+@media(prefers-reduced-motion:no-preference) {
+ .orbit::before {
+   background:radial-gradient(ellipse 96% 112% at 50% 100%,transparent calc(39% + 45% * var(--lift-off,1)),#e4ede3 calc(47% + 42% * var(--lift-off,1)));
+   opacity:clamp(0,5 - 5 * var(--lift-off,1),1);
+ }
+ .orbit__title .show__kicker { opacity:var(--lift-off,1); }
+ .globe::before { mask:linear-gradient(black,transparent 46%); background-position:center 45%; }
+ .orbit__title:focus-within .show__name { opacity:1; }
+ .orbit__title .show__name { opacity:clamp(.05, 2.8 * var(--lift-off,1) - 1.54, 1); }
+ .show--oddlings[data-entering] .pair { transition:none; }
 }

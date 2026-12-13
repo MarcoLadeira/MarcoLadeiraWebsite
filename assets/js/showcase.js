@@ -567,6 +567,7 @@ function landscape(scene) {
     scene.style.setProperty("--pass",progress.toFixed(3));
     if (scene.classList.contains("valley")) scene.style.setProperty("--energy",ease((.88*innerHeight-box.top)/innerHeight));
     if (scene.classList.contains("orbit")) {
+      scene.style.setProperty("--lift-off",ease((.97*innerHeight-box.top)/(.9*innerHeight)));
       scene.style.setProperty("--land",ease((box.top/innerHeight-.09)/.60));
     }
     if (traces.length && !reduced.matches) {
@@ -629,6 +630,10 @@ if (window.IntersectionObserver && window.ResizeObserver) {
   indexEvidence();
   inspectEarth();
   chapters();
+  const work=document.querySelector(".work-section__head");
+  if(work) watch(work,rect=>{
+    work.style.setProperty("--line",ease((innerHeight-rect.top)/(.62*innerHeight)));
+  });
 }
 // Native modality owns focus and Escape. Travel between the two discs using
 // their centres and diameters, independent of the current scroll position.
