@@ -998,7 +998,7 @@ html:has(.exposure[open]) { overflow:hidden; }
   background:radial-gradient(ellipse at 38% 89%,#53be90 0%,#156054 39%,#052720 71%); }
 .valley .show__name { font-size: min(12.2vw, 13rem); letter-spacing:-.066em; font-weight:520; }
 .valley .show__line { max-width: 46ch; margin:1.55rem auto 0; font-size:clamp(1.05rem,1.58vw,1.55rem); }
-.valley small { position:absolute; bottom:1rem; left:var(--pad); color:#cee7dc; font-size:.75rem; }
+.valley small { z-index:1; text-shadow:0 1px 4px #052720; position:absolute; bottom:1rem; left:var(--pad); color:#cee7dc; font-size:.75rem; }
 .terrain { position:absolute; bottom:0; width:100%; height:min(64svh,48vw); z-index:-1; }
 .terrain img { position:absolute; width:112%; max-width:none; left:-6%; bottom:-14%; height:104%; }
 .terrain::after { content:""; position:absolute; inset:65% 0 -18%; background:linear-gradient(transparent,#052720 70%); }
@@ -1011,7 +1011,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 .reading { position:relative; }
 .reading dl div { position:relative; }
 .reading :is(dt,dd,h4,p) { position:relative; z-index:1; text-shadow:0 0 6px #052720,0 0 3px #052720; }
-.reading svg { position:absolute; top:100%; left:0; width:100%; height:.2px; overflow:visible; color:#8bf7c1; pointer-events:none; }
+.reading svg { max-width:none; position:absolute; top:100%; left:0; width:100%; height:.2px; overflow:visible; stroke-linecap:round; color:#8bf7c1; pointer-events:none; }
 .reading div:first-child svg { width:80.61%; color:#ffbe7c; }
 .reading div:first-child dd { color:#ffbe7c; }
 .study { border:0; background:none; color:inherit; margin-top:1.15rem; min-height:44px; cursor:pointer; padding:0; border-bottom:1px solid currentColor; }
@@ -1111,7 +1111,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 /* ---------------------------------------------------------------- What I work on */
 .caps-section { position:relative; overflow:clip; background:linear-gradient(#030609,transparent 58%); }
 .caps__head { position:relative; }
-.tracks { position:absolute; width:55%; right:-5%; bottom:1.75rem; pointer-events:none; color:#e7bc82; }
+.tracks { position:absolute; width:52%; right:-5%; bottom:1.75rem; pointer-events:none; color:#e7bc82; }
 .tracks path { stroke:#9fbad6; stroke-opacity:.47; stroke-width:1.1; }
 .tracks circle { fill:currentColor; }
 @media(prefers-reduced-motion:no-preference) {

@@ -353,21 +353,30 @@ function landscape(scene) {
     }
     if (traces.length && !reduced.matches) {
       // The mountain lines flatten onto the bottoms of the measured rows.
-      const terrain=scene.previousElementSibling.querySelector(".terrain").getBoundingClientRect();
-      const bounds=traces.map(row=>row.getBoundingClientRect());
-      bounds.forEach((rect,i)=>{
-        const lift=1-ease((innerHeight-box.top+terrain.height*.34-i*20)/(.65*innerHeight));
-        const width=rect.width*(i ? 1 : 4773/5921);
-        const line=traces[i].querySelector("svg");
-        line.style.width=width+(terrain.width*1.12-width)*lift+"px";
-        line.style.height=Math.max(.15,terrain.height*lift)+"px";
-        line.style.opacity=(1-.48*lift)*(1-.83*Math.sin(lift*Math.PI)**6);
-        line.style.transform=`translate3d(${(terrain.left-.06*terrain.width-rect.left)*lift}px,${(terrain.top+.045*terrain.height-rect.bottom)*lift}px,0)`;
-      });
+      if (box.top < innerHeight*.32) {
+        for (const row of traces) row.querySelector("svg").removeAttribute("style");
+      } else {
+        drawContours(scene,traces,box);
+      }
     }
     scene.style.setProperty("--camera",x.toFixed(3));
     scene.style.setProperty("--look",y.toFixed(3));
   },{camera:true});
+}
+
+function drawContours(scene,traces,box) {
+  const terrain=scene.previousElementSibling.querySelector(".terrain").getBoundingClientRect();
+  const bounds=traces.map(row=>row.getBoundingClientRect());
+  bounds.forEach((rect,i)=>{
+    const lift=1-ease((innerHeight*.86-box.top-i*14)/(.47*innerHeight));
+    const width=rect.width*(i ? 1 : 4773/5921);
+    const line=traces[i].querySelector("svg");
+    const spread=ease(lift*1.3);
+    line.style.width=width+(terrain.width*1.12-width)*spread+"px";
+    line.style.height=Math.max(.15,terrain.height*lift)+"px";
+    line.style.opacity=(1-.48*lift)*(1-.83*Math.sin(lift*Math.PI)**6);
+    line.style.transform=`translate3d(${(terrain.left-.06*terrain.width-rect.left)*spread}px,${(terrain.top+(innerWidth>=960 ? .143 : .045)*terrain.height-rect.bottom)*lift}px,0)`;
+  });
 }
 
 if (window.IntersectionObserver && window.ResizeObserver) {

@@ -196,7 +196,8 @@ async function start() {
       vy*=Math.exp(-dt*12);
       const moving = Math.abs(vx)+Math.abs(vy)+Math.abs(px - x) + Math.abs(py - y) + Math.abs(speed) + Math.abs(target - pressure) > .002;
       if (!moving) { pressure = target; speed = 0; }
-      const scroll=Math.min(1,window.scrollY/innerHeight);
+      // On a phone the portrait leaves the viewport before the full hero.
+      const scroll=Math.min(1,window.scrollY/Math.min(innerHeight,width*1.04));
       if (scroll || canvas.style.translate) canvas.style.translate=scroll ? "0 "+(scroll*scroll*14)+"%" : "";
       printer.draw(seconds,x,y,pressure,scroll,vx,vy);
       if (!canvas.isConnected) figure.append(canvas);
