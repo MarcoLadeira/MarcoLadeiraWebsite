@@ -34,13 +34,13 @@ function fenergoSummary() {
   return html`<section class="fen" id="experience" aria-labelledby="fen-title">
   <div class="wrap fen__grid">
     <header class="fen__head">
-      <p class="section__label">Experience</p>
-      <h2 class="fen__title" id="fen-title">From core systems to <em>AI at Fenergo</em></h2>
-      <p class="fen__intro">I joined as a graduate engineer in Dublin and earned a promotion a year later.</p>
+      <p class="section__label">Experience · Dublin, Ireland</p>
+      <h2 class="fen__title" id="fen-title" data-vt-title="fenergo">Engineering<br>at <em>Fenergo</em></h2>
+      <p class="fen__intro">I joined as a graduate engineer. A year later, Fenergo promoted me to Associate.</p>
       <p class="fen__more"><a class="link" href="${url("work/fenergo/")}">Read the case study ${raw(icon("arrow-right"))}</a></p>
     </header>
     <div class="fen__body">
-      <ol class="fen__titles" aria-label="Job titles">
+      <ol data-vt="fenergo" class="fen__titles" aria-label="Job titles">
         ${fenergo.titles.map(
           (t, i) => html`<li class="fen__role${t.current ? " is-current" : ""}"><span class="fen__role-name">${i ? html`<span class="fen__arrow" aria-hidden="true">→ </span>` : ""}${t.title}</span><span class="fen__role-when">${t.period}</span></li>`
         )}
@@ -49,7 +49,7 @@ function fenergoSummary() {
         ${fenergo.teams.map(
           (t) => html`<li class="fen__team${t.status === "current" ? " is-current" : ""}">
           <span class="fen__team-when">${t.when}</span>
-          <h3 class="fen__team-name">${t.status === "current" ? "Current team · Product engineering" : t.name}${t.status === "complete" ? html` <span class="fen__done">Completed</span>` : ""}</h3>
+          <h3 class="fen__team-name">${t.name}${t.status === "complete" ? html` <span class="fen__done">Completed</span>` : ""}</h3>
           <p class="fen__team-text">${narrative[t.id]}</p>
         </li>`
         )}
@@ -65,7 +65,7 @@ function capabilityList() {
   <div class="wrap">
     <div class="caps__head">
       <p class="section__label">What I work on</p>
-      <h2 class="caps__heading" id="caps-title">Where to see each kind of work</h2>
+      <h2 class="caps__heading" id="caps-title">Engineering index</h2>
     </div>
     <ol class="cap" data-reveal="list">
       ${capabilities.map(
@@ -82,7 +82,7 @@ function capabilityList() {
 
 export function home() {
   const body = html`
-<section class="hero" aria-labelledby="hero-name">
+<section class="hero" id="intro" aria-labelledby="hero-name">
   <div class="wrap">
     <div class="hero__stage">
       <figure class="hero__portrait">
@@ -121,12 +121,13 @@ ${capabilityList()}
 <section class="section closer" id="contact" aria-labelledby="contact-title">
   <div class="wrap closer__grid">
     <div class="closer__head">
-      <p class="section__label">Contact</p>
-      <h2 class="closer__title" id="contact-title">For engineering roles, AI systems or developer tools, <em>email me.</em></h2>
+      <div class="closer__top"><span>Contact</span><a href="#intro">Back to top ↑</a></div>
+      <div class="closer__portrait" aria-hidden="true"><img src="${url("assets/img/marco/relief.webp")}" alt="" width="1150" height="1150" loading="lazy"></div>
+      <h2 class="closer__title" id="contact-title">Say <em>hello.</em></h2>
     </div>
     <div class="closer__main">
       ${emailBlock()}
-      <p class="closer__more">Also on <a href="${site.linkedin}" rel="me noopener">LinkedIn</a> and <a href="${site.github}" rel="me noopener">GitHub</a>.</p>
+      <p class="closer__more"><a href="${site.linkedin}" rel="me noopener">LinkedIn</a> and <a href="${site.github}" rel="me noopener">GitHub</a>.</p>
     </div>
   </div>
 </section>

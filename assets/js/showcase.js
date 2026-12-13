@@ -258,9 +258,16 @@ function landscape(scene) {
 
 if (window.IntersectionObserver && window.ResizeObserver) {
   document.querySelectorAll(".show--oddlings .show__media").forEach(devices);
-  document.querySelectorAll(".orbit,.mission,.valley,.fieldwork").forEach(landscape);
+  document.querySelectorAll(".orbit,.mission,.valley,.fieldwork,.closer").forEach(landscape);
   document.querySelectorAll(".fen__teams").forEach(teams=>{
-    watch(teams,rect=>teams.style.setProperty("--read",clamp((innerHeight*.76-rect.top)/rect.height)));
+    const roles=[...teams.children];
+    watch(teams,rect=>{
+      const pos=innerHeight*.75-rect.top;
+      teams.style.setProperty("--read",clamp(pos/rect.height));
+      for(const row of roles){
+        row.toggleAttribute("data-reached",pos>=row.offsetTop+rect.height*(row.offsetLeft/rect.width));
+      }
+    });
   });
   document.querySelectorAll(".run").forEach(runDiagram);
   document.querySelectorAll(".show--vesta").forEach(handoff);

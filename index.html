@@ -33,9 +33,9 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=c71a102a2d">
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=d520a8715a">
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=d565d3d03a"></script>
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/portrait.js?v=b8eeba735b"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/showcase.js?v=19b32569b2"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/current.js?v=da5cae846f"></script>
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/portrait.js?v=b8eeba735b"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/showcase.js?v=b85e396cb7"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/current.js?v=da5cae846f"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/","image":"https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/marco/portrait-460-1e0b1430f2.webp","jobTitle":"Associate Software Engineer","worksFor":{"@type":"Organization","name":"Fenergo","url":"https://www.fenergo.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Dundalk Institute of Technology"},"email":"mailto:marcoladeirawork@gmail.com","sameAs":["https://www.linkedin.com/in/marco-ladeira/","https://github.com/MarcoLadeira"],"knowsLanguage":["en","pt"],"knowsAbout":["Software engineering","C#",".NET","TypeScript","React","Python","LLM integration","Event-driven architecture"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"}</script>
 </head>
 <body class="page-home">
@@ -70,7 +70,7 @@
 </div>
 <main id="main" tabindex="-1">
 
-<section class="hero" aria-labelledby="hero-name">
+<section class="hero" id="intro" aria-labelledby="hero-name">
   <div class="wrap">
     <div class="hero__stage">
       <figure class="hero__portrait">
@@ -98,13 +98,13 @@
 <section class="fen" id="experience" aria-labelledby="fen-title">
   <div class="wrap fen__grid">
     <header class="fen__head">
-      <p class="section__label">Experience</p>
-      <h2 class="fen__title" id="fen-title">From core systems to <em>AI at Fenergo</em></h2>
-      <p class="fen__intro">I joined as a graduate engineer in Dublin and earned a promotion a year later.</p>
+      <p class="section__label">Experience · Dublin, Ireland</p>
+      <h2 class="fen__title" id="fen-title" data-vt-title="fenergo">Engineering<br>at <em>Fenergo</em></h2>
+      <p class="fen__intro">I joined as a graduate engineer. A year later, Fenergo promoted me to Associate.</p>
       <p class="fen__more"><a class="link" href="/MarcoLadeiraWebsite/work/fenergo/">Read the case study <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
     </header>
     <div class="fen__body">
-      <ol class="fen__titles" aria-label="Job titles">
+      <ol data-vt="fenergo" class="fen__titles" aria-label="Job titles">
         <li class="fen__role"><span class="fen__role-name">Graduate Software Engineer</span><span class="fen__role-when">Sep 2025 – Sep 2026</span></li><li class="fen__role is-current"><span class="fen__role-name"><span class="fen__arrow" aria-hidden="true">→ </span>Associate Software Engineer</span><span class="fen__role-when">Sep 2026 – present</span></li>
       </ol>
       <ol class="fen__teams" aria-label="Engineering teams, in order" data-reveal="list">
@@ -118,7 +118,7 @@
           <p class="fen__team-text">On a team of three, I helped bring an AI application to beta. I demoed our progress to the CTO and executive team every week.</p>
         </li><li class="fen__team is-current">
           <span class="fen__team-when">2026 – present</span>
-          <h3 class="fen__team-name">Current team · Product engineering</h3>
+          <h3 class="fen__team-name">Current team</h3>
           <p class="fen__team-text">I build product features, integrate APIs, review code and fix production issues. I also work on AI across Fenergo.</p>
         </li>
       </ol>
@@ -278,7 +278,7 @@
   <div class="wrap">
     <div class="caps__head">
       <p class="section__label">What I work on</p>
-      <h2 class="caps__heading" id="caps-title">Where to see each kind of work</h2>
+      <h2 class="caps__heading" id="caps-title">Engineering index</h2>
     </div>
     <ol class="cap" data-reveal="list">
       <li class="cap__row">
@@ -306,8 +306,9 @@
 <section class="section closer" id="contact" aria-labelledby="contact-title">
   <div class="wrap closer__grid">
     <div class="closer__head">
-      <p class="section__label">Contact</p>
-      <h2 class="closer__title" id="contact-title">For engineering roles, AI systems or developer tools, <em>email me.</em></h2>
+      <div class="closer__top"><span>Contact</span><a href="#intro">Back to top ↑</a></div>
+      <div class="closer__portrait" aria-hidden="true"><img src="/MarcoLadeiraWebsite/assets/img/marco/relief.webp" alt="" width="1150" height="1150" loading="lazy"></div>
+      <h2 class="closer__title" id="contact-title">Say <em>hello.</em></h2>
     </div>
     <div class="closer__main">
       <div class="email email--large">
@@ -317,7 +318,7 @@
   </button>
   <span class="visually-hidden" role="status" aria-live="polite" data-copy-status></span>
 </div>
-      <p class="closer__more">Also on <a href="https://www.linkedin.com/in/marco-ladeira/" rel="me noopener">LinkedIn</a> and <a href="https://github.com/MarcoLadeira" rel="me noopener">GitHub</a>.</p>
+      <p class="closer__more"><a href="https://www.linkedin.com/in/marco-ladeira/" rel="me noopener">LinkedIn</a> and <a href="https://github.com/MarcoLadeira" rel="me noopener">GitHub</a>.</p>
     </div>
   </div>
 </section>
