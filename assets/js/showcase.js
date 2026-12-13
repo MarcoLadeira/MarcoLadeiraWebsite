@@ -532,8 +532,20 @@ function compare(scene) {
     hint.hidden=day!==27;
   }
   input.addEventListener("input",scrub);
-  button.hidden=false;
+  const plan=scene.querySelector(".plan");
+  const charge=scene.querySelector(".charge");
+  plan.hidden=button.hidden=false;
+  function openPlan(open){
+    scene.toggleAttribute("data-plan",open);
+    plan.setAttribute("aria-pressed",String(open));
+    charge.hidden=!open;
+  }
+  plan.addEventListener("click",()=>{
+    if(scene.hasAttribute("data-comparing")) button.click();
+    openPlan(charge.hidden);
+  });
   button.addEventListener("click",()=>{
+    openPlan(false);
     const active=scene.toggleAttribute("data-comparing");
     button.setAttribute("aria-pressed",String(active));
     button.textContent=active ? "Full forecast" : "Compare the bars";
@@ -553,6 +565,7 @@ function landscape(scene) {
   watch(scene,(box,x,y,velocity,local)=>{
     const progress = 2*ease(local)-1;
     scene.style.setProperty("--pass",progress.toFixed(3));
+    if (scene.classList.contains("valley")) scene.style.setProperty("--energy",ease((.88*innerHeight-box.top)/innerHeight));
     if (scene.classList.contains("orbit")) {
       scene.style.setProperty("--land",ease((box.top/innerHeight-.09)/.60));
     }

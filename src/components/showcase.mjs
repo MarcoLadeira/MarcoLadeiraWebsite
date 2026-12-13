@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { html, raw } from "../lib/html.mjs";
 import { url } from "../data/site.mjs";
 import { img, clip, srcFor } from "./media.mjs";
+import { windFarm } from "./energy.mjs";
 import { icon } from "./icons.mjs";
 
 // The chapters share project data and case-study URLs. Each owns its opening
@@ -56,7 +57,7 @@ function oddlings(p, H) {
     <div class="show__text">
       ${head(p, `${p.category} · ${p.status}`, H)}
       <div class="show__points">
-        <p>Every puzzle has a one-swap solution. A separate checker verifies it.</p>
+        <p>A separate checker verifies every one-swap solution.</p>
         <p>Daily runs are shared. Free runs adapt locally.</p>
       </div>
       ${go(p)}
@@ -105,9 +106,9 @@ function savetheplanet(p, H) {
         ${go(p)}
       </div>
       <div class="terrain" aria-hidden="true">
-        ${[0,1].map(n=>html`<span aria-hidden="true"><img alt="" width="1600" height="600" src="${url("assets/img/savetheplanet/range-"+n+".svg")}" loading="lazy"></span>`)}
+        ${[0,1].map(n=>html`${n ? windFarm() : ""}<span aria-hidden="true"><img alt="" width="1600" height="600" src="${url("assets/img/savetheplanet/range-"+n+".svg")}" loading="lazy"></span>`)}
       </div>
-      <small>Illustrative terrain</small>
+      <small>Illustrative grid · Simulated charging</small>
     </div>
     <div class="wrap fieldwork">
       <div class="reading">
@@ -118,6 +119,7 @@ function savetheplanet(p, H) {
           <div><dt>EirGrid observation</dt><dd>5,921 <small>MWh</small></dd>${ridge(1)}</div>
         </dl>
         <button class="study" type="button" aria-pressed="false" hidden>Compare the bars</button>
+        <button class="plan" type="button" aria-pressed="false" hidden>Charging plan</button>
         <label class="week" hidden>
           <span>Chance of curtailment</span>
           <output></output>
@@ -125,10 +127,11 @@ function savetheplanet(p, H) {
         </label>
         <p class="insight" hidden>The model underestimated curtailed renewable energy by 19%.</p>
       </div>
-      <div class="show__screen" data-vt="${p.slug}"><div class="forecast"><span class="day-mark" hidden></span>${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 57vw, 92vw" })}</div></div>
+      <div class="show__screen" data-vt="${p.slug}"><div class="forecast"><span class="day-mark" hidden></span>${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 57vw, 92vw" })}
+        <div class="charge" hidden>${img("savetheplanet/charging",{alt:"Historical replay of renewable supply at risk alongside simulated fleet demand and scheduled charging.",sizes:"(min-width:960px) 57vw, 92vw"})}</div></div></div>
       <figure class="show__team">
         ${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 960px) 280px, 45vw" })}
-        <figcaption>Our team at Hack the Climate, Dublin.</figcaption>
+        <figcaption>Hack the Climate, Dublin.</figcaption>
       </figure>
     </div>
 </article>`;

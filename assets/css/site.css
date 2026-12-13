@@ -1064,10 +1064,10 @@ html:has(.exposure[open]) { overflow:hidden; }
 .reading svg { max-width:none; position:absolute; top:100%; left:0; width:100%; height:.2px; overflow:visible; stroke-linecap:round; color:#147351; pointer-events:none; }
 .reading div:first-child svg { width:80.61%; color:#9a4310; }
 .reading div:first-child dd { color:#9a4310; }
-.study { border:0; background:none; color:inherit; margin-top:1.15rem; min-height:44px; cursor:pointer; padding:0; border-bottom:1px solid currentColor; }
-.study::after { content:"＋"; margin-left:1rem; }
-.study[aria-pressed=true]::after { content:"−"; }
-.study:hover,.study:focus-visible { color:#163bb0; }
+:is(.study,.plan) { border:0; background:none; color:inherit; margin-top:1.15rem; min-height:44px; cursor:pointer; padding:0; border-bottom:1px solid currentColor; }
+:is(.study,.plan)::after { content:"＋"; margin-left:1rem; }
+:is(.study,.plan)[aria-pressed=true]::after { content:"−"; }
+:is(.study,.plan):hover,:is(.study,.plan):focus-visible { color:#163bb0; }
 .reading .insight { max-width:32ch; color:#163928; }
 .reading h4 { font: 520 clamp(1.8rem,3vw,3.8rem)/1.07 var(--display); letter-spacing:-.04em; max-width:16ch; }
 .reading p,.show__team figcaption { margin-top:.8rem; color:#384e44; }
@@ -2190,4 +2190,28 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 }
 @media(min-width:600px) and (max-width:959px) {
   .show--oddlings .show__media { max-width:min(70vw,70svh); }
+}
+/* Contours stay in two depth planes, with the physical network between them. */
+.farm { position:absolute; width:100%; height:auto; bottom:0; left:0; overflow:visible; pointer-events:none; }
+.farm .rotor { transform:rotate(calc(var(--energy,1) * 295deg)); }
+.farm .transmit { filter:drop-shadow(0 1px 2px #1c6b3b); stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--energy,1)); }
+.farm .station { transform:translate(1190px,408px); filter:drop-shadow(3px 7px 5px #254b334d); }
+.valley small { color:#173d30; background:#e4ede3c9; padding:.32rem .56rem; }
+.valley .show__line { max-width:42ch; }
+.terrain > span:last-child img { mask-image:linear-gradient(transparent 51%,#0003 62%,black 76%,transparent 93%); }
+.fieldwork .plan { margin-left:1rem; }
+.fieldwork[data-plan] .forecast { transform:none; }
+.fieldwork[data-plan] .forecast > :not(.charge) { display:none; }
+@media(prefers-reduced-motion:no-preference) {
+ .farm { translate:calc(1% * var(--camera,0)) calc(4% * var(--pass,0)); }
+ .fieldwork[data-plan] .charge { animation:roll-in .54s var(--ease-out); }
+ @keyframes roll-in { from { transform:translateX(6%); opacity:.4; } }
+}
+@media(min-width:960px) { .farm { width:min(100%,167svh); left:50%; margin-left:max(-50%,-83.5svh); } }
+@media(max-width:959px) { .farm { width:95%; left:2%; bottom:13%; } }
+@media(max-width:600px) {
+  .farm { width:80%; left:10%; bottom:22%; }
+  .farm .station { transform:translate(1040px,401px) scale(1.34); }
+  .farm > g:nth-of-type(3) { transform:translate(362px,100px) scale(1.36); }
+  .valley { padding-top:7svh; }
 }
