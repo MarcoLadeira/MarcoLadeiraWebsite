@@ -278,6 +278,12 @@ test("forecast comparison, Earth zoom and evidence links work with the keyboard"
   await study.press("Enter");
   await expect(page.locator(".insight")).toContainText("19%");
   await expect(page.locator(".insight")).toBeVisible();
+  const day=page.getByRole("slider",{name:/Forecast day/});
+  await day.press("Home");
+  await expect(day).toHaveAttribute("aria-valuetext","25 Jan · 89%");
+  await expect(page.locator(".insight")).toBeHidden();
+  await day.press("End");
+  await expect(day).toHaveAttribute("aria-valuetext","31 Jan · 3%");
   await study.press("Space");
   await expect(page.locator(".insight")).toBeHidden();
   const earth = page.locator("[data-epic]");
@@ -285,6 +291,10 @@ test("forecast comparison, Earth zoom and evidence links work with the keyboard"
   await expect(page.locator(".return-orbit")).toBeFocused();
   await page.locator(".magnify").press("Space");
   await expect(page.locator(".magnify")).toHaveAttribute("aria-pressed", "true");
+  const disc=page.locator(".exposure__disc");
+  await expect(disc).toBeFocused();
+  await disc.press("ArrowRight");
+  expect(await disc.locator("img").evaluate(el=>parseFloat(el.style.translate))).toBeLessThan(0);
   await page.keyboard.press("Escape");
   await expect(earth).toBeFocused();
   const entries = page.locator(".cap__title button");
@@ -309,4 +319,17 @@ test("interrupt Earth inspection and resume the chapter", async ({ page }) => {
   await trigger.press("Enter");
   await page.locator(".return-orbit").press("Enter");
   await expect(trigger).toBeFocused();
+});
+test("scrub Vesta and redirect an inspection without waiting for the camera",async({page})=>{
+  await page.goto("#run-heading");
+  const slider=page.getByRole("slider",{name:"Interface separation"});
+  const layer=page.locator(".run__cut").first();
+  await slider.press("End");
+  await expect(layer).toHaveAttribute("data-raised","");
+  await page.locator(".run__notes button").nth(1).press("Enter");
+  await slider.press("Home");
+  await expect(page.locator(".run[data-focus]")).toHaveCount(0);
+  await expect(layer).toHaveCSS("opacity","0");
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveAttribute("aria-valuetext","1% separated");
 });
