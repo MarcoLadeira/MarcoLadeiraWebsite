@@ -374,7 +374,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .hero__copy .hero__statement { margin-top:clamp(1.7rem,4svh,3rem); }
 }
 @media (max-width:699px) and (min-height:600px) {
-  .hero__stage .hero__portrait { width:min(135cqi,63svh); right:-3cqi; }
+  .hero__stage .hero__portrait { width:min(132cqi,60svh); right:-3cqi; }
   .hero__name .hero__word:first-child { padding-left:5.25cqi; }
   .hero__word { text-shadow: 0 0 .11em var(--bg); }
 }
@@ -518,7 +518,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 [data-current] .show--oddlings > .wrap { position: relative; z-index: 2; }
 [data-current] .run__view { opacity: var(--plate,1); }
 [data-current] .handset { opacity: calc(1 - var(--cover,0)); }
-[data-current] .show--oddlings[data-entering] .handset {
+[data-current] .show--oddlings[data-entering] .show__media:where(:not([data-playing],[data-selecting])) .handset {
   transition: none;
   transform: rotateX(calc((1 - var(--lens)) * (27deg + 6deg * var(--sweep))))
     rotateY(calc((1 - var(--lens)) * -15deg)) rotateZ(calc((1 - var(--lens)) * (22deg - 5deg * var(--sweep))));
@@ -848,6 +848,10 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .pair-status:empty { display: none; }
 .pair-status + button { margin-top: .75rem; }
 [data-selecting]:not([data-swap]) .handset { transform:translateY(-2cqw) scale(1.13) rotateX(5deg) rotateY(-3deg); }
+@media(max-width:599px) {
+  [data-selecting]:not([data-swap]) .handset { transform:translateY(-4cqw) scale(1.18); }
+  [data-selecting] .pair-status { margin-top:8cqw; }
+}
 .pair button { cursor:grab; }
 .pair button:active { cursor:grabbing; }
 .pair button[data-target] {
@@ -948,7 +952,7 @@ html:has(.exposure[open]) { overflow:hidden; }
   box-shadow:0 0 2px #cdeeff,0 0 3vw #2194eb47; justify-self:center; grid-area:1/2; }
 .exposure__disc img { position:absolute; inset:-12.9%; width:125.8%; max-width:none; transform-origin:center; }
 .exposure__note { grid-area:1/1; margin-left:var(--pad); }
-.exposure h4 { font:520 clamp(4rem,10vw,12rem)/1 var(--display); letter-spacing:-.07em; margin:.08em 0 .18em -.05em; }
+.exposure h4 { color:inherit; font:520 clamp(4rem,10vw,12rem)/1 var(--display); letter-spacing:-.07em; margin:.08em 0 .18em -.05em; }
 .exposure p { font-variant-numeric:tabular-nums; color:#bcd3ec; }
 .exposure a,.exposure .magnify { display:inline-flex; align-items:center; margin:2rem 1.6rem 0 0;
   min-height:46px; border-bottom:1px solid #fff8; text-decoration:none; }
