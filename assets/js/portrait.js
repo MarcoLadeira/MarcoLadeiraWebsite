@@ -4,7 +4,7 @@ const vertex = `#version 300 es
 layout(location=0) in vec3 position;
 layout(location=1) in vec2 ink;
 uniform float time, scale, force, departure;
-uniform vec2 focus;
+uniform vec2 focus, impulse;
 out vec4 tint;
 
 mat2 turn(float t) {
@@ -24,35 +24,47 @@ void main() {
   // resolves first. On departure the same grains converge on a single curve.
   float delay=length((uv-vec2(.55,.29))*vec2(.96,.85))+.13*seed.z;
   float loose=1.-smoothstep(delay,delay+.95,time);
-  float peel=smoothstep(.04+.27*(1.-uv.y)+seed.y*.12,.91,departure);
+  float peel=smoothstep(.01+.24*(1.-uv.y)+seed.y*.09,.72,departure);
   float curl=sin(uv.y*8.+loose*4.+point.z*.018);
   float azimuth=loose*(.48+.85*seed.y)+force*(focus.x-.55)*.63-.36*peel;
   p.xz=turn(azimuth)*p.xz;
   p.yz=turn(force*(focus.y-.34)*.35+.19*loose)*p.yz;
   p.xy=turn(-.23*loose)*p.xy;
   p+=loose*vec3(127.*curl-81.,65.*curl+44.*(seed.z-.5),136.*sin(uv.x*6.+curl));
-  float arc=uv.x*5.+uv.y*2.+peel*3.+point.z*.006;
-  vec3 arrival=vec3(118.*sin(arc)-30.,200.+cos(arc)*25.+seed.z*23.,40.*cos(arc));
-  p.z+=66.*sin(peel*3.);
+  // Collapse the surface into strata. The last three threads line up
+  // with the three assignments in the chronology that follows the portrait.
+  float lane=floor(seed.y*3.)-1.;
+  float u=uv.x*.67+seed.x*.33;
+  float bend=sin(6.*u+peel*3.+.24*lane);
+  float settle=smoothstep(.48,1.,peel);
+  vec3 arrival=vec3(440.*u-244.,195.+lane*8.+(1.-settle)*(78.*bend+30.*(seed.z-.5)),0.);
+  p.z+=52.*sin(peel*3.);
   p=mix(p,arrival,peel);
 
   vec2 d = uv - focus;
   float radius = length(d);
-  float push = force * (1.-smoothstep(.0,.135,radius));
-  p.xy += push * (turn(push*1.14)*d/max(radius,.045)*14. + (seed.xy-.5)*15.);
+  float push = force * (1.-smoothstep(.0,.104,radius));
+  p.xy += push * (turn(push*1.14)*d/max(radius,.045)*10. + (seed.xy-.5)*12.);
   p.z += push*(10.+26.*seed.z);
+  float reach=force*exp(-radius*9.);
+  p.xy += reach*(impulse*24.-d*37.);
+  p.z += reach*12.;
 
   float projection = focal / (focal - 100. - p.z);
   vec2 screen = origin + p.xy * projection;
   gl_Position = vec4((screen/460. - .5) * vec2(2.,-2.), -p.z/420., 1.);
   float rim=exp(-abs(time*1.03-uv.x-uv.y*.8-.35)*15.);
   float key=clamp(.65+point.z*.0034+force*.23*(focus.x-uv.x),.68,1.22);
-  float glint=step(.979,seed.x)*(rim+.205+push);
-  gl_PointSize=max(1.25,2.18*ink.y*scale*projection*(1.-point.z/focal)*(1.+push*.25+glint*1.28));
+  float grazing=smoothstep(.09,.235,abs(uv.x-.55+.18*(uv.y-.22)));
+  float glint=step(.974,seed.x)*(rim+.12+.42*grazing+push);
+  float halo=exp(-abs(radius-.108)*43.)*force;
+  gl_PointSize=max(1.25,2.18*ink.y*scale*projection*(1.-point.z/focal)*(.91+.19*seed.z+push*.26+glint*1.15+halo*.17));
   vec3 metal=mix(vec3(.84,.9,1.),vec3(1.,.98,.93),smoothstep(20.,100.,point.z));
-  vec3 lit=metal*ink.x*(key+push*.21)+vec3(1.,.72,.39)*(rim*.48+glint*.75+peel*.24);
+  vec3 lit=metal*ink.x*(key+push*.21)+vec3(1.,.72,.39)*(rim*.48+glint*.75+peel*.24+halo*.27);
+  lit+=vec3(.18,.17,.15)*ink.x*grazing;
+  lit=mix(lit,vec3(.94,.70,.38),settle*.9);
   float lower=1.-smoothstep(382.,438.,screen.y);
-  tint=vec4(lit, lower*smoothstep(0.,.062,min(1.-uv.y,1.-uv.x))*(1.-.77*loose)*(1.-smoothstep(.43,.88,peel)));
+  tint=vec4(lit, lower*smoothstep(0.,.062,min(1.-uv.y,1.-uv.x))*(1.-.77*loose)*(1.-.86*settle)*(1.-smoothstep(.68,.87,departure)));
 }`;
 const fragment = `#version 300 es
 precision mediump float;
@@ -126,12 +138,14 @@ function createPrinter(canvas, data) {
     gl.viewport(0, 0, pixels, pixels);
     gl.uniform1f(scale, pixels / 460);
   }
+  const impulse=uniform("impulse");
   const departure = uniform("departure");
-  function draw(seconds, x, y, pressure, scroll) {
+  function draw(seconds, x, y, pressure, scroll, vx, vy) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(time, seconds);
     gl.uniform1f(departure, scroll);
     gl.uniform2f(focus, x, y);
+    gl.uniform2f(impulse,vx,vy);
     gl.uniform1f(force, pressure);
     gl.drawArrays(gl.POINTS, 0, length / 8);
   }
@@ -159,6 +173,7 @@ async function start() {
     if (!printer) return stop();
     let visible = false, frame = 0, last = 0, width = 0;
     let x = .5, y = .5, px = .5, py = .5, pressure = 0, speed = 0, target = 0;
+    let vx=0, vy=0, previous=0;
     const begin = performance.now();
     // Never replay the entrance over an already visible photo on a slow load.
     const intro = begin < 800 && !location.hash && !document.hidden;
@@ -177,9 +192,13 @@ async function start() {
       const follow = 1 - Math.exp(-dt * 22);
       x += (px - x)*follow;
       y += (py - y)*follow;
-      const moving = Math.abs(px - x) + Math.abs(py - y) + Math.abs(speed) + Math.abs(target - pressure) > .002;
+      vx*=Math.exp(-dt*12);
+      vy*=Math.exp(-dt*12);
+      const moving = Math.abs(vx)+Math.abs(vy)+Math.abs(px - x) + Math.abs(py - y) + Math.abs(speed) + Math.abs(target - pressure) > .002;
       if (!moving) { pressure = target; speed = 0; }
-      printer.draw(seconds, x, y, pressure, Math.min(1, window.scrollY / innerHeight));
+      const scroll=Math.min(1,window.scrollY/innerHeight);
+      if (scroll || canvas.style.translate) canvas.style.translate=scroll ? "0 "+(scroll*scroll*14)+"%" : "";
+      printer.draw(seconds,x,y,pressure,scroll,vx,vy);
       if (!canvas.isConnected) figure.append(canvas);
       if (seconds < 1.91 || moving) request();
     }
@@ -204,6 +223,13 @@ async function start() {
     document.addEventListener("visibilitychange", () => document.hidden ? pause() : request(), { signal });
     function point(event) {
       const box = figure.getBoundingClientRect();
+      const dt=event.timeStamp-previous;
+      if (dt>0 && dt<75) {
+        const velocity=delta=>Math.tanh(delta*130/dt);
+        vx=velocity((event.clientX-box.left)/box.width-px);
+        vy=velocity((event.clientY-box.top)/box.height-py);
+      }
+      previous=event.timeStamp;
       px = (event.clientX - box.left) / box.width;
       py = (event.clientY - box.top) / box.height;
       if (!pressure) { x = px; y = py; }
