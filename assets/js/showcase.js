@@ -472,7 +472,7 @@ function chapters() {
   picker.setAttribute("aria-label","Jump to chapter");
   const targets = sections.map((section,i) => {
     const title = document.getElementById(section.getAttribute("aria-labelledby"));
-    const name = section.classList.contains("show") ? title.innerText.replace(/\s+/g," ").replace("NASA Space Explorer","NASA") : {
+    const name = section.classList.contains("show") ? title.textContent.trim().replace(/\s+/g," ").replace("NASA Space Explorer","NASA") : {
       "hero-name":"Intro","fen-title":"Fenergo","caps-title":"Skills","contact-title":"Contact",
     }[title.id];
     picker.add(new Option(String(i).padStart(2,"0")+"   /   "+name, title.id));
@@ -645,6 +645,60 @@ function inspectEarth() {
   const help=panel.querySelector(".pan-help");
   const photo=disc.querySelector("img");
   photo.draggable=false;
+  // NASA EPIC /api/natural/date/2015-07-06. UTC comes from the date
+  // field, which differs from the time-like digits in the file identifier.
+  const exposures=[
+    ["051132","05:01","Asia and Australia"],
+    ["071133","07:01","the Indian Ocean and Asia"],
+    ["111135","11:01","Africa, Europe and the Indian Ocean"],
+    ["181138","18:01","North and South America"],
+    ["191138","19:01","North America and the Pacific"]
+  ];
+  const time=panel.querySelector(".observation");
+  const source=panel.querySelector("a");
+  const dial=document.createElement("div");
+  dial.className="observations";
+  dial.setAttribute("role","group");
+  dial.setAttribute("aria-label","Observation time in UTC");
+  const original=photo.src;
+  const remote=source.href;
+  let revision=0;
+  async function observe(index) {
+    const id=++revision;
+    const [file,utc,region]=exposures[index];
+    const frame=new Image();
+    frame.src=original.replace("111135.jpg",file+".jpg");
+    try { await frame.decode(); }
+    catch {
+      if(id===revision) time.textContent="Image unavailable. Choose a different time.";
+      return;
+    }
+    if(id!==revision) return;
+    setDetail(false);
+    photo.src=frame.src;
+    photo.alt="Earth above "+region+", NASA EPIC aboard DSCOVR";
+    time.textContent="6 July 2015 · "+utc+" UTC";
+    source.href=remote.replace("111135.jpg",file+".jpg");
+    slots.forEach((s,j)=>s.setAttribute("aria-pressed",String(index===j)));
+    if(!reduced.matches && panel.open) photo.animate([{opacity:.64},{opacity:1}],{duration:280});
+  }
+  const slots=exposures.map((entry,i)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=entry[1];
+    button.setAttribute("aria-pressed",String(i===2));
+    button.onclick=()=>observe(i);
+    button.onkeydown=e=>{
+      const to={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:4}[e.key];
+      if(!slots[to]) return;
+      e.preventDefault();
+      slots[to].focus();
+      observe(to);
+    };
+    dial.append(button);
+    return button;
+  });
+  time.after(dial);
   // Constrain the crop to the observed disc. One EPIC image cannot show the far side.
   let tx=0, ty=0;
   function pan(x,y) {
@@ -694,6 +748,7 @@ function inspectEarth() {
   panel.querySelector(".return-orbit").addEventListener("click",close);
   panel.addEventListener("cancel",close);
   panel.addEventListener("close",()=>{
+    observe(2);
     flight?.cancel();
     flight=null;
     trigger.focus({preventScroll:true});
@@ -706,12 +761,11 @@ function inspectEarth() {
     const diameter=globe.offsetWidth*Math.hypot(matrix.a,matrix.b);
     panel.showModal();
     const b=disc.getBoundingClientRect();
-    const angle=parseFloat(globe.closest(".orbit").style.getPropertyValue("--pass"))||0;
     const dx=a.x-b.x+(a.width-b.width)/2, dy=a.y-b.y+(a.height-b.height)/2;
     panel.classList.add("in-orbit");
     if (reduced.matches || !disc.animate) return;
     flight=disc.animate([
-      {transform:`translate(${dx}px,${dy}px) rotate(${5*angle}deg) scale(${diameter/b.width})`,filter:"brightness(.84)"},
+      {transform:`translate(${dx}px,${dy}px) scale(${diameter/b.width})`,filter:"brightness(.84)"},
       {transform:"none",filter:"brightness(1)"}
     ],{duration:790,easing:"cubic-bezier(.58,.04,.22,1)",fill:"both"});
   });

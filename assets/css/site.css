@@ -2215,3 +2215,53 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .farm > g:nth-of-type(3) { transform:translate(362px,100px) scale(1.36); }
   .valley { padding-top:7svh; }
 }
+/* Orbit. Move away from a contour at the edge of frame to a full exposure.
+   The cropped horizon is a photograph throughout. */
+.show + .show--nasa { margin-top:0; background:#050b16; }
+.orbit {
+  min-height:max(103svh,43rem); text-align:center; align-items:start; padding-top:max(12svh,5rem);
+  background:radial-gradient(ellipse at 42% 73%,#144878,#081832 44%,#030712 74%);
+}
+.orbit::after { background:linear-gradient(transparent 62%,#050b1655 77%,#050b16 100%); }
+.stars { background:url("../img/nasa/field.svg") 0 0/78rem; opacity:.87; }
+.stars::before { width:103%; height:53%; left:6%; top:34%; rotate:-17deg; border-color:#b8d7ff42; }
+.stars::after { left:0; width:100%; height:100%; inset:0; filter:none; background:url("../img/nasa/field.svg") 27% 82%/47rem; opacity:.54; }
+.globe {
+  width:min(113vw,184svh); top:54%; left:50%; translate:-50% 0;
+  box-shadow:0 -1px 5px #bde8ff,0 -6px 26px #318bdd9c,0 -9px 104px #2b87dc9c;
+}
+.globe::after { box-shadow:inset 0 3px 7px #cceeff,inset .6vw .6vw 2.2vw #2876df,inset 1.6vw 1.2vw 5vw #286cb5a1; }
+.orbit .show__name { color:white; margin:.1em 0; font-size:min(19vw,22svh); font-weight:420; letter-spacing:.135em; text-indent:.135em; text-shadow:0 2px 2rem #4d94cf4d; }
+.orbit .show__name em { font-size:clamp(1.05rem,2.1vw,2.6rem); font-weight:370; margin:.65em 0 0; text-transform:uppercase; letter-spacing:.38em; text-indent:.38em; font-style:normal; }
+.orbit .show__kicker,.credit { color:#c1def8; }
+.epic { position:absolute; top:77svh; right:var(--pad); margin:0; color:white; text-shadow:0 1px 4px #071323; }
+.credit { bottom:7%; text-shadow:0 1px 6px #030918; }
+.orbit__title { position:static; translate:none; }
+.mission { color:#f6f9ff; }
+.mission :is(h4,.show__go) { color:inherit; }
+.mission p { color:#c0d0ea; }
+.exposure .observations { display:flex; gap:clamp(3px,.5vw,10px); margin:1.6rem 0 0; max-width:94%; }
+.observations button { border-top:1px solid #485b79; padding:0 .2rem; flex:1; font-variant-numeric:tabular-nums; color:#cee2ff; font-size:clamp(.78rem,1.3vw,1.05rem); }
+.observations [aria-pressed=true] { border-color:#f5feff; color:white; background:#bbcaff20; }
+@media(prefers-reduced-motion:no-preference) {
+ .globe { transform-origin:50% 0;
+   transform:translate3d(calc(var(--camera,0)*-2.6vw),calc(var(--pass,0)*-19svh - var(--land,0)*46svh),0)
+     scale(calc(1 - .41*var(--pass,0) + .58*var(--land,0))); }
+ .orbit__title .show__name { translate:0 calc(-8svh * var(--pass,0)); }
+ .stars { transform:translate(calc(-1% * var(--camera,0)),calc(-7% * var(--pass,0))); }
+ .orbit::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(#e4ede3,#e4ede300 45%); opacity:var(--land,0); pointer-events:none; }
+}
+@media(max-width:959px) {
+  .orbit { min-height:max(94svh,36rem); padding-top:max(15svh,5.25rem); }
+  .globe { width:min(158vw,122svh); top:46%; }
+  .orbit .show__name { font-size:min(23vw,21svh); margin-top:.26em; }
+  .orbit .show__name em { font-size:clamp(.88rem,3.8vw,1.28rem); }
+  .epic { top:auto; background:#040b168c; padding:0 .65rem; bottom:14%; right:auto; left:var(--pad); margin:0; }
+  .credit { bottom:4.5%; }
+  .exposure .observations { margin-top:.7rem; }
+}
+@media(max-height:570px) and (orientation:landscape) {
+  .epic { top:auto; bottom:9%; left:auto; right:var(--pad); }
+  .exposure[open] { padding-block:4.5rem 1rem; grid-template-columns:48% 52%; }
+  .globe { width:116vw; }
+}

@@ -151,7 +151,7 @@ function nasa(p, H) {
         ${raw(`<${H} id="show-nasa" data-vt-title="nasa" class="show__name">`)}<a href="${url("work/nasa/")}">NASA <em>Space Explorer</em></a>${raw(`</${H}>`)}
         <a class="epic" href="${epic}" data-epic>Inspect Earth ${raw(icon("arrow-ne"))}</a>
       </div>
-      <p class="credit">NASA EPIC · DSCOVR<br>6 July 2015 · 11:11 UTC</p>
+      <p class="credit">NASA EPIC · DSCOVR<br>6 July 2015 · 11:01 UTC</p>
     </div>
     <dialog class="exposure" aria-label="Original NASA EPIC image">
       <button class="return-orbit" type="button" autofocus>← Back to orbit</button>
@@ -161,7 +161,7 @@ function nasa(p, H) {
       <div class="exposure__note">
         <p>DSCOVR &nbsp; / &nbsp; EPIC</p>
         <h4>Earth</h4>
-        <p>6 July 2015 · 11:11 UTC</p>
+        <p class="observation" aria-live="polite">6 July 2015 · 11:01 UTC</p>
         <p class="pan-help" hidden>Pan by dragging or using arrow keys.</p>
         <button class="magnify" aria-pressed="false" type="button">Zoom in</button>
         <a href="https://epic.gsfc.nasa.gov/archive/natural/2015/07/06/jpg/epic_1b_20150706111135.jpg">Original exposure ↗</a>
