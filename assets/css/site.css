@@ -858,7 +858,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   background: transparent; cursor: pointer; pointer-events: auto;
 }
 .pair { transform:translate3d(3%,1.5%,2.6cqw); transform-style:preserve-3d; }
-.show__media:not([data-selecting]) > .show__desk .pair :is(:nth-child(3),:nth-child(4)) { transform:translate3d(-9%,-10%,4.3cqw); }
+.show__media:not([data-selecting]) > .show__desk .pair > :is(:nth-child(3),:nth-child(4)) { transform:translate3d(-9%,-10%,4.3cqw); }
 .pair button:is(:hover,:focus-visible,[aria-pressed=true]) {
   outline: 3px solid #fffbd4; box-shadow: 0 0 0 6px #34417d;
 }
@@ -870,7 +870,17 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   [data-selecting]:not([data-swap]) .handset { transform:translateY(-4cqw) scale(1.18); }
   [data-selecting] .pair-status { margin-top:8cqw; }
 }
-.pair button { cursor:grab; }
+.pair button { cursor:grab; background:#4d619f; box-shadow:inset 0 1px 3px #dce5ff40,0 .36cqw .48cqw #142557; }
+.pair img { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; filter:drop-shadow(.15cqw .45cqw .35cqw #17144360); }
+.pair button:is(:hover,[aria-pressed=true]) img { scale:1.13; }
+.handset:has(.pair:not([hidden])) .handset__board { background:linear-gradient(140deg,#415491,#26366b); }
+.handset:has(.pair:not([hidden])) :is(.handset__board img,.tile) { display:none; }
+.pair button:is([aria-pressed=true],[data-target],:hover) { z-index:2; }
+.pair button:nth-child(3),.pair button:nth-child(4) { background:#43548d; }
+@media(prefers-reduced-motion:no-preference){
+ .pair img { transition:scale .18s ease; }
+ .pair button { transition:transform .28s var(--ease-out); }
+}
 .pair button:active { cursor:grabbing; }
 .pair button[data-target] {
   outline:3px dashed #fff8ac; outline-offset:2px; box-shadow:0 0 0 6px #132655aa;
@@ -1958,8 +1968,8 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .handset, .cast__piece, .tile { transition: transform 240ms var(--ease-out); }
   [data-swap] .cast__piece { translate: 0 -1cqw; }
   .handset {
-    transform: rotateX(calc(27deg - 4deg * var(--pitch) + 6deg * var(--sweep)))
-               rotateY(calc(-15deg + 6deg * var(--lean))) rotateZ(calc(22deg - 5deg * var(--sweep)));
+    transform: scale(calc(1 - .074 * var(--sweep))) rotateX(calc(19deg - 4deg * var(--pitch) - 16deg * var(--sweep)))
+               rotateY(calc(-15deg + 6deg * var(--lean))) rotateZ(calc(16deg - 16deg * var(--sweep)));
   }
   .tile { transform: translateZ(calc(7cqw + 3cqw * var(--sweep) - 1.5cqw * var(--pitch))); }
   .tile--diamond { transform: translateZ(calc(7cqw - 2cqw * var(--sweep) + 2cqw * var(--lean))); }
@@ -2159,4 +2169,25 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .show--vesta .clip:not(:focus-within) :is(.cue,.clip__toggle,.caption) { opacity:calc((1 - var(--entry,0)) * var(--caption,1)); }
   .cue button::before { transition:transform .23s linear; }
   .run__cut > span::after { background:linear-gradient(112deg,#eef7ff44,transparent 11%,transparent 72%,#95b4fe13 92%,#e0eaff32); }
+}
+/* Resin catches the same warm light as the phone's machined edge. */
+.show--oddlings { background:radial-gradient(ellipse at 42% 23%,#fffef7,#fff5de 41%,#ead3b0 93%); }
+.cast__piece::after {
+  background:radial-gradient(ellipse 32% 9% at 32% 14%,#fffeeedd 0%,transparent 86%),
+    radial-gradient(ellipse 60% 35% at 30% 6%,#fffff8bb,transparent 71%),
+    linear-gradient(147deg,#ffffff8f 9%,transparent 34%,#ffffff0d 55%,#19132036 80%,#fff9);
+}
+.cast__piece--circle { width:34%; left:-4%; top:43%; }
+.cast__piece--diamond { width:23%; left:6%; top:4%; }
+.cast__piece--triangle { width:31%; left:72%; top:58%; }
+.cast__piece--square { width:28%; left:75%; top:13%; }
+.show--oddlings .show__name { letter-spacing:-.068em; }
+[data-complete] .pair button { outline:2px solid #cade7b; }
+@media(min-width:1100px){
+  .show--oddlings .show__name { font-size:26cqi; }
+  .show--oddlings .show__points { padding-left:2.4rem; }
+  .show--oddlings .show__go { margin-left:2.4rem; }
+}
+@media(min-width:600px) and (max-width:959px) {
+  .show--oddlings .show__media { max-width:min(70vw,70svh); }
 }

@@ -229,6 +229,7 @@ function swap(scene) {
   const full=film.src;
   const finish=new URL("one-solve.mp4",full).href;
   film.controls = false;
+  const celebrate=resin(scene);
   const group=scene.querySelector(".pair");
   const board=["square","square","diamond","square","diamond","diamond","triangle","triangle","triangle"]
     .map(shape=>({shape}));
@@ -238,6 +239,9 @@ function swap(scene) {
     el.style.left=4.5+30.4*(i%3)+"%";
     el.style.top=38+14.2*Math.floor(i/3)+"%";
     el.setAttribute("aria-label",`Select ${shape}, row ${1+Math.floor(i/3)}, column ${1+i%3}`);
+    const sprite=scene.querySelector(".cast__piece--"+shape+" img").cloneNode();
+    sprite.draggable=false;
+    el.append(sprite);
     group.append(el);
     return el;
   });
@@ -287,12 +291,36 @@ function swap(scene) {
     el.addEventListener("lostpointercapture",clearDrag);
   });
   let chosen=null, solved=false, attempt=0;
+  let flight=[];
+  function settle() {
+    flight.forEach(a=>a.cancel());
+    flight=[];
+  }
+  function bounce(i,j) {
+    if(reduced.matches) return;
+    const dx=(i%3-j%3)*30.4/26*100;
+    const dy=(Math.floor(i/3)-Math.floor(j/3))*14.2/12*100;
+    flight=[j,i].map((n,k)=>{
+      const s=k ? -1 : 1;
+      const across={transform:`translate(${s*dx}%,${s*dy}%) scale(1.05)`};
+      const here={transform:"none"};
+      return pair[n].firstChild.animate([here,{...across,offset:.36},{...across,offset:.65},here],
+        {duration:720,easing:"ease-in-out"});
+    });
+  }
   function reset(){
+    settle();
     clearDrag();
     attempt++;
     film.pause();
     chosen=null;
     solved=false;
+    if(scene.hasAttribute("data-complete")) {
+      const first=pair[2].firstChild;
+      pair[2].append(pair[3].firstChild);
+      pair[3].append(first);
+      scene.removeAttribute("data-complete");
+    }
     pair.forEach(el=>el.setAttribute("aria-pressed","false"));
     scene.removeAttribute("data-swap");
     scene.removeAttribute("data-playing");
@@ -302,6 +330,7 @@ function swap(scene) {
   }
   function play(manual){
     scene.setAttribute("data-playing","");
+    settle();
     const src=manual ? finish : full;
     if(film.src!==src) film.src=src;
     else film.currentTime=0;
@@ -309,10 +338,11 @@ function swap(scene) {
     button.textContent="Stop replay";
     // Ignore a rejected play promise from a previous, interrupted attempt.
     const id=++attempt;
-    film.play().catch(()=>{ if (attempt===id) reset(); });
+    film.play().catch(()=>{ if (attempt===id) unavailable(); });
   }
   pair.forEach((el,i)=>el.addEventListener("click",()=>{
-    if (scene.hasAttribute("data-playing")) return;
+    if (scene.hasAttribute("data-playing") || scene.hasAttribute("data-complete")) return;
+    settle();
     if (chosen===el) return reset();
     el.setAttribute("aria-pressed","true");
     if (chosen) {
@@ -321,6 +351,7 @@ function swap(scene) {
       [trial[i],trial[j]]=[trial[j],trial[i]];
       if (!check(trial,"rows")) {
         reset();
+        bounce(i,j);
         status.textContent=board[i].shape===board[j].shape
           ? "Those shapes are identical. Try a different pair."
           : "Still mixed. Look for the odd shape in each of the first two rows.";
@@ -340,22 +371,85 @@ function swap(scene) {
   });
   film.addEventListener("ended",()=>{
     if (!solved) return reset();
+    celebrate();
     status.textContent="One fix. All three rows match.";
     button.textContent="Reset board";
   });
-  film.addEventListener("error",()=>{
+  // The verifier and board still work when the recording cannot be loaded.
+  function unavailable(){
+    const correct=solved;
+    const source=pair[2].firstChild, dest=pair[3].firstChild;
     reset();
-    group.hidden=button.hidden=true;
-    status.textContent="";
-  });
+    if(correct){
+      pair[2].append(dest);
+      pair[3].append(source);
+      scene.setAttribute("data-complete","");
+      button.textContent="Reset board";
+      status.textContent="One fix. All three rows match.";
+      celebrate();
+    } else {
+      button.hidden=true;
+      status.textContent="Recording unavailable. Try a swap.";
+    }
+  }
+  film.addEventListener("error",()=>{ if (scene.hasAttribute("data-playing")) unavailable(); });
   group.hidden=button.hidden=false;
   reset();
-  button.addEventListener("click",()=>scene.hasAttribute("data-playing") ? reset() : play(false));
+  button.addEventListener("click",()=>scene.matches("[data-playing],[data-complete]") ? reset() : play(false));
   reduced.addEventListener("change",reset);
   document.addEventListener("visibilitychange",()=>{ if (document.hidden) reset(); });
   new IntersectionObserver(([entry])=>{
     if (!entry.isIntersecting && (chosen || scene.hasAttribute("data-playing"))) reset();
   }).observe(scene);
+}
+
+// A short damped impulse on the four outer pieces. Bound the offset by
+// piece width so an interaction cannot throw a piece onto a playing square.
+function resin(scene) {
+  const pieces=Array.from(scene.querySelectorAll(".cast__piece"),el=>({el,x:0,y:0,vx:0,vy:0,dx:0,dy:0}));
+  let last=0;
+  function step(now) {
+    const dt=Math.min(.028,(now-last)/1000);
+    last=now;
+    let moving=false;
+    for(const a of pieces) {
+      for(const axis of ["x","y"]) {
+        const v="v"+axis;
+        const distance=a["d"+axis]-a[axis];
+        a[v]+=(distance*235-17*a[v])*dt;
+        a[axis]+=a[v]*dt;
+        if(Math.abs(distance)+Math.abs(a[v])>.04) moving=true;
+      }
+      a.el.style.translate=a.x+"% "+a.y+"%";
+      a.el.style.rotate=(a.x*.58)+"deg";
+    }
+    if(moving && !reduced.matches && !document.hidden) request(step);
+  }
+  function spring(e) {
+    if(reduced.matches || (e.type==="pointermove" && e.pointerType!=="mouse")) return;
+    for(const a of pieces) {
+      const box=a.el.getBoundingClientRect();
+      const dx=(box.left+box.width/2-e.clientX)/box.width;
+      const dy=(box.top+box.height/2-e.clientY)/box.height;
+      const force=e.type==="pointerleave" ? 0 : 28*ease(1-Math.hypot(dx,dy)/1.54);
+      a.dx=dx*force;
+      a.dy=dy*force;
+    }
+    request(step);
+  }
+  scene.addEventListener("pointermove",spring,{passive:true});
+  scene.addEventListener("pointerleave",spring);
+  reduced.addEventListener("change",()=>{
+    for(const a of pieces){
+      a.x=a.y=a.vx=a.vy=a.dx=a.dy=0;
+      a.el.style.translate=a.el.style.rotate="";
+    }
+  });
+  return ()=>{
+    if(reduced.matches) return;
+    pieces.forEach((a,i)=>{a.vx=(i%2 ? 1 : -1)*220; a.vy=-350-i*70;});
+    request(step);
+  };
 }
 
 function devices(scene) {
