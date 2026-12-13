@@ -79,7 +79,7 @@
   --scene-depth: 1300px;
   --t-reveal: 700ms;
 
-  --masthead: 4.25rem;
+  --masthead: 3.55rem;
 }
 
 /* ---------------------------------------------------------------- Base */
@@ -133,7 +133,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 
 /* Chapter picker uses native keyboard and touch menus. */
 .chapters {
-  font: 500 .81rem var(--sans); background: var(--bg); color: var(--accent);
+  font: 500 .81rem var(--sans); background: transparent; color: var(--accent);
   font-variant-numeric: tabular-nums; min-height: 44px; width: 12.25rem; border: 0; cursor: pointer;
 }
 .page-home .masthead::after {
@@ -213,7 +213,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 /* ---------------------------------------------------------------- Masthead + nav */
 .masthead {
   position: sticky; top: 0; z-index: 50;
-  background: var(--bg);
+  background:rgb(247 246 242 / .96);
   border-bottom: 1px solid transparent;
   transition: border-color var(--t-hover) ease;
 }
@@ -2006,4 +2006,17 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .portrait-sweep { top:.4rem; bottom:auto; right:auto; left:0; font-size:.75rem; background:transparent; }
   .portrait-sweep::before { display:block; text-align:left; }
   .portrait-sweep { max-width:6em; text-align:left; padding:0; }
+}
+.masthead[data-scrolled] { backdrop-filter:blur(10px); background:rgb(247 246 242 / .91); }
+.nav__link[data-here] { color:var(--text); }
+.nav__link[data-here]::after { transform:scaleX(1); }
+.nav__cv { border:none; margin-left:.45rem; padding-inline:.65rem 0; color:var(--accent); }
+.chapters { font-size:.9rem; }
+.chapters option { color:var(--text); background:var(--bg); }
+.toolset summary { cursor:pointer; padding-block:.8rem; font-size:.92rem; color:var(--accent); width:fit-content; }
+.toolset p { font-size:1rem; line-height:1.55; padding:0 0 .75rem; }
+.fen__team:has(details[open]) { border-color:var(--accent); }
+@media(prefers-reduced-motion:no-preference) {
+  .toolset[open] p { animation:resolve .34s var(--ease-out); }
+  .nav__link:active,.nav__cv:active,.portrait-sweep:active { scale:.965; }
 }

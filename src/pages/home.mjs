@@ -52,6 +52,10 @@ function fenergoSummary() {
           <span class="fen__team-when">${t.when}</span>
           <h3 class="fen__team-name">${t.name}${t.status === "complete" ? html` <span class="fen__done">Completed</span>` : ""}</h3>
           <p class="fen__team-text">${narrative[t.id]}</p>
+          <details class="toolset">
+            <summary>Tools and methods<span class="visually-hidden"> for ${t.name}</span></summary>
+            <p>${t.skills.join(" · ")}</p>
+          </details>
         </li>`
         )}
       </ol>

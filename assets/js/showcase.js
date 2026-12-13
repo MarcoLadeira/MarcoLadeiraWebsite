@@ -305,7 +305,7 @@ function chapters() {
     const name = section.classList.contains("show") ? title.innerText : {
       "hero-name":"Intro","fen-title":"Fenergo","caps-title":"Skills","contact-title":"Contact",
     }[title.id];
-    picker.add(new Option(String(i).padStart(2,"0")+"  "+name, title.id));
+    picker.add(new Option(String(i).padStart(2,"0")+"   /   "+name, title.id));
     return title;
   });
   const control = document.createElement("span");
@@ -324,7 +324,13 @@ function chapters() {
     const index = Math.max(0,sections.findLastIndex(el => el.getBoundingClientRect().top <= innerHeight*.42));
     if (document.activeElement !== picker && picker.selectedIndex !== index) picker.selectedIndex = index;
     const number = String(index).padStart(2,"0");
-    if (label.textContent !== number) label.textContent = number;
+    if (label.textContent !== number) {
+      label.textContent = number;
+      const active=["","Experience","Work","Work","Work","Work","","Contact"][index];
+      for(const link of header.querySelectorAll(".nav__link")) {
+        link.toggleAttribute("data-here",link.textContent.trim()===active);
+      }
+    }
     header.parentElement.style.setProperty("--progress",clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
   }
   function queue() { request(refresh); }
