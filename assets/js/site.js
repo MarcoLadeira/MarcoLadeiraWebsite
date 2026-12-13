@@ -220,7 +220,8 @@ function initTransitions() {
       named.push(el);
     }
     const shared = named.splice(0);
-    transition.finished.finally(() => shared.forEach(el=>el.style.removeProperty("view-transition-name")));
+    const clear = () => shared.forEach(el=>el.style.removeProperty("view-transition-name"));
+    transition.finished.then(clear,clear);
   }
   addEventListener("pageswap",e=>connect(e.viewTransition,e.activation?.entry));
   addEventListener("pagereveal",e=>{

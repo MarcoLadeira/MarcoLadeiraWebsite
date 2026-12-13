@@ -66,7 +66,7 @@ export function indexRow({ href, name, kind, sub, role, year, status, thumb, thu
     <span class="index__kind">${kind}<span class="visually-hidden">, </span><span class="index__sub">${sub}</span></span>
     <span class="index__role">${role}</span>
     <span class="index__year">${year}<span class="visually-hidden">, </span><span class="index__sub">${status}</span></span>
-    ${thumb ? html`<span class="index__thumb" data-vt="${slug}">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span class="index__thumb index__thumb--type" aria-hidden="true"><span>${tile[0]}</span><span>${tile[1]}</span></span>`}
+    ${thumb ? html`<span class="index__thumb" data-vt="${slug}">${img(thumb, { alt: thumbAlt, sizes: "(min-width: 900px) 240px, 40vw" })}</span>` : html`<span data-vt="${slug}" class="index__thumb index__thumb--type" aria-hidden="true"><span>${tile[0]}</span><span>${tile[1]}</span></span>`}
   </a>
 </li>`;
 }

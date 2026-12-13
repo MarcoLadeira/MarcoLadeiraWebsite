@@ -271,6 +271,17 @@ if (window.IntersectionObserver && window.ResizeObserver) {
   });
   document.querySelectorAll(".run").forEach(runDiagram);
   document.querySelectorAll(".show--vesta").forEach(handoff);
+  const copy=document.querySelector(".closer .email__copy");
+  copy?.addEventListener("pointermove",e=>{
+    if (reduced.matches || e.pointerType!=="mouse") return;
+    const rect=copy.getBoundingClientRect();
+    copy.style.setProperty("--pull-x",(e.clientX-rect.x-rect.width/2)*.12+"px");
+    copy.style.setProperty("--pull-y",(e.clientY-rect.y-rect.height/2)*.14+"px");
+  });
+  copy?.addEventListener("pointerleave",()=>{
+    copy.style.removeProperty("--pull-x");
+    copy.style.removeProperty("--pull-y");
+  });
   const exposure=document.querySelector(".exposure");
   document.querySelector("[data-epic]")?.addEventListener("click",event=>{
     if (!exposure?.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;

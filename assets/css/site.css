@@ -151,11 +151,20 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 .page-home .masthead__inner { gap: .45rem; }
 .chapter-control > span { display: none; }
+@media(min-width:941px) {
+  .chapter-control { display:flex; align-items:center; gap:1rem; }
+  .chapter-control::before { content:""; width:1.75rem; height:1px; background:var(--line-3); }
+  .chapters { width:11rem; }
+}
+@media(min-width:1100px) {
+  .chapter-control::before { content:"Chapter"; width:auto; height:auto; background:none; color:var(--muted); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+}
 @media(max-width:940px) {
   .chapter-control { display: grid; position: relative; place-items: center; width: 44px; height: 44px; }
   .chapter-control:focus-within { outline: 2px solid var(--accent); }
   .chapter-control > span { display: block; font-size: .82rem; color: var(--accent); }
-  .chapter-control > span::after { content: " ⌄"; }
+  .chapter-control > span::after { content:""; display:inline-block; width:.38rem; height:.38rem;
+    transform: translateY(-.17rem) rotate(45deg); border:solid currentColor; border-width:0 1px 1px 0; margin-left:.5rem; }
   .chapters { position: absolute; inset: 0; width: 100%; opacity: 0; }
 }
 @media(max-width:365px) { .page-home .wordmark { font-size: .73rem; } }
@@ -323,6 +332,27 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 /* One rule per section: the label's. Lists inside a section never draw a second one. */
 .section__main > .posts, .section__main.xp > .xp__row:first-child, .section__main.langs, .section__main--flush > .posts { border-top: 0; }
 .section__main.xp > .xp__row:first-child { padding-top: var(--s-2); }
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :is(.hero__actions a,.epic,.closer .email__address,.show__go) {
+    background-image: linear-gradient(currentColor,currentColor);
+    background-size:0 1px; background-position: right bottom; background-repeat:no-repeat;
+    transition:background-size 235ms var(--ease-out), transform 160ms ease, color 180ms ease;
+  }
+  :is(.hero__actions a,.epic,.closer .email__address,.show__go):hover {
+    background-size:100% 1px; background-position:left bottom;
+  }
+  :is(.hero__actions a,.epic,.closer .email__address,.show__go,.swap-control):active { transform:scale(.976); }
+  .epic .icon, .hero__actions .icon { transition: translate 220ms var(--ease-out); }
+  :is(.epic,.hero__actions a):hover .icon { translate: 2px -2px; }
+  .closer .email__copy { transition:translate 210ms var(--ease-out),transform 150ms ease; translate:var(--pull-x,0) var(--pull-y,0); }
+}
+.page-home :is(a,button,select):focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+.page-home .handset .pair button:focus-visible { outline-color:#fffa8b; }
+.page-home .hero__lead { color:var(--body); }
+@media (max-width:959px) {
+  [data-current] #show-oddlings { scroll-margin-top: calc(var(--masthead) + min(96vw, 36rem) + 10rem); }
+}
 
 /* ---------------------------------------------------------------- Hero */
 .page-home { --bg: #090a0b; }
