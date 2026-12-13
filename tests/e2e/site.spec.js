@@ -333,3 +333,54 @@ test("scrub Vesta and redirect an inspection without waiting for the camera",asy
   await slider.press("ArrowRight");
   await expect(slider).toHaveAttribute("aria-valuetext","1% separated");
 });
+test("recorded Vesta cues seek to a paused action without autoplay", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("#show-vesta");
+  const recording=page.locator(".show--vesta video");
+  const cues=page.locator(".cue button");
+  await cues.nth(2).press("Enter");
+  await expect.poll(()=>recording.evaluate(v=>v.currentTime)).toBeCloseTo(13.6,1);
+  await expect(cues.nth(2)).toHaveAttribute("aria-pressed","true");
+  await cues.first().press("Space");
+  await expect.poll(()=>recording.evaluate(v=>v.currentTime)).toBeCloseTo(6.9,1);
+  expect(await recording.evaluate(v=>v.paused)).toBe(true);
+});
+
+test("charging and forecast controls show the corresponding evidence",async ({page})=>{
+  await page.goto("#show-savetheplanet");
+  await page.locator(".study").press("Space");
+  await page.locator(".plan").press("Enter");
+  await expect(page.locator(".charge img")).toBeVisible();
+  await expect(page.locator(".week")).toBeHidden();
+  await page.locator(".study").press("Enter");
+  await expect(page.locator(".week input")).toBeVisible();
+  await expect(page.locator(".charge")).toBeHidden();
+});
+
+test("observation time, image and source stay matched on rapid keyboard changes",async ({page})=>{
+  await page.goto("#show-nasa");
+  await page.locator("[data-epic]").press("Enter");
+  const slots=page.locator(".observations button");
+  await slots.first().press("End");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.locator(".observation")).toContainText("18:01 UTC");
+  await expect(page.locator(".exposure a")).toHaveAttribute("href",/181138.jpg$/);
+  await expect(page.locator(".exposure__disc img")).toHaveAttribute("src",/181138.jpg$/);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-epic]")).toBeFocused();
+  await expect(slots.nth(2)).toHaveAttribute("aria-pressed","true");
+});
+
+test("a missing success video leaves a playable puzzle and reset",async ({page})=>{
+  await page.route("**/one-solve.mp4",route=>route.abort());
+  await page.goto("#show-oddlings");
+  const tiles=page.locator(".pair button");
+  await tiles.nth(0).press("Space");
+  await tiles.nth(6).press("Space");
+  await expect(page.locator(".pair-status")).toContainText("Still mixed");
+  await tiles.nth(2).press("Space");
+  await tiles.nth(3).press("Space");
+  await expect(page.locator(".pair-status")).toContainText("All three rows match");
+  await page.locator(".swap-control").press("Space");
+  await expect(tiles.nth(2).locator("img")).toHaveAttribute("src",/tile-diamond.webp$/);
+});

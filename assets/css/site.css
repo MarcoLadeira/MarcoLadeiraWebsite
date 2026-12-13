@@ -2285,7 +2285,7 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
  .orbit__title .show__kicker { opacity:var(--lift-off,1); }
  .globe::before { mask:linear-gradient(black,transparent 46%); background-position:center 45%; }
  .orbit__title:focus-within .show__name { opacity:1; }
- .orbit__title .show__name { opacity:clamp(.05, 2.8 * var(--lift-off,1) - 1.54, 1); }
+ .orbit__title .show__name { opacity:clamp(0, 2.8 * var(--lift-off,1) - 1.54, 1); }
  .show--oddlings[data-entering] .pair { transition:none; }
 }
 /* An open folio. The selected line and the photograph travel together. */
@@ -2328,3 +2328,38 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .closer__title span { translate:calc(min(var(--pass,0),0)*-13vw) 0; }
   .closer__title span+span { translate:calc(min(var(--pass,0),0)*13vw) 0; }
 }
+/* Matching chapter tints retain a light reading surface behind every menu. */
+.page-home .masthead[data-chapter="02"] { --tint:#edf1f9; --accent:#1247a2; }
+.page-home .masthead[data-chapter="03"] { --tint:#fcf1dc; --accent:#84380b; }
+.page-home .masthead[data-chapter="04"] { --tint:#e4ede3; --accent:#135d40; }
+.page-home .masthead[data-chapter="05"] { --tint:#e3ebfa; --accent:#153a82; }
+.page-home .masthead[data-chapter][data-scrolled] { background:var(--tint,#f7f6f2); }
+.nav__link::after { transform-origin:var(--origin,left); }
+.action-hint { position:fixed; z-index:52; left:0; top:0; background:#0b1528; color:white; padding:.46rem .76rem; border:1px solid #fff6; border-radius:1.75rem; pointer-events:none; font-size:.84rem; }
+.next__preview { position:relative; isolation:isolate; display:grid; overflow:hidden; background:#172132; aspect-ratio:2.08; place-items:center; }
+.next__preview.evidence--oddlings { background:#f6e8cd; }
+.next__preview.evidence--savetheplanet { background:#c1d9cb; }
+.next__preview img { position:absolute; width:84%; top:13%; rotate:-6deg; box-shadow:0 12px 32px #0715357a; }
+.next__link:has(.next__preview) .next__name { letter-spacing:-.061em; font-weight:510; font-stretch:100%; }
+@media(min-width:960px){
+ .next__link:has(.next__preview) { grid-template-columns:52% 43%; column-gap:5%; align-items:center; }
+ .next__link:has(.next__preview) .next__name { align-self:start; font-size:min(6.7vw,7.3rem); overflow-wrap:anywhere; }
+ .next__link:has(.next__preview) .next__label { align-self:end; }
+ .next__preview { grid-column:2; grid-row:1/3; }
+}
+@media(max-width:959px) {
+ .next__preview { margin-block:1rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .page-home .masthead { transition:background .3s ease,border-color .2s ease; }
+ .show__go .icon,.next__link .icon { transition:translate .24s var(--ease-out), transform .21s var(--ease-out); }
+ .next__preview img { transition:transform .68s var(--ease-out); }
+ .next__link:is(:hover,:focus-visible) .next__preview img { transform:scale(1.09) rotate(6deg) translateY(-4%); }
+ :is(.hero__actions a,.epic,.show__go):hover { background-position:var(--origin,left) bottom; }
+}
+#contact-title { scroll-margin-top:calc(10rem + min(33cqi,43svh)); }
+@media(max-width:699px){ #contact-title { scroll-margin-top:calc(10rem + 73cqi); } }
+#show-nasa { scroll-margin-top:max(12rem,23svh); }
+#show-savetheplanet { scroll-margin-top:max(7rem,15svh); }
+#show-vesta { scroll-margin-top:calc(var(--masthead) + 4.3rem); }
+@media(min-width:960px){ #show-oddlings { scroll-margin-top:33svh; } }

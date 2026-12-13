@@ -5,7 +5,7 @@ import { projects, archive } from "../data/projects.mjs";
 import { fenergo } from "../data/experience.mjs";
 import { stage, indexRow } from "../components/work.mjs";
 import { progression } from "../components/progression.mjs";
-import { shot, clip, mediaInfo } from "../components/media.mjs";
+import { shot, clip, mediaInfo, img } from "../components/media.mjs";
 import { icon } from "../components/icons.mjs";
 
 /* ------------------------------------------------------------------ Work index */
@@ -174,7 +174,8 @@ export function caseStudy(p, index) {
     <div class="wrap">
       <a href="${url(`work/${next.slug}/`)}" class="next__link">
         <span class="next__label">Next case study</span>
-        <span class="next__name">${next.name} ${raw(icon("arrow-right"))}</span>
+        <span class="next__preview evidence--${next.slug}" data-vt="${next.slug}" aria-hidden="true">${img(next.stage.main,{decorative:true,sizes:"(min-width:960px) 42vw, 90vw"})}</span>
+        <span class="next__name" data-vt-title="${next.slug}">${next.name} ${raw(icon("arrow-right"))}</span>
       </a>
     </div>
   </nav>

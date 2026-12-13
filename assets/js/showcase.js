@@ -489,6 +489,11 @@ function chapters() {
     location.hash = target.id;
     target.setAttribute("tabindex","-1");
     target.focus({preventScroll:true});
+    // Frame the chapter, including any artwork above its heading. Keep the
+    // real heading in the hash and focused for history and screen readers.
+    const chapter=target.closest(".hero,.valley,.orbit,.closer,.caps-section")
+      || target.closest(".show--oddlings")?.querySelector(".show__media");
+    if (chapter) chapter.scrollIntoView({block:"center",behavior:"instant"});
   });
   function refresh() {
     const index = Math.max(0,sections.findLastIndex(el => el.getBoundingClientRect().top <= innerHeight*.42));
@@ -496,6 +501,7 @@ function chapters() {
     const number = String(index).padStart(2,"0");
     if (label.textContent !== number) {
       label.textContent = number;
+      header.parentElement.dataset.chapter=number;
       const active=["","Experience","Work","Work","Work","Work","","Contact"][index];
       for(const link of header.querySelectorAll(".nav__link")) {
         link.toggleAttribute("data-here",link.textContent.trim()===active);
@@ -630,6 +636,7 @@ if (window.IntersectionObserver && window.ResizeObserver) {
   indexEvidence();
   inspectEarth();
   chapters();
+  actionHints();
   const work=document.querySelector(".work-section__head");
   if(work) watch(work,rect=>{
     work.style.setProperty("--line",ease((innerHeight-rect.top)/(.62*innerHeight)));
@@ -822,4 +829,33 @@ function indexEvidence() {
   });
   index.setAttribute("data-ready","");
   select(selected);
+}
+// Only mark interactive image surfaces. Labels disappear on scroll or a key
+// press, never replace the system cursor, and never capture pointer events.
+function actionHints() {
+  const fine=matchMedia("(hover:hover) and (pointer:fine)");
+  const hint=document.createElement("span");
+  hint.className="action-hint";
+  hint.setAttribute("aria-hidden","true");
+  hint.hidden=true;
+  document.body.append(hint);
+  const clear=()=>{hint.hidden=true;};
+  for(const [selector,action] of [
+    [".globe.inspectable","Inspect"],[".evidence","View case"],
+    [".show--vesta video","Play"],[".run__view","Inspect"]
+  ]){
+    document.querySelectorAll(selector).forEach(el=>{
+      el.addEventListener("pointermove",e=>{
+        if(e.pointerType!=="mouse" || !fine.matches || reduced.matches ||
+          e.buttons || (el.matches(".run__view") && !e.target.closest(".run__cut[data-raised]"))) return clear();
+        const label=el.matches("video") && !el.paused ? "Pause" : action;
+        if(hint.textContent!==label) hint.textContent=label;
+        hint.style.translate=Math.min(innerWidth-104,e.clientX+16)+"px "+Math.min(innerHeight-48,e.clientY+18)+"px";
+        hint.hidden=false;
+      },{passive:true});
+      el.addEventListener("pointerleave",clear);
+    });
+  }
+  for(const name of ["scroll","pointerdown","keydown","blur","pagehide"]) window.addEventListener(name,clear,{passive:true});
+  reduced.addEventListener("change",clear);
 }

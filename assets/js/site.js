@@ -7,6 +7,21 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 function initMasthead() {
   const head = document.querySelector("[data-masthead]");
   if (!head || !("IntersectionObserver" in window)) return;
+  for(const link of document.querySelectorAll(".nav__link,.show__go,.next__link,.hero__actions a,.epic")) {
+    link.addEventListener("pointerenter",event=>{
+      if(reduceMotion.matches || event.pointerType!=="mouse") return;
+      const rect=link.getBoundingClientRect();
+      link.style.setProperty("--origin",event.clientX<rect.left+rect.width/2 ? "left" : "right");
+    });
+    const arrow=link.querySelector(".icon");
+    if(!arrow) continue;
+    link.addEventListener("pointermove",event=>{
+      if(reduceMotion.matches || event.pointerType!=="mouse") return;
+      const rect=link.getBoundingClientRect();
+      arrow.style.translate=(6*(event.clientX-rect.left)/rect.width-3)+"px "+(5*(event.clientY-rect.top)/rect.height-2.5)+"px";
+    },{passive:true});
+    link.addEventListener("pointerleave",()=>arrow.style.removeProperty("translate"));
+  }
   const sentinel = document.createElement("div");
   sentinel.setAttribute("aria-hidden", "true");
   sentinel.style.cssText = "position:absolute;top:0;height:8px;width:1px;pointer-events:none";
