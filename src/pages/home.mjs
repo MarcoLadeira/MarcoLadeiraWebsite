@@ -84,7 +84,7 @@ function capabilityList() {
         ${[0,1,2,3].map(i=>html`<path pathLength="1" d="M${70*i} ${165+i*7} C330 ${180-i*5} 505 ${10+i*26} 784 ${10+i*13}" />`)}
         ${[0,1,2,3].map(i=>html`<circle cx="${i*70}" cy="${165+i*7}" r="3"/>`)}
       </svg>
-      <p class="section__label">What I work on</p>
+      <p class="section__label">Capabilities</p>
       <h2 class="caps__heading" id="caps-title">Engineering index</h2>
     </div>
     <ol class="cap" data-reveal="list">
@@ -136,7 +136,7 @@ ${fenergoSummary()}
   ${showcase(byslug.oddlings)}
   ${showcase(byslug.savetheplanet)}
   ${showcase(byslug.nasa)}
-  <div class="work-section__more"><div class="wrap"><p><a class="link" href="${url("work/")}">All work, including earlier projects ${raw(icon("arrow-right"))}</a></p></div></div>
+  <div class="work-section__more"><div class="wrap"><p><a class="link" href="${url("work/")}">All projects ${raw(icon("arrow-right"))}</a></p></div></div>
 </section>
 
 ${capabilityList()}
@@ -147,11 +147,11 @@ ${capabilityList()}
     <div class="closer__head">
       <div class="closer__top"><span>Contact</span><a href="#intro">Back to top ↑</a></div>
       <div class="closer__portrait" aria-hidden="true"><img src="${url("assets/img/marco/relief.webp")}" alt="" width="1150" height="1150" loading="lazy"></div>
-      <h2 class="closer__title" id="contact-title">Say <em>hello.</em></h2>
+      <h2 class="closer__title" id="contact-title"><span>Marco</span> <span>Ladeira</span></h2>
     </div>
     <div class="closer__main">
       ${emailBlock()}
-      <p class="closer__more"><a href="${site.linkedin}" rel="me noopener">LinkedIn</a> and <a href="${site.github}" rel="me noopener">GitHub</a>.</p>
+      <p class="closer__more"><a href="${url(site.cv)}" download>CV</a> · <a href="${site.linkedin}" rel="me noopener">LinkedIn</a> · <a href="${site.github}" rel="me noopener">GitHub</a></p>
     </div>
   </div>
 </section>

@@ -789,6 +789,7 @@ function indexEvidence() {
   function select(i) {
     index.style.setProperty("--direction",i<selected ? -1 : 1);
     selected=i;
+    index.style.setProperty("--selected",i);
     buttons.forEach((button,j)=>{
       button.setAttribute("aria-expanded",String(i===j));
       panels[j].hidden=i!==j;
@@ -800,6 +801,9 @@ function indexEvidence() {
     button.type="button";
     button.textContent=title.textContent;
     button.setAttribute("aria-controls",panels[i].id);
+    button.addEventListener("pointerenter",event=>{
+      if(event.pointerType==="mouse" && innerWidth>=960 && !index.contains(document.activeElement)) select(i);
+    });
     title.replaceChildren(button);
     button.addEventListener("click",()=>{
       select(i);

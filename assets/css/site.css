@@ -2288,3 +2288,43 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
  .orbit__title .show__name { opacity:clamp(.05, 2.8 * var(--lift-off,1) - 1.54, 1); }
  .show--oddlings[data-entering] .pair { transition:none; }
 }
+/* An open folio. The selected line and the photograph travel together. */
+.caps-section { background:linear-gradient(#e9edf0,#faf9f5 85%); }
+.caps__heading { font-size:clamp(2.35rem,8vw,9rem); }
+.cap[data-ready] .evidence { aspect-ratio:1.79; }
+.evidence--fenergo span { text-shadow:none; }
+.evidence--vesta img { top:15%; width:96%; }
+.evidence--oddlings img { top:5%; width:74%; }
+.cap__title button::after { margin-left:auto; }
+.cap__title button[aria-expanded=true]::after { rotate:0deg; }
+.cap__title button[aria-expanded=true]::before { color:white; background:var(--accent); }
+.cap__title button::before { padding:.28rem .4rem; border-radius:2px; }
+@media(min-width:960px) {
+  .caps-section .caps__head .section__label { padding-top:0; border-top:0; margin-bottom:1.3rem; }
+  .caps-section .wrap { padding-block:0; }
+  .caps-section.section { padding-block:clamp(3rem,6.6svh,6rem); }
+  .cap[data-ready] { margin-top:clamp(1.7rem,4svh,3.8rem); grid-template-columns:42% 52%; column-gap:6%; position:relative; grid-template-rows:repeat(4,1fr); }
+  .cap[data-ready]::before { content:""; position:absolute; width:2px; height:25%; left:0; top:0; background:var(--accent); translate:0 calc(var(--selected,1)*100%); }
+  .cap[data-ready] .cap__title { padding:1rem 0 1rem 1.75rem; }
+  .cap[data-ready] .cap__panel { align-self:start; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .cap[data-ready]::before { transition:translate .46s var(--ease-out); }
+ .cap[data-ready] .cap__panel:not([hidden]) .evidence img { animation:print-in .57s var(--ease-out); }
+ @keyframes print-in { from { translate:0 calc(10% * var(--direction,1)); scale:1.09; } }
+}
+.closer { background:radial-gradient(ellipse at 50% 58%,#dce4f6,transparent 58%),#faf9f5; }
+.closer__portrait:has(canvas) img,.closer__portrait::before { display:none; }
+.closer__portrait canvas { position:absolute; width:min(52cqi,65svh); left:50%; top:1%; transform:translateX(-55%); mask-image:linear-gradient(black 58%,transparent 89%); }
+.closer__title { font-size:13.05cqi; font-weight:520; letter-spacing:-.075em; text-transform:uppercase; text-shadow:none; margin:-.05em 0 .24em; }
+.closer__title span { display:inline-block; }
+.closer__more a { min-height:44px; margin-inline:.48rem; }
+@media(max-width:699px) {
+  .closer__portrait canvas { width:114cqi; }
+  .closer__title { font-size:24cqi; white-space:normal; line-height:.84; margin-bottom:.38em; }
+  .closer__main { gap:.7rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .closer__title span { translate:calc(min(var(--pass,0),0)*-13vw) 0; }
+  .closer__title span+span { translate:calc(min(var(--pass,0),0)*13vw) 0; }
+}

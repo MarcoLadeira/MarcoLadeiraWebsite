@@ -285,7 +285,7 @@ async function start() {
       figure.classList.toggle("in-flight",scroll>.12);
       canvas.style.translate=scroll ? fromX*travel+"px "+fromY*lift+"px" : "";
       printer.draw(seconds,x,y,pressure,scroll,vx,vy,nodes);
-      if (!canvas.isConnected) figure.append(canvas);
+      if (canvas.parentElement!==figure) figure.append(canvas);
       if (seconds < 1.91 || moving || launched!==null) request();
     }
     function pause() {
@@ -293,6 +293,37 @@ async function start() {
       launched=null;
       frame = pressure = speed = target = 0;
     }
+    // A single GPU buffer travels between the two ends of the page. A jump
+    // link can cross both observers within one frame, so check the live
+    // destination bounds before moving the canvas.
+    const bookend=document.querySelector(".closer__portrait");
+    const closing=bookend.closest(".closer");
+    const lastRail=new Float32Array([96,230,364]);
+    function reconstruct(){
+      if(signal.aborted || document.hidden) return;
+      const rect=closing.getBoundingClientRect();
+      if(rect.top>=innerHeight || rect.bottom<=0) return;
+      const progress=ease((innerHeight-rect.top)/(.86*innerHeight));
+      canvas.style.translate="";
+      if(canvas.parentElement!==bookend) bookend.append(canvas);
+      printer.draw(.96+progress*1.04,.5,.5,0,.72*(1-progress),0,0,lastRail);
+    }
+    function queueFinale(){ enqueue(reconstruct); }
+    const lastScene=new IntersectionObserver(([entry])=>{
+      if(signal.aborted) return;
+      if(entry.isIntersecting){
+        window.addEventListener("scroll",queueFinale,passive);
+        window.addEventListener("resize",queueFinale,passive);
+        document.addEventListener("visibilitychange",queueFinale,passive);
+        queueFinale();
+      } else {
+        window.removeEventListener("scroll",queueFinale);
+        window.removeEventListener("resize",queueFinale);
+        document.removeEventListener("visibilitychange",queueFinale);
+        cancel(reconstruct);
+      }
+    });
+    lastScene.observe(closing);
     const io = new IntersectionObserver(([entry]) => {
       if (signal.aborted) return;
       visible = entry.isIntersecting;
@@ -338,6 +369,8 @@ async function start() {
     signal.addEventListener("abort", () => {
       pause();
       io.disconnect();
+      lastScene.disconnect();
+      cancel(reconstruct);
       resize.disconnect();
       figure.classList.remove("in-flight");
       cut.hidden=true;
