@@ -350,6 +350,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 /* The name is the back plane. The print projects through the gap between
    words and the two captions sit above it, on opposite sides of the frame. */
 .hero { overflow:clip; }
+.hero:has(.in-flight) { overflow:clip visible; }
+.hero .hero__portrait.in-flight { mask:none; pointer-events:none; }
 .hero > .wrap { container-type:inline-size; }
 .hero__stage {
   position:relative; isolation:isolate; min-height:calc(100svh - var(--masthead) - 4.65rem);
@@ -384,7 +386,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .hero__actions a:first-child .icon { transform:rotate(-45deg); }
 .hero__actions .icon { color:var(--accent); }
 .hero__index { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between;
-  border-top:1px solid var(--line-2); min-height:4.65rem; background:var(--bg); }
+  border-top:1px solid var(--line-2); min-height:4.65rem; background:none; }
 .hero__index ol { padding:0; list-style:none; display:flex; gap:4cqi; }
 .hero__scroll,.cover span { font-size:.75rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); }
 .hero__scroll .icon { transform:rotate(90deg); }
@@ -2096,4 +2098,29 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .hero__actions a { font-size:.8rem; gap:.3rem; }
   .hero__actions .icon { display:none; }
   .portrait-sweep,.title-cut { top:auto; bottom:.35rem; width:auto; }
+}
+.fen .fen__title { font:500 clamp(1.7rem,3.55vw,4.6rem)/1 var(--sans); letter-spacing:-.05em; }
+.fen .fen__title em { font:550 min(9.75vw,10.8rem)/1 var(--display); letter-spacing:-.077em; color:var(--text); margin-left:-.055em; }
+.fen__team[data-reached] .fen__team-name { color:var(--text); }
+.fen__teams .fen__team[data-current-team] .fen__team-name { color:var(--accent); }
+.fen__teams .fen__team[data-current-team]::before { box-shadow:0 0 0 7px #244bce1a; }
+.fen__team summary::marker { color:var(--accent); }
+.fen__role.is-current .fen__role-name { font-weight:580; letter-spacing:-.042em; }
+@media(min-width:960px) {
+  .fen .fen__titles { align-self:center; padding-top:.7rem; }
+  .fen .fen__role.is-current .fen__role-name { font-size:clamp(2rem,4.1vw,4.7rem); line-height:1; }
+  .fen__role.is-current .fen__arrow { color:var(--accent); }
+}
+@media(max-width:959px) {
+  .fen .fen__title em { font-size:22vw; }
+  .fen__role.is-current .fen__role-name { font-size:1.55rem; }
+}
+.hero:has(.in-flight) .hero__index ol { background:var(--bg); }
+.fen__team { z-index:1; }
+.fen__team :is(.fen__team-text,.fen__team-name,.fen__team-when) { background:var(--bg); }
+@media(max-width:959px) {
+  .hero:has(.in-flight) :is(.hero__statement,.hero__intro,.hero__word:last-child) { background:var(--bg); }
+  .hero:has(.in-flight) .hero__statement { box-shadow:0 0 0 1.1rem var(--bg); }
+  .hero:has(.in-flight) .hero__intro { box-shadow:0 1rem 0 var(--bg); }
+  .fen :is(.fen__head,.fen__titles) { position:relative; background:var(--bg); }
 }

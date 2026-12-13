@@ -44,7 +44,8 @@ export function watch(scene, paint, { interactive=false, camera=false }={}) {
     last=now;
     x+=(px-x)*blend;
     y+=(py-y)*blend;
-    paint(rect,x,y,velocity);
+    const local=clamp((innerHeight-rect.top)/(innerHeight+rect.height));
+    paint(rect,x,y,velocity,local);
     if(Math.abs(x-px)+Math.abs(y-py)>.002) schedule();
   }
   update.scene=scene;

@@ -1,4 +1,4 @@
-import { reduced, clamp, ease, request, cancel } from "./director.js";
+import { reduced, clamp, ease, request, cancel } from "./director.js?v=7";
 
 // Vesta and ONE share a scroll-driven, two-texture pigment field.
 const vs = `#version 300 es

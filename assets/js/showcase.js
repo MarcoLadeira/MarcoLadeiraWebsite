@@ -1,5 +1,5 @@
 import { check } from "./verifier.js";
-import { reduced, clamp, ease, watch, request } from "./director.js";
+import { reduced, clamp, ease, watch, request } from "./director.js?v=7";
 
 // Pixel bounds from vesta/running, then elevation as a percentage of the screen width.
 const parts = [
@@ -132,11 +132,11 @@ function runDiagram(scene) {
   new ResizeObserver(fit).observe(stage);
   window.addEventListener("resize", fit);
   fit();
-  const schedule = watch(scene, (rect, pan, pitch) => {
+  const schedule = watch(scene, (rect, pan, pitch, velocity, travel) => {
     // When a scroll takes back control, the plate must track the recording
     // directly. Its selection transition would otherwise interpolate old bounds.
     if (scene.hasAttribute("data-inspecting") && Math.abs(scrollY-startY)>innerHeight*.09) endInspectionMotion();
-    const travel = (innerHeight - rect.top) / (innerHeight + rect.height);
+
     // Where the whole assembly fits, let it seat before the camera starts its orbit.
     const hold = scene.hasAttribute("data-hold");
     const approach = ease((travel - (hold ? .33 : .19)) / (hold ? .14 : .27));
@@ -321,8 +321,8 @@ function swap(scene) {
 
 function devices(scene) {
   swap(scene);
-  watch(scene, (rect,x,y) => {
-    const scroll = 2 * ease((innerHeight - rect.top) / (innerHeight + rect.height)) - 1;
+  watch(scene, (rect,x,y,velocity,local) => {
+    const scroll = 2*ease(local)-1;
     scene.style.setProperty("--sweep", scroll.toFixed(3));
     scene.style.setProperty("--drop",ease((innerHeight*.065-rect.top)/(rect.height*.74)));
 
@@ -417,8 +417,8 @@ function landscape(scene) {
       if (reduced.matches) for (const row of traces) row.querySelector("svg").removeAttribute("style");
     });
   }
-  watch(scene,(box,x,y)=>{
-    const progress = 2*ease((innerHeight-box.top)/(innerHeight+box.height))-1;
+  watch(scene,(box,x,y,velocity,local)=>{
+    const progress = 2*ease(local)-1;
     scene.style.setProperty("--pass",progress.toFixed(3));
     if (scene.classList.contains("orbit")) {
       scene.style.setProperty("--land",ease((box.top/innerHeight-.09)/.60));
@@ -460,7 +460,9 @@ if (window.IntersectionObserver && window.ResizeObserver) {
       const pos=innerHeight*.79-rect.top;
       teams.style.setProperty("--read",clamp((pos-28)/Math.max(1,rect.height-80)));
       teams.closest(".fen").style.setProperty("--progression",ease(pos/rect.height));
+      const current=Math.max(0,roles.findLastIndex(row=>pos>=row.offsetTop+28));
       for(const row of roles){
+        row.toggleAttribute("data-current-team",row===roles[current]);
         row.toggleAttribute("data-reached",pos>=row.offsetTop+28);
       }
     });

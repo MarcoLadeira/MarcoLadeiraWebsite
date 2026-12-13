@@ -36,8 +36,8 @@ function fenergoSummary() {
   <div class="wrap fen__grid">
     <header class="fen__head">
       <p class="section__label">Experience · Dublin, Ireland</p>
-      <h2 class="fen__title" id="fen-title" data-vt-title="fenergo">Engineering<br>at <em>Fenergo</em></h2>
-      <p class="fen__intro">I progressed from Graduate to Associate in a year.</p>
+      <h2 class="fen__title" id="fen-title" data-vt-title="fenergo">Engineering at<br><em>Fenergo</em></h2>
+      <p class="fen__intro">From Graduate to Associate in one year.</p>
       <p class="fen__more"><a class="link" href="${url("work/fenergo/")}">Read the case study ${raw(icon("arrow-right"))}</a></p>
     </header>
     <div class="fen__body">

@@ -1,3 +1,5 @@
+import { request as enqueue, cancel, ease, clamp } from "./director.js?v=7";
+
 // The still and the vertex buffer come from the same sitting (scripts/sculpt.mjs).
 // Unproject the sampled surface so a level camera exactly reproduces the still.
 const vertex = `#version 300 es
@@ -5,6 +7,7 @@ layout(location=0) in vec3 position;
 layout(location=1) in vec2 ink;
 uniform float time, scale, force, departure;
 uniform vec2 focus, impulse;
+uniform vec3 milestones;
 out vec4 tint;
 
 mat2 turn(float t) {
@@ -31,16 +34,11 @@ void main() {
   p.yz=turn(force*(focus.y-.34)*.35+.19*loose)*p.yz;
   p.xy=turn(-.23*loose)*p.xy;
   p+=loose*vec3(127.*curl-81.,65.*curl+44.*(seed.z-.5),136.*sin(uv.x*6.+curl));
-  // Collapse the surface into strata. The last three threads line up
-  // with the three assignments in the chronology that follows the portrait.
-  float lane=floor(seed.y*3.)-1.;
-  float u=uv.x*.67+seed.x*.33;
-  float bend=sin(6.*u+peel*3.+.24*lane);
-  float settle=smoothstep(.48,1.,peel);
-  vec3 arrival=vec3(440.*u-244.,195.+lane*8.+(1.-settle)*(78.*bend+30.*(seed.z-.5)),0.);
+  // The grains retain their original ordering on the path into the rail.
+  float lane=floor(seed.y*3.);
+  float u=uv.y*.74+seed.x*.26;
+  float settle=smoothstep(.10,.48,departure);
   p.z+=52.*sin(peel*3.);
-  p=mix(p,arrival,peel);
-
   // The opening filament expands out of the same sampled vertices.
   float wind=seed.x*6.283+uv.y*4.+time*2.;
   float ribbon=1.-smoothstep(.06,.68+seed.z*.19,time);
@@ -59,6 +57,22 @@ void main() {
 
   float projection = focal / (focal - 100. - p.z);
   vec2 screen = origin + p.xy * projection;
+  // Interpolate after projection so the last point lands on the DOM marker
+  // even when a disclosure changes the spacing between assignments.
+  float angle=6.283*seed.x;
+  vec2 node=vec2(230.,lane<1. ? milestones.x : lane<2. ? milestones.y : milestones.z);
+  vec2 strand=vec2(230.,mix(milestones.x,milestones.z,u));
+  float bead=step(.73,seed.z);
+  vec2 end=mix(strand,node+vec2(cos(angle),sin(angle))*(3.+seed.z*3.),bead);
+
+  // Three narrow paths thread between the two editorial columns.
+  float stream=smoothstep(.04,.44,departure);
+  float tr=seed.x;
+  vec2 rail=vec2(230.+(lane-1.)*7.,mix(milestones.x,milestones.z,tr));
+  float wave=sin(tr*6.28-4.*departure+lane*.43);
+  rail.x+=wave*(32.+18.*cos(lane+tr*4.))+(seed.z-.5)*8.;
+  vec2 path=mix(rail,end,smoothstep(.43,.76,departure));
+  screen=mix(screen,path,stream);
   gl_Position = vec4((screen/460. - .5) * vec2(2.,-2.), -p.z/420., 1.);
   float rim=exp(-abs(time*1.03-uv.x-uv.y*.8-.35)*15.);
   float key=clamp(.65+point.z*.0034+force*.23*(focus.x-uv.x),.68,1.22);
@@ -66,6 +80,7 @@ void main() {
   float glint=step(.974,seed.x)*(rim+.12+.42*grazing+push);
   float halo=exp(-abs(radius-.108)*43.)*force;
   gl_PointSize=max(1.25,2.18*ink.y*scale*projection*(1.-point.z/focal)*(.91+.19*seed.z+push*.26+glint*1.15+halo*.17));
+  gl_PointSize*=1.-.45*settle;
   // The press lifts grains into a blue caustic along the moving contact ring.
   float graphite=pow(1.-ink.x,2.)*.61;
   vec3 lit=vec3(.039,.052,.079)+graphite*key;
@@ -73,8 +88,8 @@ void main() {
   float slit=exp(-abs(uv.x+.23*uv.y-time*.88+.57)*13.);
   lit=mix(lit,vec3(.07,.22,.85),slit*(.25+.64*ink.x));
   lit+=vec3(.68,.77,.94)*glint*.65;
-  float lower=1.-smoothstep(382.,438.,screen.y);
-  tint=vec4(lit, lower*smoothstep(0.,.062,min(1.-uv.y,1.-uv.x))*(1.-.77*loose)*(1.-.86*settle)*(1.-smoothstep(.68,.87,departure)));
+  float lower=mix(1.-smoothstep(382.,438.,screen.y),1.,peel);
+  tint=vec4(lit, lower*smoothstep(0.,.062,min(1.-uv.y,1.-uv.x))*(1.-.77*loose)*(1.-.93*settle)*(1.-smoothstep(.78,.97,departure)));
 }`;
 const fragment = `#version 300 es
 precision mediump float;
@@ -149,11 +164,12 @@ function createPrinter(canvas, data) {
     gl.uniform1f(scale, pixels / 460);
   }
   const impulse=uniform("impulse");
-  const departure = uniform("departure");
-  function draw(seconds, x, y, pressure, scroll, vx, vy) {
+  const departure = uniform("departure"), markers=uniform("milestones");
+  function draw(seconds, x, y, pressure, scroll, vx, vy, nodes) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(time, seconds);
     gl.uniform1f(departure, scroll);
+    gl.uniform3fv(markers,nodes);
     gl.uniform2f(focus, x, y);
     gl.uniform2f(impulse,vx,vy);
     gl.uniform1f(force, pressure);
@@ -162,9 +178,10 @@ function createPrinter(canvas, data) {
   return { size, draw, dispose };
 }
 
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const figure = document.querySelector(".hero__portrait");
 const photo = figure.querySelector("img");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const rail = document.querySelector(".fen__teams");
 let active;
 
 async function start() {
@@ -223,8 +240,21 @@ async function start() {
     window.addEventListener("scroll",()=>{
       if(scrollY>18 && root.hasAttribute("data-opening")) finish();
     },{passive:true,signal});
+    const nodes=new Float32Array(3);
+    let fromX=0,fromY=0,endY=0;
+    function align() {
+      const start=figure.getBoundingClientRect(), end=rail.getBoundingClientRect();
+      if (!start.width) return;
+      const rem=parseFloat(getComputedStyle(root).fontSize);
+      const positions=Array.from(rail.children,el=>el.offsetTop+(innerWidth>=960 ? 1.95 : 1.5)*rem+4.5);
+      const centre=(positions[0]+positions[2])/2;
+      positions.forEach((v,i)=>nodes[i]=230+(v-centre)*460/start.width);
+      fromX=end.left+4.5-start.left-start.width/2;
+      fromY=end.top+centre-start.top-start.width/2;
+      endY=end.top+scrollY+positions[0]-innerHeight*.09;
+    }
     function request() {
-      if (visible && !document.hidden && width && !frame) frame = requestAnimationFrame(render);
+      if (visible && !document.hidden && width && !frame) { frame=1; enqueue(render); }
     }
     function render(now) {
       frame = 0;
@@ -249,15 +279,17 @@ async function start() {
       vy*=Math.exp(-dt*12);
       const moving = Math.abs(vx)+Math.abs(vy)+Math.abs(px - x) + Math.abs(py - y) + Math.abs(speed) + Math.abs(target - pressure) > .002;
       if (!moving) { pressure = target; speed = 0; }
-      // On a phone the portrait leaves the viewport before the full hero.
-      const scroll=Math.min(1,window.scrollY/Math.min(innerHeight,width*1.04));
-      if (scroll || canvas.style.translate) canvas.style.translate=scroll ? "0 "+(scroll*scroll*14)+"%" : "";
-      printer.draw(seconds,x,y,pressure,scroll,vx,vy);
+      const scroll=clamp(scrollY/Math.max(1,endY));
+      const travel=ease(scroll/(innerWidth<960 ? .24 : .59));
+      const lift=ease(scroll/.82);
+      figure.classList.toggle("in-flight",scroll>.12);
+      canvas.style.translate=scroll ? fromX*travel+"px "+fromY*lift+"px" : "";
+      printer.draw(seconds,x,y,pressure,scroll,vx,vy,nodes);
       if (!canvas.isConnected) figure.append(canvas);
       if (seconds < 1.91 || moving || launched!==null) request();
     }
     function pause() {
-      cancelAnimationFrame(frame);
+      cancel(render);
       launched=null;
       frame = pressure = speed = target = 0;
     }
@@ -266,13 +298,16 @@ async function start() {
       visible = entry.isIntersecting;
       if (visible) request();
       else pause();
-    });
-    const resize = new ResizeObserver(([entry]) => {
+    },{rootMargin:"110% 0px 0px 0px"});
+    const resize = new ResizeObserver(() => {
       if (signal.aborted) return;
-      width = entry.contentRect.width;
-      if (width) printer.size(width);
+      const next=figure.clientWidth;
+      if (next && next!==width) { width=next; printer.size(width); }
+      align();
       request();
     });
+    resize.observe(rail);
+    resize.observe(figure.closest(".hero"));
     io.observe(figure);
     resize.observe(figure);
     document.addEventListener("visibilitychange", () => document.hidden ? pause() : request(), { signal });
@@ -304,6 +339,7 @@ async function start() {
       pause();
       io.disconnect();
       resize.disconnect();
+      figure.classList.remove("in-flight");
       cut.hidden=true;
       root.removeAttribute("data-opening");
       sweep.remove();
