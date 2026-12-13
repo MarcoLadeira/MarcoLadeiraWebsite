@@ -213,6 +213,8 @@ function devices(scene) {
   watch(scene, (rect,x,y) => {
     const scroll = 2 * ease((innerHeight - rect.top) / (innerHeight + rect.height)) - 1;
     scene.style.setProperty("--sweep", scroll.toFixed(3));
+    scene.style.setProperty("--drop",ease((innerHeight*.065-rect.top)/(rect.height*.74)));
+
     scene.style.setProperty("--lean", x.toFixed(3));
     scene.style.setProperty("--pitch", y.toFixed(3));
   }, {camera:true});
@@ -276,6 +278,9 @@ function landscape(scene) {
   watch(scene,(box,x,y)=>{
     const progress = 2*ease((innerHeight-box.top)/(innerHeight+box.height))-1;
     scene.style.setProperty("--pass",progress.toFixed(3));
+    if (scene.classList.contains("orbit")) {
+      scene.style.setProperty("--land",ease((box.top/innerHeight-.09)/.60));
+    }
     if (traces.length) {
       // The mountain lines flatten onto the bottoms of the measured rows.
       const terrain=scene.previousElementSibling.querySelector(".terrain").getBoundingClientRect();
@@ -360,6 +365,8 @@ function inspectEarth() {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     const a=globe.getBoundingClientRect();
+    const matrix=new DOMMatrix(getComputedStyle(globe).transform);
+    const diameter=globe.offsetWidth*Math.hypot(matrix.a,matrix.b);
     panel.showModal();
     const b=disc.getBoundingClientRect();
     const angle=parseFloat(globe.closest(".orbit").style.getPropertyValue("--pass"))||0;
@@ -367,7 +374,7 @@ function inspectEarth() {
     panel.classList.add("in-orbit");
     if (reduced.matches || !disc.animate) return;
     flight=disc.animate([
-      {transform:`translate(${dx}px,${dy}px) rotate(${5*angle}deg) scale(${globe.offsetWidth/b.width*(1+.21*angle)})`,filter:"brightness(.5)"},
+      {transform:`translate(${dx}px,${dy}px) rotate(${5*angle}deg) scale(${diameter/b.width})`,filter:"brightness(.5)"},
       {transform:"none",filter:"brightness(1)"}
     ],{duration:790,easing:"cubic-bezier(.58,.04,.22,1)",fill:"both"});
   });

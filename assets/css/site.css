@@ -881,6 +881,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .credit { position:absolute; text-align:right; bottom:11%; right:var(--pad); line-height:1.65; }
 .mission { position:relative; display:grid; grid-template-columns:58fr 37fr; align-items:center; gap:6%; padding-block:6rem; perspective:1350px; }
 .mission .show__screen { position:relative; overflow:hidden; margin:0; border-radius:.72rem; box-shadow:0 0 0 1px #abc8f837,0 1rem 6rem #497cc222; }
+.mission::before { content:""; position:absolute; inset:-3rem 0 0; background:url("../img/nasa/field.svg") 0 0/76rem; opacity:.38; mask-image:linear-gradient(transparent,black 28%,transparent); pointer-events:none; }
 .mission h4 { font:520 clamp(2.4rem,4.7vw,5rem)/1 var(--display); letter-spacing:-.048em; }
 .mission p { color:#b9c9dd; margin-top:1.1rem; max-width:42ch; }
 html:has(.exposure[open]) { overflow:hidden; }
@@ -925,17 +926,26 @@ html:has(.exposure[open]) { overflow:hidden; }
   .mission { grid-template-columns:100%; gap:2.5rem; padding-block:2rem 5rem; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .globe { transform:translate3d(calc(var(--camera,0) * -2vw),calc(var(--pass,0) * -10svh),0)
-    scale(calc(1 + .21 * var(--pass,0))) rotate(calc(5deg * var(--pass,0))); }
-  .stars { transform:translateY(calc(-2% * var(--pass,0))); }
+  .globe::before {
+    content:""; position:absolute; z-index:1; inset:0; pointer-events:none;
+    background:url("../img/savetheplanet/range-0.svg") 0 46%/135% 126%,linear-gradient(#123f4a,#286351);
+    mask:linear-gradient(to bottom,black,transparent 58%);
+    transform:translateY(calc(-26% + var(--land,0)*20%));
+    opacity:var(--land,0);
+  }
+  .globe { transform:translate3d(calc(var(--camera,0) * -2vw),calc(var(--pass,0) * -10svh - var(--land,0)*1.5svh),0)
+    scale(calc(1 + .21 * var(--pass,0) + .26 * var(--land,0))) rotate(calc(5deg * var(--pass,0))); }
+  .stars { transform:translateY(calc(-4% * var(--pass,0))); }
+  .orbit__title { translate:0 calc(4svh * var(--pass,0)); }
+  .mission__notes { translate:0 calc(-3.2svh * var(--pass,0)); }
   .stars::after { transform:translate(calc(2% * var(--camera,0)),calc(4% * var(--pass,0))); }
-  .mission .show__screen { transform:translateZ(calc(var(--pass,0) * -85px)) rotateY(calc(var(--camera,0) * 4deg + 6deg)); }
+  .mission .show__screen { transform:translateY(calc(-4svh * var(--pass,0))) translateZ(calc(var(--pass,0) * -110px)) rotateY(calc(var(--camera,0) * 4deg + 6deg + 13deg * var(--pass,0))); }
 }
 
 /* A landscape illustration, followed by one measured comparison. */
 .show--oddlings { padding-bottom: max(6rem,13vw); }
 .show--stp::before {
-  content:""; position:absolute; inset:0 0 auto; height:11vw; pointer-events:none; z-index:1;
+  content:""; position:absolute; inset:0 0 auto; height:11vw; pointer-events:none; z-index:3;
   background:linear-gradient(transparent 62%,#052720 96%),url("../img/savetheplanet/range-1.svg") center 59% / 100% 220% no-repeat;
 }
 .show + .show--stp { position:relative; margin-top:-9vw; padding-top:9vw;
@@ -983,7 +993,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .terrain span:first-child img { transform:translate3d(calc(-1.6% * var(--camera,0)),calc(4% * var(--pass,0)),0); }
-  .terrain span:last-child img { transform:translate3d(calc(3% * var(--camera,0)),calc(-9% * var(--pass,0)),0); }
+  .terrain span:last-child img { transform:translate3d(calc(3% * var(--camera,0)),calc(-13% * var(--pass,0)),0); }
   .fieldwork .forecast { transform:rotateY(calc(-9deg + 6deg * var(--camera,0))) rotateX(calc(-8deg * var(--pass,0))); }
   .forecast, .forecast img { transition:transform 680ms var(--ease-out); }
   .fieldwork[data-comparing] .forecast { transform:none; }
@@ -1795,6 +1805,23 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .cast__piece--square { --drift: 1.6cqw; }
   .cast__piece--triangle { --drift: -1.2cqw; }
   .cast__piece--circle { --drift: 2.8cqw; }
+  /* The two nearest tiles drop behind the first contour. Keep the compact
+     reading column clear where the story sits below the phone. */
+  @media(min-width:1100px) {
+    .cast__piece--triangle,.cast__piece--circle {
+      transform:translate3d(calc(var(--lean) * var(--drift)),calc((var(--pitch) - var(--sweep) * 3.4) * var(--drift)),calc(var(--drift) * 3))
+        translate(calc(var(--drop,0) * var(--side)),calc(var(--drop,0) * var(--fall))) rotate(calc(var(--angle) * (1 - var(--drop,0))))
+        rotateX(calc(24deg + 15deg * var(--sweep) - 33deg * var(--drop,0))) scale(calc(1 + .48 * var(--drop,0)));
+    }
+    .cast__piece--triangle { --side:16cqw; --fall:calc(65cqw + 11vw); }
+    .cast__piece--circle { --side:-10cqw; --fall:calc(88cqw + 10vw); }
+    .cast__piece--triangle::before,.cast__piece--circle::before {
+      content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+      mask:var(--mask) center/contain no-repeat;
+      background:url("../img/savetheplanet/range-0.svg") 19% 46%/232% 160%;
+      opacity:var(--drop,0);
+    }
+  }
   html.js .show .show__media .show__screen[data-reveal] {
     transition: opacity 600ms ease, clip-path var(--t-reveal) var(--ease-out), transform 110ms linear;
   }
