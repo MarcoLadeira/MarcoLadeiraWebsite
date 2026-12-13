@@ -258,11 +258,38 @@ function chapters() {
   new ResizeObserver(queue).observe(document.querySelector("main"));
 }
 
+function compare(scene) {
+  const button=scene.querySelector(".study");
+  const hint=scene.querySelector(".insight");
+  button.hidden=false;
+  button.addEventListener("click",()=>{
+    const active=scene.toggleAttribute("data-comparing");
+    button.setAttribute("aria-pressed",String(active));
+    button.textContent=active ? "Full forecast" : "Compare the bars";
+    hint.hidden=!active;
+  });
+}
+
 function landscape(scene) {
+  const traces=[...scene.querySelectorAll(".reading dl div")];
+  if (traces.length) compare(scene);
   watch(scene,(box,x,y)=>{
     const progress = 2*ease((innerHeight-box.top)/(innerHeight+box.height))-1;
     scene.style.setProperty("--pass",progress.toFixed(3));
-    if(scene.classList.contains("fieldwork")) scene.style.setProperty("--measurement",ease((innerHeight-box.top)/(.56*innerHeight)));
+    if (traces.length) {
+      // The mountain lines flatten onto the bottoms of the measured rows.
+      const terrain=scene.previousElementSibling.querySelector(".terrain").getBoundingClientRect();
+      const bounds=traces.map(row=>row.getBoundingClientRect());
+      bounds.forEach((rect,i)=>{
+        const lift=1-ease((innerHeight-box.top+terrain.height*.34-i*20)/(.65*innerHeight));
+        const width=rect.width*(i ? 1 : 4773/5921);
+        const line=traces[i].querySelector("svg");
+        line.style.width=width+(terrain.width*1.12-width)*lift+"px";
+        line.style.height=Math.max(.15,terrain.height*lift)+"px";
+        line.style.opacity=(1-.48*lift)*(1-.83*Math.sin(lift*Math.PI)**6);
+        line.style.transform=`translate3d(${(terrain.left-.06*terrain.width-rect.left)*lift}px,${(terrain.top+.045*terrain.height-rect.bottom)*lift}px,0)`;
+      });
+    }
     scene.style.setProperty("--camera",x.toFixed(3));
     scene.style.setProperty("--look",y.toFixed(3));
   },{camera:true});

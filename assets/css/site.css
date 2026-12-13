@@ -922,6 +922,20 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .fieldwork { position:relative; display:grid; align-items:center; grid-template-columns: 39fr 61fr; gap: 2rem 5%; padding-block: 4rem 8rem; }
 .fieldwork .show__screen { grid-column:2; grid-row:1/3; margin:0; perspective:1350px; }
 .fieldwork .show__screen img { width:100%; border-radius:.64rem; box-shadow:0 2.4rem 4rem -1rem #001813; }
+.forecast { overflow:hidden; border-radius:.72rem; box-shadow:0 2.4rem 4rem -1rem #001813; }
+.forecast img { transform-origin:32% 51%; }
+.fieldwork[data-comparing] .forecast img { transform:scale(3.04); }
+.reading { position:relative; }
+.reading dl div { position:relative; }
+.reading :is(dt,dd,h4,p) { position:relative; z-index:1; text-shadow:0 0 6px #052720,0 0 3px #052720; }
+.reading svg { position:absolute; top:100%; left:0; width:100%; height:.2px; overflow:visible; color:#8bf7c1; pointer-events:none; }
+.reading div:first-child svg { width:80.61%; color:#ffbe7c; }
+.reading div:first-child dd { color:#ffbe7c; }
+.study { border:0; background:none; color:inherit; margin-top:1.15rem; min-height:44px; cursor:pointer; padding:0; border-bottom:1px solid currentColor; }
+.study::after { content:"＋"; margin-left:1rem; }
+.study[aria-pressed=true]::after { content:"−"; }
+.study:hover,.study:focus-visible { color:#acffd2; }
+.reading .insight { max-width:32ch; color:#ecfff1; }
 .reading h4 { font: 520 clamp(1.8rem,3vw,3.8rem)/1.07 var(--display); letter-spacing:-.04em; max-width:16ch; }
 .reading p,.show__team figcaption { margin-top:.8rem; color:#b3d1c5; }
 .reading dl { margin:2rem 0 0; }
@@ -940,11 +954,11 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 @media(prefers-reduced-motion:no-preference) {
   .terrain span:first-child img { transform:translate3d(calc(-1.6% * var(--camera,0)),calc(4% * var(--pass,0)),0); }
   .terrain span:last-child img { transform:translate3d(calc(3% * var(--camera,0)),calc(-9% * var(--pass,0)),0); }
-  .fieldwork .show__screen img { transform:rotateY(calc(-9deg + 6deg * var(--camera,0))) rotateX(calc(-8deg * var(--pass,0))); }
-  .reading dl div::after { content:""; position:absolute; bottom:-1px; left:0; height:2px; background:#8bf7c1;
-    width:100%; transform:scaleX(var(--measurement,1)); transform-origin:left; }
-  .reading dl div { position:relative; }
-  .reading dl div:first-child::after { width:80.61%; background:#ffbe7c; }
+  .fieldwork .forecast { transform:rotateY(calc(-9deg + 6deg * var(--camera,0))) rotateX(calc(-8deg * var(--pass,0))); }
+  .forecast, .forecast img { transition:transform 680ms var(--ease-out); }
+  .fieldwork[data-comparing] .forecast { transform:none; }
+  .fieldwork[data-comparing] .forecast img { transform:scale(3.04); }
+
 }
 
 /* Career narrative. The rail follows the three assignments independently of title. */

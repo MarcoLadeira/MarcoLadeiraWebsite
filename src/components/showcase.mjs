@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { html, raw } from "../lib/html.mjs";
 import { url } from "../data/site.mjs";
 import { img, clip, srcFor } from "./media.mjs";
@@ -83,6 +84,16 @@ function oddlings(p, H) {
 </article>`;
 }
 
+// Lift the open top edge from the same authored SVG used by the landscape.
+// Only the two settled bar lengths encode quantities.
+function ridge(layer) {
+  const file = new URL(`../../assets/img/savetheplanet/range-${layer}.svg`, import.meta.url);
+  const d = readFileSync(file, "utf8").match(/<path [^>]+ d="([M0-9l .-]+)V600/)[1];
+  return html`<svg aria-hidden="true" viewBox="0 0 1600 600" preserveAspectRatio="none">
+    <path d="${d}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  </svg>`;
+}
+
 function savetheplanet(p, H) {
   const s = p.stage;
   return html`<article class="show show--stp" aria-labelledby="show-${p.slug}">
@@ -101,11 +112,13 @@ function savetheplanet(p, H) {
         <h4>Renewable energy curtailed</h4>
         <p>Historical replay · 27 January 2026</p>
         <dl>
-          <div><dt>Model forecast</dt><dd>4,773 <small>MWh</small></dd></div>
-          <div><dt>EirGrid observation</dt><dd>5,921 <small>MWh</small></dd></div>
+          <div><dt>Model forecast</dt><dd>4,773 <small>MWh</small></dd>${ridge(0)}</div>
+          <div><dt>EirGrid observation</dt><dd>5,921 <small>MWh</small></dd>${ridge(1)}</div>
         </dl>
+        <button class="study" type="button" aria-pressed="false" hidden>Compare the bars</button>
+        <p class="insight" hidden>The model underestimated curtailed renewable energy by 19%.</p>
       </div>
-      <div class="show__screen" data-vt="${p.slug}">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 57vw, 92vw" })}</div>
+      <div class="show__screen" data-vt="${p.slug}"><div class="forecast">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 57vw, 92vw" })}</div></div>
       <figure class="show__team">
         ${img(s.photo, { alt: s.photoAlt, sizes: "(min-width: 960px) 280px, 45vw" })}
         <figcaption>Our team at Hack the Climate, Dublin.</figcaption>
