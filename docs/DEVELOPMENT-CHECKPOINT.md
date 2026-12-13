@@ -1,16 +1,20 @@
 # Digital Architect development checkpoint
 
-13 December 2026 · Creative Quality Pass 06 · Daylight Exhibition · Phase G validated locally on `feature/daylight`. Implementation `0327891`. Recovery branch `checkpoint/living-exhibition` and published `master` at `a8593ca`. No remote change in this pass.
+13 December 2026 · Creative Quality Pass 07 · The Director’s Cut
 
-## Creative and engineering decisions
+Published from `master`. GitHub Pages served the generated homepage at `276665a` with the same HTML as the local build after normalising line endings. A live browser found the portrait, nine playable tiles, five recording cues and five observation choices. The work log seek paused at 16.3 seconds. The recovery point for Pass 06 is `checkpoint/daylight` at `84c5e97`.
 
-- Follow the owner amendment. Preserve native scrolling, slim header, native chapter picker, reading progress and direct CV access. Ivory, graphite and cobalt continue across the case studies. The portrait uses one seated photograph and estimated relative depth. Touch, pointer and a keyboard sweep move the grains. Three lines carry into Fenergo’s timeline with verified toolsets. A cobalt impression aligns with the print at contact.
-- Vesta retains the real recording and the shared 1200 × 760 plate. Manual separation controls the same layers as the scroll camera. The two-image shader bends the task screen and handset along a moving edge. Preserve the still, reduced-motion and context-loss paths.
-- ONE checks any pair against the row rule in the existing verifier, then plays captured feedback from preview 52588c5. Keep the nine targets accessible under perspective. The terrain is illustrative. The historical screen supplies 25–31 January 2026 probabilities and the 27 January totals only, 4,773 MWh forecast and 5,921 MWh observed. Earth is one real EPIC exposure with bounded zoom and pan. The five-API application is archived.
-- Edit `src/` and `assets/`, run `node src/build.mjs`, commit generated pages. Rebuild the terrain with `node scripts/terrain.mjs`. Rebuild graphite only with `node scripts/sculpt.mjs <original.webp>` and the hash-checked external 1536 × 1024 sitting. Keep review media outside the site.
+## What changed
 
-## Validation and next action
+- Chose the full-width name from the Living Cinema study. One sampled portrait buffer draws the opening, reaches measured career markers and returns at contact. The compact layout routes grains around the introduction. Keep native scrolling, independent text, the chapter selector and motion bypasses.
+- Vesta uses five verified timestamps from the sample recording and the original three-layer inspection. The local server supports range requests. Oddlings uses the existing rows verifier, confirmed against ONE `52588c5`. The real board survives video failure.
+- SaveThePlanet connects an illustrative grid to the historical comparison and simulated charging capture. NASA uses five public EPIC exposures with UTC from the [observation metadata](https://epic.gsfc.nasa.gov/api/natural/date/2015-07-06). The spherical crop is photographic. Credit NASA EPIC aboard DSCOVR.
+- The lens reduces its working resolution only after sustained slow frames. Shared page transitions depend on browser support. Next-case previews, directional feedback and a linked evidence catalogue work with ordinary links.
 
-- `node --test tests/unit/*.test.mjs` passed 29. Chromium passed 63 checks initially and the two failed axe checks passed after correcting the raised targets. A targeted four-browser configuration run passed 32 with four skips, including the new keyboard tests. With `npm run serve` on 4173 run `node scripts/check-motion.mjs` for fallback, replay, focus, interruption and reversal. All nine tile centres hit correctly at 320, 390, 430, 768, 1024, 1440 and 1920 px, with zero horizontal overflow.
-- `node scripts/profile-motion.mjs` recorded local LCP of 136 / 352 ms desktop and simulated phone at 4× CPU slowdown, with zero CLS. Portrait submissions per second were 59 / 59 and liquid 42 / 37. Both stopped when idle. Peak mobile main-thread task reached 249 ms. Physical phones and GPU presentation remain unverified.
-- Sibling `../daylight/review.html` includes the 72-second film, 72 current browser frames, eight baseline shots, comparisons and weighted 8.8/10 assessment. Next check cold entry and interaction on physical iOS and Android, capture an unhinted ONE board and source a verified EPIC result from Explorer to improve the application reveal.
+## Verification and handoff
+
+- Rebuild with `node src/build.mjs` after editing sources. Commit generated pages with their sources. Keep the version of the shared director import consistent across the portrait, current and showcase modules.
+- 29 unit checks passed. Chromium passed 75 with three layout-specific skips. A targeted sample passed 36 checks across Chromium desktop and mobile, Firefox and WebKit iPhone emulation. The separate motion script covered seven widths, touch, reversal, interruption, keyboard input, reduced motion and graphics failure.
+- Local software-rendered profile at `3ba7c11` recorded 59 / 50 portrait submissions per second and 47 / 41 for the lens on desktop / CPU-throttled phone emulation. Idle draws were zero. Longest measured task was 236 ms under throttling. Real device pacing, field INP and sustained 60 FPS remain unverified.
+- Local sibling `../directors-cut/review.html` holds the comparisons, 34-item audit, timing data and films. Keep recordings outside the Pages tree. The separate reference library and image pack described in the brief were unavailable.
+- The next useful check is a physical phone run with attention to the first lens activation, the narrow portrait gutter and the recording controls. Preserve the existing fallbacks.
