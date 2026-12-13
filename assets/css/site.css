@@ -499,7 +499,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .work-section__head { padding-top: clamp(2.5rem, 2rem + 2vw, 4rem); background: #07090e; border-top: 1px solid rgb(160 185 225 / 0.1); }
 .work-section__head .section__label { margin-bottom: 0; color: #9ea6b6; border-top-color: rgb(160 185 225 / 0.18); }
 .work-section__head + .show { margin-top: 0; border-top: 0; }
-.work-section__more { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); background: #0b1230; border-bottom: 1px solid rgb(150 170 240 / 0.12); }
+.work-section__more { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); background: #030609; border-bottom: 1px solid rgb(150 170 240 / 0.12); }
 .work-section__more .link { color: var(--text); }
 .show--nasa:has(+ .work-section__more) { border-bottom: 0; padding-bottom: var(--s-6); }
 /* The three bands sit edge to edge: no strips of page colour between them. */
@@ -806,16 +806,63 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .show--oddlings .show__go { grid-column:3; grid-row:2; align-self:start; justify-self:start; margin:0 0 0 1rem; }
 }
 
-/* NASA Space Explorer: an earlier full-stack project on the deep blue of its own app. */
-.show--nasa {
-  --muted: #aeb6d6; --subtle: #98a1c6; --body: #dfe3f3; --line: rgb(150 170 240 / 0.12); --line-2: rgb(150 170 240 / 0.2);
-  padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem); background: #0b1230; border-block: 1px solid rgb(150 170 240 / 0.12);
+/* EPIC. Pan into an actual DSCOVR exposure. */
+.show--stp { padding-bottom: 12svh; }
+.show--nasa::before {
+  content:""; position:absolute; inset:0 0 auto; height:15svh;
+  background:linear-gradient(#052720,transparent); pointer-events:none; z-index:0;
 }
-.show--nasa .show__points { color: var(--body); }
-.show--nasa .show__points li::before { background: #5b7cf0; }
-.show--nasa .show__screen { margin-top: 0; overflow: hidden; border-radius: 10px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 80px -30px rgb(0 0 0 / 0.8); }
-.show--nasa .show__screen img { width: 100%; }
-.show--nasa .caption { margin-top: var(--s-3); color: var(--subtle); }
+.show + .show--nasa { margin-top:-12svh; position:relative; isolation:isolate; overflow:clip; background:#030609; color:#f4f6fb; }
+.orbit {
+  overflow:clip; position:relative; min-height:105svh; display:grid; align-items:center; isolation:isolate;
+  background:radial-gradient(ellipse at 82% 55%,#123456,transparent 58%);
+}
+.orbit::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg,transparent 64%,#030609),linear-gradient(90deg,#03060960 0%,transparent 60%);
+}
+.globe {
+  position:absolute; z-index:-2; width:min(91vw,144svh); aspect-ratio:1; top:14%; left:34%; border-radius:50%;
+  box-shadow: -2px -2px 3px #defbff, -.2vw -.3vw 1.1vw #6ebaff, -1.5vw -1vw 5vw #1b659884;
+}
+.globe img { position:absolute; top:-12.9%; left:-12.9%; width:125.8%; max-width:none; border-radius:50%; filter:contrast(1.11) saturate(.83); }
+.globe::after {
+  content:""; position:absolute; inset:-1px; border-radius:50%;
+  background:linear-gradient(136deg,#5098ce30 7%,#07152542 27%,#02070ff5 51%,#02060a 63%);
+  box-shadow:inset .3vw .25vw .55vw #cceeff,inset .75vw .55vw 1.4vw #308ae0, inset 1.6vw 1.2vw 4vw #286cb5a1;
+}
+.globe { overflow:hidden; }
+.stars, .stars::before, .stars::after { position:absolute; inset:-14%; pointer-events:none; z-index:-3; }
+.stars::before,.stars::after { content:""; background:url("../img/nasa/field.svg") 0 0/850px auto; }
+.stars::after { background-size:1300px auto; background-position:113px 43px; opacity:.59; }
+.orbit .show__kicker,.credit { color:#d5e0eb; letter-spacing:.12em; font-size:.75rem; text-transform:uppercase; }
+.orbit .show__name { text-shadow:0 2px 32px #0005; font-size:clamp(7rem,18.3vw,20.5rem); letter-spacing:-.072em; font-weight:520; margin:.08em 0 0 -.046em; }
+.orbit .show__name em { display:block; font-size:.391em; font-family:var(--sans); font-weight:410; letter-spacing:-.058em; margin:.015em 0 0 .11em; }
+.orbit a:hover { text-decoration:none; }
+.epic { margin-top:2rem; display:inline-flex; align-items:center; gap:1.75rem; border-bottom:1px solid #fff9; min-height:44px; font-size:1.1rem; }
+.credit { position:absolute; text-align:right; bottom:11%; right:var(--pad); line-height:1.65; }
+.mission { position:relative; display:grid; grid-template-columns:58fr 37fr; align-items:center; gap:6%; padding-block:6rem; perspective:1350px; }
+.mission .show__screen { position:relative; overflow:hidden; margin:0; border-radius:.72rem; box-shadow:0 0 0 1px #abc8f837,0 1rem 6rem #497cc222; }
+.mission h4 { font:520 clamp(2.4rem,4.7vw,5rem)/1 var(--display); letter-spacing:-.048em; }
+.mission p { color:#b9c9dd; margin-top:1.1rem; max-width:42ch; }
+.exposure { width:min(95vw,86svh); max-height:96svh; border:1px solid #333; background:black; color:white; margin:auto; padding:1rem; text-align:center; }
+.exposure::backdrop { background:#010305eb; }
+.exposure button { position:absolute; right:1rem; top:1rem; background:#131619; padding:.75rem; cursor:pointer; border:1px solid #567; }
+.exposure img { max-height:75svh; object-fit:contain; height:auto; }
+.exposure a { text-decoration:underline; text-underline-offset:.2em; }
+@media(max-width:959px) {
+  .orbit { min-height:95svh; align-items:start; padding-top:10svh; }
+  .orbit .show__name { font-size:30vw; }
+  .globe { width:153vw; top:max(37%, 10svh + 42vw + 7rem); left:2%; }
+  .mission { grid-template-columns:100%; gap:2.5rem; padding-block:2rem 5rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .globe { transform:translate3d(calc(var(--camera,0) * -2vw),calc(var(--pass,0) * -10svh),0)
+    scale(calc(1 + .21 * var(--pass,0))) rotate(calc(5deg * var(--pass,0))); }
+  .stars { transform:translateY(calc(-2% * var(--pass,0))); }
+  .stars::after { transform:translate(calc(2% * var(--camera,0)),calc(4% * var(--pass,0))); }
+  .mission .show__screen { transform:translateZ(calc(var(--pass,0) * -85px)) rotateY(calc(var(--camera,0) * 4deg + 6deg)); }
+}
 
 /* A landscape illustration, followed by one measured comparison. */
 .show--oddlings { padding-bottom: max(6rem,13vw); }
@@ -853,8 +900,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .terrain { height:37svh; width:156%; left:-28%; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .terrain img:first-child { transform:translate3d(calc(-1.6% * var(--camera,0)),calc(4% * var(--pass,0)),0); }
-  .terrain img:last-child { transform:translate3d(calc(3% * var(--camera,0)),calc(-9% * var(--pass,0)),0); }
+  .terrain span:first-child img { transform:translate3d(calc(-1.6% * var(--camera,0)),calc(4% * var(--pass,0)),0); }
+  .terrain span:last-child img { transform:translate3d(calc(3% * var(--camera,0)),calc(-9% * var(--pass,0)),0); }
   .fieldwork .show__screen img { transform:rotateY(calc(-9deg + 6deg * var(--camera,0))) rotateX(calc(-8deg * var(--pass,0))); }
   .reading dl div::after { content:""; position:absolute; bottom:-1px; left:0; height:2px; background:#8bf7c1;
     width:100%; transform:scaleX(var(--measurement,1)); transform-origin:left; }
@@ -885,36 +932,6 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 
 @media(min-width:960px) and (min-height:720px) {
   .fen__head { position: sticky; top: calc(var(--masthead) + 2rem); }
-}
-
-/* An eclipse behind Explorer gives the screen a horizon and two orbital planes. */
-.show--nasa { overflow: clip; }
-.show--nasa .show__media { position: relative; isolation: isolate; container-type: inline-size; padding-top: 14%; perspective: 1300px; }
-.orbit { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.orbit::before {
-  content: ""; position: absolute; width: 67%; left: 25%; aspect-ratio: 1; top: 0; border-radius: 50%;
-  background: radial-gradient(circle at 42% 70%,#060b22 48%,#151f4d 62%,#8cafff 74%,white 75%);
-  box-shadow: inset -.6cqi .42cqi 1.3cqi #bcd8ff, inset -2cqi .7cqi 4cqi #525fdc,
-    .4cqi -.2cqi 1cqi #b4e1ff, 2cqi -1cqi 7cqi #6b81d8aa, 3cqi 0 19cqi #245cff5c;
-}
-.orbit i { position: absolute; width: 128%; left: -10%; top: 13%; height: 38%; border-radius: 50%;
-  border: 1px solid #accbff69; transform: rotate(-17deg); }
-.orbit i:nth-child(2) { width: 110%; left: -3%; transform: rotate(-23deg); opacity: .46; }
-.orbit i:last-child { transform: rotate(-11deg); opacity: .28; }
-.orbit i::after {
-  content: ""; position: absolute; width: 1cqi; height: 1cqi; border-radius: 50%; left: 15%; top: 13.8%;
-  background: #e7f2ff; box-shadow: 0 0 1.9cqi #d4e4ff;
-}
-.show--nasa .show__screen { transform: rotateY(-7deg) rotateX(5deg); }
-@media(max-width:959px) {
-  .show--nasa .show__media { margin-top: 10vw; }
-  .forecast__detail { left: 0; }
-  .fen__title { font-size: 10.1vw; }
-}
-@media(min-width:960px) {
-  .show--nasa .show__grid { align-items: center; }
-  .show--nasa .show__text { position: static; }
-  .show--nasa .show__name { font-size: min(18cqi,6.7rem); }
 }
 
 /* ---------------------------------------------------------------- What I work on */
@@ -1656,12 +1673,6 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .cast__piece--square { --drift: 1.6cqw; }
   .cast__piece--triangle { --drift: -1.2cqw; }
   .cast__piece--circle { --drift: 2.8cqw; }
-  .orbit { transform: translate3d(calc(-1.6cqi * var(--camera,0)),calc(5cqi * var(--pass,0)),0); }
-  .orbit i { translate: calc(3cqi * var(--pass,0)) calc(2cqi * var(--look,0)); }
-  .show--nasa .show__screen {
-    transform: translateZ(calc(45px * var(--pass,0))) rotateY(calc(-7deg + 4deg * var(--camera,0)))
-      rotateX(calc(5deg - 8deg * var(--pass,0) - 3deg * var(--look,0)));
-  }
   html.js .show .show__media .show__screen[data-reveal] {
     transition: opacity 600ms ease, clip-path var(--t-reveal) var(--ease-out), transform 110ms linear;
   }

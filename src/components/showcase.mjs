@@ -96,7 +96,7 @@ function savetheplanet(p, H) {
         ${go(p)}
       </div>
       <div class="terrain" aria-hidden="true">
-        ${[0,1].map(n=>html`<img alt="" width="1600" height="600" src="${url("assets/img/savetheplanet/range-"+n+".svg")}" loading="lazy">`)}
+        ${[0,1].map(n=>html`<span aria-hidden="true"><img alt="" width="1600" height="600" src="${url("assets/img/savetheplanet/range-"+n+".svg")}" loading="lazy"></span>`)}
       </div>
       <small>Illustrative terrain</small>
     </div>
@@ -118,24 +118,37 @@ function savetheplanet(p, H) {
 </article>`;
 }
 
-// An earlier, public full-stack project, shown after the three main ones.
+// The planet is the actual natural-colour EPIC exposure, also available ungraded.
 function nasa(p, H) {
-  return html`<article class="show show--nasa" aria-labelledby="show-${p.slug}">
-  <div class="wrap show__grid">
-    <div class="show__text">
-      ${head(p, `${p.kind} · ${p.year}`, H)}
-      <ul class="show__points">
-        <li>Picture of the Day, Mars rover photos, EPIC Earth images, near-Earth objects and the NASA image library, through one typed API layer.</li>
-        <li>Started on two hosts, then moved to one Docker image on Railway when cross-origin requests kept failing.</li>
-      </ul>
-      ${go(p)}
+  const epic=url("assets/img/nasa/epic-20150706111135.jpg");
+  return html`<article class="show show--nasa" aria-labelledby="show-nasa">
+    <div class="orbit">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="globe" aria-hidden="true">
+        <img src="${epic}" width="1080" height="1080" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="orbit__title wrap">
+        <p class="show__kicker">Full-stack web · 2025</p>
+        ${raw(`<${H} id="show-nasa" data-vt-title="nasa" class="show__name">`)}<a href="${url("work/nasa/")}">NASA <em>Space Explorer</em></a>${raw(`</${H}>`)}
+        <a class="epic" href="${epic}" data-epic>Inspect Earth ${raw(icon("arrow-ne"))}</a>
+      </div>
+      <p class="credit">NASA EPIC · DSCOVR<br>6 July 2015 · 11:11 UTC</p>
     </div>
-    <div class="show__media">
-      <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="show__screen" data-reveal="media" data-vt="${p.slug}">${img(p.stage.main, { alt: p.stage.alt, sizes: "(min-width: 960px) 56vw, 92vw" })}</div>
-      <p class="caption">Demo retired. Source available.</p>
+    <dialog class="exposure" aria-label="Original NASA EPIC image">
+      <form method="dialog"><button>Close</button></form>
+      <img src="${epic}" width="1080" height="1080" loading="lazy" alt="Earth above Africa, Europe and the Indian Ocean, photographed by NASA’s EPIC camera aboard DSCOVR">
+      <a href="https://epic.gsfc.nasa.gov/archive/natural/2015/07/06/jpg/epic_1b_20150706111135.jpg">NASA EPIC · Original exposure</a>
+    </dialog>
+    <div class="wrap mission">
+      <div class="show__screen" data-vt="nasa">${img(p.stage.main,{alt:p.stage.alt,sizes:"(min-width:960px) 57vw,92vw"})}</div>
+      <div class="mission__notes">
+        <h4>Five NASA APIs.<br>One explorer.</h4>
+        <p>Browse EPIC Earth images, Mars rover photos, near-Earth objects, Astronomy Picture of the Day and NASA’s media library.</p>
+        <p>My Express server validates requests from React and handles errors across all five APIs.</p>
+        ${go(p)}
+        <p class="caption">Demo retired · Source available</p>
+      </div>
     </div>
-  </div>
 </article>`;
 }
 

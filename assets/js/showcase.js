@@ -258,11 +258,17 @@ function landscape(scene) {
 
 if (window.IntersectionObserver && window.ResizeObserver) {
   document.querySelectorAll(".show--oddlings .show__media").forEach(devices);
-  document.querySelectorAll(".show--nasa .show__media,.valley,.fieldwork").forEach(landscape);
+  document.querySelectorAll(".orbit,.mission,.valley,.fieldwork").forEach(landscape);
   document.querySelectorAll(".fen__teams").forEach(teams=>{
     watch(teams,rect=>teams.style.setProperty("--read",clamp((innerHeight*.76-rect.top)/rect.height)));
   });
   document.querySelectorAll(".run").forEach(runDiagram);
   document.querySelectorAll(".show--vesta").forEach(handoff);
+  const exposure=document.querySelector(".exposure");
+  document.querySelector("[data-epic]")?.addEventListener("click",event=>{
+    if (!exposure?.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    exposure.showModal();
+  });
   chapters();
 }
