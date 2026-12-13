@@ -28,8 +28,8 @@ export const projects = [
     roleShort: "Sole developer",
     team: "Solo",
     stack: ["Python", "PySide6 / QtWebEngine", "JavaScript", "SQLite", "pytest", "Vitest", "Playwright"],
-    card: "A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.",
-    lede: "A desktop app and CLI for AI-assisted coding. Pick a model or let it choose, watch each step as it runs, stop it at any point and see what it cost.",
+    card: "An AI coding workspace for desktop and terminal. Choose a model, inspect every step and stop a run at any time.",
+    lede: "An AI coding workspace for desktop and terminal. Choose a model, inspect every step and stop a run at any time.",
     stage: { kind: "window", main: "vesta/running", alt: "Vesta's desktop app mid-task: a live work log of files read and a test command running, with a red Stop button in the composer", hero: { kind: "recording", label: "Vesta running a task, then stopped", caption: "Recorded from Vesta's own front end with sample events, at 1.25× speed: a task runs, the work log fills in as files are read and commands run, and Stop ends it. The stopped card offers Retry or Edit prompt." } },
     blocks: [
       {

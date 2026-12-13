@@ -7,6 +7,30 @@ const parts = [
   [274, 592, 589, 149, 14],
 ];
 
+// Match the recording to the flat inspection plate before the first part lifts.
+// Read the untransformed parent boxes so reversing does not accumulate error.
+function handoff(chapter) {
+  const film = chapter.querySelector(".clip");
+  const shell = chapter.querySelector(".clip__frame");
+  const view = chapter.querySelector(".run__view");
+  const plate = view.querySelector(".run__screen");
+  watch(chapter,()=>{
+    if (innerWidth<960 || reduced.matches) { film.inert=false; return; }
+    const a=film.parentElement.getBoundingClientRect();
+    const b=view.getBoundingClientRect();
+    const y=b.top + plate.offsetTop;
+    const travel = clamp((innerHeight*.148-a.top)/Math.max(1,y-a.top));
+    const t=ease(travel*1.6);
+    const dx=b.left-a.left-film.offsetLeft, dy=y-a.top;
+    const sx=b.width/film.offsetWidth, sy=plate.offsetHeight/shell.offsetHeight;
+    const blend=chapter.querySelector(".run[data-focus]") ? 1 : ease((travel-.66)/.26);
+    film.parentElement.style.setProperty("--flight", `translate3d(${dx*t}px,${dy*travel}px,0) scale(${1+(sx-1)*t},${1+(sy-1)*t})`);
+    film.parentElement.style.setProperty("--film",1-blend);
+    film.inert=blend>.98;
+    view.style.setProperty("--still",blend);
+  },{interactive:true});
+}
+
 function runDiagram(scene) {
   const stage = scene.querySelector(".run__stage");
   const plate = scene.querySelector(".run__screen");
@@ -70,7 +94,7 @@ function runDiagram(scene) {
     const travel = (innerHeight - rect.top) / (innerHeight + rect.height);
     // Where the whole assembly fits, let it seat before the camera starts its orbit.
     const hold = scene.hasAttribute("data-hold");
-    const approach = ease((travel - (hold ? .27 : .14)) / (hold ? .19 : .31));
+    const approach = ease((travel - (hold ? .33 : .19)) / (hold ? .14 : .27));
     const retreat = ease(((hold ? .69 : .84) - travel) / (hold ? .17 : .3));
     const open = reduced.matches ? 1 : approach * retreat;
     // Allow inspection to finish at either end of the sticky stage.
@@ -203,5 +227,6 @@ if (window.IntersectionObserver && window.ResizeObserver) {
     watch(teams,rect=>teams.style.setProperty("--read",clamp((innerHeight*.76-rect.top)/rect.height)));
   });
   document.querySelectorAll(".run").forEach(runDiagram);
+  document.querySelectorAll(".show--vesta").forEach(handoff);
   chapters();
 }

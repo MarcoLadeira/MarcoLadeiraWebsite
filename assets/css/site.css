@@ -549,24 +549,29 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
     0 35px 70px -20px #000b, 0 0 100px 15px #8aaed01a;
 }
 .show--vesta .caption { color: #9ea6b6; }
+/* Vesta opens like a widescreen product title. */
+.show--vesta .show__name { font-size: min(23vw,13.4rem); line-height: .87; letter-spacing: -.065em; margin-left: -.04em; }
+.show--vesta .show__screen { position: relative; z-index: 3; margin-top: clamp(2.5rem,5vw,5rem); }
+.show--vesta .show__top { max-width: 79rem; margin-inline: auto; }
 @media (min-width: 960px) {
-  .show__top { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .show__top .show__head { grid-column: 1 / span 7; }
-  .show__top .show__go { grid-column: 1 / span 7; justify-self: start; }
+  .show--vesta .show__top { grid-template-columns: 1.24fr 1fr; align-items: end; gap: .75rem 5%; }
+  .show__top .show__head { display: contents; }
+  .show--vesta .show__name { grid-area: 2 / 1 / 4; font-size: min(17vw,14.4rem); }
+  .show__top .show__line { grid-area: 2 / 2; font-size: clamp(1.25rem,1.9vw,1.85rem); line-height: 1.31; }
+  .show__top .show__go { grid-area: 3 / 2; justify-self: start; }
+  .show--vesta .show__screen .clip { max-width: min(100%, 120svh); }
 }
-/* Wide screens: the copy beside the recording rather than above it. */
-@media (min-width: 1200px) {
-  .show--vesta .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
-  .show--vesta .show__name { font-size: min(10vw, 9.75rem); letter-spacing: -.06em; }
-  .show--vesta .show__top { grid-column: 1 / span 4; grid-template-columns: minmax(0, 1fr); align-self: center; }
-  .show--vesta .show__top .show__head, .show--vesta .show__top .show__go { grid-column: 1 / -1; }
-  .show--vesta .show__screen { grid-column: 5 / -1; margin-top: 0; }
-  .show--vesta .show__screen .clip { margin: 0; max-width: none; }
+@media (min-width:960px) and (prefers-reduced-motion:no-preference) {
+  html.js .show--vesta .clip[data-reveal].is-in {
+    clip-path: none; transform-origin: 0 0; transform: var(--flight); transition: none;
+    opacity: var(--film,1);
+  }
+  .show--vesta .run__screen { opacity: var(--still); }
+  html.js .show--vesta .clip[data-reveal].is-in:focus-visible { opacity: 1; }
 }
-
 /* Vesta. Local coordinates are relative to the 1200 × 760 desktop capture.
    The chassis, recesses and extracted controls share a single camera. */
-.run { scroll-margin-top: var(--masthead); grid-column: 1 / -1; margin-top: clamp(3rem, 7vw, 8rem); border-top: 1px solid #252833; }
+.run { scroll-margin-top: var(--masthead); grid-column: 1 / -1; margin-top: clamp(2rem,4vw,5rem); }
 .run__stage { position: relative; isolation: isolate; padding-block: 2rem; }
 .run h4 { font: 520 clamp(2rem,4.6vw,4.8rem)/1 var(--display); letter-spacing: -.05em; max-width: 10ch; }
 .run__view { position: relative; container-type: inline-size; padding-block: 7%; }
