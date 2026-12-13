@@ -26,7 +26,11 @@ vec2 roll(vec2 p, vec2 at, float spin, float width) {
 void main() {
   float t = phase*2.-1.;
   float x = .5+(uv.x-.5)*direction;
-  vec2 p = vec2((x-.5)*aspect, uv.y-.5);
+  // Compress the fold as it enters and exits. Fading the whole surface
+  // would expose the straight edge between the underlying HTML backgrounds.
+  float extent = .018+.982*smoothstep(0.,.37,1.-abs(t));
+  vec2 p = vec2((x-.5)*aspect, (uv.y-.5)/extent);
+  if (abs(p.y) >= .5) { color = vec4(0.); return; }
   float k = (1.-t*t)*strength;
   vec2 q = p;
   float offset = (1.-strength)*9.;
@@ -35,7 +39,7 @@ void main() {
   q = roll(q,vec2(.18*aspect-.26*t,.052), 5.79*k, 10.);
   q = roll(q,vec2(-.23*aspect+.22*t,-.05),-2.7*k,20.);
   q = roll(q,vec2(.03*aspect,-.1+.08*t), 3.2*k,42.);
-  for(int i=1;i<=4;i++) {
+  for(int i=1;i<=3;i++) {
     float a = float(i);
     q += .064/a * sin(q.yx*(5.+a*4.)+vec2(a*2.,a)+t*2.);
     q.y += .03/a*cos(q.x*a*9.+a+t*3.);
@@ -50,13 +54,13 @@ void main() {
     + .10*smoothstep(.072,.075,h+.035*sin(8.*q.x));
   vec3 tone = mix(upper,lower,ink);
   float vein = pow(lines,5.);
-  float frost = pow(.5+.5*cos(h*335.+q.x*4.),9.);
+  float frost = pow(.5+.5*cos(h*248.+q.x*4.),7.);
   tone = mix(tone,mineral,band*(.36+.51*vein+.12*frost));
   vec2 lens = vec2(uv.x, .95-uv.y)+.65*(q-p);
-  vec3 reflection = texture(plate, lens, .8).rgb;
+  vec3 reflection = textureLod(plate, lens, 2.4).rgb;
   tone += intensity*reflection*band*(.65-.48*ink)*strength;
   tone += strength*(.19*vein+.14*frost)*band*vec3(.91,.9,.86);
-  float alpha = (1.-smoothstep(.31,.498,abs(p.y)))*smoothstep(.0,.32,1.-abs(t));
+  float alpha = 1.-smoothstep(.31,.498,abs(p.y));
   color = vec4(tone*alpha,alpha);
 }`;
 
@@ -109,7 +113,7 @@ function mount() {
     el:main.querySelector(selector), strength, a:rgb(a), b:rgb(b), c:rgb(c), dir,
     img:photo && main.querySelector(photo),
   }));
-  let frame = 0, uploaded, height, width;
+  let frame = 0, uploaded, height, width, lastTop;
   function paint() {
     frame = 0;
     if (document.hidden) return;
@@ -121,11 +125,16 @@ function mount() {
         distance = y;
       }
     }
-    canvas.hidden = distance <= 0 || distance >= innerHeight;
+    const hidden = distance <= 0 || distance >= innerHeight;
+    if (hidden !== canvas.hidden) canvas.hidden = hidden;
     if (canvas.hidden) return;
     const {a,b,c,dir,img,strength} = nearest;
     gl.uniform1f(u.strength,strength);
-    canvas.style.top = (distance-main.getBoundingClientRect().top-height/2)+"px";
+    const top = Math.round(distance-main.getBoundingClientRect().top-height/2);
+    if (lastTop !== top) {
+      canvas.style.top = top+"px";
+      lastTop = top;
+    }
     if (img?.complete && img.naturalWidth && uploaded !== img.currentSrc) {
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
       gl.generateMipmap(gl.TEXTURE_2D);
@@ -146,9 +155,10 @@ function mount() {
   function resize() {
     width = main.clientWidth;
     height = Math.round(Math.max(240,Math.min(innerHeight*.54,width*.42)));
-    const ratio = Math.min(1.45,devicePixelRatio,(width<700 ? 680 : 1600)/width);
+    // Render the dye below device resolution. Only the refracted material
+    // uses this surface. Type and the live product remain at native resolution.
+    const ratio = Math.min(1.2,devicePixelRatio,(width<700 ? 450 : 1136)/width);
     canvas.style.height = height+"px";
-
     canvas.width = Math.round(width*ratio);
     canvas.height = Math.round(height*ratio);
     gl.viewport(0,0,canvas.width,canvas.height);
@@ -173,7 +183,6 @@ function mount() {
     gl.deleteTexture(map);
     gl.deleteProgram(program);
     canvas.remove();
-
   });
 }
 function stop() {

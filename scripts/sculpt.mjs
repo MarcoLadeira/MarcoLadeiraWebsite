@@ -1,11 +1,11 @@
 // Bake a view-dependent point set from the seated portrait. Run with
-// node scripts/sculpt.mjs when the source, relief or sampling changes.
+// node scripts/sculpt.mjs <original.webp> when the relief or sampling changes.
+import { createHash } from "node:crypto";
 import { chromium } from "playwright";
 import { readFile, writeFile } from "node:fs/promises";
 const root = new URL("../assets/img/marco/", import.meta.url);
 // Keep the full sitting outside the published site. Coordinates below are in
 // the supplied 1536 x 1024 WebP. Only the derived points ship.
-import { createHash } from "node:crypto";
 if (!process.argv[2]) throw Error("Usage: node scripts/sculpt.mjs <original seated portrait.webp>");
 const input = await readFile(process.argv[2]);
 if (createHash("sha256").update(input).digest("hex") !== "da8ccf16f87c824e43ba60bc584199646c885703cf74d8f52c3ec2384151bf52")

@@ -78,7 +78,25 @@ function createPrinter(canvas, data) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return dispose();
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  // Compact the packed stream in depth order on smaller displays. Preserve
+  // every facial sample, but trade a third of the outer grains for larger ones.
+  const compact = matchMedia("(max-width: 700px)").matches || navigator.deviceMemory <= 4;
+  let length = data.byteLength;
+  if (compact) {
+    const bytes = new Uint8Array(data);
+    const view = new DataView(data);
+    length = 0;
+    for (let i=0; i<data.byteLength; i+=8) {
+      const x = view.getUint16(i,true) / 128;
+      const y = view.getUint16(i+2,true) / 128;
+      const outer = x < 188 || x > 330 || y < 99 || y > 221;
+      if (outer && i%24 === 0) continue;
+      if (outer) bytes[i+7] = Math.min(255,Math.round(bytes[i+7]*1.18));
+      if (length !== i) bytes.copyWithin(length,i,i+8);
+      length += 8;
+    }
+  }
+  gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(data,0,length), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.enableVertexAttribArray(1);
   gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, false, 8, 0);
@@ -90,7 +108,8 @@ function createPrinter(canvas, data) {
   const time = uniform("time"), focus = uniform("focus"), force = uniform("force"), scale = uniform("scale");
   function size(width) {
     const modest = navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4;
-    const pixels = Math.min(modest ? 1150 : 1536, Math.max(1150, Math.round(width * Math.min(2, Math.max(1.5,devicePixelRatio)))));
+    const pixels = Math.min(modest || compact ? 1150 : 1536,
+      Math.max(compact ? 880 : 1150, Math.round(width * Math.min(2, Math.max(1.5,devicePixelRatio)))));
     canvas.width = canvas.height = pixels;
     gl.viewport(0, 0, pixels, pixels);
     gl.uniform1f(scale, pixels / 460);
@@ -102,7 +121,7 @@ function createPrinter(canvas, data) {
     gl.uniform1f(departure, scroll);
     gl.uniform2f(focus, x, y);
     gl.uniform1f(force, pressure);
-    gl.drawArrays(gl.POINTS, 0, data.byteLength / 8);
+    gl.drawArrays(gl.POINTS, 0, length / 8);
   }
   return { size, draw, dispose };
 }
@@ -130,14 +149,15 @@ async function start() {
     let x = .5, y = .5, px = .5, py = .5, pressure = 0, speed = 0, target = 0;
     const begin = performance.now();
     // Never replay the entrance over an already visible photo on a slow load.
-    const intro = begin < 520 && !location.hash && !document.hidden;
+    const intro = begin < 800 && !location.hash && !document.hidden;
+    const lead = Math.max(0,begin-250)*.0015;
     function request() {
       if (visible && !document.hidden && width && !frame) frame = requestAnimationFrame(render);
     }
     function render(now) {
       frame = 0;
       if (signal.aborted || !visible || document.hidden || !width) return;
-      const seconds = intro ? (now - begin) / 1000 : 2;
+      const seconds = intro ? (now - begin) / 1000 + lead : 2;
       const dt = Math.min(.032, (now - last) / 1000);
       last = now;
       speed += ((target - pressure) * 210 - speed * 22) * dt;
