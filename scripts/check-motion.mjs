@@ -106,6 +106,7 @@ try {
   await earth.press("Enter");
   await page.locator(".exposure[open]").waitFor();
   await page.keyboard.press("Escape");
+  await page.locator(".exposure[open]").waitFor({state:"detached"});
   assert.ok(await earth.evaluate(el => document.activeElement === el), "Focus returns to the Earth image link");
   await join(".show--oddlings");
   await flow.evaluate(el => el.getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());

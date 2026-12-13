@@ -321,11 +321,54 @@ if (window.IntersectionObserver && window.ResizeObserver) {
     copy.style.removeProperty("--pull-x");
     copy.style.removeProperty("--pull-y");
   });
-  const exposure=document.querySelector(".exposure");
-  document.querySelector("[data-epic]")?.addEventListener("click",event=>{
-    if (!exposure?.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    exposure.showModal();
-  });
+  inspectEarth();
   chapters();
+}
+// Native modality owns focus and Escape. Travel between the two discs using
+// their centres and diameters, independent of the current scroll position.
+function inspectEarth() {
+  const panel=document.querySelector(".exposure");
+  const trigger=document.querySelector("[data-epic]");
+  if (!panel?.showModal || !trigger) return;
+  const disc=panel.querySelector(".exposure__disc");
+  const globe=document.querySelector(".globe");
+  const zoom=panel.querySelector(".magnify");
+  let flight;
+  function setDetail(active) {
+    panel.toggleAttribute("data-detail",active);
+    zoom.setAttribute("aria-pressed",String(active));
+    zoom.textContent=active ? "Zoom out" : "Zoom in";
+  }
+  function close(event) {
+    event.preventDefault();
+    panel.classList.remove("in-orbit");
+    setDetail(false);
+    if (!flight || reduced.matches) return panel.close();
+    if (flight.playbackRate<0 || flight.currentTime===0) return panel.close();
+    flight.reverse();
+    flight.onfinish=()=>panel.close();
+  }
+  zoom.addEventListener("click",()=>setDetail(!panel.hasAttribute("data-detail")));
+  panel.querySelector(".return-orbit").addEventListener("click",close);
+  panel.addEventListener("cancel",close);
+  panel.addEventListener("close",()=>{
+    flight?.cancel();
+    flight=null;
+    trigger.focus({preventScroll:true});
+  });
+  trigger.addEventListener("click",event=>{
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const a=globe.getBoundingClientRect();
+    panel.showModal();
+    const b=disc.getBoundingClientRect();
+    const angle=parseFloat(globe.closest(".orbit").style.getPropertyValue("--pass"))||0;
+    const dx=a.x-b.x+(a.width-b.width)/2, dy=a.y-b.y+(a.height-b.height)/2;
+    panel.classList.add("in-orbit");
+    if (reduced.matches || !disc.animate) return;
+    flight=disc.animate([
+      {transform:`translate(${dx}px,${dy}px) rotate(${5*angle}deg) scale(${globe.offsetWidth/b.width*(1+.21*angle)})`,filter:"brightness(.5)"},
+      {transform:"none",filter:"brightness(1)"}
+    ],{duration:790,easing:"cubic-bezier(.58,.04,.22,1)",fill:"both"});
+  });
 }

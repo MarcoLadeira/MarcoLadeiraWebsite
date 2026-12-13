@@ -144,9 +144,17 @@ function nasa(p, H) {
       <p class="credit">NASA EPIC · DSCOVR<br>6 July 2015 · 11:11 UTC</p>
     </div>
     <dialog class="exposure" aria-label="Original NASA EPIC image">
-      <form method="dialog"><button>Close</button></form>
-      <img src="${epic}" width="1080" height="1080" loading="lazy" alt="Earth above Africa, Europe and the Indian Ocean, photographed by NASA’s EPIC camera aboard DSCOVR">
-      <a href="https://epic.gsfc.nasa.gov/archive/natural/2015/07/06/jpg/epic_1b_20150706111135.jpg">NASA EPIC · Original exposure</a>
+      <button class="return-orbit" type="button" autofocus>← Back to orbit</button>
+      <div class="exposure__disc">
+        <img src="${epic}" width="1080" height="1080" loading="lazy" alt="Earth above Africa, Europe and the Indian Ocean, photographed by NASA’s EPIC camera aboard DSCOVR">
+      </div>
+      <div class="exposure__note">
+        <p>DSCOVR &nbsp; / &nbsp; EPIC</p>
+        <h4>Earth</h4>
+        <p>6 July 2015 · 11:11 UTC</p>
+        <button class="magnify" aria-pressed="false" type="button">Zoom in</button>
+        <a href="https://epic.gsfc.nasa.gov/archive/natural/2015/07/06/jpg/epic_1b_20150706111135.jpg">Original exposure ↗</a>
+      </div>
     </dialog>
     <div class="wrap mission">
       <div class="show__screen" data-vt="nasa">${img(p.stage.main,{alt:p.stage.alt,sizes:"(min-width:960px) 57vw,92vw"})}</div>

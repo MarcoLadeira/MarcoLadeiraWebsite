@@ -883,11 +883,41 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .mission .show__screen { position:relative; overflow:hidden; margin:0; border-radius:.72rem; box-shadow:0 0 0 1px #abc8f837,0 1rem 6rem #497cc222; }
 .mission h4 { font:520 clamp(2.4rem,4.7vw,5rem)/1 var(--display); letter-spacing:-.048em; }
 .mission p { color:#b9c9dd; margin-top:1.1rem; max-width:42ch; }
-.exposure { width:min(95vw,86svh); max-height:96svh; border:1px solid #333; background:black; color:white; margin:auto; padding:1rem; text-align:center; }
-.exposure::backdrop { background:#010305eb; }
-.exposure button { position:absolute; right:1rem; top:1rem; background:#131619; padding:.75rem; cursor:pointer; border:1px solid #567; }
-.exposure img { max-height:75svh; object-fit:contain; height:auto; }
-.exposure a { text-decoration:underline; text-underline-offset:.2em; }
+html:has(.exposure[open]) { overflow:hidden; }
+.exposure {
+  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  color:#edf5ff; padding:0; margin:0; border:0; background:none; isolation:isolate; overflow:auto;
+}
+.exposure::backdrop { background:transparent; }
+.exposure::before { content:""; position:fixed; inset:0; z-index:-1;
+  background:radial-gradient(ellipse at 68% 50%,#173b59,transparent 58%),url("../img/nasa/field.svg") 0 0/78rem auto,#01050a; }
+.exposure[open] { display:grid; grid-template-columns:37% 63%; align-items:center; }
+.exposure button { color:inherit; background:none; border:0; cursor:pointer; padding:0; min-height:46px; }
+.exposure .return-orbit { position:absolute; top:3vh; left:var(--pad); z-index:2; }
+.exposure__disc { position:relative; width:min(54vw,83svh); aspect-ratio:1; border-radius:50%; overflow:hidden;
+  box-shadow:0 0 2px #cdeeff,0 0 3vw #2194eb47; justify-self:center; grid-area:1/2; }
+.exposure__disc img { position:absolute; inset:-12.9%; width:125.8%; max-width:none; transform-origin:44% 46%; }
+.exposure__note { grid-area:1/1; margin-left:var(--pad); }
+.exposure h4 { font:520 clamp(4rem,10vw,12rem)/1 var(--display); letter-spacing:-.07em; margin:.08em 0 .18em -.05em; }
+.exposure p { font-variant-numeric:tabular-nums; color:#bcd3ec; }
+.exposure a,.exposure .magnify { display:inline-flex; align-items:center; margin:2rem 1.6rem 0 0;
+  min-height:46px; border-bottom:1px solid #fff8; text-decoration:none; }
+.exposure :is(a,button):hover { color:#bde6ff; }
+@media(max-width:760px) and (orientation:portrait) {
+  .exposure[open] { display:flex; flex-direction:column; align-items:flex-start; padding:13svh 0 6svh; gap:5svh; }
+  .exposure__disc { width:min(86vw,48svh); flex:none; align-self:center; }
+  .exposure h4 { font-size:17vw; }
+  .exposure a,.exposure .magnify { margin-top:.8rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .exposure::before { transition:opacity .24s ease; }
+  .exposure__note,.return-orbit { transition:opacity .14s ease; }
+  .exposure.in-orbit .exposure__note { transition:opacity .34s ease .39s; }
+  .exposure:not(.in-orbit)::before { transition-delay:.45s; }
+  .exposure:not(.in-orbit)::before,.exposure:not(.in-orbit) :is(.exposure__note,.return-orbit) { opacity:0; }
+  .exposure__disc img { transition:transform 730ms var(--ease-out); }
+}
+.exposure[data-detail] img { transform:scale(1.82); }
 @media(max-width:959px) {
   .orbit { min-height:95svh; align-items:start; padding-top:10svh; }
   .orbit .show__name { font-size:30vw; }
@@ -923,8 +953,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .fieldwork .show__screen { grid-column:2; grid-row:1/3; margin:0; perspective:1350px; }
 .fieldwork .show__screen img { width:100%; border-radius:.64rem; box-shadow:0 2.4rem 4rem -1rem #001813; }
 .forecast { overflow:hidden; border-radius:.72rem; box-shadow:0 2.4rem 4rem -1rem #001813; }
-.forecast img { transform-origin:32% 51%; }
-.fieldwork[data-comparing] .forecast img { transform:scale(3.04); }
+.forecast img { transform-origin:31% 55%; }
+.fieldwork[data-comparing] .forecast img { transform:scale(2.64); }
 .reading { position:relative; }
 .reading dl div { position:relative; }
 .reading :is(dt,dd,h4,p) { position:relative; z-index:1; text-shadow:0 0 6px #052720,0 0 3px #052720; }
@@ -957,7 +987,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .fieldwork .forecast { transform:rotateY(calc(-9deg + 6deg * var(--camera,0))) rotateX(calc(-8deg * var(--pass,0))); }
   .forecast, .forecast img { transition:transform 680ms var(--ease-out); }
   .fieldwork[data-comparing] .forecast { transform:none; }
-  .fieldwork[data-comparing] .forecast img { transform:scale(3.04); }
+  .fieldwork[data-comparing] .forecast img { transform:scale(2.64); }
 
 }
 
