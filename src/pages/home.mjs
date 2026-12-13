@@ -76,6 +76,10 @@ function capabilityList() {
   return html`<section class="section caps-section" aria-labelledby="caps-title">
   <div class="wrap">
     <div class="caps__head">
+      <svg class="tracks" viewBox="0 0 780 200" fill="none" aria-hidden="true">
+        ${[0,1,2,3].map(i=>html`<path pathLength="1" d="M${70*i} ${165+i*7} C330 ${180-i*5} 505 ${10+i*26} 784 ${10+i*13}" />`)}
+        ${[0,1,2,3].map(i=>html`<circle cx="${i*70}" cy="${165+i*7}" r="3"/>`)}
+      </svg>
       <p class="section__label">What I work on</p>
       <h2 class="caps__heading" id="caps-title">Engineering index</h2>
     </div>

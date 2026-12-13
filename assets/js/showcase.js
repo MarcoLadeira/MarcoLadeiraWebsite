@@ -339,14 +339,19 @@ function compare(scene) {
 
 function landscape(scene) {
   const traces=[...scene.querySelectorAll(".reading dl div")];
-  if (traces.length) compare(scene);
+  if (traces.length) {
+    compare(scene);
+    reduced.addEventListener("change",()=>{
+      if (reduced.matches) for (const row of traces) row.querySelector("svg").removeAttribute("style");
+    });
+  }
   watch(scene,(box,x,y)=>{
     const progress = 2*ease((innerHeight-box.top)/(innerHeight+box.height))-1;
     scene.style.setProperty("--pass",progress.toFixed(3));
     if (scene.classList.contains("orbit")) {
       scene.style.setProperty("--land",ease((box.top/innerHeight-.09)/.60));
     }
-    if (traces.length) {
+    if (traces.length && !reduced.matches) {
       // The mountain lines flatten onto the bottoms of the measured rows.
       const terrain=scene.previousElementSibling.querySelector(".terrain").getBoundingClientRect();
       const bounds=traces.map(row=>row.getBoundingClientRect());
@@ -450,6 +455,10 @@ function inspectEarth() {
 function indexEvidence() {
   const index=document.querySelector(".cap");
   if (!index) return;
+  const head=index.previousElementSibling;
+  watch(head,rect=>{
+    head.style.setProperty("--orbit-path",ease((innerHeight-rect.top)/(.63*innerHeight)));
+  });
   const rows=[...index.querySelectorAll(".cap__row")];
   const panels=rows.map(row=>row.querySelector(".cap__panel"));
   let selected=1;
