@@ -57,7 +57,7 @@ void main(){
   vec4 inRect=phone;
   inRect.z=phone.w*390./844.;
   outRect.xy=mix(plate.xy,extent*vec2(.50,.54),smoothstep(.09,.40,t));
-  inRect.xy=mix(extent*vec2(mix(.5,.64,smoothstep(.6,1.3,aspect)),.52),phone.xy,smoothstep(.57,.89,t));
+  inRect.xy=mix(extent*vec2(.51,.52),phone.xy,smoothstep(.57,.89,t));
   vec3 dark=vec3(.027,.035,.055)+vec3(.054,.09,.13)*lens*exp(-reach*2.);
   vec3 paper=mix(vec3(.94,.877,.76),vec3(1.,.992,.944),1.-smoothstep(.06,1.3,reach));
   vec3 old=surface(fromImage,ray,outRect,1.+.95*lens*smoothstep(.19,.37,t),.27*lens,.017,dark);
@@ -85,7 +85,7 @@ function mount() {
   canvas.setAttribute("aria-hidden","true");
   canvas.className = "current";
   const gl = canvas.getContext("webgl2",{alpha:false, antialias:false,depth:false,powerPreference:"low-power"});
-  if (!gl) return;
+  if (!gl) return stop();
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]) {
     const shader = gl.createShader(type);
@@ -133,7 +133,7 @@ function mount() {
     if(document.hidden) return;
     const top=target.getBoundingClientRect().top;
     const t=clamp((1.28-top/height)/1.56);
-    if(t===0 || t===1 || images.some(img=>!img.complete || !img.naturalWidth)){
+    if(t===0 || t>=.97 || images.some(img=>!img.complete || !img.naturalWidth)){
       if(!canvas.hidden) release();
       return;
     }
@@ -145,7 +145,7 @@ function mount() {
       uploaded[i]=img.currentSrc;
     }
     const alpha=ease(t/.10)*ease((.91-t)/.06);
-    target.style.setProperty("--lens", ease((1-t)/.10));
+    target.style.setProperty("--lens", ease((.97-t)/.07));
     target.style.setProperty("--cover", ease((.86-t)/.025));
     if (!target.hasAttribute("data-entering")) target.setAttribute("data-entering","");
     source.style.setProperty("--plate", 1-ease(t/.1));
@@ -192,10 +192,12 @@ function mount() {
   resize();
 }
 function stop() {
+  main.removeAttribute("data-current");
   controller?.abort();
   controller=null;
 }
 if (window.IntersectionObserver) {
+  if (!reduced.matches) main.setAttribute("data-current","");
   const approach = new IntersectionObserver(([entry])=>{
     if (entry.isIntersecting) mount();
   },{rootMargin:"110% 0px"});

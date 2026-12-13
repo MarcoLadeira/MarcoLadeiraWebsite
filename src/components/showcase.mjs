@@ -53,10 +53,10 @@ function oddlings(p, H) {
   <div class="wrap show__grid">
     <div class="show__text">
       ${head(p, `${p.category} · ${p.status}`, H)}
-      <ul class="show__points">
-        <li>A separate checker verifies that every board is one swap from its goal.</li>
-        <li>Daily runs are shared. Free runs adapt locally.</li>
-      </ul>
+      <div class="show__points">
+        <p>Every puzzle has a one-swap solution. A separate checker verifies it.</p>
+        <p>Daily runs are shared. Free runs adapt locally.</p>
+      </div>
       ${go(p)}
     </div>
     <div class="show__media">
@@ -66,6 +66,10 @@ function oddlings(p, H) {
           ${img(phone, { alt: phoneAlt, sizes })}
           <video class="handset__swap" controls poster="${url(srcFor(phone,390))}" src="${url("assets/video/one-swap.mp4")}" muted playsinline preload="none" aria-label="The top-right diamond trades places with the middle-left square. All three rows match and the game awards one fix."></video>
           <div class="handset__board" aria-hidden="true">${img(phone, { decorative: true, sizes })}</div>
+          <div class="pair" hidden>
+            <button type="button" aria-label="Select the top-right diamond" aria-pressed="false"></button>
+            <button type="button" aria-label="Select the middle-left square" aria-pressed="false"></button>
+          </div>
           ${["square","diamond"].map(shape => html`<span class="tile tile--${shape}" aria-hidden="true">
             <img src="${url("assets/img/oddlings/tile-" + shape + ".webp")}" width="192" height="192" alt="" loading="lazy">
           </span>`)}
@@ -76,6 +80,7 @@ function oddlings(p, H) {
           </div>`)}
         </div>
       </div>
+      <p class="pair-status" role="status"></p>
       <button class="swap-control" type="button" hidden>Watch the swap</button>
     </div>
   </div>

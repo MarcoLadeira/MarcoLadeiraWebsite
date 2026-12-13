@@ -135,7 +135,7 @@ export const projects = [
     roleShort: "Sole developer",
     team: "Solo",
     stack: ["TypeScript", "React", "Vite", "CSS Modules", "Web Audio", "Vitest", "Playwright"],
-    card: "A five-minute puzzle game. Swap two shapes to fix the pattern, then a new board drops into place.",
+    card: "Swap two shapes. Fix the pattern. See how many boards you can solve in five minutes.",
     lede: "A five-minute browser puzzle game. Every board is one swap from its goal: swap two shapes to fix it, and the next one drops in.",
     stage: {
       kind: "play", main: "oddlings/run", phone: "oddlings/today-phone",

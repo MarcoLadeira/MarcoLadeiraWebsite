@@ -133,32 +133,67 @@ function swap(scene) {
   const film = scene.querySelector(".handset__swap");
   const button = scene.querySelector(".swap-control");
   if (!film || !button || !film.canPlayType("video/mp4")) return;
+  const full=film.src;
+  const finish=new URL("one-solve.mp4",full).href;
   film.controls = false;
-  let seen = false;
-  function reset() {
+  const group=scene.querySelector(".pair");
+  const pair=[...group.querySelectorAll("button")];
+  const status=scene.querySelector(".pair-status");
+  const hint="Select the diamond and square to fix the rows.";
+  let chosen=null, solved=false;
+  function reset(){
     film.pause();
+    chosen=null;
+    solved=false;
+    pair.forEach(el=>el.setAttribute("aria-pressed","false"));
     scene.removeAttribute("data-swap");
-    button.textContent = "Watch the swap";
+    scene.removeAttribute("data-playing");
+    scene.removeAttribute("data-selecting");
+    status.textContent=hint;
+    button.textContent="Watch the swap";
   }
-  function play() {
-    seen = true;
-    film.currentTime = 0;
+  function play(manual){
+    scene.setAttribute("data-playing","");
+    const src=manual ? finish : full;
+    if(film.src!==src) film.src=src;
+    else film.currentTime=0;
+    solved=manual;
+    button.textContent="Stop replay";
     film.play().catch(reset);
   }
-  film.addEventListener("playing", () => {
-    scene.setAttribute("data-swap","");
-    button.textContent = "Stop replay";
+  pair.forEach((el,i)=>el.addEventListener("click",()=>{
+    if (scene.hasAttribute("data-playing")) return;
+    if (chosen===el) return reset();
+    el.setAttribute("aria-pressed","true");
+    if (chosen) {
+      status.textContent="Swapping the two pieces…";
+      button.focus({preventScroll:true});
+      play(true);
+    } else {
+      chosen=el;
+      scene.setAttribute("data-selecting","");
+      status.textContent=i ? "Now select the top-right diamond." : "Now select the middle-left square.";
+    }
+  }));
+  film.addEventListener("playing",()=>scene.setAttribute("data-swap",""));
+  film.addEventListener("ended",()=>{
+    if (!solved) return reset();
+    status.textContent="One fix. All three rows match.";
+    button.textContent="Reset board";
   });
-  film.addEventListener("ended",reset);
-  film.addEventListener("error",()=>{reset(); button.hidden = true;});
-  button.hidden = false;
-  button.addEventListener("click", () => film.paused ? play() : reset());
+  film.addEventListener("error",()=>{
+    reset();
+    group.hidden=button.hidden=true;
+    status.textContent="";
+  });
+  group.hidden=button.hidden=false;
+  reset();
+  button.addEventListener("click",()=>scene.hasAttribute("data-playing") ? reset() : play(false));
   reduced.addEventListener("change",reset);
   document.addEventListener("visibilitychange",()=>{ if (document.hidden) reset(); });
-  new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) reset();
-    else if (!seen && !document.hidden && !reduced.matches && entry.intersectionRatio >= .84 && !scene.closest("[data-current]")) play();
-  },{threshold:[0,.84]}).observe(scene.querySelector(".show__desk"));
+  new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting && (chosen || scene.hasAttribute("data-playing"))) reset();
+  }).observe(scene);
 }
 
 function devices(scene) {
