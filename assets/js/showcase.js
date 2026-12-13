@@ -140,8 +140,9 @@ function swap(scene) {
   const pair=[...group.querySelectorAll("button")];
   const status=scene.querySelector(".pair-status");
   const hint="Select the diamond and square to fix the rows.";
-  let chosen=null, solved=false;
+  let chosen=null, solved=false, attempt=0;
   function reset(){
+    attempt++;
     film.pause();
     chosen=null;
     solved=false;
@@ -159,7 +160,9 @@ function swap(scene) {
     else film.currentTime=0;
     solved=manual;
     button.textContent="Stop replay";
-    film.play().catch(reset);
+    // Ignore a rejected play promise from a previous, interrupted attempt.
+    const id=++attempt;
+    film.play().catch(()=>{ if (attempt===id) reset(); });
   }
   pair.forEach((el,i)=>el.addEventListener("click",()=>{
     if (scene.hasAttribute("data-playing")) return;
@@ -175,7 +178,9 @@ function swap(scene) {
       status.textContent=i ? "Now select the top-right diamond." : "Now select the middle-left square.";
     }
   }));
-  film.addEventListener("playing",()=>scene.setAttribute("data-swap",""));
+  film.addEventListener("playing",()=>{
+    if (!film.paused && scene.hasAttribute("data-playing")) scene.setAttribute("data-swap","");
+  });
   film.addEventListener("ended",()=>{
     if (!solved) return reset();
     status.textContent="One fix. All three rows match.";

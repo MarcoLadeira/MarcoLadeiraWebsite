@@ -83,6 +83,17 @@ try {
   assert.equal(await count(), resting, "The liquid stops when the reader stops");
   await join(".show--oddlings", .66);
   assert.ok(await count() > resting, "Reversing scroll repaints the field");
+  // Break out of a half-complete transition, then return to the same join.
+  const orbit = page.locator(".orbit");
+  await orbit.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await flow.waitFor({ state: "hidden" });
+  assert.equal(await page.locator("[data-entering]").count(), 0);
+  const earth = page.locator("[data-epic]");
+  await earth.press("Enter");
+  await page.locator(".exposure[open]").waitFor();
+  await page.keyboard.press("Escape");
+  assert.ok(await earth.evaluate(el => document.activeElement === el), "Focus returns to the Earth image link");
+  await join(".show--oddlings");
   await flow.evaluate(el => el.getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
   await flow.waitFor({ state: "detached" });
 
@@ -104,6 +115,17 @@ try {
   await page.waitForFunction(() => document.querySelector(".handset__swap").currentTime > .1);
   await page.locator(".swap-control").press("Space");
   assert.ok(await film.evaluate(el => el.paused));
+  const pieces = page.locator(".pair button");
+  const controls = page.locator(".swap-control");
+  for (const first of [1, 0]) {
+    await pieces.nth(first).press("Enter");
+    assert.equal(await pieces.nth(first).getAttribute("aria-pressed"), "true");
+    await pieces.nth(1 - first).press("Space");
+    await page.waitForFunction(() => document.querySelector(".handset__swap").ended);
+    assert.match(await page.locator(".pair-status").textContent(), /All three rows match/);
+    await controls.press("Enter");
+    assert.equal(await page.locator('.pair [aria-pressed="true"]').count(), 0);
+  }
   await centre();
   await page.waitForFunction(() => getComputedStyle(document.querySelector(".run__cut")).opacity === "1");
   assert.equal(await photo.evaluate(el => getComputedStyle(el).opacity), "1");
@@ -118,7 +140,7 @@ try {
   assert.equal(await canvas.count(), 0);
   assert.equal(await photo.evaluate(el => getComputedStyle(el).opacity), "1");
   assert.deepEqual(errors, []);
-  console.log("Passed portrait, touch, seven widths, chapter navigation, liquid reversal, replay, reduced motion and WebGL loss/fallback.");
+  console.log("Passed portrait, touch, seven widths, chapter navigation, liquid reversal, EPIC dialog, both tile orders, replay, reduced motion and WebGL loss/fallback.");
 } finally {
   await browser.close();
 }
