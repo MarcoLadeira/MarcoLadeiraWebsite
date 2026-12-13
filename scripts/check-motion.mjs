@@ -132,10 +132,15 @@ try {
   assert.ok(await film.evaluate(el => el.paused));
   const pieces = page.locator(".pair button");
   const controls = page.locator(".swap-control");
-  for (const first of [1, 0]) {
+  assert.equal(await pieces.count(),9);
+  await pieces.nth(1).press("Enter");
+  await pieces.nth(7).press("Enter");
+  assert.match(await page.locator(".pair-status").textContent(), /Still mixed/);
+  assert.ok(await film.evaluate(el=>el.paused));
+  for (const first of [3, 2]) {
     await pieces.nth(first).press("Enter");
     assert.equal(await pieces.nth(first).getAttribute("aria-pressed"), "true");
-    await pieces.nth(1 - first).press("Space");
+    await pieces.nth(5 - first).press("Space");
     await page.waitForFunction(() => document.querySelector(".handset__swap").ended);
     assert.match(await page.locator(".pair-status").textContent(), /All three rows match/);
     await controls.press("Enter");

@@ -1,3 +1,4 @@
+import { check } from "./verifier.js";
 import { reduced, clamp, ease, watch, request } from "./director.js";
 
 // Pixel bounds from vesta/running, then elevation as a percentage of the screen width.
@@ -190,9 +191,19 @@ function swap(scene) {
   const finish=new URL("one-solve.mp4",full).href;
   film.controls = false;
   const group=scene.querySelector(".pair");
-  const pair=[...group.querySelectorAll("button")];
+  const board=["square","square","diamond","square","diamond","diamond","triangle","triangle","triangle"]
+    .map(shape=>({shape}));
+  const pair=board.map(({shape},i)=>{
+    const el=document.createElement("button");
+    el.type="button";
+    el.style.left=4.5+30.4*(i%3)+"%";
+    el.style.top=38+14.2*Math.floor(i/3)+"%";
+    el.setAttribute("aria-label",`Select ${shape}, row ${1+Math.floor(i/3)}, column ${1+i%3}`);
+    group.append(el);
+    return el;
+  });
   const status=scene.querySelector(".pair-status");
-  const hint="Swap the two raised pieces to match each row.";
+  const hint="Swap any two pieces to match each row.";
   let drag;
   function clearDrag() {
     drag?.ghost?.remove();
@@ -202,10 +213,9 @@ function swap(scene) {
   // Drag with a mouse or pen. Touch keeps native vertical scrolling and
   // uses the same two taps as keyboard activation, in either order.
   pair.forEach((el,i)=>{
-    const dest=pair[1-i];
     function over(e) {
-      const r=dest.getBoundingClientRect();
-      return e.clientX>r.left && e.clientX<r.right && e.clientY>r.top && e.clientY<r.bottom;
+      const tile=document.elementFromPoint(e.clientX,e.clientY);
+      return tile!==el && pair.includes(tile) ? tile : null;
     }
     el.addEventListener("pointerdown",e=>{
       if (e.pointerType==="touch" || e.button!==0 || !e.isPrimary || chosen) return;
@@ -216,14 +226,15 @@ function swap(scene) {
       if (e.pointerId!==drag?.id || !e.buttons) return;
       if (!drag.ghost) {
         if (Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) return;
-        const ghost=scene.querySelectorAll(".tile img")[i?0:1].cloneNode();
+        const ghost=scene.querySelector(".cast__piece--"+board[i].shape+" img").cloneNode();
         ghost.className="carried";
         ghost.style.width=el.getBoundingClientRect().width+"px";
         document.body.append(ghost);
         drag.ghost=ghost;
       }
       drag.ghost.style.translate=`${e.clientX}px ${e.clientY}px`;
-      dest.toggleAttribute("data-target",over(e));
+      const dest=over(e);
+      pair.forEach(piece=>piece.toggleAttribute("data-target",piece===dest));
     });
     el.addEventListener("pointerup",e=>{
       if (drag?.id!==e.pointerId) return;
@@ -231,7 +242,7 @@ function swap(scene) {
       clearDrag();
       if (match) {
         el.click();
-        dest.click();
+        match.click();
       }
     });
     el.addEventListener("lostpointercapture",clearDrag);
@@ -266,13 +277,23 @@ function swap(scene) {
     if (chosen===el) return reset();
     el.setAttribute("aria-pressed","true");
     if (chosen) {
+      const trial=board.slice();
+      const j=pair.indexOf(chosen);
+      [trial[i],trial[j]]=[trial[j],trial[i]];
+      if (!check(trial,"rows")) {
+        reset();
+        status.textContent=board[i].shape===board[j].shape
+          ? "Those shapes are identical. Try a different pair."
+          : "Still mixed. Look for the odd shape in each of the first two rows.";
+        return;
+      }
       status.textContent="Swapping the two pieces…";
       button.focus({preventScroll:true});
       play(true);
     } else {
       chosen=el;
       scene.setAttribute("data-selecting","");
-      status.textContent=i ? "Now select the top-right diamond." : "Now select the middle-left square.";
+      status.textContent="Selected "+board[i].shape+". Choose its partner or tap again to cancel.";
     }
   }));
   film.addEventListener("playing",()=>{

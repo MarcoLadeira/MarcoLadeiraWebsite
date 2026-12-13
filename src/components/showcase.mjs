@@ -68,10 +68,7 @@ function oddlings(p, H) {
           ${img(phone, { alt: phoneAlt, sizes })}
           <video class="handset__swap" controls poster="${url(srcFor(phone,390))}" src="${url("assets/video/one-swap.mp4")}" muted playsinline preload="none" aria-label="The top-right diamond trades places with the middle-left square. All three rows match and the game awards one fix."></video>
           <div class="handset__board" aria-hidden="true">${img(phone, { decorative: true, sizes })}</div>
-          <div class="pair" hidden>
-            <button type="button" aria-label="Select the top-right diamond" aria-pressed="false"></button>
-            <button type="button" aria-label="Select the middle-left square" aria-pressed="false"></button>
-          </div>
+          <div class="pair" hidden role="group" aria-label="Match the shapes across each row"></div>
           ${["square","diamond"].map(shape => html`<span class="tile tile--${shape}" aria-hidden="true">
             <img src="${url("assets/img/oddlings/tile-" + shape + ".webp")}" width="192" height="192" alt="" loading="lazy">
           </span>`)}
