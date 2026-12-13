@@ -980,7 +980,7 @@ html:has(.exposure[open]) { overflow:hidden; }
   .orbit { align-items:start; padding-top:10svh; }
   .orbit .show__name { font-size:30vw; }
   .orbit { min-height:max(94svh, 10svh + 50vw + 13rem + min(82vw,68svh)); }
-  .globe { width:min(82vw,68svh); top:calc(10svh + 50vw + 7.5rem); left:50%; translate:-50% 0; }
+  .globe { --rise:-1.5svh; width:min(82vw,68svh); top:calc(10svh + 50vw + 7.5rem); left:50%; translate:-50% 0; }
   .credit { bottom:1.75rem; }
   @media(min-width:560px) {
     .orbit { min-height:max(100svh,34vw + 52svh + 10rem); padding-top:9svh; }
@@ -998,7 +998,7 @@ html:has(.exposure[open]) { overflow:hidden; }
     transform:translateY(calc(-26% + var(--land,0)*20%));
     opacity:var(--land,0);
   }
-  .globe { transform:translate3d(calc(var(--camera,0) * -2vw),calc(var(--pass,0) * -10svh - var(--land,0)*1.5svh),0)
+  .globe { transform:translate3d(calc(var(--camera,0) * -2vw),calc(var(--pass,0) * -10svh + var(--land,0)*var(--rise,34%)),0)
     scale(calc(1 + .24 * var(--pass,0) + .95 * var(--land,0))) rotate(calc(5deg * var(--pass,0))); }
   .stars { transform:translateY(calc(-4% * var(--pass,0))); }
   .orbit__title { translate:0 calc(4svh * var(--pass,0)); }
