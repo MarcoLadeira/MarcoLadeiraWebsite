@@ -140,6 +140,26 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
 .wrap--narrow { max-width: calc(46rem + 2 * var(--pad)); }
 
+/* Chapter picker uses native keyboard and touch menus. */
+.chapters {
+  font: 500 .81rem var(--sans); background: var(--bg); color: var(--accent);
+  font-variant-numeric: tabular-nums; min-height: 44px; width: 12.25rem; border: 0; cursor: pointer;
+}
+.page-home .masthead::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; height: 1px; width: 100%; background: var(--accent);
+  transform: scaleX(var(--progress,0)); transform-origin: left;
+}
+.page-home .masthead__inner { gap: .45rem; }
+.chapter-control > span { display: none; }
+@media(max-width:940px) {
+  .chapter-control { display: grid; position: relative; place-items: center; width: 44px; height: 44px; }
+  .chapter-control:focus-within { outline: 2px solid var(--accent); }
+  .chapter-control > span { display: block; font-size: .82rem; color: var(--accent); }
+  .chapter-control > span::after { content: " ⌄"; }
+  .chapters { position: absolute; inset: 0; width: 100%; opacity: 0; }
+}
+@media(max-width:365px) { .page-home .wordmark { font-size: .73rem; } }
+
 /* ---------------------------------------------------------------- Shared atoms */
 .wordmark {
   font-family: var(--display);
@@ -683,7 +703,9 @@ main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw));
 /* Light and a stepped bevel follow the alpha of the actual board sprites. */
 .cast__piece { position: absolute; aspect-ratio: 1; transform: rotate(var(--angle)) rotateX(27deg); transform-style: preserve-3d; }
 .handset__swap { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4.65cqw; opacity: 0; }
-[data-swap] .handset__swap { opacity: 1; }
+[data-swap] .handset__swap, .handset__swap[controls] { opacity: 1; }
+.handset:has(video[controls]) :is(.handset__board,.tile) { display:none; }
+.handset:has(video[controls]) { transform: rotateX(7deg) rotateY(-5deg); }
 [data-swap] :is(.handset__board,.tile) { visibility: hidden; }
 [data-swap] .handset { transform: scale(.94) translateZ(3cqw) rotateX(9deg) rotateY(-7deg) rotateZ(5deg); }
 .swap-control {
@@ -1564,8 +1586,21 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .cast__piece--square { --drift: 1.6cqw; }
   .cast__piece--triangle { --drift: -1.2cqw; }
   .cast__piece--circle { --drift: 2.8cqw; }
+  .show--stp .show__screen {
+    transform: rotateY(calc(-7deg + 4deg * var(--camera,0))) rotateX(calc(8deg * var(--pass,0)));
+  }
+  .forecast__detail {
+    transform: translate3d(calc(3cqi * var(--camera,0)),calc(-9cqi * var(--pass,0)),calc(40px - 22px * var(--pass,0)))
+      rotateY(calc(8deg + 4deg * var(--camera,0))) rotateZ(-3deg);
+  }
+  .orbit { transform: translate3d(calc(-1.6cqi * var(--camera,0)),calc(5cqi * var(--pass,0)),0); }
+  .orbit i { translate: calc(3cqi * var(--pass,0)) calc(2cqi * var(--look,0)); }
+  .show--nasa .show__screen {
+    transform: translateZ(calc(45px * var(--pass,0))) rotateY(calc(-7deg + 4deg * var(--camera,0)))
+      rotateX(calc(5deg - 8deg * var(--pass,0) - 3deg * var(--look,0)));
+  }
   html.js .show .show__media .show__screen[data-reveal] {
-    transition: opacity 600ms ease, clip-path var(--t-reveal) var(--ease-out), transform var(--t-hover) ease-out;
+    transition: opacity 600ms ease, clip-path var(--t-reveal) var(--ease-out), transform 110ms linear;
   }
   html.js .show__media [data-reveal="media"].is-in { clip-path: inset(-96px); }
 
@@ -1605,6 +1640,7 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 @keyframes flow { to { stroke-dashoffset: -32; } }
 
 @media (prefers-reduced-motion: reduce) {
+  .fen__teams::after { transform: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 

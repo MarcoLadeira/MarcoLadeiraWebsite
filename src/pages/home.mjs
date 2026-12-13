@@ -25,7 +25,7 @@ function heroIndex() {
 }
 
 const narrative = {
-  platform: "I worked on core services in C# and .NET and built an MCP server and tools for Fenergo.",
+  platform: "I built C# and .NET services, an MCP server and tools.",
   ai: "On a team of three, I helped bring an AI application to beta. I demoed our progress to the CTO and executive team every week.",
   current: "I build product features, integrate APIs, review code and fix production issues. I also work on AI across Fenergo.",
 };
@@ -36,7 +36,7 @@ function fenergoSummary() {
     <header class="fen__head">
       <p class="section__label">Experience</p>
       <h2 class="fen__title" id="fen-title">From core systems to <em>AI at Fenergo</em></h2>
-      <p class="fen__intro">I joined Fenergo in Dublin as a graduate engineer. A year later, I was promoted to Associate Software Engineer.</p>
+      <p class="fen__intro">I joined as a graduate engineer in Dublin and earned a promotion a year later.</p>
       <p class="fen__more"><a class="link" href="${url("work/fenergo/")}">Read the case study ${raw(icon("arrow-right"))}</a></p>
     </header>
     <div class="fen__body">
@@ -54,7 +54,7 @@ function fenergoSummary() {
         </li>`
         )}
       </ol>
-      <p class="fen__proof">I received an <em>Exceeding</em> rating in my performance review.</p>
+      <p class="fen__proof">My performance review rating was <em>Exceeding</em>.</p>
     </div>
   </div>
 </section>`;

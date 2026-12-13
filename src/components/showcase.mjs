@@ -1,6 +1,6 @@
 import { html, raw } from "../lib/html.mjs";
 import { url } from "../data/site.mjs";
-import { img, clip } from "./media.mjs";
+import { img, clip, srcFor } from "./media.mjs";
 import { icon } from "./icons.mjs";
 
 // Homepage showcases. One frame (kicker, name, one line, a link) and three different compositions,
@@ -55,7 +55,7 @@ function oddlings(p, H) {
       ${head(p, `${p.category} · ${p.status}`, H)}
       <ul class="show__points">
         <li>A separate checker verifies that every board is one swap from its goal.</li>
-        <li>The daily run is the same for everyone. Free runs adapt to you on your device.</li>
+        <li>Daily runs are shared. Free runs adapt locally.</li>
       </ul>
       ${go(p)}
     </div>
@@ -64,7 +64,7 @@ function oddlings(p, H) {
         <div class="handset" data-vt="${p.slug}">
           <span class="handset__key" aria-hidden="true"></span>
           ${img(phone, { alt: phoneAlt, sizes })}
-          <video class="handset__swap" src="${url("assets/video/one-swap.mp4")}" muted playsinline preload="none" aria-label="The top-right diamond trades places with the middle-left square. All three rows match and the game awards one fix."></video>
+          <video class="handset__swap" controls poster="${url(srcFor(phone,390))}" src="${url("assets/video/one-swap.mp4")}" muted playsinline preload="none" aria-label="The top-right diamond trades places with the middle-left square. All three rows match and the game awards one fix."></video>
           <div class="handset__board" aria-hidden="true">${img(phone, { decorative: true, sizes })}</div>
           ${["square","diamond"].map(shape => html`<span class="tile tile--${shape}" aria-hidden="true">
             <img src="${url("assets/img/oddlings/tile-" + shape + ".webp")}" width="192" height="192" alt="" loading="lazy">
@@ -108,7 +108,7 @@ function savetheplanet(p, H) {
       <figure class="forecast">
         <div class="show__screen" data-reveal="media" data-vt="${p.slug}">${img(s.main, { alt: s.alt, sizes: "(min-width: 960px) 56vw, 92vw" })}</div>
         <div class="forecast__detail" aria-hidden="true">${img(s.main, { decorative:true, sizes: "(min-width: 960px) 80vw, 120vw" })}</div>
-        <figcaption class="caption">Predicted and observed curtailment on a replay of EirGrid data.</figcaption>
+        <figcaption class="caption">Forecast versus EirGrid observations.</figcaption>
       </figure>
     </div>
   </div>
@@ -130,7 +130,7 @@ function nasa(p, H) {
     <div class="show__media">
       <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="show__screen" data-reveal="media" data-vt="${p.slug}">${img(p.stage.main, { alt: p.stage.alt, sizes: "(min-width: 960px) 56vw, 92vw" })}</div>
-      <p class="caption">The hosted demo is retired. The source code is public.</p>
+      <p class="caption">Demo retired. Source available.</p>
     </div>
   </div>
 </article>`;

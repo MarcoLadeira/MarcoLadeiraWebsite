@@ -163,6 +163,7 @@ function swap(scene) {
   const film = scene.querySelector(".handset__swap");
   const button = scene.querySelector(".swap-control");
   if (!film || !button || !film.canPlayType("video/mp4")) return;
+  film.controls = false;
   let seen = false;
   function reset() {
     film.pause();
@@ -200,13 +201,63 @@ function devices(scene) {
   }, {camera:true});
 }
 
+function chapters() {
+  const sections = [...document.querySelectorAll(".hero,.fen,.show,.caps-section,.closer")];
+  const header = document.querySelector(".masthead__inner");
+  const picker = document.createElement("select");
+  picker.className = "chapters";
+  picker.setAttribute("aria-label","Jump to chapter");
+  const targets = sections.map((section,i) => {
+    const title = document.getElementById(section.getAttribute("aria-labelledby"));
+    const name = section.classList.contains("show") ? title.innerText : {
+      "hero-name":"Intro","fen-title":"Fenergo","caps-title":"Skills","contact-title":"Contact",
+    }[title.id];
+    picker.add(new Option(String(i).padStart(2,"0")+"  "+name, title.id));
+    return title;
+  });
+  const control = document.createElement("span");
+  control.className = "chapter-control";
+  const label = document.createElement("span");
+  label.setAttribute("aria-hidden","true");
+  control.append(label,picker);
+  header.querySelector(".masthead__brand").after(control);
+  picker.addEventListener("change",()=>{
+    const target = targets[picker.selectedIndex];
+    location.hash = target.id;
+    target.setAttribute("tabindex","-1");
+    target.focus({preventScroll:true});
+  });
+  let frame = 0;
+  function refresh() {
+    frame = 0;
+    const index = Math.max(0,sections.findLastIndex(el => el.getBoundingClientRect().top <= innerHeight*.42));
+    if (document.activeElement !== picker && picker.selectedIndex !== index) picker.selectedIndex = index;
+    const number = String(index).padStart(2,"0");
+    if (label.textContent !== number) label.textContent = number;
+    header.parentElement.style.setProperty("--progress",clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+  }
+  function queue() { if (!frame) frame = requestAnimationFrame(refresh); }
+  refresh();
+  window.addEventListener("scroll",queue,{passive:true});
+  picker.addEventListener("blur",queue);
+  new ResizeObserver(queue).observe(document.querySelector("main"));
+}
+
+function landscape(scene) {
+  watch(scene,(box,x,y)=>{
+    const progress = 2*ease((innerHeight-box.top)/(innerHeight+box.height))-1;
+    scene.style.setProperty("--pass",progress.toFixed(3));
+    scene.style.setProperty("--camera",x.toFixed(3));
+    scene.style.setProperty("--look",y.toFixed(3));
+  },{camera:true});
+}
+
 if (window.IntersectionObserver && window.ResizeObserver) {
   document.querySelectorAll(".show--oddlings .show__media").forEach(devices);
-  document.querySelectorAll(".show--nasa .show__screen").forEach(screen => {
-    watch(screen, rect => {
-      const approach = 1 - ease((innerHeight - rect.top) / (innerHeight * .5 + rect.height * .5));
-      screen.style.setProperty("--approach", approach.toFixed(3));
-    });
+  document.querySelectorAll(".show--nasa .show__media,.forecast").forEach(landscape);
+  document.querySelectorAll(".fen__teams").forEach(teams=>{
+    watch(teams,rect=>teams.style.setProperty("--read",clamp((innerHeight*.76-rect.top)/rect.height)));
   });
   document.querySelectorAll(".run").forEach(runDiagram);
+  chapters();
 }
