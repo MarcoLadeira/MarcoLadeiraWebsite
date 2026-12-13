@@ -187,7 +187,7 @@ function swap(scene) {
   document.addEventListener("visibilitychange",()=>{ if (document.hidden) reset(); });
   new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) reset();
-    else if (!seen && !document.hidden && !reduced.matches && entry.intersectionRatio >= .84) play();
+    else if (!seen && !document.hidden && !reduced.matches && entry.intersectionRatio >= .84 && !scene.closest("[data-current]")) play();
   },{threshold:[0,.84]}).observe(scene.querySelector(".show__desk"));
 }
 

@@ -461,17 +461,37 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .fen__body { grid-column: 7 / -1; padding-top: var(--s-4); border-top: 1px solid var(--line-2); }
 }
 
-/* Shared pigment boundary. Keep a safe margin around controls on both shores. */
-main[data-current] { position: relative; --shore: max(108px, min(24vh, 18.5vw)); }
-.current { position: absolute; width: 100%; left: 0; pointer-events: none; }
-[data-current] .fen { padding-top: calc(var(--shore) * 1.65); }
-[data-current] .work-section { padding-top: var(--shore); }
-[data-current] :is(.show--vesta, .work-section__more) { padding-bottom: var(--shore); }
-[data-current] :is(.work-section__head, .caps-section) { padding-top: var(--shore); }
-[data-current] :is(.show--oddlings,.show--stp,.show--nasa) {
-  padding-block: var(--shore); min-height: 100svh; display: grid; align-items: center;
+/* Vesta and ONE share a lens. The notes and controls stay in the document. */
+.current { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.current[hidden] { display: none; }
+[data-current] .show--vesta { padding-bottom: 42svh; }
+[data-current] .show--oddlings { padding-top: 52svh; }
+@media(max-width:959px) {
+  [data-current] .run__stage { display: flex; flex-direction: column; }
+  [data-current] .run__view { order: 2; }
+  [data-current] .show--oddlings .show__media { order: 0; }
+  [data-current] .show--oddlings { padding-top: 48svh; }
 }
-[data-current] .show--nasa { padding-bottom: var(--s-6); }
+@media(min-width:960px) {
+  [data-current] .run__notes { background: linear-gradient(90deg,#07090e 45%,transparent); }
+}
+[data-current] .run__stage { z-index: 2; }
+[data-current] .show--oddlings > .wrap { position: relative; z-index: 2; }
+[data-current] .run__view { opacity: var(--plate,1); }
+[data-current] .handset { opacity: calc(1 - var(--cover,0)); }
+[data-current] .show--oddlings[data-entering] .handset {
+  transition: none;
+  transform: rotateX(calc((1 - var(--lens)) * (34deg + 6deg * var(--sweep))))
+    rotateY(calc((1 - var(--lens)) * -19deg)) rotateZ(calc((1 - var(--lens)) * (28deg - 5deg * var(--sweep))));
+}
+[data-current] .show--oddlings[data-entering] :is(.tile,.handset__board) {
+  opacity: calc(1 - var(--lens));
+}
+[data-current] .cast__piece {
+  opacity: var(--arrival,1);
+  translate: calc((1 - var(--arrival,1)) * var(--drift) * -2.5) calc((1 - var(--arrival,1)) * -12cqw);
+  scale: calc(1.65 - var(--arrival,1) * .65);
+}
 
 /* ---------------------------------------------------------------- Selected work */
 .work-section { padding-top: var(--section); }

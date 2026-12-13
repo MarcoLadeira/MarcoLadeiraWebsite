@@ -73,10 +73,10 @@ try {
     await flow.waitFor();
     assert.ok(await overflow() <= 0, "Transition at " + selector);
     const box = await flow.boundingBox();
-    assert.ok(Math.abs(box.y + box.height/2 - fraction*900) < 3, "The canvas tracks " + selector);
+    assert.ok(box.y === 0 && box.height === 900, "The lens fills the viewport");
   };
-  for (const selector of [".work-section__head", ".show--oddlings", ".show--stp", ".show--nasa", ".caps-section", ".show--oddlings"]) {
-    await join(selector);
+  for (const position of [1.12, .87, .5, .2, -.06, .5]) {
+    await join(".show--oddlings",position);
   }
   const resting = await count();
   await page.waitForTimeout(350);

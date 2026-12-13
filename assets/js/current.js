@@ -1,5 +1,5 @@
-// A shared, scroll-addressed field. Each join is a slice of the same stream.
-// The page stays in normal flow and never has to wait for a simulation.
+// The last Vesta plate and first ONE board share a lens. Coordinates are in
+// viewport heights so that a circular meniscus stays circular on a phone.
 const vs = `#version 300 es
 out vec2 uv;
 void main(){
@@ -11,80 +11,82 @@ const fs = `#version 300 es
 precision highp float;
 in vec2 uv;
 out vec4 color;
-uniform vec3 upper, lower, mineral;
-uniform float phase, direction, aspect, intensity, strength;
-uniform sampler2D plate;
+uniform sampler2D fromImage, toImage;
+uniform vec4 plate, phone;
+uniform float time, aspect;
 
-// Opposing eddies shear the same sheet. Integrating backwards from each
-// fragment keeps the detail attached to the fold through a scroll reversal.
-vec2 roll(vec2 p, vec2 at, float spin, float width) {
-  vec2 d = p-at;
-  float angle = spin*exp(-dot(d,d)*width);
-  float c = cos(angle), s = sin(angle);
-  return at+mat2(c,s,-s,c)*d;
+mat2 turn(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
+float box(vec2 p,vec2 size,float r){
+  vec2 q=abs(p)-size+r;
+  return length(max(q,0.))+min(max(q.x,q.y),0.)-r;
 }
-void main() {
-  float t = phase*2.-1.;
-  float x = .5+(uv.x-.5)*direction;
-  // Compress the fold as it enters and exits. Fading the whole surface
-  // would expose the straight edge between the underlying HTML backgrounds.
-  float extent = .018+.982*smoothstep(0.,.37,1.-abs(t));
-  vec2 p = vec2((x-.5)*aspect, (uv.y-.5)/extent);
-  if (abs(p.y) >= .5) { color = vec4(0.); return; }
-  float k = (1.-t*t)*strength;
-  vec2 q = p;
-  float offset = (1.-strength)*9.;
-  q.y += .058*q.x+.091*sin(q.x*3.2+t*3.+offset)+.044*cos(q.x*5.-t*4.)+.06*t;
-  q.x += (1.-strength)*.36*sin(offset+t);
-  q = roll(q,vec2(.18*aspect-.26*t,.052), 5.79*k, 10.);
-  q = roll(q,vec2(-.23*aspect+.22*t,-.05),-2.7*k,20.);
-  q = roll(q,vec2(.03*aspect,-.1+.08*t), 3.2*k,42.);
-  for(int i=1;i<=3;i++) {
-    float a = float(i);
-    q += .064/a * sin(q.yx*(5.+a*4.)+vec2(a*2.,a)+t*2.);
-    q.y += .03/a*cos(q.x*a*9.+a+t*3.);
-  }
-  q.y = mix(.36*q.y+.64*p.y,q.y,smoothstep(.38,1.,strength));
-  float h = mix(q.y,p.y,smoothstep(.22,.47,abs(p.y)))/strength;
-  float band = exp(-abs(h)*10.);
-  float lines = .5+.5*sin(90.*h+3.*sin(24.*h+q.x*3.));
-  float edge = h + .032*lines + .034*sin(q.x*13.+h*31.);
-  float ink = .68*smoothstep(-.025,.018,edge)
-    + .22*smoothstep(-.075,-.068,h+.027*cos(12.*q.x))
-    + .10*smoothstep(.072,.075,h+.035*sin(8.*q.x));
-  vec3 tone = mix(upper,lower,ink);
-  float vein = pow(lines,5.);
-  float frost = pow(.5+.5*cos(h*248.+q.x*4.),7.);
-  tone = mix(tone,mineral,band*(.36+.51*vein+.12*frost));
-  vec2 lens = vec2(uv.x, .95-uv.y)+.65*(q-p);
-  vec3 reflection = textureLod(plate, lens, 2.4).rgb;
-  tone += intensity*reflection*band*(.65-.48*ink)*strength;
-  tone += strength*(.19*vein+.14*frost)*band*vec3(.91,.9,.86);
-  float alpha = 1.-smoothstep(.31,.498,abs(p.y));
-  color = vec4(tone*alpha,alpha);
+vec3 surface(sampler2D art,vec2 ray,vec4 rect,float scale,float angle,float curve,vec3 room){
+  vec2 d = turn(angle)*(ray-rect.xy);
+  d /= max(.35,1.+d.x*angle*.6);
+  vec2 size = rect.zw*scale;
+  vec2 st = d/size+.5;
+  float edge = box(d,size*.5,curve*size.x);
+  float aa = max(.001,fwidth(edge));
+  float bevel = smoothstep(-.002,.001,edge)*(1.-smoothstep(.002,.006,edge));
+  vec3 pixel = texture(art,clamp(st,.002,.998)).rgb;
+  vec3 frame = vec3(.08,.1,.13)+bevel*vec3(.69,.74,.78)*(.35+.56*abs(sin(st.x*9.+st.y*3.)));
+  pixel = mix(pixel,frame,smoothstep(-aa,aa,edge));
+  room *= 1.-.33*exp(-abs(edge-.027)*13.);
+  return mix(pixel,room,smoothstep(.007-aa,.007+aa,edge));
+}
+
+void main(){
+  float t=time;
+  float lens = smoothstep(.08,.47,t)*(1.-smoothstep(.52,.92,t));
+  vec2 extent = vec2(aspect,1.);
+  vec2 p=uv*extent;
+  vec2 eye = vec2(mix(.71,.46,t),.57-.16*t)*extent;
+  vec2 d=p-eye;
+  float a=atan(d.y,d.x);
+  float reach=length(d);
+  float wave = .097*sin(3.*a+5.*t)+.048*sin(5.*a-3.*t+.9*sin(2.*a));
+  float radius = mix(-.14,length(extent)*.89,smoothstep(.28,.82,t));
+  float edge=reach*(1.+wave)-radius;
+  float band = exp(-abs(edge)*7.)*lens;
+  float fold = lens*.43*exp(-reach*1.65)+band*.46;
+  vec2 flow=turn(fold)*(d*(1.-.32*band));
+  vec2 ray=eye+flow+band*.055*vec2(sin(a*4.+t),cos(a*3.));
+  vec4 outRect=plate;
+  vec4 inRect=phone;
+  inRect.z=phone.w*390./844.;
+  outRect.xy=mix(plate.xy,extent*vec2(.50,.54),smoothstep(.09,.40,t));
+  inRect.xy=mix(extent*vec2(mix(.5,.64,smoothstep(.6,1.3,aspect)),.52),phone.xy,smoothstep(.57,.89,t));
+  vec3 dark=vec3(.027,.035,.055)+vec3(.054,.09,.13)*lens*exp(-reach*2.);
+  vec3 paper=mix(vec3(.94,.877,.76),vec3(1.,.992,.944),1.-smoothstep(.06,1.3,reach));
+  vec3 old=surface(fromImage,ray,outRect,1.+.95*lens*smoothstep(.19,.37,t),.27*lens,.017,dark);
+  vec3 next=surface(toImage,eye+(ray-eye)*(.99+.12*band),inRect,1.+1.58*lens*(1.-smoothstep(.54,.77,t)),-.36*lens,.124,paper);
+  float blend = 1.-smoothstep(-.014,.012,edge);
+  vec3 pigment=mix(old,next,blend);
+  // A single refracting rim, with a bright key and a shadow on the far side.
+  float key=pow(.5+.5*cos(a+2.2),3.);
+  pigment += band*(.09+.78*key)*vec3(.87,.93,1.)*exp(-abs(edge)*59.);
+  pigment += band*.12*vec3(.57,.74,.86);
+  pigment *= 1.-.23*band*(1.-key);
+  color=vec4(pigment,1.);
 }`;
 
-const seams = [
-  [".fen", "090a0b","090a0b","999083", -1, ".hero__portrait img", .36],
-  [".work-section__head", "090a0b","07090e","637c91", 1, null, .58],
-  [".show--oddlings", "07090e","f8efd9","c69555", 1, ".run__screen > img", 1],
-  [".show--stp", "eedec4","062620","9ca577", -1, ".handset > img", .78],
-  [".show--nasa", "062620","0b1230","549cba", 1, ".show--stp .show__screen img", .66],
-  [".caps-section", "0b1230","090a0b","6575ad", -1, ".show--nasa .show__screen img", .46],
-];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const rgb = hex => hex.match(/../g).map(n => parseInt(n,16)/255);
 const main = document.querySelector("main");
+const target = main.querySelector(".show--oddlings");
+const source = main.querySelector(".show--vesta");
+const plate = source.querySelector(".run__screen > img");
+const phone = target.querySelector(".handset > img");
+const clamp = t => Math.max(0, Math.min(1,t));
+const ease = t => clamp(t)**2*(3-2*clamp(t));
 let controller;
 
-
 function mount() {
-  if (controller || reduced.matches || !window.IntersectionObserver || !window.ResizeObserver) return;
+  if (controller || reduced.matches || !window.ResizeObserver) return;
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden","true");
   canvas.className = "current";
-  const gl = canvas.getContext("webgl2",{antialias:false,depth:false,powerPreference:"low-power"});
-  if (!gl) return stop();
+  const gl = canvas.getContext("webgl2",{alpha:false, antialias:false,depth:false,powerPreference:"low-power"});
+  if (!gl) return;
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]) {
     const shader = gl.createShader(type);
@@ -96,83 +98,86 @@ function mount() {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
     gl.deleteProgram(program);
-    return stop();
+    return;
   }
   gl.useProgram(program);
-  const u = Object.fromEntries(["strength","upper","lower","mineral","phase","aspect","direction","intensity"]
+  const u = Object.fromEntries(["plate","phone","time","aspect","fromImage","toImage"]
     .map(name => [name,gl.getUniformLocation(program,name)]));
-  const map = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D,map);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-  for (const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,axis,gl.MIRRORED_REPEAT);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
-
+  const images = [plate,phone];
+  const maps = images.map((img,i) => {
+    const texture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0+i);
+    gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    for (const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
+    return texture;
+  });
+  gl.uniform1i(u.fromImage,0);
+  gl.uniform1i(u.toImage,1);
   controller = new AbortController();
   const {signal} = controller;
-  const joins = seams.map(([selector,a,b,c,dir,photo,strength]) => ({
-    el:main.querySelector(selector), strength, a:rgb(a), b:rgb(b), c:rgb(c), dir,
-    img:photo && main.querySelector(photo),
-  }));
-  let frame = 0, uploaded, height, width, lastTop;
+  let frame=0, width, height;
+  const uploaded = [];
+  function rect(el) {
+    const b=el.getBoundingClientRect();
+    return [(b.x+b.width/2)/height,(b.y+b.height/2)/height,b.width/height,b.height/height];
+  }
+  function release(){
+    canvas.hidden=true;
+    source.style.removeProperty("--plate");
+    target.style.removeProperty("--arrival");
+    target.style.removeProperty("--lens");
+    target.style.removeProperty("--cover");
+    target.removeAttribute("data-entering");
+  }
   function paint() {
-    frame = 0;
-    if (document.hidden) return;
-    let nearest, distance = Infinity;
-    for (const join of joins) {
-      const y = join.el.getBoundingClientRect().top + (join === joins[0] ? height*.34 : 0);
-      if (Math.abs(y-innerHeight/2)<Math.abs(distance-innerHeight/2)) {
-        nearest = join;
-        distance = y;
-      }
+    frame=0;
+    if(document.hidden) return;
+    const top=target.getBoundingClientRect().top;
+    const t=clamp((1.28-top/height)/1.56);
+    if(t===0 || t===1 || images.some(img=>!img.complete || !img.naturalWidth)){
+      if(!canvas.hidden) release();
+      return;
     }
-    const hidden = distance <= 0 || distance >= innerHeight;
-    if (hidden !== canvas.hidden) canvas.hidden = hidden;
-    if (canvas.hidden) return;
-    const {a,b,c,dir,img,strength} = nearest;
-    gl.uniform1f(u.strength,strength);
-    const top = Math.round(distance-main.getBoundingClientRect().top-height/2);
-    if (lastTop !== top) {
-      canvas.style.top = top+"px";
-      lastTop = top;
-    }
-    if (img?.complete && img.naturalWidth && uploaded !== img.currentSrc) {
+    for (const [i,img] of images.entries()) {
+      if(uploaded[i]===img.currentSrc) continue;
+      gl.activeTexture(gl.TEXTURE0+i);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
       gl.generateMipmap(gl.TEXTURE_2D);
-      uploaded = img.currentSrc;
+      uploaded[i]=img.currentSrc;
     }
-    gl.uniform1f(u.intensity,img && uploaded === img.currentSrc ? 1 : 0);
-    gl.uniform1f(u.phase,Math.max(0,Math.min(1,1-distance/innerHeight)));
-    gl.uniform1f(u.direction,dir);
+    const alpha=ease(t/.10)*ease((.91-t)/.06);
+    target.style.setProperty("--lens", ease((1-t)/.10));
+    target.style.setProperty("--cover", ease((.86-t)/.025));
+    if (!target.hasAttribute("data-entering")) target.setAttribute("data-entering","");
+    source.style.setProperty("--plate", 1-ease(t/.1));
+    target.style.setProperty("--arrival", ease((t-.67)/.21));
+    gl.uniform4fv(u.plate,rect(plate));
+    gl.uniform4fv(u.phone,rect(phone));
+    gl.uniform1f(u.time,t);
     gl.uniform1f(u.aspect,width/height);
-    gl.uniform3fv(u.upper,a);
-    gl.uniform3fv(u.lower,b);
-    gl.uniform3fv(u.mineral,c);
     gl.drawArrays(gl.TRIANGLES,0,3);
+    canvas.style.opacity=alpha;
+    canvas.hidden=false;
   }
   function schedule() {
-    if (!frame && !document.hidden) frame = requestAnimationFrame(paint);
+    if (!frame && !document.hidden) frame=requestAnimationFrame(paint);
   }
   function resize() {
-    width = main.clientWidth;
-    height = Math.round(Math.max(240,Math.min(innerHeight*.54,width*.42)));
-    // Render the dye below device resolution. Only the refracted material
-    // uses this surface. Type and the live product remain at native resolution.
-    const ratio = Math.min(1.2,devicePixelRatio,(width<700 ? 450 : 1136)/width);
-    canvas.style.height = height+"px";
-    canvas.width = Math.round(width*ratio);
-    canvas.height = Math.round(height*ratio);
+    width=main.clientWidth;
+    height=innerHeight;
+    const ratio = Math.min(1.35,devicePixelRatio,Math.sqrt(1050000/(width*height)));
+    canvas.width=Math.round(width*ratio);
+    canvas.height=Math.round(height*ratio);
     gl.viewport(0,0,canvas.width,canvas.height);
     schedule();
   }
-  canvas.hidden = true;
+  canvas.hidden=true;
   main.append(canvas);
-  resize();
-  const observer = new ResizeObserver(schedule);
+  main.setAttribute("data-current","");
+  const observer=new ResizeObserver(schedule);
   observer.observe(main);
-  for (const {el,img} of joins) {
-    observer.observe(el);
-    img?.addEventListener("load",schedule,{signal});
-  }
+  for (const el of images) el.addEventListener("load",schedule,{signal});
   window.addEventListener("resize",resize,{signal});
   window.addEventListener("scroll",schedule,{signal,passive:true});
   document.addEventListener("visibilitychange",schedule,{signal});
@@ -180,26 +185,24 @@ function mount() {
   signal.addEventListener("abort",()=>{
     observer.disconnect();
     cancelAnimationFrame(frame);
-    gl.deleteTexture(map);
+    release();
+    for(const map of maps) gl.deleteTexture(map);
     gl.deleteProgram(program);
     canvas.remove();
+    main.removeAttribute("data-current");
   });
+  resize();
 }
 function stop() {
-  window.removeEventListener("scroll", mount);
-  main.removeAttribute("data-current");
   controller?.abort();
-  controller = null;
+  controller=null;
+}
+if (window.IntersectionObserver) {
+  const approach = new IntersectionObserver(([entry])=>{
+    if (entry.isIntersecting) mount();
+  },{rootMargin:"110% 0px"});
+  approach.observe(source);
 }
 reduced.addEventListener("change",()=>reduced.matches ? stop() : mount());
 window.addEventListener("pagehide",stop);
-// Do not compile a second program while the hero is assembling.
-function prepare() {
-  if (!reduced.matches && window.IntersectionObserver && window.ResizeObserver) {
-    main.setAttribute("data-current","");
-    if (scrollY > 0) mount();
-    else window.addEventListener("scroll",mount,{once:true,passive:true});
-  }
-}
-window.addEventListener("pageshow",prepare);
-prepare();
+window.addEventListener("pageshow",e=>{ if(e.persisted) mount(); });
