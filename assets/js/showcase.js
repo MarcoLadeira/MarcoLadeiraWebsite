@@ -72,7 +72,11 @@ function runDiagram(scene) {
     return cut;
   });
 
-  let selected = -1, settle;
+  let selected = -1, settle, startY;
+  function endInspectionMotion() {
+    clearTimeout(settle);
+    scene.removeAttribute("data-inspecting");
+  }
   const buttons = labels.map((label, i) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -83,10 +87,11 @@ function runDiagram(scene) {
       selected = selected === i ? -1 : i;
       buttons.forEach((b, n) => b.setAttribute("aria-pressed", String(n === selected)));
       scene.toggleAttribute("data-focus", selected !== -1);
+      startY=scrollY;
       scene.setAttribute("data-inspecting", "");
       scene.dispatchEvent(new Event("inspect",{bubbles:true}));
       clearTimeout(settle);
-      settle = setTimeout(() => scene.removeAttribute("data-inspecting"), 520);
+      settle = setTimeout(endInspectionMotion, 520);
       schedule();
     });
     // The projected control and its accessible label share one selection.
@@ -111,12 +116,16 @@ function runDiagram(scene) {
   });
 
   function fit() {
+    endInspectionMotion();
     scene.toggleAttribute("data-hold", stage.offsetHeight <= innerHeight - 72);
   }
   new ResizeObserver(fit).observe(stage);
   window.addEventListener("resize", fit);
   fit();
   const schedule = watch(scene, (rect, pan, pitch) => {
+    // When a scroll takes back control, the plate must track the recording
+    // directly. Its selection transition would otherwise interpolate old bounds.
+    if (scene.hasAttribute("data-inspecting") && Math.abs(scrollY-startY)>innerHeight*.09) endInspectionMotion();
     const travel = (innerHeight - rect.top) / (innerHeight + rect.height);
     // Where the whole assembly fits, let it seat before the camera starts its orbit.
     const hold = scene.hasAttribute("data-hold");
