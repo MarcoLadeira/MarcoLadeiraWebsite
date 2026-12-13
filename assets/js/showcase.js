@@ -392,6 +392,7 @@ if (window.IntersectionObserver && window.ResizeObserver) {
     copy.style.removeProperty("--pull-x");
     copy.style.removeProperty("--pull-y");
   });
+  indexEvidence();
   inspectEarth();
   chapters();
 }
@@ -444,4 +445,44 @@ function inspectEarth() {
       {transform:"none",filter:"brightness(1)"}
     ],{duration:790,easing:"cubic-bezier(.58,.04,.22,1)",fill:"both"});
   });
+}
+// Leave all evidence and real case URLs in document order without JS.
+function indexEvidence() {
+  const index=document.querySelector(".cap");
+  if (!index) return;
+  const rows=[...index.querySelectorAll(".cap__row")];
+  const panels=rows.map(row=>row.querySelector(".cap__panel"));
+  let selected=1;
+  function select(i) {
+    index.style.setProperty("--direction",i<selected ? -1 : 1);
+    selected=i;
+    buttons.forEach((button,j)=>{
+      button.setAttribute("aria-expanded",String(i===j));
+      panels[j].hidden=i!==j;
+    });
+  }
+  const buttons=rows.map((row,i)=>{
+    const title=row.querySelector(".cap__title");
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=title.textContent;
+    button.setAttribute("aria-controls",panels[i].id);
+    title.replaceChildren(button);
+    button.addEventListener("click",()=>{
+      select(i);
+      if (button.getBoundingClientRect().top<80) {
+        button.scrollIntoView({block:"start",behavior:"instant"});
+      }
+    });
+    button.addEventListener("keydown",event=>{
+      const to={ArrowDown:(i+1)%rows.length,ArrowUp:(i+rows.length-1)%rows.length,Home:0,End:rows.length-1}[event.key];
+      if (!Number.isInteger(to)) return;
+      event.preventDefault();
+      select(to);
+      buttons[to].focus();
+    });
+    return button;
+  });
+  index.setAttribute("data-ready","");
+  select(selected);
 }

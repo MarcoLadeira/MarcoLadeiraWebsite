@@ -3,6 +3,7 @@ import { layout, personJsonLd } from "../lib/layout.mjs";
 import { site, url, absUrl } from "../data/site.mjs";
 import { projects } from "../data/projects.mjs";
 import { fenergo } from "../data/experience.mjs";
+import { img } from "../components/media.mjs";
 import { showcase } from "../components/showcase.mjs";
 import { capabilities } from "../components/capabilities.mjs";
 import { emailBlock } from "../components/contact.mjs";
@@ -60,6 +61,17 @@ function fenergoSummary() {
 </section>`;
 }
 
+function evidence(i) {
+  const slug=["fenergo","vesta","oddlings","savetheplanet"][i];
+  const project=byslug[slug];
+  const preview=slug==="fenergo"
+    ? html`<span aria-hidden="true">C# <em>·</em> .NET</span>`
+    : img(slug==="savetheplanet" ? project.stage.photo : project.stage.main,
+      {alt:slug==="savetheplanet" ? project.stage.photoAlt : project.stage.alt,sizes:"(min-width:960px) 40vw,90vw"});
+  return html`<a class="evidence evidence--${slug}" data-vt="${slug}" href="${url("work/"+slug+"/")}"
+    aria-label="${project?.name||"Fenergo"} case study">${preview}${raw(icon("arrow-ne"))}</a>`;
+}
+
 function capabilityList() {
   return html`<section class="section caps-section" aria-labelledby="caps-title">
   <div class="wrap">
@@ -69,10 +81,13 @@ function capabilityList() {
     </div>
     <ol class="cap" data-reveal="list">
       ${capabilities.map(
-        (c) => html`<li class="cap__row">
+        (c,i) => html`<li class="cap__row">
         <h3 class="cap__title">${c.title}</h3>
-        <p class="cap__text">${c.text}</p>
+        <div class="cap__panel" id="proof-${i}">
+          ${evidence(i)}
+          <p class="cap__text">${c.text}</p>
         <p class="cap__seen">${c.seen.map(([l, h], j) => html`${j ? html`<span aria-hidden="true"> · </span>` : ""}<a href="${url(h)}">${l}</a>`)}</p>
+        </div>
       </li>`
       )}
     </ol>
