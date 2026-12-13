@@ -152,13 +152,14 @@ function nasa(p, H) {
     </div>
     <dialog class="exposure" aria-label="Original NASA EPIC image">
       <button class="return-orbit" type="button" autofocus>← Back to orbit</button>
-      <div class="exposure__disc">
+      <div class="exposure__disc" role="group" aria-label="Pan the enlarged photograph using arrow keys" tabindex="-1">
         <img src="${epic}" width="1080" height="1080" loading="lazy" alt="Earth above Africa, Europe and the Indian Ocean, photographed by NASA’s EPIC camera aboard DSCOVR">
       </div>
       <div class="exposure__note">
         <p>DSCOVR &nbsp; / &nbsp; EPIC</p>
         <h4>Earth</h4>
         <p>6 July 2015 · 11:11 UTC</p>
+        <p class="pan-help" hidden>Pan by dragging or using arrow keys.</p>
         <button class="magnify" aria-pressed="false" type="button">Zoom in</button>
         <a href="https://epic.gsfc.nasa.gov/archive/natural/2015/07/06/jpg/epic_1b_20150706111135.jpg">Original exposure ↗</a>
       </div>
@@ -168,7 +169,7 @@ function nasa(p, H) {
       <div class="mission__notes">
         <h4>Five NASA APIs.<br>One explorer.</h4>
         <p>Browse EPIC Earth images, Mars rover photos, near-Earth objects, Astronomy Picture of the Day and NASA’s media library.</p>
-        <p>My Express server validates requests from React and handles errors across all five APIs.</p>
+        <p>My Express server validates React requests and handles API errors.</p>
         ${go(p)}
         <p class="caption">Demo retired · Source available</p>
       </div>

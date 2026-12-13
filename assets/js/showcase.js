@@ -339,7 +339,7 @@ function chapters() {
   picker.setAttribute("aria-label","Jump to chapter");
   const targets = sections.map((section,i) => {
     const title = document.getElementById(section.getAttribute("aria-labelledby"));
-    const name = section.classList.contains("show") ? title.innerText : {
+    const name = section.classList.contains("show") ? title.innerText.replace(/\s+/g," ").replace("NASA Space Explorer","NASA") : {
       "hero-name":"Intro","fen-title":"Fenergo","caps-title":"Skills","contact-title":"Contact",
     }[title.id];
     picker.add(new Option(String(i).padStart(2,"0")+"   /   "+name, title.id));
@@ -491,8 +491,41 @@ function inspectEarth() {
   const disc=panel.querySelector(".exposure__disc");
   const globe=document.querySelector(".globe");
   const zoom=panel.querySelector(".magnify");
-  let flight;
+  globe.classList.add("inspectable");
+  globe.addEventListener("click",()=>trigger.click());
+  let flight, drag;
+  const help=panel.querySelector(".pan-help");
+  const photo=disc.querySelector("img");
+  photo.draggable=false;
+  // Constrain the crop to the observed disc. One EPIC image cannot show the far side.
+  let tx=0, ty=0;
+  function pan(x,y) {
+    const k=Math.max(1,Math.hypot(x,y)/.37);
+    tx=x/k;
+    ty=y/k;
+    photo.style.translate=tx*100/1.258+"% "+ty*100/1.258+"%";
+  }
+  disc.addEventListener("keydown",event=>{
+    const d={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[event.key];
+    if (!d || help.hidden) return;
+    event.preventDefault();
+    pan(tx+d[0]*.08,ty+d[1]*.08);
+  });
+  disc.addEventListener("pointerdown",e=>{
+    if (help.hidden || !e.isPrimary || e.button!==0) return;
+    disc.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx,ty};
+  });
+  disc.addEventListener("pointermove",e=>{
+    if (e.pointerId!==drag?.id) return;
+    pan(drag.tx+(e.clientX-drag.x)/disc.clientWidth,drag.ty+(e.clientY-drag.y)/disc.clientHeight);
+  });
+  disc.addEventListener("lostpointercapture",()=>{drag=null;});
   function setDetail(active) {
+    help.hidden=!active;
+    disc.tabIndex=active ? 0 : -1;
+    drag=null;
+    pan(0,0);
     panel.toggleAttribute("data-detail",active);
     zoom.setAttribute("aria-pressed",String(active));
     zoom.textContent=active ? "Zoom out" : "Zoom in";
@@ -506,7 +539,10 @@ function inspectEarth() {
     flight.reverse();
     flight.onfinish=()=>panel.close();
   }
-  zoom.addEventListener("click",()=>setDetail(!panel.hasAttribute("data-detail")));
+  zoom.addEventListener("click",()=>{
+    setDetail(!panel.hasAttribute("data-detail"));
+    if (!help.hidden) disc.focus({preventScroll:true});
+  });
   panel.querySelector(".return-orbit").addEventListener("click",close);
   panel.addEventListener("cancel",close);
   panel.addEventListener("close",()=>{
@@ -527,7 +563,7 @@ function inspectEarth() {
     panel.classList.add("in-orbit");
     if (reduced.matches || !disc.animate) return;
     flight=disc.animate([
-      {transform:`translate(${dx}px,${dy}px) rotate(${5*angle}deg) scale(${diameter/b.width})`,filter:"brightness(.5)"},
+      {transform:`translate(${dx}px,${dy}px) rotate(${5*angle}deg) scale(${diameter/b.width})`,filter:"brightness(.84)"},
       {transform:"none",filter:"brightness(1)"}
     ],{duration:790,easing:"cubic-bezier(.58,.04,.22,1)",fill:"both"});
   });
