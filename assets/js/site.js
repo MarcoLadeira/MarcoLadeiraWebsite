@@ -113,7 +113,9 @@ function initCopy() {
         btn.classList.add("is-copied");
         if (status) status.textContent = "Email address copied";
       } catch {
+        btn.classList.remove("is-copied");
         label.textContent = "Couldn't copy";
+        if (status) status.textContent = "Copy failed. Select the email address to copy it.";
       }
       timer = setTimeout(() => {
         label.textContent = "Copy";
