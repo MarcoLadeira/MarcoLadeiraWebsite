@@ -14,7 +14,7 @@ function handoff(chapter) {
   const shell = chapter.querySelector(".clip__frame");
   const view = chapter.querySelector(".run__view");
   const plate = view.querySelector(".run__screen");
-  watch(chapter,()=>{
+  const update=watch(chapter,()=>{
     if (innerWidth<960 || reduced.matches) { film.inert=false; return; }
     const a=film.parentElement.getBoundingClientRect();
     const b=view.getBoundingClientRect();
@@ -36,6 +36,7 @@ function handoff(chapter) {
     view.style.setProperty("--dock", -dy*(1-travel)*ease((travel-.48)/.18)+"px");
     view.style.setProperty("--still", Number(travel>=.655 || blend===1));
   },{interactive:true});
+  chapter.addEventListener("inspect",update);
 }
 
 function runDiagram(scene) {
@@ -83,9 +84,27 @@ function runDiagram(scene) {
       buttons.forEach((b, n) => b.setAttribute("aria-pressed", String(n === selected)));
       scene.toggleAttribute("data-focus", selected !== -1);
       scene.setAttribute("data-inspecting", "");
+      scene.dispatchEvent(new Event("inspect",{bubbles:true}));
       clearTimeout(settle);
       settle = setTimeout(() => scene.removeAttribute("data-inspecting"), 520);
       schedule();
+    });
+    // The projected control and its accessible label share one selection.
+    const layer=layers[i];
+    const preview=active=>{
+      layer.toggleAttribute("data-lit",active);
+      button.toggleAttribute("data-lit",active);
+    };
+    for(const node of [button,layer]){
+      node.addEventListener("pointerenter",()=>preview(true));
+      node.addEventListener("pointerleave",()=>preview(false));
+    }
+    button.addEventListener("focus",()=>preview(true));
+    button.addEventListener("blur",()=>preview(false));
+    layer.addEventListener("click",()=>{
+      preview(false);
+      button.focus({preventScroll:true});
+      button.click();
     });
     label.replaceWith(button);
     return button;
@@ -121,6 +140,8 @@ function runDiagram(scene) {
       const focus = selected === i;
       const lift = selected >= 0 ? Number(focus) : ease(open * 1.7 - .19 - i * .25);
       const shift = [-1.4,-3.6,2][i] * tilt;
+      layer.toggleAttribute("data-raised",lift>.89);
+      layer.toggleAttribute("data-inspected",focus);
       layer.style.setProperty("--shade", focus ? 1 : .87 + .13*lift);
       layer.style.setProperty("--lift", lift);
       const socket = layer.previousElementSibling;
