@@ -14,7 +14,21 @@ const v = (path) => url(`${path}?v=${hashOf(path)}`);
 // Marks the document as script-capable before first paint, so reveal styles only ever apply
 // when the script that undoes them is running. If site.js hasn't confirmed within 2.5 s
 // (blocked, failed, very slow), the class is removed and everything is shown as-is.
-const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();`;
+const BOOT_SCRIPT = `(function(){var d=document.documentElement;d.classList.add("js");
+try {
+  if(document.currentScript.hasAttribute("data-title") && !location.hash &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    performance.getEntriesByType("navigation")[0]?.type==="navigate" &&
+    !localStorage.getItem("ml:title:7")){
+    localStorage.setItem("ml:title:7","seen");
+    d.setAttribute("data-opening","");
+    var skip=function(e){if(e.key==="Escape"||e.target?.closest?.(".title-cut[hidden]"))d.removeAttribute("data-opening")};
+    document.addEventListener("keydown",skip);
+    document.addEventListener("click",skip);
+    setTimeout(function(){document.removeEventListener("keydown",skip);document.removeEventListener("click",skip)},2200);
+  }
+} catch {}
+setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();`;
 const BOOT_HASH = createHash("sha256").update(BOOT_SCRIPT).digest("base64");
 const CSP = [
   "default-src 'self'",
@@ -107,7 +121,7 @@ ${p.noindex ? "" : html`<meta property="og:url" content="${canonical}">`}
 <link rel="preload" href="${url("assets/fonts/ml-display.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${url("assets/fonts/instrument-sans.woff2")}" as="font" type="font/woff2" crossorigin>
 ${(p.preload || []).map((src) => html`<link rel="preload" href="${url(src)}" as="image" fetchpriority="high">`)}
-<script>${raw(BOOT_SCRIPT)}</script>
+<script${p.path==="" ? " data-title" : ""}>${raw(BOOT_SCRIPT)}</script>
 <link rel="stylesheet" href="${v("assets/css/site.css")}">
 <script type="module" src="${v("assets/js/site.js")}"></script>
 ${(p.scripts || []).map((s) => html`<script type="module" src="${v(s)}"></script>`)}

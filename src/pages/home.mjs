@@ -111,11 +111,12 @@ export function home() {
       <figure class="hero__portrait">
         <img src="${url("assets/img/marco/relief.webp")}" width="1150" height="1150" fetchpriority="high" alt="Marco Ladeira in a white shirt, head tilted, rendered in graphite particles">
       </figure>
+      <button class="title-cut" hidden type="button">Skip intro</button>
       <div class="hero__copy">
         <h1 class="hero__name" id="hero-name"><span class="hero__word">Marco</span> <span class="hero__word">Ladeira</span></h1>
         <p class="hero__statement">Software engineer <em>and product builder.</em></p>
         <div class="hero__intro">
-          <p class="hero__lead">Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.<br>Building enterprise software, AI systems and products of my own.</p>
+          <p class="hero__lead">Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.<br>Enterprise software, AI and independent products.</p>
           <div class="hero__actions">
             <a href="#contact">Get in touch ${raw(icon("arrow-right"))}</a>
             <a href="${url(site.cv)}" download>Download CV ${raw(icon("download"))}</a>

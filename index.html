@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marco Ladeira — Associate Software Engineer at Fenergo, Dublin</title>
 <meta name="description" content="Marco Ladeira is an Associate Software Engineer at Fenergo in Dublin. Since joining as a graduate in 2025 he has worked on Fenergo SaaS and AI integration, and he designs and builds products of his own.">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-cu4JfGhBPXrNrIQxKvnpUat1wFoTMkulStMGMgakneg=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; media-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-mDGKoQXDqxKm6ly2kBCXYj4AtP3dTUrnrJ920cOkmQs=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; media-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
 <link rel="canonical" href="https://marcoladeira.github.io/MarcoLadeiraWebsite/">
 <meta name="author" content="Marco Ladeira">
 <meta property="og:type" content="website">
@@ -32,10 +32,24 @@
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/ml-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/MarcoLadeiraWebsite/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
-<script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=e9d0614753">
+<script data-title>(function(){var d=document.documentElement;d.classList.add("js");
+try {
+  if(document.currentScript.hasAttribute("data-title") && !location.hash &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    performance.getEntriesByType("navigation")[0]?.type==="navigate" &&
+    !localStorage.getItem("ml:title:7")){
+    localStorage.setItem("ml:title:7","seen");
+    d.setAttribute("data-opening","");
+    var skip=function(e){if(e.key==="Escape"||e.target?.closest?.(".title-cut[hidden]"))d.removeAttribute("data-opening")};
+    document.addEventListener("keydown",skip);
+    document.addEventListener("click",skip);
+    setTimeout(function(){document.removeEventListener("keydown",skip);document.removeEventListener("click",skip)},2200);
+  }
+} catch {}
+setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=72c8ccf30b">
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=e9948796d7"></script>
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/portrait.js?v=2017ce1b20"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/showcase.js?v=0c1dc88843"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/current.js?v=29e5e3898c"></script>
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/portrait.js?v=c8689f2178"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/showcase.js?v=0c1dc88843"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/current.js?v=29e5e3898c"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/","image":"https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/marco/portrait-460-1e0b1430f2.webp","jobTitle":"Associate Software Engineer","worksFor":{"@type":"Organization","name":"Fenergo","url":"https://www.fenergo.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Dundalk Institute of Technology"},"email":"mailto:marcoladeirawork@gmail.com","sameAs":["https://www.linkedin.com/in/marco-ladeira/","https://github.com/MarcoLadeira"],"knowsLanguage":["en","pt"],"knowsAbout":["Software engineering","C#",".NET","TypeScript","React","Python","LLM integration","Event-driven architecture"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"}</script>
 </head>
 <body class="page-home">
@@ -76,11 +90,12 @@
       <figure class="hero__portrait">
         <img src="/MarcoLadeiraWebsite/assets/img/marco/relief.webp" width="1150" height="1150" fetchpriority="high" alt="Marco Ladeira in a white shirt, head tilted, rendered in graphite particles">
       </figure>
+      <button class="title-cut" hidden type="button">Skip intro</button>
       <div class="hero__copy">
         <h1 class="hero__name" id="hero-name"><span class="hero__word">Marco</span> <span class="hero__word">Ladeira</span></h1>
         <p class="hero__statement">Software engineer <em>and product builder.</em></p>
         <div class="hero__intro">
-          <p class="hero__lead">Associate Software Engineer at <a href="/MarcoLadeiraWebsite/work/fenergo/">Fenergo</a>, Dublin.<br>Building enterprise software, AI systems and products of my own.</p>
+          <p class="hero__lead">Associate Software Engineer at <a href="/MarcoLadeiraWebsite/work/fenergo/">Fenergo</a>, Dublin.<br>Enterprise software, AI and independent products.</p>
           <div class="hero__actions">
             <a href="#contact">Get in touch <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             <a href="/MarcoLadeiraWebsite/assets/marco-ladeira-cv.pdf" download>Download CV <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a>

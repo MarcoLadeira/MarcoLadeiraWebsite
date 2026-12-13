@@ -41,6 +41,13 @@ void main() {
   p.z+=52.*sin(peel*3.);
   p=mix(p,arrival,peel);
 
+  // The opening filament expands out of the same sampled vertices.
+  float wind=seed.x*6.283+uv.y*4.+time*2.;
+  float ribbon=1.-smoothstep(.06,.68+seed.z*.19,time);
+  float width=exp(-19.*pow(abs(uv.x-.53),2.));
+  vec3 crease=vec3((uv.x-.52)*230.,24.+(32.*sin(wind)+16.*(seed.z-.5))*width+23.*sin(uv.x*7.),55.*cos(wind));
+  p=mix(p,crease,ribbon);
+
   vec2 d = uv - focus;
   float radius = length(d);
   float push = force * (1.-smoothstep(.0,.104,radius));
@@ -63,6 +70,8 @@ void main() {
   float graphite=pow(1.-ink.x,2.)*.61;
   vec3 lit=vec3(.039,.052,.079)+graphite*key;
   lit=mix(lit,vec3(.095,.255,.89),clamp(halo*.88+push*.43+peel*.75,0.,1.));
+  float slit=exp(-abs(uv.x+.23*uv.y-time*.88+.57)*13.);
+  lit=mix(lit,vec3(.07,.22,.85),slit*(.25+.64*ink.x));
   lit+=vec3(.68,.77,.94)*glint*.65;
   float lower=1.-smoothstep(382.,438.,screen.y);
   tint=vec4(lit, lower*smoothstep(0.,.062,min(1.-uv.y,1.-uv.x))*(1.-.77*loose)*(1.-.86*settle)*(1.-smoothstep(.68,.87,departure)));
@@ -182,21 +191,46 @@ async function start() {
     sweep.textContent="Sweep the portrait";
     let launched=null;
     sweep.addEventListener("click",()=>{
+      finish();
       launched=performance.now();
       request();
     },{signal});
     figure.after(sweep);
-    const begin = performance.now();
-    // Never replay the entrance over an already visible photo on a slow load.
-    const intro = begin < 800 && !location.hash && !document.hidden;
-    const lead = Math.max(0,begin-250)*.0015;
+    const root=document.documentElement;
+    const cut=document.querySelector(".title-cut");
+    cut.hidden=false;
+    let begin=0;
+    function finish() {
+      root.removeAttribute("data-opening");
+      cut.textContent="Replay intro";
+      request();
+    }
+    function title() {
+      root.setAttribute("data-opening","");
+      cut.textContent="Skip intro";
+      request();
+    }
+    if (root.hasAttribute("data-opening") && performance.now()<740 && !scrollY) title();
+    else finish();
+    cut.addEventListener("click",()=>{
+      if (root.hasAttribute("data-opening")) return finish();
+      begin=performance.now();
+      title();
+    },{signal});
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape" && root.hasAttribute("data-opening")) finish();
+    },{signal});
+    window.addEventListener("scroll",()=>{
+      if(scrollY>18 && root.hasAttribute("data-opening")) finish();
+    },{passive:true,signal});
     function request() {
       if (visible && !document.hidden && width && !frame) frame = requestAnimationFrame(render);
     }
     function render(now) {
       frame = 0;
       if (signal.aborted || !visible || document.hidden || !width) return;
-      const seconds = intro ? (now - begin) / 1000 + lead : 2;
+      const seconds = root.hasAttribute("data-opening") ? (now-begin)/1000 : 2;
+      if (seconds>=1.88 && cut.textContent==="Skip intro") finish();
       const dt = Math.min(.032, (now - last) / 1000);
       last = now;
       if (launched!==null) {
@@ -244,6 +278,7 @@ async function start() {
     document.addEventListener("visibilitychange", () => document.hidden ? pause() : request(), { signal });
     function point(event) {
       launched=null;
+      if(event.type==="pointerdown") finish();
       const box = figure.getBoundingClientRect();
       const dt=event.timeStamp-previous;
       if (dt>0 && dt<75) {
@@ -269,6 +304,8 @@ async function start() {
       pause();
       io.disconnect();
       resize.disconnect();
+      cut.hidden=true;
+      root.removeAttribute("data-opening");
       sweep.remove();
       printer.dispose();
     });
