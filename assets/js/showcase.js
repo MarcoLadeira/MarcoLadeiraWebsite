@@ -10,8 +10,46 @@ const parts = [
 
 // Match the recording to the flat inspection plate before the first part lifts.
 // Read the untransformed parent boxes so reversing does not accumulate error.
+// Land on the observed action in the recording. The media clock drives the
+// progress rule, including native seeks, looping and user-initiated pauses.
+function taskCues(film) {
+  const video=film.querySelector("video");
+  const rail=document.createElement("div");
+  rail.className="cue";
+  rail.setAttribute("role","group");
+  rail.setAttribute("aria-label","Inspect the recorded task");
+  const cues=[[6.9,"Request"],[10.5,"File read"],[13.6,"Edit"],[16.3,"Work log"],[19.3,"Stopped"]];
+  const buttons=cues.map(([time,label])=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=label;
+    button.addEventListener("click",()=>{
+      video.dataset.userPaused="1";
+      video.pause();
+      video.preload="auto";
+      video.currentTime=time;
+      sync();
+    });
+    rail.append(button);
+    return button;
+  });
+  function sync(){
+    const t=video.currentTime;
+    buttons.forEach((button,i)=>{
+      const start=i ? cues[i][0]-.6 : 0;
+      const end=i+1<cues.length ? cues[i+1][0]-.6 : video.duration;
+      button.setAttribute("aria-pressed", String(t>=start && (i===buttons.length-1 || t<end)));
+      button.style.setProperty("--trace",clamp((t-start)/(end-start))||0);
+    });
+  }
+  video.addEventListener("timeupdate",sync);
+  film.append(rail);
+  sync();
+}
+
 function handoff(chapter) {
   const film = chapter.querySelector(".clip");
+  taskCues(film);
   const shell = chapter.querySelector(".clip__frame");
   const view = chapter.querySelector(".run__view");
   const plate = view.querySelector(".run__screen");
@@ -19,10 +57,11 @@ function handoff(chapter) {
     if (innerWidth<960 || reduced.matches) { film.inert=false; return; }
     const a=film.parentElement.getBoundingClientRect();
     const b=view.getBoundingClientRect();
+    film.style.setProperty("--entry",ease((a.top/innerHeight-.18)/.55));
     // The receiving view is translated while the two frames meet. Reading
     // its transformed top here would feed the previous frame back into FLIP.
     const y=view.offsetParent.getBoundingClientRect().top + view.offsetTop + plate.offsetTop;
-    const travel = clamp((innerHeight*.148-a.top)/Math.max(1,y-a.top));
+    const travel = clamp((innerHeight*.106-a.top)/Math.max(1,y-a.top));
     const t=ease(travel*1.6);
     const dx=b.left-a.left-film.offsetLeft, dy=y-a.top;
     const sx=b.width/film.offsetWidth, sy=plate.offsetHeight/shell.offsetHeight;
@@ -30,7 +69,7 @@ function handoff(chapter) {
     film.parentElement.style.setProperty("--flight", `translate3d(${dx*t}px,${dy*travel}px,0) scale(${1+(sx-1)*t},${1+(sy-1)*t})`);
     // Lock the plate to the same corners during a narrow reveal. This keeps
     // the two sets of interface text from ghosting through each other.
-    film.parentElement.style.setProperty("--edge", (104 - blend*106)+"%");
+    film.style.setProperty("--wipe",blend ? `linear-gradient(90deg,black ${102-blend*106}%,transparent ${104-blend*106}%)` : "none");
     film.parentElement.style.setProperty("--caption", 1-ease((travel-.44)/.21));
     const covered=travel>.64 || blend===1;
     if (film.inert!==covered) film.inert=covered;

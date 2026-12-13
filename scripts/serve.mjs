@@ -66,6 +66,24 @@ createServer(async (req, res) => {
   let body = await readFile(r.file);
   const type = TYPES[extname(r.file)] || "application/octet-stream";
   const headers = { "Content-Type": type, "Cache-Control": "no-cache" };
+  // The browser seeks within the demo recordings with single byte ranges.
+  if (type.startsWith("video/")) {
+    headers["Accept-Ranges"]="bytes";
+    headers["Content-Length"]=body.length;
+    const range=/^bytes=([0-9]+)-([0-9]*)$/.exec(req.headers.range || "");
+    if (range) {
+      const start=Number(range[1]);
+      const end=range[2] ? Math.min(Number(range[2]),body.length-1) : body.length-1;
+      if (start>end) {
+        res.writeHead(416,{"Content-Range":"bytes */"+body.length});
+        return res.end();
+      }
+      headers["Content-Range"]=`bytes ${start}-${end}/${body.length}`;
+      headers["Content-Length"]=end-start+1;
+      res.writeHead(206,headers);
+      return res.end(body.subarray(start,end+1));
+    }
+  }
   // Pages compresses text responses; do the same so local Lighthouse runs are comparable.
   if (/^(text|application\/(json|xml)|image\/svg)/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
     body = gzipSync(body);
