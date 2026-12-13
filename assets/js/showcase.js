@@ -72,7 +72,16 @@ function runDiagram(scene) {
     return cut;
   });
 
-  let selected = -1, settle, startY;
+  let selected = -1, settle, startY, manual;
+  const slider = stage.querySelector(".assembly input");
+  slider.parentElement.hidden=false;
+  slider.addEventListener("input",()=>{
+    if (selected>=0) buttons[selected].click();
+    endInspectionMotion();
+    manual=slider.valueAsNumber/100;
+    startY=scrollY;
+    schedule();
+  });
   function endInspectionMotion() {
     clearTimeout(settle);
     scene.removeAttribute("data-inspecting");
@@ -131,7 +140,14 @@ function runDiagram(scene) {
     const hold = scene.hasAttribute("data-hold");
     const approach = ease((travel - (hold ? .33 : .19)) / (hold ? .14 : .27));
     const retreat = ease(((hold ? .69 : .84) - travel) / (hold ? .17 : .3));
-    const open = reduced.matches ? 1 : approach * retreat;
+    const automatic = reduced.matches ? 1 : approach * retreat;
+    // Keep a scrubbed pose while reading. Ease back onto the scroll path on exit.
+    const delta=Math.abs(scrollY-startY)/innerHeight;
+    if (delta>.32) manual=undefined;
+    const open=manual===undefined ? automatic : manual+(automatic-manual)*ease((delta-.05)/.27);
+    const percent=Math.round(open*100);
+    if (slider.valueAsNumber!==percent) slider.valueAsNumber=percent;
+    slider.setAttribute("aria-valuetext",percent===0 ? "Assembled" : percent+"% separated");
     // Allow inspection to finish at either end of the sticky stage.
     if (selected >= 0 && !reduced.matches && (travel > .79 || travel < .13)) {
       buttons[selected].setAttribute("aria-pressed", "false");
@@ -148,7 +164,7 @@ function runDiagram(scene) {
       const [x,y,w,h,depth] = parts[i];
       const focus = selected === i;
       const lift = selected >= 0 ? Number(focus) : ease(open * 1.7 - .19 - i * .25);
-      const shift = [-1.4,-3.6,2][i] * tilt;
+      const shift = [-1.4,-3.6,2][i] * lift;
       layer.toggleAttribute("data-raised",lift>.89);
       layer.toggleAttribute("data-inspected",focus);
       layer.style.setProperty("--shade", focus ? 1 : .87 + .13*lift);

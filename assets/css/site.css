@@ -508,7 +508,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 @media(min-width:960px) {
   /* Move the notes clear before the expanding screen reaches their column.
      Keep the controls present when someone tabs back into the diagram. */
-  [data-current] .run__stage:not(:has(:focus-visible)) > :is(h4,.run__notes) {
+  [data-current] .run__stage:not(:has(:focus-visible)) > :is(.assembly,.run__notes) {
     translate: calc(-130% * var(--exit,0)) 0;
     opacity: calc(1 - var(--exit,0));
   }
@@ -709,8 +709,8 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .run__notes button:is(:hover, [aria-pressed="true"]) { color: var(--accent); }
 .run__notes p { color: var(--muted); line-height: 1.45; max-width: 46ch; }
 @media (min-width: 960px) {
-  .run__stage { display: grid; min-height: calc(100svh - var(--masthead) - 1rem); grid-template-columns: minmax(0, 27fr) minmax(0, 70fr); gap: var(--s-7) 3%; align-items: center; }
-  .run h4 { align-self: end; }
+  .run__stage { display: grid; min-height: calc(100svh - var(--masthead) - 1rem); grid-template-columns: minmax(0, 27fr) minmax(0, 70fr); gap: 1.1rem 3%; align-items: center; }
+  .assembly { align-self: end; }
   .run__view { width: min(100%,105svh); padding-block: 4%; justify-self: center; grid-column: 2; grid-row: 1 / span 2; }
   .run__notes { align-self: start; margin: 0; }
 }
@@ -2019,4 +2019,20 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 @media(prefers-reduced-motion:no-preference) {
   .toolset[open] p { animation:resolve .34s var(--ease-out); }
   .nav__link:active,.nav__cv:active,.portrait-sweep:active { scale:.965; }
+}
+.assembly label:not([hidden]) {
+  display:flex; flex-wrap:wrap; justify-content:space-between; margin-top:1.55rem;
+  color:var(--muted); font-size:.86rem; font-weight:550;
+}
+.assembly input { width:100%; min-height:44px; margin:0; cursor:ew-resize; accent-color:var(--accent); }
+.run__socket::after { opacity:var(--lift); }
+@media(max-width:959px) {
+  .run__stage .run__notes { order:-1; }
+  .run__stage .assembly { display:contents; }
+  .assembly h4 { order:-2; }
+  .assembly label:not([hidden]) { margin-top:.5rem; }
+}
+@media(min-width:960px) {
+  .show--vesta .show__name { font-size: min(19vw,16rem); }
+  .run__stage .assembly h4 { font-size:min(4.3vw,7.2svh); }
 }

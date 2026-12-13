@@ -26,7 +26,12 @@ function vesta(p, H) {
     <div class="show__screen" data-vt="${p.slug}">${clip(p.recording, { label: "Vesta running a task, then stopped" })}</div>
     <section class="run" aria-labelledby="run-heading">
       <div class="run__stage">
-        <h4 id="run-heading">Inside a Vesta task</h4>
+        <div class="assembly">
+          <h4 id="run-heading">Inside a Vesta task</h4>
+          <label hidden><span>Assembled</span><span>Exploded</span>
+            <input aria-label="Interface separation" type="range" min="0" max="100" value="0">
+          </label>
+        </div>
         <div class="run__view">
           <div class="run__screen">
             ${img(p.stage.main, { alt: p.stage.alt, sizes: "(min-width: 960px) 144vw, 190vw" })}

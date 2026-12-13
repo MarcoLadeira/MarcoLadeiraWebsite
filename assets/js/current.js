@@ -62,22 +62,26 @@ void main(){
   float seam=abs(edge)/max(1.,aa*430.);
   float band=wet*exp(-seam*13.);
   vec2 drift=vec2(.08,.14)*wet*sin(uv.y*3.+uv.x*2.+t*4.);
-  vec2 ray=p+drift+band*(normal*.047+vec2(.031,.084));
+  // Refract across the lip while carrying pigment along its tangent.
+  vec2 tangent=vec2(-normal.y,normal.x);
+  float curl=sin(9.*uv.y+6.*uv.x-8.*t);
+  vec2 ray=p+drift+band*(normal*.033+tangent*.042*curl+vec2(.028,.073));
   vec4 a=plate,b=phone;
   b.z=phone.w*390./844.;
   a.xy=mix(a.xy,extent*vec2(.48,.52),smoothstep(.01,.226,t));
   a.xy-=extent*vec2(.23,.15)*smoothstep(.30,.66,t);
   b.xy=mix(extent*vec2(.68,.57),phone.xy,smoothstep(.57,.837,t));
   b.x-=extent.x*.15*smoothstep(.5,.71,t)*(1.-smoothstep(.71,.837,t));
-  vec3 navy=vec3(.027,.035,.055)+wet*vec3(.044,.075,.112)*uv.x;
+  vec3 porcelain=mix(vec3(.86,.89,.92),vec3(.98,.985,.99),uv.y);
+  porcelain-=band*vec3(.26,.17,.025);
   vec3 paper=mix(vec3(.94,.878,.764),vec3(1.,.992,.944),1.-smoothstep(.05,1.,length(uv-.59)));
-  vec3 old=surface(fromImage,ray,a,1.+.38*wet,.17*wet,.017,navy);
+  vec3 old=surface(fromImage,ray,a,1.+.38*wet,.17*wet,.017,porcelain);
   vec3 next=surface(toImage,ray-drift*1.25,b,1.+.64*wet,-.25*wet,.124,paper);
   float mixIn=smoothstep(-aa*1.4,aa*1.4,edge);
   vec3 ink=mix(old,next,mixIn);
   // Translucent meniscus, lit only on the edge facing the key.
   float key=clamp(dot(normal,vec2(.8,.6)),0.,1.);
-  ink=mix(ink,vec3(.12,.22,.33),band*(.45-.25*key));
+  ink=mix(ink,vec3(.12,.22,.33),band*(.34-.18*key));
   ink+=band*vec3(.38,.51,.64)*(.25+.74*key)*exp(-seam*145.);
   ink+=vec3(.09,.08,.063)*band*mixIn*key;
   color=vec4(ink,1.);
