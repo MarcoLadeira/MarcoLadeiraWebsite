@@ -44,6 +44,8 @@ function report(times, duration = times.at(-1) - times[0]) {
   if (times.length < 2) throw new Error("Too few WebGL submissions to measure this scene");
   const gaps = times.slice(1).map((t, i) => t - times[i]);
   return { draws: times.length, perSecond: Math.round(1000 * gaps.length / duration),
+    medianGapMs: +gaps.sort((a,b)=>a-b)[Math.floor(gaps.length*.5)].toFixed(1),
+    p95GapMs: +gaps[Math.floor(gaps.length*.95)].toFixed(1),
     longestGapMs: Math.round(Math.max(...gaps)) };
 }
 

@@ -138,7 +138,19 @@ function mount() {
   gl.uniform1i(u.toImage,1);
   controller = new AbortController();
   const {signal} = controller;
-  let width, height;
+  let width, height, lastPaint=0, slow=0, limited=false;
+  // Only reduce the in-flight surface after sustained slow frames. A gap
+  // while reading or the first draw after an upload is not a timing sample.
+  function sample(now) {
+    const gap=now-lastPaint;
+    lastPaint=now;
+    if (limited) return;
+    if (gap<=0 || gap>84) slow=0;
+    else slow=Math.max(0,slow+(gap>21 ? 1 : -1));
+    if (slow<5) return;
+    limited=true;
+    allocate();
+  }
   // Prepare each plate as it approaches. Keep the high-resolution DOM image
   // for inspection, but cap the texture used behind moving glass.
   const uploaded = [], pending = [];
@@ -146,7 +158,7 @@ function mount() {
     const src = img.currentSrc;
     if (!img.complete || !img.naturalWidth || !src || pending[i]===src || uploaded[i]===src) return;
     pending[i]=src;
-    const limit = i ? 480 : 1440;
+    const limit = i ? 480 : (innerWidth<700 ? 960 : 1440);
     let bitmap;
     try {
       bitmap = await createImageBitmap(img);
@@ -183,7 +195,7 @@ function mount() {
     target.style.removeProperty("--cover");
     target.removeAttribute("data-entering");
   }
-  function paint() {
+  function paint(now) {
     if(document.hidden) return;
     const top=target.getBoundingClientRect().top;
     const t=clamp((1.28-top/height)/1.56);
@@ -191,6 +203,7 @@ function mount() {
       if(!canvas.hidden) release();
       return;
     }
+    sample(now);
     const alpha=ease(t/.10)*ease((.91-t)/.06);
     target.style.setProperty("--lens", ease((.97-t)/.07));
     target.style.setProperty("--cover", t<.836 ? 1 : 0);
@@ -209,13 +222,19 @@ function mount() {
   function schedule() {
     request(paint);
   }
+  function allocate() {
+    const budget = limited ? (width<700 ? 316000 : 610000) : 1050000;
+    const ratio = Math.min(1.35,devicePixelRatio,Math.sqrt(budget/(width*height)));
+    const w=Math.round(width*ratio), h=Math.round(height*ratio);
+    if(canvas.width===w && canvas.height===h) return;
+    canvas.width=w;
+    canvas.height=h;
+    gl.viewport(0,0,w,h);
+  }
   function resize() {
     width=main.clientWidth;
     height=innerHeight;
-    const ratio = Math.min(1.35,devicePixelRatio,Math.sqrt(1050000/(width*height)));
-    canvas.width=Math.round(width*ratio);
-    canvas.height=Math.round(height*ratio);
-    gl.viewport(0,0,canvas.width,canvas.height);
+    allocate();
     schedule();
   }
   canvas.hidden=true;
