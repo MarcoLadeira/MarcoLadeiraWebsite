@@ -5,7 +5,7 @@ import { request as enqueue, cancel, ease, clamp } from "./director.js?v=7";
 const vertex = `#version 300 es
 layout(location=0) in vec3 position;
 layout(location=1) in vec2 ink;
-uniform float time, scale, force, departure;
+uniform float time, scale, force, departure, corridor;
 uniform vec2 focus, impulse;
 uniform vec3 milestones;
 out vec4 tint;
@@ -70,7 +70,7 @@ void main() {
   float tr=seed.x;
   vec2 rail=vec2(230.+(lane-1.)*7.,mix(milestones.x,milestones.z,tr));
   float wave=sin(tr*6.28-4.*departure+lane*.43);
-  rail.x+=wave*(32.+18.*cos(lane+tr*4.))+(seed.z-.5)*8.;
+  rail.x=230.+corridor*(rail.x-230.+wave*(32.+18.*cos(lane+tr*4.))+(seed.z-.5)*8.);
   vec2 path=mix(rail,end,smoothstep(.43,.76,departure));
   screen=mix(screen,path,stream);
   gl_Position = vec4((screen/460. - .5) * vec2(2.,-2.), -p.z/420., 1.);
@@ -163,12 +163,13 @@ function createPrinter(canvas, data) {
     gl.viewport(0, 0, pixels, pixels);
     gl.uniform1f(scale, pixels / 460);
   }
-  const impulse=uniform("impulse");
+  const impulse=uniform("impulse"), corridor=uniform("corridor");
   const departure = uniform("departure"), markers=uniform("milestones");
   function draw(seconds, x, y, pressure, scroll, vx, vy, nodes) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform1f(time, seconds);
     gl.uniform1f(departure, scroll);
+    gl.uniform1f(corridor, innerWidth<960 ? .125 : 1);
     gl.uniform3fv(markers,nodes);
     gl.uniform2f(focus, x, y);
     gl.uniform2f(impulse,vx,vy);
@@ -280,11 +281,16 @@ async function start() {
       const moving = Math.abs(vx)+Math.abs(vy)+Math.abs(px - x) + Math.abs(py - y) + Math.abs(speed) + Math.abs(target - pressure) > .002;
       if (!moving) { pressure = target; speed = 0; }
       const scroll=clamp(scrollY/Math.max(1,endY));
-      const travel=ease(scroll/(innerWidth<960 ? .24 : .59));
+      const narrow=innerWidth<960;
+      const travel=ease(scroll/(narrow ? .22 : .59));
       const lift=ease(scroll/.82);
-      figure.classList.toggle("in-flight",scroll>.12);
-      canvas.style.translate=scroll ? fromX*travel+"px "+fromY*lift+"px" : "";
-      printer.draw(seconds,x,y,pressure,scroll,vx,vy,nodes);
+      // On phones the words and the portrait occupy the same narrow column.
+      // Compress to the gutter before lifting the rail past the second name.
+      const departure=narrow ? Math.min(scroll*2.35,.61)+.39*ease((scroll-.26)/.74) : scroll;
+      figure.classList.toggle("in-flight",scroll>(narrow ? .20 : .12));
+      const gutter=narrow ? 15*ease(scroll/.21)*(1-ease((scroll-.50)/.22)) : 0;
+      canvas.style.translate=scroll ? (fromX*travel-gutter)+"px "+fromY*lift+"px" : "";
+      printer.draw(seconds,x,y,pressure,departure,vx,vy,nodes);
       if (canvas.parentElement!==figure) figure.append(canvas);
       if (seconds < 1.91 || moving || launched!==null) request();
     }

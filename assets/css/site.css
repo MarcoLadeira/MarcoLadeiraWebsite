@@ -2130,7 +2130,7 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 .fen__team :is(.fen__team-text,.fen__team-name,.fen__team-when) { background:var(--bg); }
 @media(max-width:959px) {
   .hero:has(.in-flight) :is(.hero__statement,.hero__intro,.hero__word:last-child) { background:var(--bg); }
-  .hero:has(.in-flight) .hero__statement { box-shadow:0 0 0 1.1rem var(--bg); }
+  .hero:has(.in-flight) .hero__statement { box-shadow:0 0 .45rem .22rem var(--bg); }
   .hero:has(.in-flight) .hero__intro { box-shadow:0 1rem 0 var(--bg); }
   .fen :is(.fen__head,.fen__titles) { position:relative; background:var(--bg); }
 }
