@@ -49,8 +49,10 @@ try {
 setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
 <link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=8d6ddef611">
 
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/navigation.css?v=f6d3e8b8c9">
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=9e6c899061"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/navigation.css?v=dc7cdc6458">
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/studio.css?v=b0f4e41d8e">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/studio.js?v=b06480d52b"></script>
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=bd3d1e0c77"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Work","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/"},{"@type":"ListItem","position":2,"name":"Engineering at Fenergo","item":"https://marcoladeira.github.io/MarcoLadeiraWebsite/work/fenergo/"}]}</script>
 </head>
@@ -154,6 +156,7 @@ setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")}
     </div>
   </header>
 
+  <div data-studio></div>
   <div class="wrap case__body">
     <nav class="toc" aria-label="On this page">
       <p class="toc__title">On this page</p>
@@ -215,6 +218,87 @@ setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")}
   </nav>
 </article>
 </main>
+<template id="studio-template"><section class="studio" aria-label="Engineering examples" hidden>
+    <div class="wrap studio__grid">
+      <div class="studio__copy">
+        <p class="studio__note">Independent demos · Fictional cinema, no Fenergo systems or data</p>
+        <div class="modes" role="group" aria-label="Engineering examples">
+          <button type="button" aria-pressed="true">Events</button>
+          <button type="button" aria-pressed="false">AI tools</button>
+          <button type="button" aria-pressed="false">Delivery</button>
+        </div>
+        <div class="lesson">
+          <h3>From a click <br>to a seat.</h3>
+          <p>Book a seat. Each change adds an event. Replay the history to see how the read model gets its count.</p>
+          <div class="commands">
+            <button type="button" data-book>Book a seat</button>
+            <button type="button" data-return>Return a seat</button>
+          </div>
+          <label class="rewind">Replay events <output></output>
+            <input type="range" min="0" max="0" value="0" aria-label="Replay events">
+          </label>
+        </div>
+        <div class="lesson" hidden>
+          <h3>A tool needs <br>permission.</h3>
+          <p>Simulated assistant. A local rule selects a tool and checks permission before it can change a booking.</p>
+          <div class="commands">
+            <button type="button" data-count>Check seats</button>
+            <button type="button" data-ask>Request a seat</button>
+          </div>
+          <div class="commands" data-approval hidden>
+            <button type="button" data-allow>Approve booking</button>
+            <button type="button" data-deny>Decline</button>
+          </div>
+        </div>
+        <div class="lesson" hidden>
+          <h3>Shipping a <br>booking flow.</h3>
+          <p>Two people want the last seat. Follow one design decision from the API to a production check.</p>
+          <div class="commands"><button type="button" data-next>Next step →</button></div>
+        </div>
+        <div class="studio__log" role="status" aria-atomic="true"></div>
+      </div>
+      <div class="cutaway" aria-hidden="true">
+        <div class="cutaway__count"><span>Seats available</span><strong>12</strong></div>
+        <svg viewBox="0 0 640 580" fill="none">
+          <defs>
+            <linearGradient id="wafer" x1="0" y1="0" x2="1" y2=".6">
+              <stop stop-color="#f8fcff"/><stop offset=".54" stop-color="#afc7f7"/><stop offset="1" stop-color="#f7fcff"/>
+            </linearGradient>
+            <linearGradient id="edge">
+              <stop stop-color="#12389c"/><stop offset=".49" stop-color="#759afd"/><stop offset=".5" stop-color="#112867"/><stop offset="1" stop-color="#577ee6"/>
+            </linearGradient>
+            <g id="wafer-plate">
+              <path d="M56 0 320 109 584 0V12L320 125 56 12Z" fill="url(#edge)"/>
+              <path d="M56 0 320 -112 584 0 320 112Z" fill="url(#wafer)" stroke="white" stroke-width="2"/>
+              <path d="M78 -9l264 112M562 -9l-264 112" stroke="#31519c" opacity=".23"/><path d="M100 -18.34l264 112M540 -18.34l-264 112" stroke="#31519c" opacity=".23"/><path d="M122 -27.68l264 112M518 -27.68l-264 112" stroke="#31519c" opacity=".23"/><path d="M144 -37.019999999999996l264 112M496 -37.019999999999996l-264 112" stroke="#31519c" opacity=".23"/><path d="M166 -46.36l264 112M474 -46.36l-264 112" stroke="#31519c" opacity=".23"/><path d="M188 -55.7l264 112M452 -55.7l-264 112" stroke="#31519c" opacity=".23"/><path d="M210 -65.03999999999999l264 112M430 -65.03999999999999l-264 112" stroke="#31519c" opacity=".23"/><path d="M232 -74.38l264 112M408 -74.38l-264 112" stroke="#31519c" opacity=".23"/><path d="M254 -83.72l264 112M386 -83.72l-264 112" stroke="#31519c" opacity=".23"/><path d="M276 -93.06l264 112M364 -93.06l-264 112" stroke="#31519c" opacity=".23"/><path d="M298 -102.4l264 112M342 -102.4l-264 112" stroke="#31519c" opacity=".23"/>
+            </g>
+            <g id="seat">
+              <path d="M-26 0 0 -11 26 0 0 11Z" fill="currentColor" stroke="white"/>
+              <path d="M-26 0 0 11 26 0V7L0 18 -26 7Z" fill="url(#edge)"/>
+            </g>
+          </defs>
+          <g class="layer" transform="translate(0 408)">
+            <use href="#wafer-plate"/>
+            <use class="seat" href="#seat" x="180" y="12"/><use class="seat" href="#seat" x="236" y="-12"/><use class="seat" href="#seat" x="292" y="-36"/><use class="seat" href="#seat" x="348" y="-60"/><use class="seat" href="#seat" x="236" y="36"/><use class="seat" href="#seat" x="292" y="12"/><use class="seat" href="#seat" x="348" y="-12"/><use class="seat" href="#seat" x="404" y="-36"/><use class="seat" href="#seat" x="292" y="60"/><use class="seat" href="#seat" x="348" y="36"/><use class="seat" href="#seat" x="404" y="12"/><use class="seat" href="#seat" x="460" y="-12"/>
+          </g>
+          <g class="layer" transform="translate(0 271)">
+            <use href="#wafer-plate"/>
+            <path class="pulse" d="M161 12 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M174 6.5 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M187 1 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M200 -4.5 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M213 -10 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M226 -15.5 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M239 -21 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M252 -26.5 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M265 -32 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M278 -37.5 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M291 -43 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/><path class="pulse" d="M304 -48.5 l68 29 60 -25 52 22 60 -25" stroke="#244ecf" stroke-width="2"/>
+          </g>
+          <g class="layer" transform="translate(0 134)">
+            <use href="#wafer-plate"/>
+            <g transform="translate(320 0) scale(1 .425)">
+              <circle r="52" stroke="#345ee5" opacity="1"/><circle r="64" stroke="#345ee5" opacity="0.89"/><circle r="76" stroke="#345ee5" opacity="0.78"/><circle r="88" stroke="#345ee5" opacity="0.6699999999999999"/><circle r="100" stroke="#345ee5" opacity="0.56"/><circle r="112" stroke="#345ee5" opacity="0.44999999999999996"/><circle r="124" stroke="#345ee5" opacity="0.33999999999999997"/>
+              <circle r="42" fill="#2044d7"/><circle r="30" fill="#7ea2ff"/>
+            </g>
+          </g>
+          <path d="M320 135V411" stroke="#173ed0" stroke-dasharray="4 5"/>
+          <circle class="packet" cx="320" cy="134" r="10" fill="#113dd4" stroke="white" stroke-width="3"/>
+        </svg>
+        <ol><li>Command</li><li>Event stream</li><li>Read model</li></ol>
+      </div>
+    </div>
+  </section></template>
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark wordmark--footer" aria-hidden="true">MARCO LADEIRA</span></a>

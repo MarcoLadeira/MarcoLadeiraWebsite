@@ -1,5 +1,6 @@
 import { html, raw } from "./html.mjs";
 import { site, nav, secondary, url, absUrl } from "../data/site.mjs";
+import { studio } from "../components/studio.mjs";
 import { explorer } from "../components/explorer.mjs";
 import { icon } from "../components/icons.mjs";
 import { srcFor } from "../components/media.mjs";
@@ -82,6 +83,7 @@ const wordmark = (cls = "wordmark") => html`<span class="${cls}" aria-hidden="tr
  * @param {string[]} [p.preload] extra images to preload (srcset entries are not supported; pass the LCP src)
  */
 export function layout(p) {
+  const exhibits = p.path === "" || p.path === "work/fenergo/";
   const fullTitle = p.path === "" ? `${site.name} — ${site.role} at ${site.employer}, Dublin` : `${p.title} — ${site.name}`;
   const canonical = absUrl(p.path);
   const og = absUrl(p.ogImage || "assets/img/og/default.png");
@@ -126,6 +128,8 @@ ${(p.preload || []).map((src) => html`<link rel="preload" href="${url(src)}" as=
 <link rel="stylesheet" href="${v("assets/css/site.css")}">
 ${p.path === "" ? html`<link rel="stylesheet" href="${v("assets/css/folio.css")}">` : ""}
 <link rel="stylesheet" href="${v("assets/css/navigation.css")}">
+${exhibits ? html`<link rel="stylesheet" href="${v("assets/css/studio.css")}">
+<script type="module" src="${v("assets/js/studio.js")}"></script>` : ""}
 <script type="module" src="${v("assets/js/site.js")}"></script>
 ${(p.scripts || []).map((s) => html`<script type="module" src="${v(s)}"></script>`)}
 ${ld.map((o) => html`<script type="application/ld+json">${raw(JSON.stringify(o).replace(/</g, "\\u003c"))}</script>`)}
@@ -152,6 +156,7 @@ ${ld.map((o) => html`<script type="application/ld+json">${raw(JSON.stringify(o).
 <main id="main" tabindex="-1">
 ${p.body}
 </main>
+${exhibits ? html`<template id="studio-template">${studio()}</template>` : ""}
 <footer class="footer">
   <div class="wrap footer__grid">
     <a class="footer__brand" href="${url("")}" aria-label="${site.name}, home">${wordmark("wordmark wordmark--footer")}</a>

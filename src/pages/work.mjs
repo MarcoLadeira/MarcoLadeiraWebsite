@@ -241,6 +241,7 @@ export function fenergoPage() {
     </div>
   </header>
 
+  <div data-studio></div>
   <div class="wrap case__body">
     <nav class="toc" aria-label="On this page">
       <p class="toc__title">On this page</p>

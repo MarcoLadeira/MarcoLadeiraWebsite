@@ -52,8 +52,8 @@ function heroIndex() {
 
 const narrative = {
   platform: "I built C# and .NET services, an MCP server and tools.",
-  ai: "On a team of three, I helped bring an AI application to beta. I demoed our progress to the CTO and executive team every week.",
-  current: "I build product features, integrate APIs, review code and fix production issues. I also work on AI across Fenergo.",
+  ai: "Three of us took an AI application to beta. I gave weekly demos to the CTO and executives.",
+  current: "I ship features, integrate APIs, review pull requests and fix production issues.",
 };
 
 function fenergoSummary() {
@@ -77,16 +77,17 @@ function fenergoSummary() {
           <span class="fen__team-when">${t.when}</span>
           <h3 class="fen__team-name">${t.name}${t.status === "complete" ? html` <span class="fen__done">Completed</span>` : ""}</h3>
           <p class="fen__team-text">${narrative[t.id]}</p>
-          <details class="toolset">
-            <summary aria-label="Toolset for ${t.name}">Toolset</summary>
+          <details class="toolset" name="milestone">
+            <summary aria-label="Skills and tools for ${t.name}">Skills and tools</summary>
             <p>${t.skills.join(", ")}</p>
           </details>
         </li>`
         )}
       </ol>
-      <p class="fen__proof">My performance review rating was <em>Exceeding</em>.</p>
+      <p class="fen__proof">Performance review · <em>Exceeding</em></p>
     </div>
   </div>
+  <div data-studio></div>
 </section>`;
 }
 

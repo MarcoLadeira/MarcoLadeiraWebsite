@@ -5,7 +5,7 @@
     height:var(--masthead); background:none; border:0; backdrop-filter:none;
     color:var(--text); pointer-events:none; padding-top:env(safe-area-inset-top);
   }
-  .masthead[data-size=small] { --bar:48px; }
+  .masthead[data-size=small] { --bar:54px; }
   .masthead[data-size=return] { --bar:57px; }
   @media(min-width:960px) {
     .masthead { --bar:68px; }
@@ -43,7 +43,8 @@
   .masthead[data-exploring] {--paper:#f7f6f2;--text:#10121a;--muted:#323842;--accent:#2044c9;--bar:var(--masthead);}
   .masthead[data-exploring] :is(.nav__list,.traveller,.chapter-control,.reading-title,.nav__cv),
   .masthead[data-exploring]::after {display:none;}
-  html[data-menu-open] { overflow:hidden; }
+  html[data-menu-open] { overflow:hidden; overflow-anchor:none; }
+  .masthead { overflow-anchor:none; }
   .menu { position:fixed;inset:calc(var(--bar) + env(safe-area-inset-top)) 0 0;background:var(--bg);color:var(--text);
     overflow-y:auto; overscroll-behavior:contain; pointer-events:auto; }
   .menu__inner {min-height:100%;padding-block:3vh max(3vh,env(safe-area-inset-bottom));display:grid;
