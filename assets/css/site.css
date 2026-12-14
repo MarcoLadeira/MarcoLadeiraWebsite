@@ -838,13 +838,15 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
 }
 .handset::before, .handset::after { content: ""; position: absolute; inset: -1.65cqw; border-radius: 6.2cqw; }
 .handset::before {
-  transform: translateZ(-.35cqw);
+  z-index:-2;transform: translateZ(-.35cqw);
   background: linear-gradient(118deg,#64615c,#f7f4e8 11%,#50483d 24%,#d1c9b9 52%,#fff9ed 83%,#655f53);
   box-shadow: .15cqw .15cqw .1cqw #fff9eb, .3cqw .58cqw #7c766b, .4cqw 1cqw #b2a898,
     .48cqw 1.4cqw #a1988b, .56cqw 1.8cqw #786e60,.6cqw 2cqw .08cqw #ede8d7, .67cqw 2.15cqw #4e4539,
     1.5cqw 5cqw 5cqw #6b512f61, 2cqw 12cqw 10cqw #75511a26;
 }
-.handset::after { inset: -1.32cqw; border-radius: 5.85cqw; background: #191816; transform: translateZ(-.12cqw); }
+/* At the face-on handoff Chromium can flatten the 3D stack for a frame.
+   Keep the bezel behind the image in paint order too, with an open centre. */
+.handset::after { z-index:-1; inset: -1.32cqw; border-radius: 5.85cqw; border:1.36cqw solid #191816; transform: translateZ(-.12cqw); }
 .handset > img { width: 100%; border-radius: 4.65cqw; }
 .handset__board {
   position: absolute; top: 37.91%; left: 4.1%; width: 91.8%; height: 43.13%; overflow: hidden;
