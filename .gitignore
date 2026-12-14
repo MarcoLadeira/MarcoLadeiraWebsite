@@ -4,6 +4,7 @@ output/
 .claude/
 .DS_Store
 .generated/
+debug.log
 test-results/
 playwright-report/
 # Local-only test data that must never be published

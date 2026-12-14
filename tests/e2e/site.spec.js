@@ -5,7 +5,7 @@ const PAGES = [
   "", "work/", "work/fenergo/", "work/vesta/", "work/oddlings/", "work/savetheplanet/", "work/nasa/", "experience/", "about/", "contact/",
   "lab/", "writing/", "writing/hybrid-workflow-cli-mcp-agents/", "updates/fenergo-ai-initiative/",
 ];
-const BASE = "http://localhost:4173/MarcoLadeiraWebsite/";
+const BASE = process.env.PORTFOLIO_URL || "http://localhost:4173/MarcoLadeiraWebsite/";
 
 function trackErrors(page) {
   const errors = [];

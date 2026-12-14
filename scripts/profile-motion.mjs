@@ -3,7 +3,7 @@
 import { chromium } from "playwright";
 
 const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
-const url = "http://localhost:4173/MarcoLadeiraWebsite/";
+const url = process.env.PORTFOLIO_URL || "http://localhost:4173/MarcoLadeiraWebsite/";
 
 function instrument() {
   const data = window.profile = { lcp: 0, cls: 0, tasks: [], checks: [], uploads: [], titleEnd: null, paints: {}, lens: [] };

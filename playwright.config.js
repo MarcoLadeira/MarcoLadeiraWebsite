@@ -11,11 +11,12 @@ if (process.env.ALL_BROWSERS) {
   projects.push({ name: "firefox", use: devices["Desktop Firefox"] }, { name: "webkit-iphone", use: devices["iPhone 14"] });
 }
 
+const baseURL = process.env.PORTFOLIO_URL || "http://localhost:4173/MarcoLadeiraWebsite/";
 export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   reporter: [["list"]],
-  use: { baseURL: "http://localhost:4173/MarcoLadeiraWebsite/", trace: "retain-on-failure" },
-  webServer: { command: "node scripts/serve.mjs 4173", url: "http://localhost:4173/MarcoLadeiraWebsite/", reuseExistingServer: true },
+  use: { baseURL, trace: "retain-on-failure" },
+  webServer: { command: `node scripts/serve.mjs ${new URL(baseURL).port || 4173}`, url: baseURL, reuseExistingServer: true },
   projects,
 });

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
-const url = "http://localhost:4173/MarcoLadeiraWebsite/";
+const url = process.env.PORTFOLIO_URL || "http://localhost:4173/MarcoLadeiraWebsite/";
 const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
