@@ -1,5 +1,30 @@
 # Digital Architect development checkpoint
 
+14 December 2026 · Creative Quality Pass 09 · The opening credits
+
+GitHub Pages served [8312b9b](https://github.com/MarcoLadeira/MarcoLadeiraWebsite/commit/8312b9b65b03ecfa8c460404e3b9efa4980d0113) from master. The [live homepage](https://marcoladeira.github.io/MarcoLadeiraWebsite/) matched the generated HTML after normalising line endings. This checkpoint is a separate documentation commit. Pass 08 is recoverable at `checkpoint/the-fold` (0b1e993).
+
+## Opening and closing
+
+- The owner retired the particle treatment. Its renderer, depth map, optical plates, generators and unused italic display face are in the previous checkpoint. The new cover uses the original 1536 × 1024 studio WebP unmodified. Keep the wall shadow and the space between the eyes and the name.
+- Three browser studies preceded the build. The studio cover supported the strongest still image. The contact sheet introduced the work at a glance. The optical study obscured the type. The final cut opens four apertures around Marco and moves the name into the empty wall space. On phones the name crosses the shirt below the chin.
+- `src/lib/layout.mjs` starts the 1.82-second first-visit sequence. `assets/js/credits.js` handles skip, Escape, scrolling, reduced motion and replay. A return visit, fragment URL or missing scripts leave the content accessible without the sequence. A delayed or failed photo displays the four project frames until the image is available. The project links are usable with no scripts. Pointer and keyboard focus reveal a larger print. A touch button opens the print and its link.
+- The existing frame scheduler moves the crop towards the first Fenergo marker during native scroll. The compact layout connects the Experience link to the section heading. Contact uses the second photograph, a large email link, copy, CV, LinkedIn and GitHub.
+- The showcase template, director, showcase and liquid modules and project media did not change. Preserve Vesta and ONE Oddlings as creative benchmarks.
+
+## Release evidence
+
+- Open `../pass-09/review.html` in the local workspace for both walkthroughs, studies, grayscale comparison, source links, mobile captures, fallbacks and project pairs. Evidence stays outside the Pages tree. The Bisous site returned 403 and Podium only reached its loader, so their design notes rely on the supplied case studies.
+- `npm.cmd run check` passed including the generated-file comparison and 29 unit tests. Chromium passed 81 tests across desktop and phone layouts with three device-specific skips. Twelve focused checks passed across Firefox and WebKit iPhone emulation. The no-script Firefox check now verifies the actual photo response and visible image without relying on a JavaScript property read in a script-disabled context.
+- `node scripts/check-motion.mjs` passed the seven-width check, replay and skip, previews, Vesta alignment, liquid reversal, both tile orders, reduced motion and WebGL loss. On Pages the Vesta recording moved to 16.3 s and back to 6.9 s. The nine-tile puzzle solved, the charging control worked and the Earth reader reached 19:01 UTC.
+- `node scripts/profile-motion.mjs` on local Chromium measured a 168 ms largest contentful paint at 1440 × 900 and 428 ms at 390 × 844 with 4× CPU throttling. Title animation ended 1,977 ms and 2,246 ms after navigation. The five hero images totalled 411,874 encoded bytes. The opening submitted zero WebGL draws, with no animations running at rest. The liquid transition submitted 45 and 42 draws/s with maximum observed gaps of 59 and 37 ms, then stopped.
+- The longest task in the throttled startup sample was 315 ms. These are local observations. Real phone frame pacing, cold mobile networks and physical touch remain unverified. A useful next check is the first title reveal and touch preview on physical iOS and Android devices.
+- After source changes run `node src/build.mjs`, commit the generated pages, then run `npm.cmd run check`. Browser and motion checks use the local preview on port 4173.
+
+---
+
+## Previous release
+
 14 December 2026 · Creative Quality Pass 08 · The fold
 
 GitHub Pages served the site from master at [323023f](https://github.com/MarcoLadeira/MarcoLadeiraWebsite/commit/323023f). The published homepage matched the generated HTML after normalising line endings. The previous release is recoverable at the local branch `checkpoint/directors-cut` (75df30f). The [live portfolio](https://marcoladeira.github.io/MarcoLadeiraWebsite/) is built from checked-in HTML.
