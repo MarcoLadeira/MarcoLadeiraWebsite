@@ -928,7 +928,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 [data-selecting] .tile { transform: translateZ(7cqw); }
 .show--oddlings .show__points p { margin: 0; }
 /* EPIC. Pan into an actual DSCOVR exposure. */
-.show--stp { padding-bottom: 12svh; }
+.show--stp { padding-bottom: 1rem; }
 .show--nasa::before {
   content:""; position:absolute; inset:0 0 auto; height:15svh;
   background:linear-gradient(#e4ede3,transparent); pointer-events:none; z-index:0;
@@ -2392,28 +2392,48 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .terrain { height:40svh; }
   .valley .show__go { margin-top:.5rem; }
 }
-/* Orbit. Move away from a contour at the edge of frame to a full exposure.
-   The cropped horizon is a photograph throughout. */
-.show + .show--nasa { margin-top:0; background:#050b16; }
+/* Orbital sunrise. The photograph extends beyond the lens, then
+   returns to its original framing and exposure in the viewer. */
+.show + .show--nasa { margin-top:0; background:#040912; }
 .orbit {
-  min-height:max(103svh,43rem); text-align:center; align-items:start; padding-top:max(12svh,5rem);
-  background:radial-gradient(ellipse at 42% 73%,#144878,#081832 44%,#030712 74%);
+  min-height:max(103svh,43rem); text-align:left; align-items:center;
+  background:radial-gradient(ellipse at 58% 17%,#5990c5 0,#17416d 13%,#0a1c37 28%,#030915 56%,#010307 91%);
 }
-.orbit::after { background:linear-gradient(transparent 62%,#050b1655 77%,#050b16 100%); }
+.orbit::after {
+  background:linear-gradient(transparent 65%,#040912 99%),
+    radial-gradient(ellipse at 16% 51%,#01061090 6%,transparent 42%);
+}
 .stars { background:url("../img/nasa/field.svg") 0 0/78rem; opacity:.87; }
-.stars::before { width:103%; height:53%; left:6%; top:34%; rotate:-17deg; border-color:#b8d7ff42; }
-.stars::after { left:0; width:100%; height:100%; inset:0; filter:none; background:url("../img/nasa/field.svg") 27% 82%/47rem; opacity:.54; }
+.stars::before { width:92%; height:53%; left:18%; top:34%; rotate:-24deg; border-color:#b8d7ff42; }
+.stars::after { width:100%; height:100%; inset:0; filter:none; background:url("../img/nasa/field.svg") 27% 82%/47rem; opacity:.54; }
 .globe {
-  width:min(113vw,184svh); top:54%; left:50%; translate:-50% 0;
-  box-shadow:0 -1px 5px #bde8ff,0 -6px 26px #318bdd9c,0 -9px 104px #2b87dc9c;
+  width:min(113vw,184svh); top:74%; left:99%; translate:-50% -50%;
+  box-shadow:0 0 2px 2px #bde8ff,-.46vw -.65vw 1.65vw #4aabffbd,-.85vw -1vw 6vw #2988ffad;
 }
-.globe::after { box-shadow:inset 0 3px 7px #cceeff,inset .6vw .6vw 2.2vw #2876df,inset 1.6vw 1.2vw 5vw #286cb5a1; }
-.orbit .show__name { color:white; margin:.1em 0; font-size:min(19vw,22svh); font-weight:420; letter-spacing:.135em; text-indent:.135em; text-shadow:0 2px 2rem #4d94cf4d; }
-.orbit .show__name em { font-size:clamp(1.05rem,2.1vw,2.6rem); font-weight:370; margin:.65em 0 0; text-transform:uppercase; letter-spacing:.38em; text-indent:.38em; font-style:normal; }
+.globe::after {
+  background:radial-gradient(ellipse 75% 65% at 2% 5%,transparent 38%,#03122536 52%,#020919c7 72%,#010612f7 89%,#020611 99%);
+  box-shadow:inset .26vw .26vw .4vw #d2f3ff,inset .84vw .8vw 1.75vw #2087ef,inset 1.6vw 1.2vw 5vw #286cb5a1;
+}
+.globe img { filter:contrast(1.17) saturate(.82); }
+.orbit__title { position:relative; translate:none; }
+.orbit .show__name {
+  color:white; margin:.19em 0 0 -.046em; font-size:min(15.6vw,27svh); font-weight:480;
+  letter-spacing:-.08em; line-height:.82; text-shadow:0 1px 3rem #07101f61;
+}
+.orbit .show__name em { font-size:.39em; font-weight:400; margin:.11em 0 0 .11em; }
 .orbit .show__kicker,.credit { color:#c1def8; }
-.epic { position:absolute; top:77svh; right:var(--pad); margin:0; color:white; text-shadow:0 1px 4px #071323; }
+.epic { margin-top:max(2.6rem,6svh); color:white; text-shadow:0 1px 4px #071323; }
 .credit { bottom:7%; text-shadow:0 1px 6px #030918; }
-.orbit__title { position:static; translate:none; }
+.orbit__track {
+  position:absolute; width:126%; height:46%; left:-4%; top:24%; rotate:-21deg; border-radius:50%;
+  border-bottom:1px solid #cce4ff77; border-left:1px solid #8eacdb40;
+  mask-image:linear-gradient(90deg,transparent 11%,black 40%,transparent 93%);
+  pointer-events:none; transform-origin:62% 43%;
+}
+.orbit__track::before {
+  content:""; position:absolute; width:.39rem; aspect-ratio:1; bottom:0; translate:-50% 50%; left:50%;
+  border-radius:50%; background:#fff; box-shadow:0 0 0 .4rem #fff1,0 0 1rem #fff;
+}
 .mission { color:#f6f9ff; }
 .mission :is(h4,.show__go) { color:inherit; }
 .mission p { color:#c0d0ea; }
@@ -2421,26 +2441,31 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 .observations button { border-top:1px solid #485b79; padding:0 .2rem; flex:1; font-variant-numeric:tabular-nums; color:#cee2ff; font-size:clamp(.78rem,1.3vw,1.05rem); }
 .observations [aria-pressed=true] { border-color:#f5feff; color:white; background:#bbcaff20; }
 @media(prefers-reduced-motion:no-preference) {
- .globe { transform-origin:50% 0;
-   transform:translate3d(calc(var(--camera,0)*-2.6vw),calc(var(--pass,0)*-19svh - var(--land,0)*46svh),0)
-     scale(calc(1 - .41*var(--pass,0) + .58*var(--land,0))); }
- .orbit__title .show__name { translate:0 calc(-8svh * var(--pass,0)); }
+ .globe {
+   transform-origin:50% 50%;
+   transform:translate3d(calc(var(--camera,0)*-2.6vw - var(--pass,0)*18vw),calc(var(--pass,0)*-19svh + var(--land,0)*14svh),0)
+     scale(calc(1 - .48*var(--pass,0) + .38*var(--land,0))) rotate(calc(var(--pass,0)*-8deg));
+ }
+ .orbit__title { translate:0 calc(-6svh * var(--pass,0)); }
+ .orbit__track { transform:rotate(calc(var(--pass,0)*19deg)); }
  .stars { transform:translate(calc(-1% * var(--camera,0)),calc(-7% * var(--pass,0))); }
  .orbit::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(#e4ede3,#e4ede300 45%); opacity:var(--land,0); pointer-events:none; }
 }
 @media(max-width:959px) {
-  .orbit { min-height:max(94svh,36rem); padding-top:max(15svh,5.25rem); }
-  .globe { width:min(158vw,122svh); top:46%; }
-  .orbit .show__name { font-size:min(23vw,21svh); margin-top:.26em; }
-  .orbit .show__name em { font-size:clamp(.88rem,3.8vw,1.28rem); }
-  .epic { top:auto; background:#040b168c; padding:0 .65rem; bottom:14%; right:auto; left:var(--pad); margin:0; }
-  .credit { bottom:4.5%; }
+  .orbit { min-height:max(98svh,39rem); padding-top:max(13svh,5.25rem); align-items:start;
+    background:radial-gradient(circle at 82% 55%,#164370 0,#091931 31%,#030915 56%,#010307 91%); }
+  .globe { width:min(198vw,117svh); top:92%; left:88%; }
+  @media(min-width:610px) { .globe { left:99%; top:98%; } }
+  .orbit .show__name { font-size:min(28vw,16svh); margin-top:.33em; }
+  .orbit .show__name em { font-size:.385em; }
+  .orbit .epic { margin-top:1rem; text-shadow:0 0 .25em black; }
+  .credit { bottom:5%; }
   .exposure .observations { margin-top:.7rem; }
+  .orbit__track { width:158%; height:30%; top:49%; left:-30%; }
 }
 @media(max-height:570px) and (orientation:landscape) {
-  .epic { top:auto; bottom:9%; left:auto; right:var(--pad); }
   .exposure[open] { padding-block:4.5rem 1rem; grid-template-columns:48% 52%; }
-  .globe { width:116vw; }
+  .globe { width:109vw; }
 }
 /* Across the edits, a ruled line becomes a lit edge, then an orbital rim. */
 .work-section__head { position:relative; padding:2.2rem 0 1.65rem; background:var(--bg); }
@@ -2456,7 +2481,7 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 .show + .show--nasa { border:0; }
 @media(prefers-reduced-motion:no-preference) {
  .orbit::before {
-   background:radial-gradient(ellipse 96% 112% at 50% 100%,transparent calc(39% + 45% * var(--lift-off,1)),#e4ede3 calc(47% + 42% * var(--lift-off,1)));
+   background:radial-gradient(ellipse 96% 112% at 70% 100%,transparent calc(58% + 30% * var(--lift-off,1)),#e4ede3 calc(63% + 29% * var(--lift-off,1)));
    opacity:clamp(0,5 - 5 * var(--lift-off,1),1);
  }
  .orbit__title .show__kicker { opacity:var(--lift-off,1); }

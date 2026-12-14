@@ -639,7 +639,7 @@ function drawContours(scene,traces,box) {
     const spread=ease(lift*1.3);
     line.style.width=width+(terrain.width*1.12-width)*spread+"px";
     line.style.height=Math.max(.15,terrain.height*lift)+"px";
-    line.style.opacity=(1-.48*lift)*(1-.83*Math.sin(lift*Math.PI)**6);
+    line.style.opacity=(1-.84*lift**3)*(1-.83*Math.sin(lift*Math.PI)**6);
     line.style.transform=`translate3d(${(terrain.left-.06*terrain.width-rect.left)*spread}px,${(terrain.top+(innerWidth>=960 ? .143 : .045)*terrain.height-rect.bottom)*lift}px,0)`;
   });
 }

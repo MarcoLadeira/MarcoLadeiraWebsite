@@ -157,6 +157,7 @@ function nasa(p, H) {
       <div class="globe" aria-hidden="true">
         <img src="${epic}" width="1080" height="1080" loading="lazy" decoding="async" alt="">
       </div>
+      <div class="orbit__track" aria-hidden="true"></div>
       <div class="orbit__title wrap">
         <p class="show__kicker">Full-stack web · 2025</p>
         ${raw(`<${H} id="show-nasa" data-vt-title="nasa" class="show__name">`)}<a href="${url("work/nasa/")}">NASA <em>Space Explorer</em></a>${raw(`</${H}>`)}
