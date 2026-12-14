@@ -474,9 +474,9 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
 /* A short, interruptible contact sheet. No media or font readiness gate.
    Only the four side apertures are transient. The centre is the final image. */
 @media(prefers-reduced-motion:no-preference) {
-  .hero { --cut:cubic-bezier(.68,0,.15,1); --pan:-22.5%; }
-  [data-opening] .hero__word span { animation:credit .85s var(--cut) .52s backwards; }
-  [data-opening] .hero__word + .hero__word span { animation-delay:.635s; }
+  .hero { --cut:cubic-bezier(.68,0,.15,1); }
+  [data-opening] .hero__word span { animation:credit .91s var(--cut) .39s backwards; }
+  [data-opening] .hero__word + .hero__word span { animation-delay:.53s; }
   [data-opening] .hero__intro { animation:caption .68s var(--ease-out) 1.04s backwards; }
   [data-opening] .frames { animation:caption .52s var(--ease-out) 1.08s backwards; }
   .proof { animation:uncover .4s var(--ease-out); }
@@ -484,7 +484,11 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
   .cover img { transition:scale .38s var(--ease-out); }
   .cover[aria-expanded=true] img { scale:1.26; }
   @keyframes pull-back { from { scale:1.24; } to { scale:1; } }
-  @keyframes credit { from { transform:translateY(111%) scaleX(1.12); } }
+  @keyframes credit {
+    from { transform:translateY(105%) scaleX(.86); }
+    78% { transform:translateY(-1.4%) scaleX(1.006); }
+    to { transform:none; }
+  }
   @keyframes caption { from { opacity:0; transform:translateY(1.3rem); } }
   @keyframes uncover { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0); } }
 
