@@ -107,12 +107,23 @@ hero.addEventListener("animationend", e => {
 hero.addEventListener("focusin", e => {
   if (e.target !== cut && opening()) finish();
 });
-function failed() {
+// Let the work stand in for the portrait if the image is delayed or
+// unavailable. These are the same four frames, with no second download.
+function standIn() {
+  if (photo.naturalWidth) return;
   photo.hidden = true;
+  hero.setAttribute("data-stand-in", "");
   finish();
 }
-photo.addEventListener("error", failed);
-if (photo.complete && !photo.naturalWidth) failed();
+photo.addEventListener("error", standIn);
+photo.addEventListener("load", () => {
+  if (!photo.hidden) return;
+  photo.hidden = false;
+  hero.removeAttribute("data-stand-in");
+  finish();
+});
+if (photo.complete) standIn();
+else setTimeout(standIn, 2050);
 reduced.addEventListener("change", finish);
 window.addEventListener("pagehide", finish);
 document.addEventListener("visibilitychange", () => {

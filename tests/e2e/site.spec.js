@@ -54,6 +54,71 @@ test("homepage: who, what and where in the first viewport, with work and CV one 
   await expect(page.locator(".masthead .wordmark")).toHaveText("MARCO LADEIRA");
 });
 
+test("opening credits are interruptible and stay out of subsequent visits and deep links", async ({ page }) => {
+  const opening = page.locator("html[data-opening]");
+  const cut = page.locator(".title-cut");
+  await page.goto("");
+  await expect(page.locator(".hero canvas, .closer canvas")).toHaveCount(0);
+  await expect(page.locator(".hero__portrait img")).toHaveJSProperty("naturalWidth", 1536);
+  await page.keyboard.press("Escape");
+  await expect(cut).toHaveText("Replay intro");
+  await cut.click();
+  await expect(opening).toHaveCount(1);
+  await cut.click();
+  await expect(opening).toHaveCount(0);
+  await cut.click();
+  await page.evaluate(() => scrollTo({ top:220, behavior:"instant" }));
+  await expect(opening).toHaveCount(0);
+  await page.goto("about/");
+  await page.goto("", { waitUntil:"domcontentloaded" });
+  await expect(opening).toHaveCount(0);
+  await page.evaluate(() => localStorage.removeItem("ml:title:9"));
+  await page.goto("about/");
+  await page.goto("#experience", { waitUntil:"domcontentloaded" });
+  await expect(opening).toHaveCount(0);
+  await expect(page.locator("#fen-title")).toBeInViewport();
+});
+
+test("project prints open by focus or touch, link to the right work and restore focus", async ({ page }) => {
+  await page.goto("");
+  await page.keyboard.press("Escape");
+  const frames = page.locator(".frames .cover");
+  for (const [i, slug] of ["vesta", "oddlings", "savetheplanet", "nasa"].entries()) {
+    const trigger = frames.nth(i);
+    if (await trigger.evaluate(el => el.tagName === "BUTTON")) await trigger.tap();
+    else await trigger.focus();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    const print = page.locator(".proof:visible a");
+    await expect(print).toHaveAttribute("href", "/MarcoLadeiraWebsite/work/" + slug + "/");
+    await print.focus();
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    await expect(print).toHaveCount(0);
+  }
+});
+
+test("a late studio photo keeps the work accessible and never replays over the reader", async ({ page }) => {
+  let resume;
+  const pending = new Promise(resolve => { resume = resolve; });
+  await page.route("**/marco/studio.webp", async route => {
+    await pending;
+    await route.continue();
+  });
+  await page.goto("", { waitUntil:"domcontentloaded" });
+  try {
+    await expect(page.locator(".hero[data-stand-in] .shutters")).toBeVisible();
+    await expect(page.locator(".hero__actions a").first()).toBeInViewport();
+    await expect(page.locator(".title-cut")).toBeHidden();
+  } finally {
+    resume();
+  }
+  await expect(page.locator(".hero__portrait img")).toBeVisible();
+  await expect(page.locator(".shutters")).toBeHidden();
+  await expect(page.locator("html[data-opening]")).toHaveCount(0);
+  await expect(page.locator(".title-cut")).toHaveText("Replay intro");
+});
+
 test("homepage: the completed AI initiative is shown as completed and the current team as current", async ({ page }) => {
   await page.goto("");
   const teams = page.locator(".fen__team");
@@ -169,12 +234,21 @@ test("content is visible immediately with reduced motion and without JavaScript"
   await p1.goto(BASE);
   await expect(p1.locator(".cap__row").first()).toHaveCSS("opacity", "1");
   await expect(p1.locator(".show__desk").first()).toHaveCSS("opacity", "1");
-  await expect(p1.locator(".hero__word").first()).toHaveCSS("animation-name", /none|rise/);
+  await expect(p1.locator(".hero__word span").first()).toHaveCSS("animation-name", "none");
+  await expect(p1.locator(".title-cut")).toBeHidden();
+  await expect(p1.locator("html[data-opening]")).toHaveCount(0);
   await reduced.close();
 
   const nojs = await browser.newContext({ javaScriptEnabled: false });
   const p2 = await nojs.newPage();
-  await p2.goto(BASE);
+  const [studio] = await Promise.all([
+    p2.waitForResponse("**/marco/studio.webp"),
+    p2.goto(BASE),
+  ]);
+  expect(studio.ok()).toBe(true);
+  await expect(p2.locator(".hero__portrait img")).toBeVisible();
+  await expect(p2.locator(".frames a.cover")).toHaveCount(4);
+  await expect(p2.locator(".title-cut")).toBeHidden();
   await expect(p2.locator(".cap__row").first()).toHaveCSS("opacity", "1");
   await expect(p2.locator(".show__desk").first()).toHaveCSS("opacity", "1");
   await p2.goto(`${BASE}work/oddlings/`);

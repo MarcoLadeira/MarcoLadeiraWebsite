@@ -361,7 +361,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 .hero__portrait { margin:0; background:#ccc9c6; }
 .hero__portrait img {
   position:absolute; top:-2%; left:72.5%; translate:-64.5% 0;
-  max-width:none; width:clamp(115%,237svh,146%); height:auto;
+  max-width:none; width:clamp(115%,237svh,146%); height:auto; min-height:102%; object-fit:cover; object-position:64.5% top;
   filter:grayscale(.8) contrast(1.09); transform-origin:64.5% 21%;
 }
 .hero__name {
@@ -433,6 +433,11 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
 .proof button { position:absolute; inset:0 0 auto auto; width:48px; height:48px; font-size:1.65rem; background:var(--bg); }
 .page-home .proof :focus-visible { outline-offset:-4px; outline-color:var(--accent); }
 .shutters { display:none; }
+.hero[data-stand-in] .shutters {
+  display:grid; position:absolute; inset:0 0 0 60%; gap:4px;
+  grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr));
+}
+.hero[data-stand-in] .hero__portrait { background:var(--bg-2); }
 @media(max-width:1110px) {
   .hero__intro { width:46%; }
   .frames { gap:1.65vw; }
@@ -442,6 +447,7 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
 @media(max-width:599px), (max-width:959px) and (orientation:portrait) {
   .hero { --strip:8rem; }
   .hero__stage { display:block; min-height:0; }
+  .hero[data-stand-in] .shutters { inset:0 0 56%; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:1fr; }
   .hero { --frame:clamp(83vw,calc(100svh - var(--masthead) - var(--strip) - 11.6rem),132vw); }
   .exposure-frame { position:relative; height:var(--frame); }
   .hero__portrait::after { content:""; position:absolute; inset:50% 0 0; background:linear-gradient(transparent,#f7f6f2a6); }
@@ -449,7 +455,7 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
     width:100%; height:154%; object-fit:cover; object-position:72% top; left:0; top:-1%; translate:0;
     transform-origin:52% 21%;
   }
-  .hero__name { top:auto; bottom:5%; left:3%; font-size:min(24.8vw,22svh); transform:scaleX(.84); }
+  .hero__name { top:auto; bottom:5%; left:3%; font-size:min(24.8vw,22svh,calc(var(--frame) * .285)); transform:scaleX(.84); }
   .hero__intro { padding:1.25rem 0 1.1rem; width:auto; margin:0 var(--inset); }
   .hero__statement { font-size:clamp(1.1rem,5.3vw,1.7rem); }
   .page-home .hero__lead { font-size:clamp(.91rem,3.9vw,1.08rem); }
