@@ -195,7 +195,7 @@ ${capabilityList()}
   <div class="wrap closer__grid">
     <div class="closer__head">
       <div class="closer__top"><span>Contact</span><a href="#intro">Back to top ↑</a></div>
-      <div class="closer__portrait" aria-hidden="true"><span><img src="${url("assets/img/marco/studio.webp")}" alt="" width="1536" height="1024" loading="lazy"></span></div>
+      <div class="closer__portrait"><span aria-hidden="true"><img src="${url("assets/img/marco/studio.webp")}" alt="" width="1536" height="1024" loading="lazy"></span></div>
       <h2 class="closer__title" id="contact-title">Say <em>hello.</em></h2>
     </div>
     <div class="closer__main">
