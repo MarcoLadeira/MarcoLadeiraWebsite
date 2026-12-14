@@ -9,7 +9,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 function initMasthead() {
   const head = document.querySelector("[data-masthead]");
   if (!head || !("IntersectionObserver" in window)) return;
-  for(const link of document.querySelectorAll(".nav__link,.show__go,.next__link,.hero__actions a,.epic")) {
+  for(const link of document.querySelectorAll(".menu__link,.show__go,.next__link,.hero__actions a,.epic")) {
     link.addEventListener("pointerenter",event=>{
       if(reduceMotion.matches || event.pointerType!=="mouse") return;
       const rect=link.getBoundingClientRect();
@@ -31,37 +31,18 @@ function initMasthead() {
   new IntersectionObserver(([e]) => head.toggleAttribute("data-scrolled", !e.isIntersecting)).observe(sentinel);
 }
 
-/* One scroll clock, one header. Compression changes its paint, never the document height. */
+/* Shared menu and homepage chapter links. */
 function initMenu() {
   const head = document.querySelector("[data-masthead]");
   const menu = head.querySelector("[data-menu]");
   const toggle = head.querySelector("[data-menu-toggle]");
   const label = toggle.querySelector(".nav__toggle-label");
-  const list = head.querySelector(".nav__list");
-  const links = [...list.querySelectorAll("a")];
-  const article = document.querySelector(".case");
   const screens = [...menu.querySelectorAll(".spread")];
   const rows = [...menu.querySelectorAll(".collection li")];
-  const rest = [...document.querySelectorAll("main, .footer, .skip")];
-  const bar = document.createElement("i");
-  bar.className = "traveller";
-  bar.setAttribute("aria-hidden", "true");
-  list.after(bar);
-  if (article) {
-    const title = document.createElement("span");
-    title.className = "reading-title";
-    title.textContent = article.querySelector("h1").textContent;
-    head.querySelector(".masthead__brand").after(title);
-  }
-  let pivot = 0;
+  const picker = head.querySelector(".chapters");
   function paint() {
-    const y = Math.max(0,scrollY);
     const total = document.documentElement.scrollHeight - innerHeight;
-    if (menu.hidden && (y < 50 || y - pivot > 26 || y - pivot < -32)) {
-      head.dataset.size = y < 50 ? "full" : y > pivot ? "small" : "return";
-      pivot = y;
-    }
-    head.style.setProperty("--progress",clamp(y/Math.max(1,total)));
+    head.style.setProperty("--progress",clamp(scrollY/Math.max(1,total)));
   }
   function queue() { request(paint); }
   paint();
@@ -69,33 +50,6 @@ function initMenu() {
   addEventListener("resize",queue);
   addEventListener("pageshow",queue);
   if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
-
-  function slide(link) {
-    if (!link) return bar.style.opacity = "0";
-    bar.style.width = link.firstElementChild.offsetWidth + "px";
-    bar.style.transform = "translateX(" + (link.offsetLeft + link.firstElementChild.offsetLeft) + "px)";
-    bar.style.opacity = "1";
-  }
-  for (const link of links) {
-    link.dataset.label = link.textContent;
-    const mask = document.createElement("span");
-    const text = document.createElement("span");
-    text.textContent = link.dataset.label;
-    const twin = text.cloneNode(true);
-    twin.setAttribute("aria-hidden","true");
-    mask.append(text,twin);
-    link.replaceChildren(mask);
-    link.addEventListener("pointerenter",()=>slide(link));
-    link.addEventListener("focus",()=>slide(link));
-    link.addEventListener("pointermove",e=>{
-      if (e.pointerType !== "mouse" || reduceMotion.matches) return;
-      const r = link.getBoundingClientRect();
-      mask.style.translate = (e.clientX-r.left-r.width/2)*.08+"px 0";
-    });
-    link.addEventListener("pointerleave",()=>mask.style.removeProperty("translate"));
-  }
-  list.addEventListener("pointerleave",()=>slide(null));
-  list.addEventListener("focusout",()=>slide(null));
 
   let selected = -1;
   function preview(i) {
@@ -120,19 +74,10 @@ function initMenu() {
     row.addEventListener("focusin",()=>preview(i));
     row.addEventListener("click",()=>preview(i));
   });
-  const current = list.querySelector("[aria-current]");
-  for (const link of menu.querySelectorAll(".menu__link")) {
-    if (link.href === current?.href) link.setAttribute("aria-current","page");
-  }
   // Start reversals at the current edge, even if the previous sweep is unfinished.
   let sweep, fade;
   function reveal(open, animate) {
-    const button = toggle.getBoundingClientRect();
-    const x = button.left + button.width/2;
-    const origin = " at " + x + "px 0px)";
-    const folded = "circle(0px" + origin;
-    const full = "circle(" + Math.ceil(Math.hypot(innerWidth,innerHeight)) + "px" + origin;
-    const from = sweep ? getComputedStyle(menu).clipPath : open ? folded : full;
+    const from = menu.getBoundingClientRect().height;
     sweep?.cancel();
     sweep = null;
     menu.removeAttribute("data-folding");
@@ -146,7 +91,8 @@ function initMenu() {
         duration:155,easing:"ease-in",fill:"forwards"
       });
     }
-    const motion = sweep = menu.animate([{clipPath:from},{clipPath:open ? full : folded}],{
+    const to = open ? menu.firstElementChild.getBoundingClientRect().height : 0;
+    const motion = sweep = menu.animate([{height:from+"px"},{height:to+"px"}],{
       duration:open ? 540 : 320, easing:open ? "cubic-bezier(.16,.83,.21,1)" : "cubic-bezier(.53,.04,.32,1)"
     });
     motion.onfinish = ()=>{
@@ -163,41 +109,41 @@ function initMenu() {
     head.toggleAttribute("data-exploring",open);
     root.toggleAttribute("data-menu-open",open);
     reveal(open,restore);
-    for (const el of rest) el.inert = open;
+    if (open && head.getBoundingClientRect().top < 0) window.scrollTo({top:0,behavior:"instant"});
     if (open) {
-      head.setAttribute("role","dialog");
-      head.setAttribute("aria-modal","true");
-      head.setAttribute("aria-label","Site and project navigation");
-      const i = screens.findIndex(s=>s.dataset.scene===head.dataset.theme);
-      preview(Math.max(i,0));
+      preview(0);
       menu.scrollTop = 0;
       menu.querySelector(".menu__link").focus({preventScroll:true});
     } else {
-      for (const a of ["role","aria-modal","aria-label"]) head.removeAttribute(a);
-      if (restore) toggle.focus({preventScroll:true});
+      if (restore) toggle.focus();
     }
   }
   function adapt() {
     toggle.setAttribute("aria-label",menu.hidden ? "Menu" : "Close menu");
   }
   adapt();
-  head.addEventListener("change",event=>{
-    if (!menu.hidden && event.target.matches(".chapters")) {
-      change(false,false);
-      adapt();
+  picker.addEventListener("change",()=>{
+    const id = picker.value;
+    if (!id) return;
+    picker.value = "";
+    change(false,false);
+    adapt();
+    const target = document.querySelector(".page-home main #" + id);
+    if (!target) {
+      location.assign(head.querySelector(".masthead__brand").href + "#" + id);
+      return;
     }
-  },true);
+    location.hash = id;
+    target.setAttribute("tabindex","-1");
+    target.focus({preventScroll:true});
+    const chapter = target.closest(".hero,.valley,.orbit,.closer,.caps-section,.mechanism,.show__top")
+      || target.closest(".show--oddlings")?.querySelector(".show__media");
+    chapter?.scrollIntoView({block:"center",behavior:"instant"});
+  });
   toggle.addEventListener("click",()=>{ change(menu.hidden);adapt(); });
   head.addEventListener("keydown",event=>{
     if (menu.hidden) return;
     if (event.key==="Escape") { event.preventDefault();change(false);adapt(); }
-    if (event.key!=="Tab") return;
-    const focusable = [...head.querySelectorAll("button,a,select")].filter(el=>el.getClientRects().length);
-    const edge = event.shiftKey ? focusable[0] : focusable.at(-1);
-    if (document.activeElement===edge) {
-      event.preventDefault();
-      (event.shiftKey ? focusable.at(-1) : focusable[0]).focus();
-    }
   });
   head.addEventListener("click",event=>{
     const a=event.target.closest("a");
@@ -368,6 +314,10 @@ function initTransitions() {
   // Leaving for a case study: name the first on-screen picture and title of that project (a cover line or its showcase),
   // so they become the case study's opening. Anything off screen stays unnamed and simply cross-fades.
   function connect(transition, entry) {
+    // A rapid Back navigation can cancel the browser snapshot before it is ready.
+    transition?.ready.catch(error=>{
+      if (!["InvalidStateError","AbortError"].includes(error.name)) throw error;
+    });
     if (!transition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const slug = (entry?.url || "").match(/\/work\/([a-z]+)\/?(?:[?#].*)?$/)?.[1];
     if (!slug) return;
@@ -386,9 +336,8 @@ function initTransitions() {
   }
   addEventListener("pageswap",e=>connect(e.viewTransition,e.activation?.entry));
   addEventListener("pagereveal",e=>{
-    if (window.navigation?.activation?.navigationType==="traverse") {
-      connect(e.viewTransition,window.navigation.activation.from);
-    }
+    const activation = window.navigation?.activation;
+    connect(e.viewTransition,activation?.navigationType==="traverse" ? activation.from : null);
   });
 }
 

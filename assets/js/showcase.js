@@ -514,66 +514,6 @@ function devices(scene) {
   }, {camera:true});
 }
 
-function chapters() {
-  const sections = [...document.querySelectorAll(".hero,.fen,.show,.caps-section,.mechanism,.closer")];
-  const header = document.querySelector(".masthead__inner");
-  const picker = document.createElement("select");
-  picker.className = "chapters";
-  picker.setAttribute("aria-label","Jump to chapter");
-  const targets = sections.map((section,i) => {
-    const title = document.getElementById(section.getAttribute("aria-labelledby"));
-    const name = section.classList.contains("show") ? title.textContent.trim().replace(/\s+/g," ").replace("NASA Space Explorer","NASA") : {
-      "hero-name":"Intro","fen-title":"Fenergo","caps-title":"Skills","mechanism-title":"Under the hood","contact-title":"Contact",
-    }[title.id];
-    picker.add(new Option(String(i).padStart(2,"0")+"   /   "+name, title.id));
-    return title;
-  });
-  const control = document.createElement("span");
-  control.className = "chapter-control";
-  const label = document.createElement("span");
-  label.setAttribute("aria-hidden","true");
-  control.append(label,picker);
-  header.querySelector(".masthead__brand").after(control);
-  picker.addEventListener("change",()=>{
-    const target = targets[picker.selectedIndex];
-    location.hash = target.id;
-    target.setAttribute("tabindex","-1");
-    target.focus({preventScroll:true});
-    // Frame the chapter, including any artwork above its heading. Keep the
-    // real heading in the hash and focused for history and screen readers.
-    const chapter=target.closest(".hero,.valley,.orbit,.closer,.caps-section,.mechanism,.show__top")
-      || target.closest(".show--oddlings")?.querySelector(".show__media");
-    if (chapter) chapter.scrollIntoView({block:"center",behavior:"instant"});
-  });
-  function refresh() {
-    const index = Math.max(0,sections.findLastIndex(el => el.getBoundingClientRect().top <= innerHeight*.42));
-    if (document.activeElement !== picker && picker.selectedIndex !== index) picker.selectedIndex = index;
-    const number = String(index).padStart(2,"0");
-    if (label.textContent !== number) {
-      label.textContent = number;
-      header.parentElement.dataset.chapter=number;
-      const section = sections[index];
-      const slug = targets[index].id.replace(/^show-/, "");
-      header.parentElement.dataset.theme = section.matches(".fen") ? "fenergo" : slug;
-      const mast = header.parentElement;
-      if (!reduced.matches && scrollY > 0) {
-        mast.removeAttribute("data-enter-tone");
-        request(() => mast.setAttribute("data-enter-tone",""));
-      }
-      const active = section.matches(".fen") ? "Experience" : section.matches(".show") ? "Work" :
-        section.matches(".closer") ? "Contact" : "";
-      for(const link of header.querySelectorAll(".nav__link")) {
-        link.toggleAttribute("data-here",link.dataset.label===active);
-      }
-    }
-  }
-  function queue() { request(refresh); }
-  refresh();
-  window.addEventListener("scroll",queue,{passive:true});
-  picker.addEventListener("blur",queue);
-  new ResizeObserver(queue).observe(document.querySelector("main"));
-}
-
 function compare(scene) {
   const button=scene.querySelector(".study");
   const hint=scene.querySelector(".insight");
@@ -713,7 +653,6 @@ if (window.IntersectionObserver && window.ResizeObserver) {
   }
   indexEvidence();
   inspectEarth();
-  chapters();
   actionHints();
   const work=document.querySelector(".work-section__head");
   if(work) watch(work,rect=>{

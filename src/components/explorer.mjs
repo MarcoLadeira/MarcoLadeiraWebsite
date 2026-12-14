@@ -10,11 +10,11 @@ const gallery = [
   ["nasa","NASA","Space Explorer · DSCOVR",null,1080,1080],
 ];
 
-export function explorer(){
+export function explorer(current){
   return html`<div class="menu" id="menu" data-menu hidden>
     <div class="wrap menu__inner">
       <ul class="menu__list">
-        ${nav.map(n=>html`<li><a class="menu__link" href="${url(n.href)}">${n.label}</a></li>`)}
+        ${nav.map(n=>html`<li><a class="menu__link" href="${url(n.href)}"${current(n.href)}>${n.label}</a></li>`)}
       </ul>
       <div class="collection">
         <p>Selected work</p>
@@ -36,7 +36,7 @@ export function explorer(){
       <div class="menu__meta">
         <a href="${url("work/fenergo/")}">Engineering at Fenergo ${raw(icon("arrow-ne"))}</a>
         <a href="mailto:${site.email}">${site.email}</a>
-        <a href="${url(site.cv)}" download>Download CV ${raw(icon("download"))}</a>
+        <a class="menu__cv" href="${url(site.cv)}" download>Download CV ${raw(icon("download"))}</a>
       </div>
     </div>
   </div>`;

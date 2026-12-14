@@ -172,9 +172,9 @@ test("the wordmark is the full name in capitals; there is no monogram", () => {
 
 test("primary navigation is Work, Experience, About, Contact, with the CV as its own action", () => {
   const html = page("index.html").html;
-  const nav = html.match(/<ul class="nav__list">([\s\S]*?)<\/ul>/)[1];
+  const nav = html.match(/<ul class="menu__list">([\s\S]*?)<\/ul>/)[1];
   assert.deepEqual([...nav.matchAll(/>([A-Za-z]+)<\/a>/g)].map((m) => m[1]), ["Work", "Experience", "About", "Contact"]);
-  assert.match(html, /class="nav__cv" href="\/MarcoLadeiraWebsite\/assets\/marco-ladeira-cv\.pdf" download/);
+  assert.match(html, /class="menu__cv" href="\/MarcoLadeiraWebsite\/assets\/marco-ladeira-cv\.pdf" download/);
 });
 
 /* ---------------------------------------------------------------- Factual regressions */

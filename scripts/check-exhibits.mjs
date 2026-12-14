@@ -30,12 +30,13 @@ try {
     await page.setViewportSize({width,height:width<500?844:900});
     await menu.click();
     assert.equal(await page.locator(".menu").evaluate(el=>el.scrollWidth-el.clientWidth),0);
-    assert.equal(await page.locator("main").evaluate(el=>el.inert),true);
+    assert.equal(await page.locator("main").evaluate(el=>el.inert),false);
     for(const i of [1,3,2,0]) await page.locator(".edition").nth(i).focus();
     assert.equal(await page.locator(".spread:visible").getAttribute("data-scene"),"vesta");
     await page.locator(".menu__meta a").last().focus();
     await page.keyboard.press("Tab");
-    assert.equal(await page.locator(".masthead__brand").evaluate(el=>el===document.activeElement),true);
+    assert.equal(await page.evaluate(()=>document.querySelector("main").contains(document.activeElement)),true);
+    await page.keyboard.press("Shift+Tab");
     await close();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
     console.log("Explorer, focus and width", width);
@@ -43,7 +44,10 @@ try {
   await menu.click();
   await page.locator(".edition").nth(2).click();
   await page.waitForURL(/work\/savetheplanet\/$/);
-  assert.equal(await page.locator(".reading-title").textContent(),"SaveThePlanet");
+  assert.equal(await page.locator("main h1").textContent(),"SaveThePlanet");
+  await menu.click();
+  assert.equal(await page.locator(".chapters option").count(),10);
+  await close();
   await page.evaluate(()=>scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*.5));
   await page.waitForFunction(()=>Math.abs(Number(document.querySelector(".masthead").style.getPropertyValue("--progress"))-.5)<.01);
   await page.goBack();

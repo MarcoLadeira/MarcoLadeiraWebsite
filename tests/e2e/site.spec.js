@@ -164,7 +164,7 @@ test("mobile menu opens, focuses the first link, closes with Escape and returns 
 
 test("CV downloads as a PDF from the masthead link and the legacy URL", async ({ page, request }) => {
   await page.goto("");
-  const href = await page.locator(".nav__cv").getAttribute("href");
+  const href = await page.locator(".menu__cv").getAttribute("href");
   for (const url of [href, "/MarcoLadeiraWebsite/assets/cv.pdf"]) {
     const res = await request.get(url);
     expect(res.status()).toBe(200);
@@ -306,7 +306,7 @@ test("copy email button announces success", async ({ page, context, isMobile, br
 });
 
 test("the wordmark stays docked on every page until Menu opens and always leads home", async ({ page }) => {
-  for (const path of ["", "work/", "work/vesta/", "experience/"]) {
+  for (const path of [...PAGES,"writing/software-engineering-in-the-age-of-ai/","updates/first-months-at-fenergo/","404.html"]) {
     await page.goto(path);
     const brand = page.locator(".masthead__brand");
     await expect(brand).toBeHidden();
@@ -331,17 +331,16 @@ test("the recording has one Play/Pause button instead of native controls", async
   expect(await video.evaluate((v) => v.paused)).toBe(!pausedAfterFirst);
 });
 
-test("focus moving into the masthead never scrolls the page", async ({ page, isMobile }) => {
+test("the header pushes content down and scrolls away with the page", async ({ page }) => {
   await page.goto("work/vesta/");
-  await page.evaluate(() => window.scrollTo(0, 1200));
-  await page.waitForTimeout(100);
-  const before = await page.evaluate(() => window.scrollY);
+  const top = () => page.locator("main").evaluate(el=>el.getBoundingClientRect().top);
+  const before = await top();
   await page.locator(".nav__toggle").click();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Shift+Tab");
+  await expect.poll(top).toBeGreaterThan(before+100);
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(300);
-  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  await expect.poll(top).toBeCloseTo(before,0);
+  await page.evaluate(()=>scrollTo(0,600));
+  await expect(page.locator(".masthead")).not.toBeInViewport();
 });
 test("forecast comparison, Earth zoom and evidence links work with the keyboard", async ({ page }) => {
   const errors = trackErrors(page);

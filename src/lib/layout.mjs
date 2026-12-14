@@ -63,6 +63,13 @@ export function personJsonLd() {
   };
 }
 
+const chapters = [
+  ["hero-name","Intro"], ["fen-title","Fenergo"], ["show-vesta","Vesta"],
+  ["show-oddlings","ONE Oddlings"], ["show-savetheplanet","SaveThePlanet"],
+  ["show-nasa","NASA"], ["caps-title","Skills"], ["mechanism-title","Under the hood"],
+  ["contact-title","Contact"]
+];
+
 const wordmark = (cls = "wordmark") => html`<span class="${cls}" aria-hidden="true">${site.wordmark}</span>`;
 
 /**
@@ -99,6 +106,7 @@ ${html`<html lang="${site.lang}">
 <meta name="description" content="${p.description}">
 <meta http-equiv="Content-Security-Policy" content="${CSP}">
 ${p.noindex ? raw('<meta name="robots" content="noindex">') : html`<link rel="canonical" href="${canonical}">`}
+<style>@media (prefers-reduced-motion:no-preference) { @view-transition { navigation:auto; } }</style>
 <meta name="author" content="${site.name}">
 <meta property="og:type" content="${p.ogType || "website"}">
 <meta property="og:site_name" content="${site.name}">
@@ -137,22 +145,25 @@ ${ld.map((o) => html`<script type="application/ld+json">${raw(JSON.stringify(o).
 </head>
 <body class="${p.bodyClass || ""}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead" data-masthead data-theme="${p.path.split("/")[0]==="work" ? p.path.split("/")[1] : ""}">
+<header class="masthead" data-masthead>
   <div class="wrap masthead__inner">
     <a class="masthead__brand" href="${url("")}" aria-label="${site.name}, home">${wordmark()}</a>
+    <span class="chapter-control">
+      <span aria-hidden="true">Jump</span>
+      <select class="chapters" aria-label="Jump to chapter">
+        <option value="" disabled selected>Jump to chapter</option>
+        ${chapters.map(([id,name],i)=>html`<option value="${id}">0${i} / ${name}</option>`)}
+      </select>
+    </span>
     <nav class="nav" aria-label="Main">
-      <ul class="nav__list">
-        ${nav.map((n) => html`<li><a class="nav__link" href="${url(n.href)}"${current(n.href)}>${n.label}</a></li>`)}
-      </ul>
-      <a class="nav__cv" href="${url(site.cv)}" download aria-label="Download CV (PDF)">${raw(icon("download"))}<span>CV</span></a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
         <span class="nav__toggle-label">Menu</span>
         <span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
-      <a class="nav__fallback" href="#site-links">Menu</a>
+      <a class="nav__fallback" href="#site-links" aria-label="Menu"><span class="nav__toggle-label">Menu</span><span class="nav__toggle-bars" aria-hidden="true"><span></span><span></span></span></a>
     </nav>
   </div>
-  ${explorer()}
+  ${explorer(current)}
 </header>
 <main id="main" tabindex="-1">
 ${p.body}
