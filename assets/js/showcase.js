@@ -666,8 +666,11 @@ if (window.IntersectionObserver && window.ResizeObserver) {
   });
   // Match the position of each physical print to the next chapter.
   const joins = [
-    [".studio", ".show--vesta"],
+    [".hero", ".fen"],
+    [".fen", ".show--vesta"],
+    [".orbit", ".mission"],
     [".mission", ".caps-section"],
+    [".work-section__more", ".caps-section"],
     [".caps-section", ".mechanism"],
     [".mechanism", ".closer"]
   ];
@@ -721,7 +724,11 @@ function inspectEarth() {
   dial.setAttribute("aria-label","Observation time in UTC");
   const original=photo.src;
   const remote=source.href;
-  let revision=0;
+  let revision=0, exposureIndex=2, dissolve;
+  const caption=document.createElement("span");
+  caption.className="region";
+  caption.textContent=exposures[2][2];
+  time.after(caption);
   async function observe(index) {
     const id=++revision;
     const [file,utc,region]=exposures[index];
@@ -734,12 +741,26 @@ function inspectEarth() {
     }
     if(id!==revision) return;
     setDetail(false);
+    // Crossfade decoded exposures at the same disc scale, even on quick reversals.
+    dissolve?.cancel();
+    if(index!==exposureIndex && !reduced.matches && panel.open) {
+      const previous=document.createElement("span");
+      previous.style.cssText="position:absolute;inset:-12.9%;background-size:cover";
+      previous.style.backgroundImage='url("'+photo.currentSrc+'")';
+      previous.setAttribute("aria-hidden","true");
+      previous.style.pointerEvents="none";
+      disc.append(previous);
+      dissolve=previous.animate([{opacity:1},{opacity:0}],{duration:420,easing:"ease-in-out"});
+      dissolve.onfinish=dissolve.oncancel=()=>previous.remove();
+    }
+    caption.textContent=region;
+    exposureIndex=index;
     photo.src=frame.src;
     photo.alt="Earth above "+region+", NASA EPIC aboard DSCOVR";
     time.textContent="6 July 2015 · "+utc+" UTC";
     source.href=remote.replace("111135.jpg",file+".jpg");
     slots.forEach((s,j)=>s.setAttribute("aria-pressed",String(index===j)));
-    if(!reduced.matches && panel.open) photo.animate([{opacity:.64},{opacity:1}],{duration:280});
+
   }
   const slots=exposures.map((entry,i)=>{
     const button=document.createElement("button");
@@ -757,7 +778,7 @@ function inspectEarth() {
     dial.append(button);
     return button;
   });
-  time.after(dial);
+  caption.after(dial);
   // Constrain the crop to the observed disc. One EPIC image cannot show the far side.
   let tx=0, ty=0;
   function pan(x,y) {
@@ -857,6 +878,9 @@ function indexEvidence() {
     button.setAttribute("aria-controls",panels[i].id);
     button.addEventListener("pointerenter",event=>{
       if(event.pointerType==="mouse" && innerWidth>=960 && !index.contains(document.activeElement)) select(i);
+    });
+    button.addEventListener("focus",()=>{
+      if(innerWidth>=960 && button.matches(":focus-visible")) select(i);
     });
     title.replaceChildren(button);
     button.addEventListener("click",()=>{

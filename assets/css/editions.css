@@ -31,7 +31,30 @@
   .studio .layer {translate:0 calc((2 - var(--index,1)) * 35px * var(--exit-print,0));}
   .studio .layer:nth-of-type(3) {--index:0;}
   .studio .layer:first-of-type {--index:4;}
-  .work-section__head {background:linear-gradient(#e2ebfb,#edf1f9);}
+  /* The first career marker catches the edge of the cover. The exploded
+     layers leave as one ruled edge at the top of the work print. */
+  .fen__title em {display:inline-block;transform-origin:left;transform:translateX(calc(-.15em * (1 - var(--enter-print,1)))) scale(calc(.9 + .1 * var(--enter-print,1)));}
+  .page-home .work-section__head {overflow:clip;}
+  .work-section__head::before {
+    content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
+    background:#31519c;box-shadow:0 -6px #4063be88,0 -12px #4772dd55;
+    transform-origin:right;transform:rotate(calc(4deg * (1 - var(--line,1)))) scaleX(calc(1 - var(--line,1)));
+  }
+  .valley .show__name span {translate:calc(10% * (1 - var(--energy,1))) 0;}
+  .valley .terrain {transform-origin:center bottom;scale:calc(1.13 - .13 * var(--energy,1));}
+  .orbit .stars {translate:0 calc(-4% * var(--pass,0));}
+  .mission .show__screen {transform-origin:70% 35%;clip-path:inset(0 0 0 calc(29% * (1 - var(--enter-print,1))) round calc(5vw * (1 - var(--enter-print,1))));}
+  .mission:focus-within .show__screen {clip-path:none;}
+  .caps-section {position:relative;background:linear-gradient(#dae6f5,#faf9f5 73%);}
+  .work-section__more {
+    background:radial-gradient(ellipse 96% 150% at 80% calc(232% - 69% * var(--exit-print,0)),#dae6f5 51%,#a7d4ff 52%,#214e80 54%,transparent 71%),linear-gradient(#050b16,#0a1422);
+  }
+  .work-section__more .link {text-shadow:0 1px 5px #010817;}
+  .page-home .work-section__head {background:linear-gradient(170deg,#e2ebfb 30%,#bbd2f3 72%,#556c95);}
+  .page-home .work-section__head::after {height:4px;background:linear-gradient(90deg,#1d3462,#87acee 38%,white 69%,#60789d);transform:scaleX(1);clip-path:inset(0 calc(100% * (1 - var(--line,1))) 0 0);}
+  .cap__title button::before {transition:translate .5s var(--ease-out);}
+  .cap__title button[aria-expanded=true]::before {translate:-.08em 0;}
+
   .show--vesta .bench {scale:calc(.83 + .17 * var(--enter-print,1));}
   .mission .show__screen {rotate:calc(6deg * var(--exit-print,0));scale:calc(1 - .16 * var(--exit-print,0));}
   .caps-section .tracks {transform-origin:right;rotate:calc((1 - var(--enter-print,1))*-14deg);}
@@ -47,6 +70,13 @@
   @media(max-width:860px) { .print-holder {translate:0; } }
 }
 
+.exposure .region {display:block;color:#b8d7ff;font-size:clamp(.85rem,1.12vw,1.1rem);margin-top:.25em;}
+.exposure .observations button {min-height:44px;position:relative;}
+.observations button::before {content:"";position:absolute;top:-2px;left:0;right:0;height:3px;background:white;scale:0 1;}
+.observations [aria-pressed=true]::before {scale:1;}
+@media(prefers-reduced-motion:no-preference) {
+  .observations button::before {transition:scale .32s var(--ease-out);}
+}
 /* Each project uses its own stage and type treatment, with the same reading measure below. */
 .case,body:has(main .case) .masthead {--paper:#e4edfc;--ink:#123b9e;}
 .case--vesta,body:has(main .case--vesta) .masthead {--paper:#e6eaf2;--ink:#14213e;}
