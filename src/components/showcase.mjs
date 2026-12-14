@@ -13,7 +13,7 @@ const go = (p, label = "Read the case study") =>
 
 const head = (p, kicker, H) => html`<header class="show__head">
   <p class="show__kicker">${kicker}</p>
-  ${raw(`<${H} class="show__name" id="show-${p.slug}" data-vt-title="${p.slug}">`)}<a class="show__link" href="${url(`work/${p.slug}/`)}">${p.name}</a>${raw(`</${H}>`)}
+  ${raw(`<${H} class="show__name" id="show-${p.slug}" data-vt-title="${p.slug}">`)}<a class="show__link" href="${url(`work/${p.slug}/`)}">${p.slug==="oddlings" ? html`<span>ONE</span> Oddlings` : p.name}</a>${raw(`</${H}>`)}
   <p class="show__line">${p.card}</p>
 </header>`;
 
@@ -70,6 +70,7 @@ function oddlings(p, H) {
       ${go(p)}
     </div>
     <div class="show__media">
+      <div class="arena" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="show__desk">
         <div class="handset" data-vt="${p.slug}">
           <span class="handset__key" aria-hidden="true"></span>
@@ -82,6 +83,8 @@ function oddlings(p, H) {
           </span>`)}
         </div>
         <div class="cast">
+          <div class="prop prop--blue" aria-hidden="true"></div>
+          <div class="prop prop--red" aria-hidden="true"></div>
           ${["diamond","square","triangle","circle"].map(shape => html`<div class="cast__piece cast__piece--${shape}" aria-hidden="true">
             <img src="${url("assets/img/oddlings/tile-" + shape + ".webp")}" width="192" height="192" loading="lazy" decoding="async" alt="">
           </div>`)}
