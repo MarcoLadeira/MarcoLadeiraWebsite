@@ -169,11 +169,8 @@ ${capabilityList()}
   <div class="wrap closer__grid">
     <div class="closer__head">
       <div class="closer__top"><span>Contact</span><a href="#intro">Back to top ↑</a></div>
-      <h2 class="closer__title" id="contact-title">
-        <span>Say</span>
-        <span class="closer__portrait" aria-hidden="true">${img("marco/portrait-tall", { decorative:true, sizes:"(min-width:960px) 18vw, 33vw" })}</span>
-        <span>Hello</span>
-      </h2>
+      <div class="closer__portrait" aria-hidden="true"><img src="${url("assets/img/marco/relief.webp")}" alt="" width="1150" height="1150" loading="lazy"></div>
+      <h2 class="closer__title" id="contact-title">Say <em>hello.</em></h2>
     </div>
     <div class="closer__main">
       ${emailBlock()}
