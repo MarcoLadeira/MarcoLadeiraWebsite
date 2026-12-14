@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { html, raw } from "../lib/html.mjs";
 import { url } from "../data/site.mjs";
 import { img, clip, srcFor } from "./media.mjs";
-import { windFarm } from "./energy.mjs";
+import { windFarm, turbine } from "./energy.mjs";
 import { icon } from "./icons.mjs";
 
 // The chapters share project data and case-study URLs. Each owns its opening
@@ -13,7 +13,7 @@ const go = (p, label = "Read the case study") =>
 
 const head = (p, kicker, H) => html`<header class="show__head">
   <p class="show__kicker">${kicker}</p>
-  ${raw(`<${H} class="show__name" id="show-${p.slug}" data-vt-title="${p.slug}">`)}<a class="show__link" href="${url(`work/${p.slug}/`)}">${p.slug==="oddlings" ? html`<span>ONE</span> Oddlings` : p.name}</a>${raw(`</${H}>`)}
+  ${raw(`<${H} class="show__name" id="show-${p.slug}" data-vt-title="${p.slug}">`)}<a class="show__link" href="${url(`work/${p.slug}/`)}">${p.slug==="oddlings" ? html`<span>ONE</span> Oddlings` : p.slug==="savetheplanet" ? html`SaveThe<span>Planet</span>` : p.name}</a>${raw(`</${H}>`)}
   <p class="show__line">${p.card}</p>
 </header>`;
 
@@ -118,6 +118,7 @@ function savetheplanet(p, H) {
       <div class="terrain" aria-hidden="true">
         ${[0,1].map(n=>html`${n ? windFarm() : ""}<span aria-hidden="true"><img alt="" width="1600" height="600" src="${url("assets/img/savetheplanet/range-"+n+".svg")}" loading="lazy"></span>`)}
       </div>
+      ${turbine()}
       <small>Illustrative grid · Simulated charging</small>
     </div>
     <div class="wrap fieldwork">

@@ -2329,7 +2329,32 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .prop--red { left:-11%; top:-36%; width:34%; }
   main:not([data-current]) .prop--red { display:none; }
 }
-/* Contours stay in two depth planes, with the physical network between them. */
+/* Morning, looking outward from the wind farm. The distant contours
+   taper into the measured traces while the near turbine passes the lens. */
+.valley {
+  text-align:left; overflow:clip; padding:0; color:#12362f;
+  min-height:max(46rem,100svh);
+  background:linear-gradient(#e4ede3,transparent 11%,transparent 87%,#e4ede3),
+    radial-gradient(circle at 33% 29%,#fffef1 0 3.5%,#fff1c8 4%,#ffe4b660 13%,transparent 39%),
+    linear-gradient(170deg,#96bab8,#d5e7db 26%,#fff3d4 57%,#c2d7c8);
+}
+.valley > .wrap { position:relative; z-index:1; padding-left:45%; padding-block:clamp(5rem,11svh,9rem) 23svh; }
+.valley .show__name { margin:.12em 0 0 -.046em; font-size:min(11.45vw,18svh); line-height:.82; letter-spacing:-.08em; }
+.valley .show__name span { display:block; font-style:italic; font-family:var(--sans); font-weight:420; margin-left:.55em; }
+.valley .show__line { color:#122f25; text-shadow:0 0 .45rem #ffffef,0 0 .4rem #fff; margin:2rem 0 0; font-size:clamp(1rem,1.35vw,1.35rem); }
+.valley .show__go { margin-top:.85rem; color:#0e352b; text-decoration-color:currentColor; }
+.valley .show__kicker { color:#1e463b; }
+.terrain { height:min(72svh,49vw); }
+.terrain span:first-child img { opacity:.9; }
+@media(min-width:960px) {
+  .terrain span:first-child img { mask-image:radial-gradient(ellipse at 63% 23%,#0001 16%,black 45%,black 56%,transparent 85%); }
+}
+.turbine {
+  width:min(63vw,99svh); position:absolute; top:42%; left:15%; translate:-50% -37.21%;
+  overflow:visible; pointer-events:none; filter:drop-shadow(2px 6px 6px #274a3d24);
+  mask-image:linear-gradient(black 60%,transparent 85%);
+}
+.turbine__rotor { transform:rotate(calc(var(--turn,180deg) - 203deg)); }
 .farm { position:absolute; width:100%; height:auto; bottom:0; left:0; overflow:visible; pointer-events:none; }
 .farm .rotor { transform:rotate(calc(var(--energy,1) * 295deg)); }
 .farm .transmit { filter:drop-shadow(0 1px 2px #1c6b3b); stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--energy,1)); }
@@ -2341,17 +2366,31 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 .fieldwork[data-plan] .forecast { transform:none; }
 .fieldwork[data-plan] .forecast > :not(.charge) { display:none; }
 @media(prefers-reduced-motion:no-preference) {
+ .turbine { transform:translateX(calc(2vw * var(--camera,0) - 9vw * var(--pass,0))) scale(calc(1 + .26 * var(--pass,0))); }
  .farm { translate:calc(1% * var(--camera,0)) calc(4% * var(--pass,0)); }
  .fieldwork[data-plan] .charge { animation:roll-in .54s var(--ease-out); }
  @keyframes roll-in { from { transform:translateX(6%); opacity:.4; } }
 }
 @media(min-width:960px) { .farm { width:min(100%,167svh); left:50%; margin-left:max(-50%,-83.5svh); } }
-@media(max-width:959px) { .farm { width:95%; left:2%; bottom:13%; } }
+@media(max-width:959px) {
+  .valley { min-height:max(53rem,100svh); }
+  .valley > .wrap { padding:5rem var(--pad) 47svh 23%; }
+  .valley .show__name { font-size:min(18vw,14svh); }
+  .valley .show__line { max-width:32ch; margin-top:1.55rem; }
+  .farm { width:95%; left:2%; bottom:13%; }
+  .turbine { width:min(85vw,58svh); left:13%; top:66%; }
+}
 @media(max-width:600px) {
   .farm { width:80%; left:10%; bottom:22%; }
   .farm .station { transform:translate(1040px,401px) scale(1.34); }
   .farm > g:nth-of-type(3) { transform:translate(362px,100px) scale(1.36); }
-  .valley { padding-top:7svh; }
+  .valley { min-height:max(46rem,100svh); background-position:center,-9% -39%,center; background-size:auto,165% 147%,auto; background-repeat:no-repeat; }
+  .valley > .wrap { padding:4.7rem var(--pad) 45svh; }
+  .valley .show__name { font-size:22.6vw; }
+  .valley .show__line { margin-top:1.35rem; }
+  .turbine { top:69%; left:15%; width:min(113vw,55svh); }
+  .terrain { height:40svh; }
+  .valley .show__go { margin-top:.5rem; }
 }
 /* Orbit. Move away from a contour at the edge of frame to a full exposure.
    The cropped horizon is a photograph throughout. */

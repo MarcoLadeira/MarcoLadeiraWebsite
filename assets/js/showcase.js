@@ -608,7 +608,10 @@ function landscape(scene) {
   watch(scene,(box,x,y,velocity,local)=>{
     const progress = 2*ease(local)-1;
     scene.style.setProperty("--pass",progress.toFixed(3));
-    if (scene.classList.contains("valley")) scene.style.setProperty("--energy",ease((.88*innerHeight-box.top)/innerHeight));
+    if (scene.classList.contains("valley")) {
+      scene.style.setProperty("--energy",ease((.88*innerHeight-box.top)/innerHeight));
+      scene.style.setProperty("--turn",local*375+"deg");
+    }
     if (scene.classList.contains("orbit")) {
       scene.style.setProperty("--lift-off",ease((.97*innerHeight-box.top)/(.9*innerHeight)));
       scene.style.setProperty("--land",ease((box.top/innerHeight-.09)/.60));

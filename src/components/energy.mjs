@@ -50,3 +50,42 @@ export function windFarm() {
     </g>
   </svg>`;
 }
+// The foreground rotor has its own bearing. Keep its silhouette separate
+// from the network and the two traces that flatten into the forecast.
+export function turbine() {
+  return html`<svg class="turbine" viewBox="-320 -320 640 860" aria-hidden="true">
+    <defs>
+      <linearGradient id="column">
+        <stop stop-color="#42605e"/><stop offset=".17" stop-color="#7e9990"/>
+        <stop offset=".52" stop-color="#b6c8b9"/><stop offset=".85" stop-color="#fff5da"/><stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <linearGradient id="aerofoil" x2="1" y2=".08">
+        <stop stop-color="#57766e"/><stop offset=".27" stop-color="#9bb3a8"/>
+        <stop offset=".56" stop-color="#e4ebdf"/><stop offset=".94" stop-color="#fffff8"/><stop offset="1" stop-color="#b6ccc5"/>
+      </linearGradient>
+      <radialGradient id="hub" cx=".78" cy=".29" r=".7">
+        <stop stop-color="#fffef0"/><stop offset=".45" stop-color="#e3e7dd"/>
+        <stop offset=".78" stop-color="#a1b6ae"/><stop offset="1" stop-color="#658682"/>
+      </radialGradient>
+      <g id="blade">
+        <path d="M-7 0V-33Q-9 -44 -15 -63C-18 -79 -3 -276 5 -313Q9 -319 9 -313L7 -32V0Z" fill="url(#aerofoil)"/>
+        <path d="M-6 -27Q4 -42 4 -78L8 -310L7 -21Z" fill="#ffffec" opacity=".8"/>
+        <path d="M1 -282L9 -279M-1 -265L9 -263" stroke="#ea7536" stroke-width="8"/>
+        <path d="M-7 -26H7M-7 -23H7" stroke="#657775"/>
+      </g>
+    </defs>
+    <path d="M17 8L-11 506H68L41 6Z" fill="url(#column)"/>
+    <path d="M17 8L41 6L43 62L14 76Z" fill="#294942" opacity=".2"/>
+    <path d="M10 128L48 125M4 248L54 245" fill="none" stroke="#728980" opacity=".64"/>
+    <path d="M3 -16L40 -23L70 -19L71 9L46 16L1 14Z" fill="url(#enamel)"/>
+    <path d="M3 -16L40 -23L70 -19L27 -11Z" fill="#fffdf2"/>
+    <path d="M49 -7V3M53 -8V2M57 -9V1M61 -10V0M65 -11V-1" stroke="#34554f"/>
+    <path d="M34 -23V-32H48V-22M59 -20V-38M56 -34H62" stroke="#476362" fill="none"/>
+    <g transform="skewY(-7) scale(.91 1)">
+      <g class="turbine__rotor">${[0,120,240].map(angle=>html`<use href="#blade" transform="rotate(${angle})"/>`)}</g>
+    </g>
+    <circle r="23" fill="url(#hub)"/>
+    <ellipse cx="-5" rx="16" ry="20" stroke="#6b857c" opacity=".52" fill="none"/>
+    <ellipse cx="-10" rx="9" ry="14" fill="url(#hub)"/>
+  </svg>`;
+}
