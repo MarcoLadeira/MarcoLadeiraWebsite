@@ -43,7 +43,7 @@ function fenergoSummary() {
     <div class="fen__body">
       <ol data-vt="fenergo" class="fen__titles" aria-label="Job titles">
         ${fenergo.titles.map(
-          (t, i) => html`<li class="fen__role${t.current ? " is-current" : ""}"><span class="fen__role-name">${i ? html`<span class="fen__arrow" aria-hidden="true">→ </span>` : ""}${t.title}</span><span class="fen__role-when">${t.period}</span></li>`
+          (t, i) => html`<li class="fen__role${t.current ? " is-current" : ""}"><span aria-hidden="true" class="fen__year">${t.start.slice(0,4)}</span><span class="fen__role-name">${i ? html`<span class="fen__arrow" aria-hidden="true">→ </span>` : ""}${t.title}</span><span class="fen__role-when">${t.period}</span></li>`
         )}
       </ol>
       <ol class="fen__teams" aria-label="Engineering teams, in order" data-reveal="list">
@@ -85,7 +85,7 @@ function capabilityList() {
         ${[0,1,2,3].map(i=>html`<circle cx="${i*70}" cy="${165+i*7}" r="3"/>`)}
       </svg>
       <p class="section__label">Capabilities</p>
-      <h2 class="caps__heading" id="caps-title">Engineering index</h2>
+      <h2 class="caps__heading" id="caps-title">Engineering <em>index</em></h2>
     </div>
     <ol class="cap" data-reveal="list">
       ${capabilities.map(
@@ -145,6 +145,7 @@ ${capabilityList()}
 
 
 <section class="section closer" id="contact" aria-labelledby="contact-title">
+  <div class="returning-fold" aria-hidden="true"></div>
   <div class="wrap closer__grid">
     <div class="closer__head">
       <div class="closer__top"><span>Contact</span><a href="#intro">Back to top ↑</a></div>
