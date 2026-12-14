@@ -1,5 +1,25 @@
 # Digital Architect development checkpoint
 
+## 14 December 2026 · Creative Quality Pass 11
+
+Local branch `pass-11`, validated site `5f6c2bb`. The branch `checkpoint/before-pass-11` preserves `25ab66f`, the starting master and Pages version. The site and review have stayed local. The entries below Pass 11 describe earlier releases.
+
+- Four project stills unfold into the studio portrait. The title clears the larger preview, and a lighter shirt crop keeps the name readable on phones. The 11.67 s silent film uses the project material and loads when requested. Preserve skip, revisit, deep link, missing image and reduced motion behavior.
+- Keep native scrolling. The adaptive masthead, full-screen explorer, reading progress, pointer hints and case entrances share the site's existing assets. Numbers preview on touch, links navigate and Escape returns focus. Cross-document transitions depend on browser support.
+- Role dates lead to the professional case. The fictional box office demonstrates event replay, supervised tools and product delivery locally. Keep the disclaimer. It uses no employer systems, private data or live AI.
+- Under the hood reuses the Vesta to Oddlings shader. Keyboard and drag input also work on the split fallback. Preserve the playable board, Vesta inspection, EPIC dates and the existing Say hello closing portrait.
+
+### Validation and evidence
+
+- Run `npm.cmd run check` for generated files and unit tests. Run `node scripts/serve.mjs 4192` and set `$env:PORTFOLIO_URL='http://127.0.0.1:4192/MarcoLadeiraWebsite/'` in the test shell. Use `npm.cmd run test:e2e`, then `node scripts/check-motion.mjs`, `node scripts/check-exhibits.mjs` and `node scripts/profile-motion.mjs`. Set `ALL_BROWSERS=1` for additional installed engines.
+- 29 unit tests passed. The optional private phrase list was absent. The full Chromium run at `5dd52bc` passed 81 with three device skips. At `5f6c2bb`, the final focused Chromium, Firefox and WebKit run passed 32 with four device skips. Both supplemental scripts passed, including seven widths, touch, approval, history and graphics failure.
+- Local software-rendered Chromium at 1440 × 900 and 390 × 844 with 4× phone CPU slowdown measured LCP of 180 and 544 ms, a 302 ms longest phone startup task and no opening WebGL draws. The Vesta transition submitted 51 and 40 draws/s and stopped at rest. Device frame rates remain unmeasured.
+- One earlier WebKit rapid seek timed out. Four isolated retries and the final focused check passed. Verify on physical iOS and Android. A style audit flagged small labels and possible mid-scroll occlusion, alongside intentional shadows and project numbering. Review those at small sizes. The reference study was selective. Lusion and Aristide Benoist only reached their opening views.
+- Evidence lives outside the repository in `../Review/index.html`, `../Review/measurements.json` and the three MP4 walkthroughs. Desktop and mobile footage precedes the final cover, preview and spacing corrections. The navigation video and final stills show those refinements.
+
+---
+
+
 14 December 2026 · Creative Quality Pass 09 · The opening credits
 
 GitHub Pages served [8312b9b](https://github.com/MarcoLadeira/MarcoLadeiraWebsite/commit/8312b9b65b03ecfa8c460404e3b9efa4980d0113) from master. The [live homepage](https://marcoladeira.github.io/MarcoLadeiraWebsite/) matched the generated HTML after normalising line endings. This checkpoint is a separate documentation commit. Pass 08 is recoverable at `checkpoint/the-fold` (0b1e993).
