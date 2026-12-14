@@ -3,7 +3,7 @@ import { layout, personJsonLd } from "../lib/layout.mjs";
 import { site, url, absUrl } from "../data/site.mjs";
 import { projects } from "../data/projects.mjs";
 import { fenergo } from "../data/experience.mjs";
-import { img } from "../components/media.mjs";
+import { img, srcFor } from "../components/media.mjs";
 import { showcase } from "../components/showcase.mjs";
 import { capabilities } from "../components/capabilities.mjs";
 import { emailBlock } from "../components/contact.mjs";
@@ -17,11 +17,36 @@ import { icon } from "../components/icons.mjs";
 
 const byslug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
+const frames = [
+  ["vesta", "Vesta", "AI coding workspace", "vesta/recording-poster", 1200, 760],
+  ["oddlings", "ONE Oddlings", "A daily one-swap puzzle", "oddlings/run", 1320, 840],
+  ["savetheplanet", "SaveThePlanet", "Hack the Climate", "savetheplanet/team", 480, 319],
+  ["nasa", "NASA", "DSCOVR, July 2015", null, 1080, 1080],
+];
+
+function still([slug, , , key, w, h]) {
+  const src = key ? srcFor(key, w) : "assets/img/nasa/epic-20150706111135.jpg";
+  return html`<span class="still still--${slug}" aria-hidden="true"><img src="${url(src)}" alt="" width="${w}" height="${h}"></span>`;
+}
+
 function heroIndex() {
-  const links = [["fenergo", "Fenergo"], ...projects.slice(0, 3).map(p => [p.slug, p.name])];
   return html`<nav class="hero__index" aria-label="Work">
-    <a class="hero__scroll" href="#experience">${raw(icon("arrow-right"))} Scroll</a>
-    <ol>${links.map(([slug, name], i) => html`<li><a class="cover" href="${url("work/" + slug + "/")}"><span aria-hidden="true">0${i + 1}</span> ${name}</a></li>`)}</ol>
+    <a class="hero__scroll" href="#experience">${raw(icon("arrow-right"))} Experience</a>
+    <ol class="frames">
+      ${frames.map(frame => {
+        const [slug, name, caption] = frame;
+        const href = url("work/" + slug + "/");
+        return html`<li>
+          <a class="cover" href="${href}">${still(frame)}<span>${name}</span></a>
+          <div class="proof" id="preview-${slug}" hidden>
+            ${still(frame)}
+            <a href="${href}"><span>${name}</span>${caption} ${raw(icon("arrow-ne"))}</a>
+            <button type="button" aria-label="Close preview">×</button>
+          </div>
+        </li>`;
+      })}
+    </ol>
+    <button class="title-cut" hidden type="button">Skip intro</button>
   </nav>`;
 }
 
@@ -106,28 +131,24 @@ function capabilityList() {
 export function home() {
   const body = html`
 <section class="hero" id="intro" aria-labelledby="hero-name">
-  <div class="foil foil--far" aria-hidden="true"></div>
-  <div class="foil foil--near" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero__stage">
+  <div class="hero__stage">
+    <div class="exposure-frame">
       <figure class="hero__portrait">
-        <img src="${url("assets/img/marco/relief.webp")}" width="1150" height="1150" fetchpriority="high" alt="Marco Ladeira in a white shirt, head tilted, rendered in graphite particles">
+        <img src="${url("assets/img/marco/studio.webp")}" width="1536" height="1024" fetchpriority="high" alt="Marco Ladeira seated in a white shirt against a grey studio wall">
       </figure>
-      <button class="title-cut" hidden type="button">Skip intro</button>
-      <div class="hero__copy">
-        <h1 class="hero__name" id="hero-name"><span class="hero__word">Marco</span> <span class="hero__word">Ladeira</span></h1>
-        <p class="hero__statement">Software engineer <em>and product builder.</em></p>
-        <div class="hero__intro">
-          <p class="hero__lead">Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.<br>Enterprise software, AI and independent products.</p>
-          <div class="hero__actions">
-            <a href="#contact">Get in touch ${raw(icon("arrow-right"))}</a>
-            <a href="${url(site.cv)}" download>Download CV ${raw(icon("download"))}</a>
-          </div>
-        </div>
+      <div class="shutters" aria-hidden="true">${frames.map(still)}</div>
+      <h1 class="hero__name" id="hero-name"><span class="hero__word"><span>Marco</span></span> <span class="hero__word"><span>Ladeira</span></span></h1>
+    </div>
+    <div class="hero__intro">
+      <p class="hero__statement">Software engineer <em>&amp; product builder.</em></p>
+      <p class="hero__lead">Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.<br>I build enterprise software, AI tools and games.</p>
+      <div class="hero__actions">
+        <a href="#contact">Get in touch ${raw(icon("arrow-right"))}</a>
+        <a href="${url(site.cv)}" download>Download CV ${raw(icon("download"))}</a>
       </div>
     </div>
-    ${heroIndex()}
   </div>
+  ${heroIndex()}
 </section>
 
 ${fenergoSummary()}
@@ -145,12 +166,14 @@ ${capabilityList()}
 
 
 <section class="section closer" id="contact" aria-labelledby="contact-title">
-  <div class="returning-fold" aria-hidden="true"></div>
   <div class="wrap closer__grid">
     <div class="closer__head">
       <div class="closer__top"><span>Contact</span><a href="#intro">Back to top ↑</a></div>
-      <div class="closer__portrait" aria-hidden="true"><img src="${url("assets/img/marco/relief.webp")}" alt="" width="1150" height="1150" loading="lazy"></div>
-      <h2 class="closer__title" id="contact-title"><span>Marco</span> <span>Ladeira</span></h2>
+      <h2 class="closer__title" id="contact-title">
+        <span>Say</span>
+        <span class="closer__portrait" aria-hidden="true">${img("marco/portrait-tall", { decorative:true, sizes:"(min-width:960px) 18vw, 33vw" })}</span>
+        <span>Hello</span>
+      </h2>
     </div>
     <div class="closer__main">
       ${emailBlock()}
@@ -166,7 +189,7 @@ ${capabilityList()}
     description: site.description,
     body,
     bodyClass: "page-home",
-    scripts: ["assets/js/portrait.js", "assets/js/showcase.js", "assets/js/current.js"],
+    scripts: ["assets/js/credits.js", "assets/js/showcase.js", "assets/js/current.js"],
     jsonLd: [personJsonLd(), { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: absUrl("") }],
   });
 }

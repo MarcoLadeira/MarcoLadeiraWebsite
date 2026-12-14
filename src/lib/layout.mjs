@@ -19,8 +19,8 @@ try {
   if(document.currentScript.hasAttribute("data-title") && !location.hash &&
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
     performance.getEntriesByType("navigation")[0]?.type==="navigate" &&
-    !localStorage.getItem("ml:title:8")){
-    localStorage.setItem("ml:title:8","seen");
+    !localStorage.getItem("ml:title:9")){
+    localStorage.setItem("ml:title:9","seen");
     d.setAttribute("data-opening","");
     var skip=function(e){if(e.key==="Escape"||e.target?.closest?.(".title-cut[hidden]"))d.removeAttribute("data-opening")};
     document.addEventListener("keydown",skip);
