@@ -53,6 +53,43 @@ function handoff(chapter) {
   const shell = chapter.querySelector(".clip__frame");
   const view = chapter.querySelector(".run__view");
   const plate = view.querySelector(".run__screen");
+  // Use the very same three regions as the hands-on diagram. Once the
+  // plates land, the camera lines up with the live recording below.
+  const table=chapter.querySelector(".bench");
+  const machine=table.querySelector(".machine");
+  const photo=machine.querySelector("img");
+  for (const [x,y,w,h,z] of parts) {
+    const part=document.createElement("div");
+    const layer=photo.cloneNode();
+    Object.assign(part.style,{left:x/12+"%",top:y/7.6+"%",width:w/12+"%",height:h/7.6+"%"});
+    part.style.setProperty("--height",z*.35+"vw");
+    Object.assign(layer.style,{width:120000/w+"%",height:76000/h+"%",left:-100*x/w+"%",top:-100*y/h+"%"});
+    part.append(layer);
+    machine.append(part);
+  }
+  watch(chapter,(_,x,y)=>{
+    const rect=table.getBoundingClientRect();
+    const wide=innerWidth>=960;
+    const atRest=(innerHeight-rect.height)/2;
+    const rise=(rect.top-atRest)/innerHeight;
+    const arrive=ease((rise-.04)/.76);
+    const frame=film.parentElement.getBoundingClientRect();
+    const length=frame.top-rect.top+shell.offsetHeight/2-rect.height*.53;
+    const close=wide ? ease((atRest-rect.top-16)/Math.max(1,length-16)) : ease((-rise-.06)/.66);
+    const opening=1-close;
+    table.style.setProperty("--open",opening);
+    table.style.setProperty("--pitch",(47+20*arrive-3*y)*opening+"deg");
+    table.style.setProperty("--roll",(-34-21*arrive+4*x)*opening+"deg");
+    table.style.setProperty("--reflection",(63+24*x+52*close)+"%");
+    const ratio=wide ? shell.offsetWidth/machine.offsetWidth : 1.16;
+    table.style.setProperty("--zoom",1+.32*arrive+(ratio-1)*close);
+    table.style.setProperty("--drift",(-14*close)+"vw");
+    table.style.setProperty("--descent",(wide ? length*close : 0)+"px");
+    if (wide) {
+      table.style.setProperty("--reveal",1-ease((close-.95)/.05));
+      film.style.setProperty("--convert",ease((close-.93)/.055));
+    }
+  },{camera:true});
   const update=watch(chapter,()=>{
     if (innerWidth<960 || reduced.matches) { film.inert=false; return; }
     const a=film.parentElement.getBoundingClientRect();
@@ -491,7 +528,7 @@ function chapters() {
     target.focus({preventScroll:true});
     // Frame the chapter, including any artwork above its heading. Keep the
     // real heading in the hash and focused for history and screen readers.
-    const chapter=target.closest(".hero,.valley,.orbit,.closer,.caps-section")
+    const chapter=target.closest(".hero,.valley,.orbit,.closer,.caps-section,.show__top")
       || target.closest(".show--oddlings")?.querySelector(".show__media");
     if (chapter) chapter.scrollIntoView({block:"center",behavior:"instant"});
   });

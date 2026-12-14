@@ -621,7 +621,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 
 /* Vesta: a product launch on Vesta's own near-black. */
-.show--vesta { overflow: clip; padding-block: clamp(3rem, 2rem + 4vw, 6.5rem); background: linear-gradient(125deg,#d9dfe6,#fafbfa 38%,#e0e5ec 68%,#f3f5f7); border-block:1px solid var(--line); }
+.show--vesta { overflow: clip; padding-bottom: clamp(3rem, 2rem + 4vw, 6.5rem); background: linear-gradient(125deg,#d9dfe6,#fafbfa 38%,#e0e5ec 68%,#f3f5f7); border-block:1px solid var(--line); }
 .show--vesta .show__kicker { color: var(--muted); }
 .show__top { display: grid; gap: var(--s-4) var(--gap); align-items: end; }
 .show--vesta .show__go { margin-top: 0; }
@@ -2163,38 +2163,96 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
   .hero:has(.in-flight) .hero__intro { box-shadow:0 1rem 0 var(--bg); }
   .fen :is(.fen__head,.fen__titles) { position:relative; background:var(--bg); }
 }
-/* Vesta. The dark soundstage ends at the physical edge of the player. */
+/* Vesta. The machined assembly sits above a vanishing ground plane. */
 .show--vesta .show__top,.show--vesta .show__screen { position:relative; isolation:isolate; }
+.show--vesta .show__top {
+  max-width:none; display:flex; flex-direction:column; align-items:start;
+  min-height:max(40rem,calc(100svh - var(--masthead))); padding-block:6svh; gap:0;
+}
 .show--vesta .show__top::before,.show--vesta .show__screen::before {
-  content:""; position:absolute; inset:-12rem -100vw 0; z-index:-1; background:#0b101c;
+  content:""; position:absolute; inset:0 -100vw; z-index:-1; background:#090f1a;
 }
-.show--vesta .show__top { gap:.8rem; }
-.show--vesta .show__top::before {
-  background:radial-gradient(ellipse 42vw 110% at 63% 110%,#163d86,transparent),#0b101c;
-}
-.show--vesta .show__screen::before { inset:-2.02rem -100vw -2rem; background:radial-gradient(ellipse 42vw 80% at 63% -8%,#163d86,transparent),#0b101c; }
+.show--vesta .show__screen::before { inset:-2.02rem -100vw -2rem; }
 .show--vesta .show__screen { margin-top:2rem; }
 .show--vesta :is(.show__name,.show__go,.clip) { color:#f4f7ff; }
-.show--vesta :is(.show__kicker,.caption,.show__line) { color:#c7d4ee; }
-.show--vesta .show__name { font-size:32vw; font-weight:500; line-height:.86; letter-spacing:-.08em; }
-.show--vesta .show__go { text-decoration-color:#8da6d4; }
-.show--vesta .show__line { max-width:32ch; }
+.show--vesta :is(.show__kicker,.caption,.show__line) { color:#d5e0f6; }
+.show--vesta .show__head { display:contents; }
+.show--vesta .show__name {
+  font-size:min(14vw,23svh); line-height:.86; letter-spacing:-.08em;
+  font-weight:510; margin-top:auto; text-shadow:0 2px 3rem #060f21;
+}
+.show--vesta .show__go { text-decoration-color:#8da6d4; position:absolute; right:0; top:5svh; }
+.show--vesta .show__line { max-width:min(29vw,33ch); font-size:clamp(1rem,1.22vw,1.4rem); margin-top:1.55rem; }
 .show--vesta .run { margin-top:5rem; }
+.bench {
+  position:absolute; left:50%; translate:-50%; top:0; width:100vw; height:100%;
+  overflow:hidden; pointer-events:none; perspective:110vw;
+  background:radial-gradient(ellipse at 68% 39%,#52698a, #17253b 36%, #090f1a 72%);
+}
+.bench::before {
+  content:""; position:absolute; inset:-50%;
+  background:repeating-linear-gradient(90deg,transparent 0 10vw,#91c3ec1a calc(10vw + 1px) calc(10vw + 2px)),
+    repeating-linear-gradient(transparent 0 10vw,#91c3ec1a calc(10vw + 1px) calc(10vw + 2px));
+  mask-image:radial-gradient(ellipse,#000 17%,transparent 62%);
+  transform:rotateX(58deg) rotateZ(var(--roll,-34deg));
+}
+.bench::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(28deg,#090f1a 2%,transparent 34%),linear-gradient(transparent 83%,#090f1a);
+}
+.machine {
+  position:absolute; left:64%; top:53%; width:min(63vw,104svh); aspect-ratio:1200/760;
+  transform-style:preserve-3d; translate:-50% -50%;
+  transform:translate(var(--drift,0px),var(--descent,0px)) rotateX(var(--pitch,47deg)) rotateZ(var(--roll,-34deg)) scale(var(--zoom,1));
+}
+.machine :is(img,i) { position:absolute; inset:0; width:100%; height:100%; max-width:none; border-radius:.9vw; }
+.machine > :is(img,i:not(.machine__glass)) {
+  background:#142034;
+  box-shadow:0 1px 0 1px #becfe6,0 6px 0 1px #1d273b,0 7px 0 1px #9caabd,0 10px 0 #111,0 32px 38px #000a;
+}
+.machine .machine__core {
+  transform:translateZ(calc(-.8vw - 5vw * var(--open,1)));
+  background:linear-gradient(109deg,#263346,#d0dce5,#3d4a62 45%,#15233b);
+}
+.machine .machine__base { transform:translateZ(calc(-1.6vw - 8vw * var(--open,1))); }
+.machine__base::before,.machine__core::before {
+  content:""; position:absolute; inset:1%; border:1px solid #d6eeff94; border-radius:.64vw;
+  background:repeating-linear-gradient(90deg,#091726 0 2px,transparent 2px 5px) 5% 98% / 18% 2.5% no-repeat;
+}
+.machine div {
+  position:absolute; overflow:hidden; border-radius:.6vw;
+  transform:translateZ(calc(1px + var(--height) * var(--open,1)));
+  box-shadow:0 0 0 1.5px #b4c9f3,0 4px 0 #547096,0 7px 0 #000,0 2vw 2vw #050617a8;
+}
+.machine .machine__glass {
+  inset:-1%; width:102%; height:102%; border:1px solid #cfe9ffbc;
+  background:linear-gradient(124deg,#ffffff22,transparent 24% calc(var(--reflection,63%) - 6%),#ddeeff30 var(--reflection,63%),transparent);
+  transform:translateZ(calc(2px + 12vw * var(--open,1)));
+  box-shadow:inset 0 2px 0 #edf6ff88,0 3px 0 #37527b;
+}
+.show--vesta .show__top :is(.show__name,.show__kicker,.show__line) { position:relative; }
+@media(max-width:959px) {
+  .show--vesta .show__top { min-height:clamp(43rem,94svh,78rem); padding-block:2rem; }
+  .show--vesta .show__go { position:relative; top:auto; margin-top:.54rem; }
+  .show--vesta .show__name { font-size:min(26vw,16svh); }
+  .show--vesta .show__line { max-width:32ch; margin-top:1rem; }
+  .bench { perspective:190vw; background:radial-gradient(ellipse at 61% 36%,#46648f,transparent 55%),#090f1a; }
+  .bench::after { background:linear-gradient(transparent 50%,#090f1a 77%); }
+  .machine { left:53%; top:35%; width:min(103vw,72svh); }
+}
 .show--vesta .clip__frame { box-shadow:0 0 0 1px #cad9f4,0 0 0 3px #363e50,0 5px 0 2px #070914,0 6px 0 2px #859bbb,0 35px 68px -15px #000b; }
 .cue { display:flex; grid-column:1/-1; margin-top:.75rem; gap:.35rem; opacity:var(--caption,1); }
 .cue button { position:relative; color:#c5d5ef; background:none; border:0; cursor:pointer; padding:0; flex:auto; font-size:clamp(.7rem,1.15vw,.95rem); height:44px; border-top:1px solid #536682; }
 .cue button::before { content:""; position:absolute; width:100%; top:-1px; left:0; height:2px; background:#83bcff; transform-origin:left; transform:scaleX(var(--trace)); }
 .cue button:is(:hover,[aria-pressed=true]) { color:white; background:#bedbff12; }
-@media(min-width:960px) {
-  .show--vesta .show__top { display:block; }
-  .show--vesta .show__name { font-size:min(27vw,29rem,47svh); }
-  .show--vesta .show__line { margin-block:2rem 1rem; max-width:25ch; font-size:clamp(1.16rem,1.65vw,1.6rem); }
-}
 @media(min-width:960px) and (prefers-reduced-motion:no-preference) {
-  .show--vesta .clip__frame {
-    transform:perspective(130vw) translate3d(calc(var(--entry,0)*18.5vw),calc(var(--entry,0)*-43svh),0)
-      rotateY(calc(var(--entry,0)*-24deg)) rotateX(calc(var(--entry,0)*12deg)) rotateZ(calc(var(--entry,0)*-5deg)) scale(calc(1 - .07*var(--entry,0)));
-  }
+  .show--vesta .show__top { z-index:4; }
+  .bench { overflow:visible; }
+  .bench::before { inset:0 -40%; }
+  .bench::after { background:linear-gradient(28deg,#090f1a 2%,transparent 34%); }
+  .show--vesta .show__line { text-shadow:0 0 .45rem #090f1a,0 0 .8rem #090f1a; }
+  .machine { opacity:var(--reveal,1); }
+  .show--vesta .clip:not(:focus-within) .clip__frame { opacity:var(--convert,1); }
   .show--vesta .clip:not(:focus-within) :is(.cue,.clip__toggle,.caption) { opacity:calc((1 - var(--entry,0)) * var(--caption,1)); }
   .cue button::before { transition:transform .23s linear; }
   .run__cut > span::after { background:linear-gradient(112deg,#eef7ff44,transparent 11%,transparent 72%,#95b4fe13 92%,#e0eaff32); }
@@ -2390,5 +2448,6 @@ tr[data-level="over"] .meter > span { background: #e0876a; }
 @media(max-width:699px){ #contact-title { scroll-margin-top:calc(10rem + 73cqi); } }
 #show-nasa { scroll-margin-top:max(12rem,23svh); }
 #show-savetheplanet { scroll-margin-top:max(7rem,15svh); }
-#show-vesta { scroll-margin-top:calc(var(--masthead) + 4.3rem); }
+#show-vesta { scroll-margin-top:calc(var(--masthead) + 55svh); }
+@media (max-width:959px) { #show-vesta { scroll-margin-top:57svh; } }
 @media(min-width:960px){ #show-oddlings { scroll-margin-top:33svh; } }

@@ -21,6 +21,13 @@ function vesta(p, H) {
   return html`<article class="show show--vesta" aria-labelledby="show-${p.slug}">
   <div class="wrap">
     <div class="show__top">
+      <div class="bench" aria-hidden="true">
+        <div class="machine" aria-hidden="true">
+          ${img(p.stage.main, { decorative:true, sizes:"(min-width:960px) 72vw, 110vw" })}
+          <i class="machine__base"></i><i class="machine__core"></i>
+          <i class="machine__glass"></i>
+        </div>
+      </div>
       ${head(p, `${p.category} · ${p.status}`, H)}
       ${go(p)}
     </div>
