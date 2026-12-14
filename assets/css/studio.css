@@ -1,3 +1,10 @@
+.fen {padding-bottom:0;}
+.fen__grid {padding-bottom:clamp(2rem,4vw,5rem);}
+.fen__year:hover {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.06em;}
+@media(max-width:959px) {
+  .fen .fen__year {display:inline-flex;font-size:3.4rem;order:1;}
+  .fen .fen__titles {gap:1.75rem;}
+}
 .studio {background:#e2ebfb;color:#10224b;overflow:clip;position:relative;}
 .studio__grid {display:grid;grid-template-columns:45% 55%;align-items:center;padding-block:clamp(4rem,8vw,9rem);}
 .studio__note {font-size:clamp(.91rem,1.1vw,1.16rem);max-width:42ch;line-height:1.45;color:#324b7f;}
@@ -27,7 +34,7 @@
 .studio[data-mode="2"] .cutaway__count {display:none;}
 @media(min-width:861px) {
   .lesson {min-height:clamp(24rem,30vw,31rem);}
-  .cutaway {transform:translateY(calc(var(--rise,0)*5%));}
+  .cutaway {align-self:center;}
 }
 @media(max-width:860px) {
   .studio__grid {display:flex;flex-direction:column;padding-block:2.4rem;gap:1rem;}

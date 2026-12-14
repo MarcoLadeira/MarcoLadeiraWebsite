@@ -9,12 +9,7 @@ import { capabilities } from "../components/capabilities.mjs";
 import { emailBlock } from "../components/contact.mjs";
 import { icon } from "../components/icons.mjs";
 
-// The homepage reads at four speeds:
-//   5 s    the hero: name, role, employer, one line of why, two actions, and the work index
-//   30 s   Fenergo in one screen, then three named projects with a line each
-//   2 min  the showcases and what I work on
-//   5 min  the case studies behind every link
-
+// Project details share the same source as the case studies.
 const byslug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
 const frames = [
@@ -68,7 +63,7 @@ function fenergoSummary() {
     <div class="fen__body">
       <ol data-vt="fenergo" class="fen__titles" aria-label="Job titles">
         ${fenergo.titles.map(
-          (t, i) => html`<li class="fen__role${t.current ? " is-current" : ""}"><span aria-hidden="true" class="fen__year">${t.start.slice(0,4)}</span><span class="fen__role-name">${i ? html`<span class="fen__arrow" aria-hidden="true">→ </span>` : ""}${t.title}</span><span class="fen__role-when">${t.period}</span></li>`
+          (t, i) => html`<li class="fen__role${t.current ? " is-current" : ""}"><a class="fen__year" href="${url("work/fenergo/"+(t.current?"#now":"#platform"))}" aria-label="${t.start.slice(0,4)} · ${t.title} at Fenergo">${t.start.slice(0,4)}</a><span class="fen__role-name">${i ? html`<span class="fen__arrow" aria-hidden="true">→ </span>` : ""}${t.title}</span><span class="fen__role-when">${t.period}</span></li>`
         )}
       </ol>
       <ol class="fen__teams" aria-label="Engineering teams, in order" data-reveal="list">
@@ -179,7 +174,7 @@ ${capabilityList()}
   <div class="wrap mechanism__grid">
     <div class="mechanism__words">
       <h2 id="mechanism-title">Under <br>the hood</h2>
-      <p>Two project images, one transition. Compare the source frames.</p>
+      <p>Two source images from the transition between Vesta and ONE Oddlings.</p>
       <label hidden><span>Vesta</span><span>ONE Oddlings</span>
         <input type="range" min="0" max="100" value="48" aria-label="Blend Vesta into ONE Oddlings">
       </label>

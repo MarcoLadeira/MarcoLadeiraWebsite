@@ -227,7 +227,7 @@ export function fenergoPage() {
     <div class="wrap">
       <p class="crumb"><a href="${url("work/")}">Work</a> <span aria-hidden="true">/</span> Professional</p>
       <h1 class="case__title">Engineering at Fenergo</h1>
-      <p class="case__lede">${fenergo.about} I joined in September 2025 as a Graduate Software Engineer, was promoted to Associate in September 2026, and received an Exceeding rating in my performance review.</p>
+      <p class="case__lede">Across three teams I’ve built event-driven services, helped take an AI application to beta and shipped product features. A year after joining as a graduate, I became an Associate Software Engineer.</p>
     </div>
     <div class="case__stage case__stage--prog" id="journey">
       <div class="wrap">
@@ -236,7 +236,7 @@ export function fenergoPage() {
         <ol class="fen-map" aria-label="Teams, in order">
           ${fenergo.teams.map((t) => html`<li class="fen-map__item${t.status === "current" ? " is-current" : ""}"><a href="#${({ platform: "platform", ai: "ai-initiative", current: "now" })[t.id]}"><span class="fen-map__when">${t.when}</span><span class="fen-map__name">${t.name}</span></a></li>`)}
         </ol>
-        <p class="block__note">This is employer work, so this page describes my role at the level that's public. It leaves out internal architecture, metrics, screenshots, team names and client details.</p>
+        <p class="block__note">The examples below use a fictional cinema to explain engineering decisions. All data stays in this tab.</p>
       </div>
     </div>
   </header>
@@ -257,8 +257,8 @@ export function fenergoPage() {
         <h2 class="block__title" id="h-platform">Starting as a graduate</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>I joined a team that owns several of the platform's core domains, built as event-driven back-end services. Most of the first months were about learning the domain: daily stand-ups, working alongside senior engineers, QA and product owners, and picking up how regulated client lifecycle software is built and shipped.</p>
-            <p>At the same time I worked on a project led by a VP of Engineering: an MCP back-end server and tools for Fenergo, so AI assistants could work with the platform. We demoed it to the CTO, who was very happy with it. The VP and my team mentored me through it, and it led directly to my next move.</p>
+            <p>${fenergo.about} My first team built event-driven C# and .NET services for the platform. Senior engineers, QA specialists and product owners helped me understand the rules those services had to enforce.</p>
+            <p>Alongside that work, I built an MCP server and tools on a project led by a VP of Engineering. We showed the CTO how an AI assistant could use those tools.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[0].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
@@ -269,10 +269,8 @@ export function fenergoPage() {
         <h2 class="block__title" id="h-ai">The AI initiative, under the CTO</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>I was then moved into a specialised team of three engineers reporting to the CTO, working directly with him and with senior engineers and VPs. We built an enterprise AI application, and my work on it was full-stack.</p>
-            <p>Every week I demoed the application live to the CTO and the C-suite. Doing that week after week taught me a lot, above all how to work fast.</p>
-            <p>We built it with Claude and other AI coding tools before the company had adopted them; most engineering was on Copilot then. Part of our job was to find out whether these tools were good enough for enterprise work. They were.</p>
-            <p>The application reached beta, and the CTO presented it at Fenergo's client council. With that done, the initiative ended and I moved to my current team.</p>
+            <p>I was one of three engineers on the initiative. I worked across the front end and back end of an enterprise AI application and demonstrated it live to the CTO and executive team every week.</p>
+            <p>We also used Claude and other coding assistants to test how well they supported enterprise development. When the application reached beta, the CTO presented it at Fenergo’s client council. That completed our assignment.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[1].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
@@ -283,8 +281,8 @@ export function fenergoPage() {
         <h2 class="block__title" id="h-now">Now</h2>
         <div class="fen-sec">
           <div class="prose">
-            <p>My current team is a product engineering team, and the work is full-stack: new features, pull request reviews, API integrations and production fixes. I was promoted to Associate Software Engineer here in September 2026.</p>
-            <p>I'm now also heavily involved in AI at Fenergo and in Fenergo's AI transformation, working with AI tools every day. It's going well.</p>
+            <p>I develop features in C# and React, integrate APIs and review pull requests. When issues reach production, I help diagnose and fix them. I also work on AI adoption across Fenergo.</p>
+            <p>I was promoted in September 2026. My performance review rating was <em>Exceeding</em>.</p>
           </div>
           <dl class="fen-sec__aside"><dt>Stack</dt><dd><ul>${fenergo.teams[2].skills.map((k) => html`<li>${k}</li>`)}</ul></dd></dl>
         </div>
@@ -295,9 +293,11 @@ export function fenergoPage() {
 
   <nav class="next" aria-label="More">
     <div class="wrap">
-      <a href="${url("experience/")}" class="next__link">
-        <span class="next__label">Full career, education and training</span>
-        <span class="next__name">Experience ${raw(icon("arrow-right"))}</span>
+      <a href="${url("experience/")}" class="link">Full career, education and training ${raw(icon("arrow-right"))}</a>
+      <a href="${url("work/vesta/")}" class="next__link">
+        <span class="next__label">Independent work</span>
+        <span class="next__preview evidence--vesta" data-vt="vesta" aria-hidden="true">${img("vesta/running",{decorative:true,sizes:"(min-width:960px) 42vw, 90vw"})}</span>
+        <span class="next__name" data-vt-title="vesta">Vesta ${raw(icon("arrow-right"))}</span>
       </a>
     </div>
   </nav>

@@ -18,8 +18,8 @@ export const site = {
   cv: "assets/marco-ladeira-cv.pdf",
   description:
     "Marco Ladeira is an Associate Software Engineer at Fenergo in Dublin. Since joining as a graduate in 2025 he has worked on Fenergo SaaS and AI integration, and he designs and builds products of his own.",
-  updated: "2026-11-29",
-  updatedLabel: "November 2026",
+  updated: "2026-12-14",
+  updatedLabel: "December 2026",
 };
 
 // Primary navigation. The CV is a separate action in the masthead.
