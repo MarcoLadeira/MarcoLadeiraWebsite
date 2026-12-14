@@ -20,10 +20,16 @@
   .masthead .nav :is(.nav__toggle,.nav__fallback) {
     display:inline-flex;pointer-events:auto;position:relative;overflow:hidden;height:44px;min-height:44px;width:108px;
     justify-content:space-between;align-items:center;padding:0 15px;gap:.4rem;background:var(--paper);
-    color:var(--text);border-radius:24px;box-shadow:0 0 0 1px #84889355;font-weight:500;
+    color:var(--text);border-radius:24px;box-shadow:0 0 0 1px #60616e66;font-weight:580;
   }
   .masthead .nav__toggle-label {font-size:.96rem;display:block;}
-  .masthead .nav__toggle-bars {width:23px;}
+  .masthead .nav__toggle-bars {width:23px;color:var(--accent);}
+  .masthead .nav__toggle-bars span:last-child {width:72%;justify-self:end;}
+  .masthead :is(.nav__toggle:hover,[aria-expanded=true]) .nav__toggle-bars {color:inherit;}
+  .masthead [aria-expanded=true] .nav__toggle-bars span:last-child {width:100%;}
+  .menu[data-theme=oddlings] {--accent:#9f3c1b;}
+  .menu[data-theme=savetheplanet] {--accent:#096647;}
+  .menu[data-theme=nasa] {--accent:#254788;}
   .masthead .nav__toggle::after {
     content:"";position:absolute;inset:auto 16px 3px;height:2px;transform-origin:left;
     background:var(--accent);transform:scaleX(var(--progress,0));
@@ -59,15 +65,18 @@
   .edition .icon {flex:none;width:.49em;height:.49em;opacity:0;}
   [data-active] .edition .icon {opacity:1;}
   .edition span {display:block;max-width:100%;}
+  .edition {letter-spacing:-.06em;}
+  .spreads {position:relative;isolation:isolate;}
+  .spreads .outgoing {position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;}
   .spreads {min-width:0;}
   .spread,.spread__image {display:block;}
   .spread__image {position:relative;overflow:clip; aspect-ratio:1.16; background:#0b0f1b; isolation:isolate;}
   .spread img {position:absolute;left:6%;top:17%;width:92%;height:auto;transform:perspective(920px) rotateY(-16deg) rotateZ(5deg);box-shadow:0 16px 38px #09102838;}
-  .spread[data-scene=oddlings] .spread__image {background:#fff0cc;}
-  .spread[data-scene=oddlings] img {transform:perspective(900px) rotateY(12deg) rotateZ(-9deg) scale(1.14);}
-  .spread[data-scene=savetheplanet] .spread__image {background:#c9e2d5;}
-  .spread[data-scene=nasa] .spread__image {background:black;}
-  .spread[data-scene=nasa] img {width:117%;top:0;left:-9%;transform:none;}
+  :is(.spread,.outgoing)[data-scene=oddlings] .spread__image {background:#fff0cc;}
+  :is(.spread,.outgoing)[data-scene=oddlings] img {transform:perspective(900px) rotateY(12deg) rotateZ(-9deg) scale(1.14);}
+  :is(.spread,.outgoing)[data-scene=savetheplanet] .spread__image {background:#c9e2d5;}
+  :is(.spread,.outgoing)[data-scene=nasa] .spread__image {background:black;}
+  :is(.spread,.outgoing)[data-scene=nasa] img {width:117%;top:0;left:-9%;transform:none;}
   [data-missing] .spread__image::after {content:"Open the project";position:absolute;inset:0;display:grid;place-items:center;background:var(--text);color:var(--bg);}
   .spread__caption {display:flex;justify-content:space-between;align-items:center;padding-top:1rem;gap:1rem;font-size:clamp(.875rem,1.1vw,1.12rem);}
   .spread__caption span:last-child {display:flex;align-items:center;gap:.5rem;}
@@ -83,7 +92,7 @@
     .peek {font-size:.88rem;margin-left:-.6rem;}
     .spread__image {aspect-ratio:1.87;}
     .spread img {top:9%;width:83%;left:10%;}
-    .spread[data-scene=nasa] img {width:100%;left:0;top:-19%;}
+    :is(.spread,.outgoing)[data-scene=nasa] img {width:100%;left:0;top:-19%;}
     .spread__caption {padding-top:.6rem;}
     .menu__meta {display:grid;grid-template-columns:1fr auto;gap:0 .5rem;font-size:.88rem;}
     .menu__meta a:nth-child(2) {grid-column:1/-1;grid-row:2;}
@@ -121,8 +130,20 @@
   .menu:not([hidden]) .spread:not([hidden]) .spread__image {animation:lift-in .58s var(--ease) both;}
   @keyframes ink-in {from{opacity:0;translate:0 9px;}}
   .spread img {transition:scale .55s var(--ease);}
+  .edition .icon {transition:translate .52s cubic-bezier(.2,1.58,.44,1),opacity .26s;translate:-40% 40%;}
+  [data-active] .edition .icon {translate:0;}
+  .collection li[data-active] .edition span {animation:roll-type .42s var(--ease);}
+  @keyframes roll-type {
+    from {translate:0 calc(.16em * var(--side));clip-path:inset(10% 0);}
+    to {translate:0;clip-path:inset(0);}
+  }
+  .menu[data-theme] .spread img {animation:develop .8s var(--ease);}
+  @keyframes develop {from {scale:1.13;}}
   .spread:hover img {scale:1.06;}
   @keyframes edition-in {from{clip-path:inset(0 0 100%);translate:0 1.1em;opacity:.1;}to{clip-path:inset(0);translate:0;}}
-  @keyframes lift-in {from{clip-path:inset(0 0 0 95%);translate:0 calc(5% * var(--side));scale:.94;rotate:calc(3deg * var(--side));}to{clip-path:inset(0);}}
+  @keyframes lift-in {
+    from {clip-path:inset(calc(48% - 48% * var(--side)) 0 calc(48% + 48% * var(--side)) 0);}
+    to {clip-path:inset(0);}
+  }
 
 }

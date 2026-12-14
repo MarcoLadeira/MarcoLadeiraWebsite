@@ -55,6 +55,19 @@ function initMenu() {
   function preview(i) {
     if (selected === i) return;
     menu.style.setProperty("--side",i < selected ? "-1" : "1");
+    const previous = screens[selected];
+    const stack = menu.querySelector(".spreads");
+    if (previous && !reduceMotion.matches && previous.querySelector("img").naturalWidth) {
+      stack.querySelector(".outgoing")?.remove();
+      const last = document.createElement("div");
+      last.className = "outgoing";
+      last.dataset.scene = previous.dataset.scene;
+      const frame = previous.firstElementChild.cloneNode(true);
+      frame.removeAttribute("data-vt");
+      last.append(frame);
+      stack.append(last);
+      setTimeout(() => last.remove(),620);
+    }
     selected = i;
     const screen = screens[i];
     const picture = screen.querySelector("img");

@@ -153,7 +153,9 @@ export function home() {
 <dialog class="cinema" aria-label="Project showreel">
   <form method="dialog"><button type="submit" autofocus>Close film ×</button></form>
   <video controls playsinline muted preload="none" aria-label="Vesta task and assembly, ONE Oddlings puzzle solution, illustrative SaveThePlanet landscape and NASA EPIC photograph"></video>
-  <p>Vesta · ONE Oddlings · SaveThePlanet · NASA Space Explorer</p>
+  <div class="cinema__cuts" role="group" aria-label="Jump to a scene">
+    ${frames.map(([,name], i) => html`<button type="button" data-frame="${[0,94,166,216][i]}">${name}</button>`)}
+  </div>
   <a hidden class="reel-fallback" href="#work">Explore the projects below</a>
 </dialog>
 

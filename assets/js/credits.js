@@ -5,29 +5,81 @@ const root = document.documentElement;
 const cut = hero.querySelector(".title-cut");
 const photo = hero.querySelector(".hero__portrait img");
 
-// Start with four ordinary links. On touch, make the first tap an explicit
-// preview button. On a desktop each link remains one click from the case.
+// Project film. The chapter offsets are source frames at 24 fps.
 const cinema = document.querySelector(".cinema");
 const reel = cinema.querySelector("video");
 const play = hero.querySelector(".reel-link");
 if (cinema.showModal) {
+  const cuts = [...cinema.querySelectorAll("[data-frame]")];
+  const startTime = button => Number(button.dataset.frame) / 24;
+  let returning;
+  function showScene() {
+    const current = cuts.findLastIndex(button => reel.currentTime >= startTime(button));
+    if (cinema.dataset.scene === String(current)) return;
+    cinema.dataset.scene = current;
+    cuts.forEach((button,i) => button.setAttribute("aria-current",String(i === current)));
+  }
+  for (const button of cuts) {
+    button.addEventListener("click", () => {
+      reel.currentTime = startTime(button);
+      reel.play().catch(() => {});
+    });
+  }
+  reel.addEventListener("timeupdate",showScene);
+  reel.addEventListener("seeked",showScene);
+
+  function frameMotion(reverse) {
+    if (reduced.matches || reel.hidden || !reel.animate) return;
+    const origin = photo.parentElement.getBoundingClientRect();
+    const screen = reel.getBoundingClientRect();
+    const dx = origin.left + origin.width / 2 - screen.left - screen.width / 2;
+    const dy = origin.top + origin.height / 2 - screen.top - screen.height / 2;
+    const scale = origin.width / Math.max(1,screen.width);
+    const crop = Math.max(0, (1 - origin.height / origin.width) * 50);
+    return reel.animate([
+      {transform:"translate("+dx+"px,"+dy+"px) rotate(5deg) scale("+scale+")",clipPath:"inset("+crop+"% 0)"},
+      {transform:"none",clipPath:"inset(0)"}
+    ], {duration:reverse ? 310 : 590, direction:reverse ? "reverse" : "normal",
+      easing:reverse ? "cubic-bezier(.58,0,.82,.39)" : "cubic-bezier(.16,.76,.2,1)"});
+  }
   function stop() {
     reel.pause();
+    returning?.cancel();
+    returning = null;
     if (cinema.open) cinema.close();
+    cinema.removeAttribute("data-return");
+  }
+  function closeFilm(event) {
+    event.preventDefault();
+    if (returning) return stop();
+    reel.pause();
+    for (const animation of reel.getAnimations()) animation.cancel();
+    returning = frameMotion(true);
+    if (!returning) return stop();
+    cinema.setAttribute("data-return","");
+    returning.onfinish = stop;
   }
   play.addEventListener("click", event => {
     if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     finish();
     cinema.showModal();
+    showScene();
+    frameMotion(false);
     if (!reel.src) reel.src = play.href;
     reel.play().catch(() => { /* Keep native controls if playback requires another tap. */ });
   });
-  cinema.addEventListener("close", () => reel.pause());
+  cinema.addEventListener("cancel", closeFilm);
+  cinema.querySelector("form").addEventListener("submit",closeFilm);
+  cinema.addEventListener("close", () => {
+    reel.pause();
+    play.focus({preventScroll:true});
+  });
   cinema.querySelector("a").addEventListener("click", stop);
   reel.addEventListener("error", () => {
     cinema.querySelector("a").hidden = false;
     reel.hidden = true;
+    cinema.querySelector(".cinema__cuts").hidden = true;
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) reel.pause(); });
   window.addEventListener("pagehide", stop);

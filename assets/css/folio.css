@@ -27,12 +27,46 @@
 .reel-link span+span { font-size:.78em; }
 .reel-link:hover { background:#0b1738; }
 .reel-link:focus-visible { outline:3px solid white; }
-.cinema { margin:auto; border:0; padding:0; width:min(94vw,77dvh); max-height:98dvh; color:white; background:#080d17; }
-.cinema::backdrop { background:#050b19eb; }
-.cinema form { text-align:right; }
-.cinema button,.reel-fallback { background:transparent; color:white; padding:.75rem 1rem; border:none; cursor:pointer; min-height:44px; }
-.cinema p { font-size:.9rem; padding:.9rem; }
-.cinema video { width:100%; aspect-ratio:1; max-height:76dvh; }
+.cinema {
+  --night:#0b1120;
+  position:fixed; margin:auto; inset:0; border:0; padding:0;
+  width:100vw; max-width:100%; height:100dvh; max-height:100dvh;
+  background:var(--night); color:white; overflow:clip;
+}
+.cinema[open] {
+  display:grid; grid-template-columns:min(67vw,96dvh) 1fr;
+  align-items:center; padding-inline:2vw 3vw; gap:3vw;
+}
+.cinema[data-scene="1"] {--night:#251b19;}
+.cinema[data-scene="2"] {--night:#0a201d;}
+.cinema[data-scene="3"] {--night:#060914;}
+.cinema::backdrop {background:transparent;}
+.cinema form {position:absolute;top:max(.5rem,env(safe-area-inset-top));right:2vw;z-index:2;}
+.cinema button,.reel-fallback { background:transparent;color:inherit;padding:.75rem 1rem;border:none;cursor:pointer;min-height:44px; }
+.cinema video {width:100%;aspect-ratio:1;object-fit:contain;display:block;}
+.cinema__cuts {min-width:0;display:grid;align-content:center;}
+.cinema__cuts button {
+  text-align:left;padding:.4em 0;letter-spacing:-.055em;font:510 min(3.75vw,6.8dvh)/1.07 var(--display);
+  border-bottom:1px solid #ffffff36;color:#b8bbc4;
+}
+.cinema__cuts button[aria-current=true],.cinema__cuts button:hover {color:white;}
+.cinema__cuts button[aria-current=true] {border-color:white;font-style:italic;}
+.cinema button:focus-visible {outline-color:white;}
+@media(max-aspect-ratio:1/1) {
+  .cinema[open] {grid-template-columns:100%;padding:0 3vw;align-content:center;gap:2vh;justify-items:center;}
+  .cinema video {width:min(94vw,65dvh);}
+  .cinema__cuts {grid-template-columns:1fr 1fr;gap:0 4vw;width:min(94vw,65dvh);}
+  .cinema__cuts button {font-size:clamp(1.05rem,4.95vw,1.8rem);}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .cinema {transition:background-color .42s;}
+  .cinema[open] {animation:theatre .5s var(--ease-out);}
+  .cinema[data-return] {animation:leave-theatre .32s ease both;}
+  @keyframes leave-theatre { to {opacity:0;} }
+  .cinema__cuts button {transition:color .25s,border-color .25s,padding .4s var(--ease-out);}
+  .cinema__cuts button[aria-current=true] {padding-left:.2em;}
+  @keyframes theatre {from {opacity:0;} to {opacity:1;}}
+}
 .reel-fallback { display:block; text-decoration:underline; }
 html:has(.cinema[open]) { overflow:hidden; }
 .hero[data-stand-in] .shutters { inset:0; z-index:1; }
@@ -107,13 +141,11 @@ html:has(.cinema[open]) { overflow:hidden; }
   [data-opening] .shutters .still:nth-child(4) { animation-delay:195ms; }
   [data-opening] .reel-link { animation:caption .48s 1.26s both; }
   [data-opening] .masthead__inner {animation:open-type 1.42s var(--ease-out) both;}
-  .cinema[open] {animation:screening .55s var(--ease-out);}
   .hero[data-leaving] .folio { translate:calc(-57% * var(--crop)) calc(27% * var(--crop));rotate:calc(-14deg * var(--crop));scale:calc(1 - .66 * var(--crop)); }
   .hero[data-leaving] .hero__name {translate:0 calc(-15% * var(--crop));}
   .proof {animation:print-in .5s var(--ease-out);}
   @keyframes print-in { from {translate:calc(var(--from)*8%) 0;clip-path:inset(40% 0); } to {clip-path:inset(0);} }
   @keyframes open-type {0%,45%{transform:translateY(-28%);clip-path:inset(42% 0)}100%{clip-path:inset(0)}}
-  @keyframes screening {from{transform:perspective(950px) rotateY(-16deg) rotateZ(5deg) scale(.66);clip-path:inset(0 22%)}to{clip-path:inset(0)}}
   @keyframes dolly {
     0% {transform:translateX(var(--offset)) perspective(1250px) rotateY(33deg) rotateZ(-8deg) scale(.83);animation-timing-function:var(--ease-out)}
     34% {transform:translateX(var(--offset)) perspective(1250px) rotateY(-6deg) rotateZ(-3deg) scale(.94);animation-timing-function:var(--cut)}
