@@ -343,6 +343,12 @@ test("recorded Vesta cues seek to a paused action without autoplay", async ({pag
   await expect(cues.nth(2)).toHaveAttribute("aria-pressed","true");
   await cues.first().press("Space");
   await expect.poll(()=>recording.evaluate(v=>v.currentTime)).toBeCloseTo(6.9,1);
+  // Change direction before the browser can deliver a seeked event.
+  await cues.evaluateAll(buttons=>{
+    for (const i of [4,1,3]) buttons[i].click();
+  });
+  await expect.poll(()=>recording.evaluate(v=>v.seeking ? -1 : v.currentTime)).toBeCloseTo(16.3,1);
+  await expect(cues.nth(3)).toHaveAttribute("aria-pressed","true");
   expect(await recording.evaluate(v=>v.paused)).toBe(true);
 });
 

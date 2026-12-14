@@ -19,6 +19,19 @@ function taskCues(film) {
   rail.setAttribute("role","group");
   rail.setAttribute("aria-label","Inspect the recorded task");
   const cues=[[6.9,"Request"],[10.5,"File read"],[13.6,"Edit"],[16.3,"Work log"],[19.3,"Stopped"]];
+  // WebKit can report the requested time before the decoder has finished
+  // seeking. While a frame is in flight only keep the latest selection.
+  let pending=null;
+  function seek(){
+    if (pending===null || video.readyState<1 || video.seeking) return;
+    const time=pending;
+    pending=null;
+    video.currentTime=time;
+    sync();
+  }
+  video.addEventListener("loadedmetadata",seek);
+  video.addEventListener("seeked",seek);
+  video.addEventListener("play",()=>{ if (!video.paused) pending=null; });
   const buttons=cues.map(([time,label])=>{
     const button=document.createElement("button");
     button.type="button";
@@ -26,15 +39,15 @@ function taskCues(film) {
     button.addEventListener("click",()=>{
       video.dataset.userPaused="1";
       video.pause();
+      pending=time;
       video.preload="auto";
-      video.currentTime=time;
-      sync();
+      seek();
     });
     rail.append(button);
     return button;
   });
   function sync(){
-    const t=video.currentTime;
+    const t=pending ?? video.currentTime;
     buttons.forEach((button,i)=>{
       const start=i ? cues[i][0]-.6 : 0;
       const end=i+1<cues.length ? cues[i+1][0]-.6 : video.duration;
