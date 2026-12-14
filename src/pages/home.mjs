@@ -106,6 +106,8 @@ function capabilityList() {
 export function home() {
   const body = html`
 <section class="hero" id="intro" aria-labelledby="hero-name">
+  <div class="foil foil--far" aria-hidden="true"></div>
+  <div class="foil foil--near" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero__stage">
       <figure class="hero__portrait">

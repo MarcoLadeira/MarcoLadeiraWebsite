@@ -29,11 +29,12 @@ void main() {
   float loose=1.-smoothstep(delay,delay+.95,time);
   float peel=smoothstep(.01+.24*(1.-uv.y)+seed.y*.09,.72,departure);
   float curl=sin(uv.y*8.+loose*4.+point.z*.018);
-  float azimuth=loose*(.48+.85*seed.y)+force*(focus.x-.55)*.63-.36*peel;
+  float azimuth=loose*(.92+.19*seed.y)+force*(focus.x-.55)*.63-.36*peel;
   p.xz=turn(azimuth)*p.xz;
   p.yz=turn(force*(focus.y-.34)*.35+.19*loose)*p.yz;
   p.xy=turn(-.23*loose)*p.xy;
-  p+=loose*vec3(127.*curl-81.,65.*curl+44.*(seed.z-.5),136.*sin(uv.x*6.+curl));
+  // Track back from the near fold through a quarter turn.
+  p+=loose*vec3(69.*curl-65.,45.*curl+24.*(seed.z-.5),103.+45.*sin(uv.x*6.+curl));
   // The grains retain their original ordering on the path into the rail.
   float lane=floor(seed.y*3.);
   float u=uv.y*.74+seed.x*.26;
@@ -43,7 +44,8 @@ void main() {
   float wind=seed.x*6.283+uv.y*4.+time*2.;
   float ribbon=1.-smoothstep(.06,.68+seed.z*.19,time);
   float width=exp(-19.*pow(abs(uv.x-.53),2.));
-  vec3 crease=vec3((uv.x-.52)*230.,24.+(32.*sin(wind)+16.*(seed.z-.5))*width+23.*sin(uv.x*7.),55.*cos(wind));
+  float s=uv.x-.56;
+  vec3 crease=vec3(s*460.,44.-185.*s+22.*sin(wind)*width+36.*sin(uv.x*8.),89.*cos(wind)+40.);
   p=mix(p,crease,ribbon);
 
   vec2 d = uv - focus;
@@ -215,6 +217,7 @@ async function start() {
     },{signal});
     figure.after(sweep);
     const root=document.documentElement;
+    const cover=figure.closest(".hero");
     const cut=document.querySelector(".title-cut");
     cut.hidden=false;
     let begin=0;
@@ -281,6 +284,9 @@ async function start() {
       const moving = Math.abs(vx)+Math.abs(vy)+Math.abs(px - x) + Math.abs(py - y) + Math.abs(speed) + Math.abs(target - pressure) > .002;
       if (!moving) { pressure = target; speed = 0; }
       const scroll=clamp(scrollY/Math.max(1,endY));
+      cover.style.setProperty("--tilt", ((x-.5)*pressure*56)+"px");
+      cover.style.setProperty("--lift", (-scroll*165+(y-.34)*pressure*42)+"px");
+      cover.style.setProperty("--foil-opacity",1-ease(scroll/.48));
       const narrow=innerWidth<960;
       const travel=ease(scroll/(narrow ? .22 : .59));
       const lift=ease(scroll/.82);

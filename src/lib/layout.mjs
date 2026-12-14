@@ -19,13 +19,13 @@ try {
   if(document.currentScript.hasAttribute("data-title") && !location.hash &&
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
     performance.getEntriesByType("navigation")[0]?.type==="navigate" &&
-    !localStorage.getItem("ml:title:7")){
-    localStorage.setItem("ml:title:7","seen");
+    !localStorage.getItem("ml:title:8")){
+    localStorage.setItem("ml:title:8","seen");
     d.setAttribute("data-opening","");
     var skip=function(e){if(e.key==="Escape"||e.target?.closest?.(".title-cut[hidden]"))d.removeAttribute("data-opening")};
     document.addEventListener("keydown",skip);
     document.addEventListener("click",skip);
-    setTimeout(function(){document.removeEventListener("keydown",skip);document.removeEventListener("click",skip)},2200);
+    setTimeout(function(){if(document.querySelector(".title-cut[hidden]"))d.removeAttribute("data-opening");document.removeEventListener("keydown",skip);document.removeEventListener("click",skip)},2200);
   }
 } catch {}
 setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();`;

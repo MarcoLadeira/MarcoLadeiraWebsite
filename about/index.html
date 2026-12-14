@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About — Marco Ladeira</title>
 <meta name="description" content="About Marco Ladeira: software engineering at Fenergo, his education, and why he builds his own products.">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-mDGKoQXDqxKm6ly2kBCXYj4AtP3dTUrnrJ920cOkmQs=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; media-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-wsmqa+dmz02Ltg7aOByBI7QPBkq91XqP3cQj/9PKuRI=&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39;; media-src &#39;self&#39;; connect-src &#39;self&#39;; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
 <link rel="canonical" href="https://marcoladeira.github.io/MarcoLadeiraWebsite/about/">
 <meta name="author" content="Marco Ladeira">
 <meta property="og:type" content="website">
@@ -37,17 +37,17 @@ try {
   if(document.currentScript.hasAttribute("data-title") && !location.hash &&
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
     performance.getEntriesByType("navigation")[0]?.type==="navigate" &&
-    !localStorage.getItem("ml:title:7")){
-    localStorage.setItem("ml:title:7","seen");
+    !localStorage.getItem("ml:title:8")){
+    localStorage.setItem("ml:title:8","seen");
     d.setAttribute("data-opening","");
     var skip=function(e){if(e.key==="Escape"||e.target?.closest?.(".title-cut[hidden]"))d.removeAttribute("data-opening")};
     document.addEventListener("keydown",skip);
     document.addEventListener("click",skip);
-    setTimeout(function(){document.removeEventListener("keydown",skip);document.removeEventListener("click",skip)},2200);
+    setTimeout(function(){if(document.querySelector(".title-cut[hidden]"))d.removeAttribute("data-opening");document.removeEventListener("keydown",skip);document.removeEventListener("click",skip)},2200);
   }
 } catch {}
 setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=c91be6b0d8">
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=e0b0aa1cfc">
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=3e503800a2"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/","image":"https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/marco/portrait-460-1e0b1430f2.webp","jobTitle":"Associate Software Engineer","worksFor":{"@type":"Organization","name":"Fenergo","url":"https://www.fenergo.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Dundalk Institute of Technology"},"email":"mailto:marcoladeirawork@gmail.com","sameAs":["https://www.linkedin.com/in/marco-ladeira/","https://github.com/MarcoLadeira"],"knowsLanguage":["en","pt"],"knowsAbout":["Software engineering","C#",".NET","TypeScript","React","Python","LLM integration","Event-driven architecture"]}</script>
