@@ -174,7 +174,7 @@ ${capabilityList()}
   <div class="wrap mechanism__grid">
     <div class="mechanism__words">
       <h2 id="mechanism-title">Under <br>the hood</h2>
-      <p>Two source images from the transition between Vesta and ONE Oddlings.</p>
+      <p>Compare the two images behind the Vesta and Oddlings transition.</p>
       <label hidden><span>Vesta</span><span>ONE Oddlings</span>
         <input type="range" min="0" max="100" value="48" aria-label="Blend Vesta into ONE Oddlings">
       </label>

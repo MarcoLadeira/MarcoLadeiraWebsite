@@ -1,4 +1,6 @@
 /* Two exposures in the last print. Its bevel and resting angle match the cover. */
+.page-home .work-section {padding-top:0;}
+.page-home .work-section__head {background:#e2ebfb;}
 .mechanism {position:relative;background:#173db5;color:#fff;overflow:clip;isolation:isolate;}
 .mechanism__grid {display:grid;grid-template-columns:37% 56%;gap:7%;min-height:89svh;align-items:center;padding-block:8vw;}
 .mechanism h2 {color:white;font:540 clamp(3rem,8vw,8.35rem)/.93 var(--display);letter-spacing:-.071em;}

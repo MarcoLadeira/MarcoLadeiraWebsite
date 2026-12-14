@@ -39,7 +39,11 @@ html:has(.cinema[open]) { overflow:hidden; }
 .hero[data-stand-in] .reel-link {z-index:2}
 @media(min-width:960px) {
   .hero__intro { margin-top:min(29.5vw,47svh); }
-  .proof { inset:1% 2% calc(var(--strip) + 1%) 56%; border:0; }
+  .proof { inset:1% 2% calc(var(--strip) + 1%) 57%; border:0; }
+  .hero:has(.proof:not([hidden])) .hero__name {scale:.865 1;}
+  @media(prefers-reduced-motion:no-preference) {
+    .hero__name {transition:scale .3s var(--ease-out);}
+  }
 }
 @media(max-width:599px), (max-width:959px) and (orientation:portrait) {
   .folio { inset:4% 12% 16% 16%; --offset:0%; --turn:4deg; }
@@ -48,7 +52,7 @@ html:has(.cinema[open]) { overflow:hidden; }
   .hero__word+.hero__word { margin-left:4vw; }
   .hero__intro { width:auto;margin:0 var(--inset);padding-block:1.05rem .75rem; }
   .hero__statement {font-size:clamp(1.05rem,5.25vw,1.75rem);}
-  .reel-link { font-size:.875rem; top:63%;bottom:auto;left:auto;right:-10%;min-height:44px;gap:.8em;padding-inline:.85em; }
+  .reel-link { font-size:.875rem; top:54%;bottom:auto;left:auto;right:-10%;min-height:44px;gap:.8em;padding-inline:.85em; }
   .hero .hero__portrait::after { background:linear-gradient(transparent 63%,#f7f6f255 100%); }
   .folio::before { bottom:14%; }
   .folio .hero__portrait {bottom:14%;}
