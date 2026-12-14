@@ -1,11 +1,14 @@
-/* Keep the sticky slot fixed. Only the painted bar and its contents contract. */
+/* Reserve the header slot. Only the painted bar and its contents contract. */
 @media screen {
+  body {padding-top:calc(var(--masthead) + env(safe-area-inset-top));}
   .masthead, .masthead[data-scrolled] {
+    position:fixed;inset:0 0 auto;
     --paper:#f7f6f2; --bar:var(--masthead); --ease:cubic-bezier(.22,.78,.26,1);
     height:var(--masthead); background:none; border:0; backdrop-filter:none;
     color:var(--text); pointer-events:none; padding-top:env(safe-area-inset-top);
   }
-  .masthead[data-size=small] { --bar:54px; }
+  .masthead[data-size=small] { --bar:49px; }
+  .masthead .nav__toggle {min-height:var(--bar);}
   .masthead[data-size=return] { --bar:57px; }
   @media(min-width:960px) {
     .masthead { --bar:68px; }

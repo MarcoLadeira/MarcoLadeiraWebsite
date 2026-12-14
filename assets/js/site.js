@@ -121,10 +121,8 @@ function initMenu() {
     row.addEventListener("click",()=>preview(i));
   });
   const narrow = matchMedia("(max-width:760px)");
-  let origin;
   function change(open,restore=true) {
     if (menu.hidden === !open) return;
-    if (open) origin = scrollY;
     toggle.setAttribute("aria-expanded",String(open));
     label.textContent = open ? "Close" : narrow.matches ? "Menu" : "Explore";
     head.toggleAttribute("data-exploring",open);
@@ -141,10 +139,7 @@ function initMenu() {
       menu.querySelector(".menu__link").focus({preventScroll:true});
     } else {
       for (const a of ["role","aria-modal","aria-label"]) head.removeAttribute(a);
-      if (restore) {
-        toggle.focus({preventScroll:true});
-        if (scrollY !== origin) scrollTo({top:origin,behavior:"instant"});
-      }
+      if (restore) toggle.focus({preventScroll:true});
     }
   }
   function adapt() {
