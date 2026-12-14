@@ -1,5 +1,15 @@
 # Digital Architect development checkpoint
 
+## 14 December 2026 · Creative Quality Pass 12
+
+Started from `6083f56` on `pass-12`. The owner requested publication via GitHub Pages from master. Site revision `489f8ad` includes the final handset bezel fix. Review files are kept outside the published tree.
+
+- The folding opening, compact Menu and scene-seeking film reuse the studio portrait, project prints and original square footage. Keep Skip, Escape, warm visits, keyboard return and the short-phone clearance check.
+- The fictional box office demonstrates event replay, permission routing and a separate ticket design scenario. It does not show employer systems. The forecast remains mounted through charging image decode. The regression test delays the response and then changes the selection.
+- The optical lab shares the liquid renderer through a separate shader variant. Pointer displacement and lighting approximate refraction. Reduced motion and context loss use a straight cut. Preserve the existing Vesta and Oddlings cameras and the genuine portrait at contact.
+- Local Chromium checks covered 320, 390, 430, 768, 1024, 1440 and 1920 px. 29 unit checks and 83 browser tests passed with three device-specific skips. One initial Vesta keyboard timeout passed eight isolated repetitions and the full rerun. Motion and exhibit checks passed. Video review then caught the bezel briefly covering the phone. The open-centre border keeps the display visible through the face-on handoff.
+- Single local LCP samples were 172 ms desktop and 424 ms at 4× phone CPU slowdown, versus 192 and 460 ms before. The liquid sweep submitted 47 and 38 draws per second with zero additional idle draws in the 450 ms sample. Presentation rate and physical devices were not measured.
+
 ## 14 December 2026 · Creative Quality Pass 11
 
 Publication update · The homepage now keeps navigation behind Menu until opened. The two requested captions were removed. The checks and recordings below describe the preceding local revision.
