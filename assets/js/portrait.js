@@ -9,6 +9,7 @@ uniform float time, scale, force, departure, corridor;
 uniform vec2 focus, impulse;
 uniform vec3 milestones;
 out vec4 tint;
+out float defocus;
 
 mat2 turn(float t) {
   return mat2(cos(t), sin(t), -sin(t), cos(t));
@@ -82,7 +83,10 @@ void main() {
   float glint=step(.974,seed.x)*(rim+.12+.42*grazing+push);
   float halo=exp(-abs(radius-.108)*43.)*force;
   gl_PointSize=max(1.25,2.18*ink.y*scale*projection*(1.-point.z/focal)*(.91+.19*seed.z+push*.26+glint*1.15+halo*.17));
-  gl_PointSize*=1.-.45*settle;
+  // Pull the focal plane back through the relief. Defocused grains
+  // spread their light locally and sharpen in order of camera depth.
+  defocus=(1.-smoothstep(.24,1.24,time))*smoothstep(10.,160.,abs(p.z-210.*(1.-smoothstep(.12,1.19,time))));
+  gl_PointSize*=(1.-.45*settle)*(1.+.8*defocus);
   // The press lifts grains into a blue caustic along the moving contact ring.
   float graphite=pow(1.-ink.x,2.)*.61;
   vec3 lit=vec3(.039,.052,.079)+graphite*key;
@@ -96,13 +100,16 @@ void main() {
 const fragment = `#version 300 es
 precision mediump float;
 in vec4 tint;
+in float defocus;
 out vec4 color;
 void main() {
   vec2 d = gl_PointCoord-.5;
   float r = length(d);
   float shine = max(0.,1. - length(d+vec2(.1,.13))*2.7);
   if(r>.5) discard;
-  color=vec4(tint.rgb*(.92+.48*shine-.19*(d.x+d.y)), tint.a*(1.-smoothstep(.33,.51,r)));
+  vec3 ink=tint.rgb*(.92+.48*shine-.19*(d.x+d.y));
+  float falloff=1.-smoothstep(.33-.41*defocus,.51,r);
+  color=vec4((ink-.5)*1.3+.5,tint.a*falloff*(1.-.41*defocus));
 }`;
 
 function createPrinter(canvas, data) {

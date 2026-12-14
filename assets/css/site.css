@@ -384,7 +384,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
 }
 .hero__portrait :is(img,canvas) { position:absolute; inset:0; width:100%; height:100%; }
 .hero__portrait:has(canvas) img { opacity:0; }
-.hero__portrait:has(canvas) { cursor:crosshair; }
+.hero__portrait:has(canvas) { cursor:crosshair; filter:none; }
 .hero__intro,.hero__statement { z-index:2; }
 .hero__statement {
   position:absolute; top:5%; font:500 clamp(1rem,1.3vw,1.6rem)/1.07 var(--sans);
@@ -456,17 +456,17 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   .foil { opacity:var(--foil-opacity,1); }
   .foil--near { translate:var(--tilt,0px) var(--lift,0px); }
   .foil--far { translate:calc(-1 * var(--tilt,0px)) calc(-.5 * var(--lift,0px)); }
-  [data-opening] .foil--near { animation:unwind 1.65s cubic-bezier(.16,.71,.18,1) backwards; transform-origin:75% 65%; }
-  [data-opening] .foil--far { animation:unroll 1.48s var(--ease-out) backwards; }
-  [data-opening] .hero__portrait canvas { animation:rack 1.26s ease-out backwards; }
+  /* Composite the plates along the optical axis. Depth-dependent focus
+     happens in the point shader, avoiding a full-screen blur per frame. */
+  [data-opening] .foil { will-change:transform; }
+  [data-opening] .foil--near { animation:unwind 1.24s cubic-bezier(.16,.71,.18,1) backwards; transform-origin:75% 65%; }
+  [data-opening] .foil--far { animation:unroll 1.16s var(--ease-out) backwards; }
   [data-opening] .masthead { animation:resolve .58s var(--ease-out) .68s backwards; }
   @keyframes unwind {
-    from { transform:scale(2.4) rotate(-35deg) translateX(-22%); filter:blur(16px); }
-    55% { filter:blur(5px); }
-    to { transform:none; filter:blur(0); }
+    from { transform:translate3d(-22%,8%,0) scale(1.74); opacity:.12; }
+    to { transform:none; opacity:1; }
   }
-  @keyframes unroll { from { transform:translateX(22%) rotate(9deg) scale(1.35); } }
-  @keyframes rack { from { filter:blur(8px); } 58% { filter:blur(3px); } to { filter:blur(0); } }
+  @keyframes unroll { from { transform:translate3d(21%,-6%,0) scale(1.24); } }
   [data-opening] .hero__word { animation:title-left 1.02s cubic-bezier(.17,.8,.2,1) .16s backwards; }
   [data-opening] .hero__word:last-child { animation-name:title-right; animation-delay:.32s; }
   [data-opening] .hero__portrait img { animation:print-in 1.36s var(--ease-out) both; }
