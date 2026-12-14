@@ -38,7 +38,7 @@ function heroIndex() {
         const href = url("work/" + slug + "/");
         return html`<li>
           <a class="cover" href="${href}">${still(frame)}<span>${name}</span></a>
-          <div class="proof" id="preview-${slug}" hidden>
+          <div class="proof" id="preview-${slug}" data-vt="${slug}" hidden>
             ${still(frame)}
             <a href="${href}"><span>${name}</span>${caption} ${raw(icon("arrow-ne"))}</a>
             <button type="button" aria-label="Close preview">×</button>
@@ -133,15 +133,18 @@ export function home() {
 <section class="hero" id="intro" aria-labelledby="hero-name">
   <div class="hero__stage">
     <div class="exposure-frame">
-      <figure class="hero__portrait">
-        <img src="${url("assets/img/marco/studio.webp")}" width="1536" height="1024" fetchpriority="high" alt="Marco Ladeira seated in a white shirt against a grey studio wall">
-      </figure>
-      <div class="shutters" aria-hidden="true">${frames.map(still)}</div>
+      <div class="folio">
+        <div class="shutters" aria-hidden="true">${frames.map(still)}</div>
+        <figure class="hero__portrait">
+          <img src="${url("assets/img/marco/studio.webp")}" width="1536" height="1024" fetchpriority="high" alt="Marco Ladeira seated in a white shirt against a grey studio wall">
+        </figure>
+        <a class="reel-link" href="${url("assets/video/portfolio-11.mp4")}"><span>Play showreel</span><span aria-hidden="true">▶</span></a>
+      </div>
       <h1 class="hero__name" id="hero-name"><span class="hero__word"><span>Marco</span></span> <span class="hero__word"><span>Ladeira</span></span></h1>
     </div>
     <div class="hero__intro">
       <p class="hero__statement">Software engineer <em>&amp; product builder.</em></p>
-      <p class="hero__lead">Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.<br>I build enterprise software, AI tools and games.</p>
+      <p class="hero__lead">Associate Software Engineer at <a href="${url("work/fenergo/")}">Fenergo</a>, Dublin.</p>
       <div class="hero__actions">
         <a href="#contact">Get in touch ${raw(icon("arrow-right"))}</a>
         <a href="${url(site.cv)}" download>Download CV ${raw(icon("download"))}</a>
@@ -150,6 +153,13 @@ export function home() {
   </div>
   ${heroIndex()}
 </section>
+
+<dialog class="cinema" aria-label="Project showreel">
+  <form method="dialog"><button type="submit" autofocus>Close film ×</button></form>
+  <video controls playsinline muted preload="none" aria-label="Vesta task and assembly, ONE Oddlings puzzle solution, illustrative SaveThePlanet landscape and NASA EPIC photograph"></video>
+  <p>Vesta · ONE Oddlings · SaveThePlanet · NASA Space Explorer</p>
+  <a hidden class="reel-fallback" href="#work">Explore the projects below</a>
+</dialog>
 
 ${fenergoSummary()}
 

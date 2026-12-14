@@ -19,8 +19,8 @@ try {
   if(document.currentScript.hasAttribute("data-title") && !location.hash &&
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
     performance.getEntriesByType("navigation")[0]?.type==="navigate" &&
-    !localStorage.getItem("ml:title:9")){
-    localStorage.setItem("ml:title:9","seen");
+    !localStorage.getItem("ml:title:11")){
+    localStorage.setItem("ml:title:11","seen");
     d.setAttribute("data-opening","");
     var skip=function(e){if(e.key==="Escape"||e.target?.closest?.(".title-cut[hidden]"))d.removeAttribute("data-opening")};
     document.addEventListener("keydown",skip);
@@ -123,6 +123,7 @@ ${p.noindex ? "" : html`<meta property="og:url" content="${canonical}">`}
 ${(p.preload || []).map((src) => html`<link rel="preload" href="${url(src)}" as="image" fetchpriority="high">`)}
 <script${p.path==="" ? " data-title" : ""}>${raw(BOOT_SCRIPT)}</script>
 <link rel="stylesheet" href="${v("assets/css/site.css")}">
+${p.path === "" ? html`<link rel="stylesheet" href="${v("assets/css/folio.css")}">` : ""}
 <script type="module" src="${v("assets/js/site.js")}"></script>
 ${(p.scripts || []).map((s) => html`<script type="module" src="${v(s)}"></script>`)}
 ${ld.map((o) => html`<script type="application/ld+json">${raw(JSON.stringify(o).replace(/</g, "\\u003c"))}</script>`)}

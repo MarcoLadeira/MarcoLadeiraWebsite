@@ -503,16 +503,6 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
    Only the four side apertures are transient. The centre is the final image. */
 @media(prefers-reduced-motion:no-preference) {
   .hero { --cut:cubic-bezier(.68,0,.15,1); --pan:-22.5%; }
-  [data-opening] .shutters {
-    display:grid; position:absolute; z-index:1; inset:0; pointer-events:none; background:var(--bg);
-    grid-template-columns:16fr 18fr 32fr 18fr 16fr; column-gap:4px;
-    animation:open-gate 1.32s both;
-  }
-  [data-opening] .shutters .still:nth-child(3) { grid-column:4; }
-  [data-opening] .shutters .still { min-width:0; min-height:0; animation:take .64s var(--cut) both; }
-  [data-opening] .shutters .still:nth-child(2n) { animation-delay:70ms; }
-  [data-opening] .shutters img { animation:pull-back 1.32s var(--ease-out) both; }
-  [data-opening] .hero__portrait { animation:dolly 1.82s both; }
   [data-opening] .hero__word span { animation:credit .85s var(--cut) .52s backwards; }
   [data-opening] .hero__word + .hero__word span { animation-delay:.635s; }
   [data-opening] .hero__intro { animation:caption .68s var(--ease-out) 1.04s backwards; }
@@ -521,28 +511,12 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
   .proof img { animation:pull-back .54s var(--ease-out); }
   .cover img { transition:scale .38s var(--ease-out); }
   .cover[aria-expanded=true] img { scale:1.26; }
-  @keyframes take { from { clip-path:inset(34% 0); } to { clip-path:inset(0); } }
   @keyframes pull-back { from { scale:1.24; } to { scale:1; } }
-  @keyframes open-gate {
-    0%,45% { clip-path:polygon(0 0,var(--gate,34%) 0,var(--gate,34%) 100%,calc(100% - var(--gate,34%)) 100%,calc(100% - var(--gate,34%)) 0,100% 0,100% 100%,0 100%); animation-timing-function:var(--cut); }
-    100% { clip-path:polygon(0 0,0 0,0 100%,100% 100%,100% 0,100% 0,100% 100%,0 100%); }
-  }
-  @keyframes dolly {
-    0% { transform:translateX(var(--pan)) scale(1.38); animation-timing-function:var(--ease-out); }
-    32% { transform:translateX(var(--pan)) scale(1.09); animation-timing-function:var(--cut); }
-    73% { transform:scale(1.018); animation-timing-function:var(--ease-out); }
-    100% { transform:none; }
-  }
-  [data-opening] .hero__portrait { transform-origin:72.5% 33%; }
   @keyframes credit { from { transform:translateY(111%) scaleX(1.12); } }
   @keyframes caption { from { opacity:0; transform:translateY(1.3rem); } }
   @keyframes uncover { from { clip-path:inset(0 0 0 100%); } to { clip-path:inset(0); } }
 
   /* Crop to the first marker of the existing career rail as the page turns. */
-  .hero[data-leaving] .hero__portrait {
-    clip-path:inset(0 calc((100% - var(--axis)) * var(--crop)) 0 calc(var(--axis) * var(--crop)));
-  }
-  .hero[data-leaving] .hero__portrait img { translate:calc(-64.5% - var(--crop) * 13%) 0; }
   .hero[data-leaving] .hero__name { translate:0 calc(-14% * var(--crop)); }
   .hero[data-leaving]::after {
     content:""; position:absolute; top:calc(100% - var(--strip)); left:var(--axis);
@@ -552,11 +526,6 @@ button.cover span:last-child::after { content:"\a0+" / ""; color:var(--accent); 
 
 }
 @media(max-width:599px), (max-width:959px) and (orientation:portrait) {
-  .hero { --pan:0%; --gate:24%; }
-  [data-opening] .hero__portrait { transform-origin:50% 24%; }
-  [data-opening] .shutters { grid-template-columns:12fr 12fr 52fr 12fr 12fr; gap:2px; }
-  .hero[data-leaving] .hero__portrait img { translate:0; }
-  .hero[data-leaving] .hero__name { translate:0; }
   [data-opening] .hero__intro { animation-delay:.48s; }
   @media(max-height:760px), (min-width:500px) {
     [data-opening] .title-cut { position:absolute; z-index:4; top:0; right:0; padding:0 .9rem; background:var(--bg); }

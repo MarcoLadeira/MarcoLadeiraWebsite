@@ -7,6 +7,32 @@ const photo = hero.querySelector(".hero__portrait img");
 
 // Start with four ordinary links. On touch, make the first tap an explicit
 // preview button. On a desktop each link remains one click from the case.
+const cinema = document.querySelector(".cinema");
+const reel = cinema.querySelector("video");
+const play = hero.querySelector(".reel-link");
+if (cinema.showModal) {
+  function stop() {
+    reel.pause();
+    if (cinema.open) cinema.close();
+  }
+  play.addEventListener("click", event => {
+    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    finish();
+    cinema.showModal();
+    if (!reel.src) reel.src = play.href;
+    reel.play().catch(() => { /* Keep native controls if playback requires another tap. */ });
+  });
+  cinema.addEventListener("close", () => reel.pause());
+  cinema.querySelector("a").addEventListener("click", stop);
+  reel.addEventListener("error", () => {
+    cinema.querySelector("a").hidden = false;
+    reel.hidden = true;
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) reel.pause(); });
+  window.addEventListener("pagehide", stop);
+}
+
 let active;
 function dismiss(restore = false) {
   if (!active) return;
@@ -27,6 +53,7 @@ const entries = [...hero.querySelectorAll(".frames li")].map(item => {
   function reveal() {
     finish();
     if (active === entry) return;
+    print.style.setProperty("--from", active && (active.print.compareDocumentPosition(print) & Node.DOCUMENT_POSITION_PRECEDING) ? "-1" : "1");
     dismiss();
     entry.trigger.setAttribute("aria-expanded", "true");
     print.hidden = false;
@@ -151,13 +178,15 @@ if (window.IntersectionObserver && window.ResizeObserver) {
   }
   const metrics = new ResizeObserver(measure);
   for (const element of [hero, rail, index, rail.closest(".fen")]) metrics.observe(element);
-  watch(art, rect => {
+  watch(art, (rect, x, y) => {
+    art.style.setProperty("--yaw", x.toFixed(3));
+    art.style.setProperty("--tilt", y.toFixed(3));
     const travel = -rect.top / rect.height;
     hero.toggleAttribute("data-leaving", travel > 0);
-    if (travel <= 0) return;
+    if (travel <= 0) hero.style.setProperty("--crop","0");
     hero.style.setProperty("--crop", ease(travel / .89));
     hero.style.setProperty("--trace", ease((travel - .13) / .55));
-  });
+  }, {camera:true});
 }
 window.addEventListener("scroll", () => {
   if (opening() && scrollY > 8) finish();
