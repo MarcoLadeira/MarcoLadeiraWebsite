@@ -52,8 +52,8 @@ setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")}
 <link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/folio.css?v=afe0374796">
 <link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/navigation.css?v=6ae3b36ebe">
 <link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/editions.css?v=131f382fa0">
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/studio.css?v=a0b2409c99">
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/studio.js?v=b06480d52b"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/studio.css?v=850cbbeb18">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/studio.js?v=1b0fb63cbf"></script>
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=f90b03ac3c"></script>
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/credits.js?v=fc61999ef1"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/showcase.js?v=7a4b4580ef"></script><script type="module" src="/MarcoLadeiraWebsite/assets/js/current.js?v=1aa1c0861f"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/","image":"https://marcoladeira.github.io/MarcoLadeiraWebsite/assets/img/marco/portrait-460-1e0b1430f2.webp","jobTitle":"Associate Software Engineer","worksFor":{"@type":"Organization","name":"Fenergo","url":"https://www.fenergo.com/"},"address":{"@type":"PostalAddress","addressLocality":"Dublin","addressCountry":"IE"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Dundalk Institute of Technology"},"email":"mailto:marcoladeirawork@gmail.com","sameAs":["https://www.linkedin.com/in/marco-ladeira/","https://github.com/MarcoLadeira"],"knowsLanguage":["en","pt"],"knowsAbout":["Software engineering","C#",".NET","TypeScript","React","Python","LLM integration","Event-driven architecture"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Marco Ladeira","url":"https://marcoladeira.github.io/MarcoLadeiraWebsite/"}</script>
@@ -610,9 +610,10 @@ setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")}
 </section>
 
 </main>
-<template id="studio-template"><section class="studio" aria-label="Engineering examples" hidden>
+<template id="studio-template"><section class="studio" data-mode="0" aria-label="Engineering examples" hidden>
     <div class="wrap studio__grid">
       <div class="studio__copy">
+        <p class="studio__note">I’ve worked on services, AI tools and product features. Try those ideas in a fictional box office, independent of Fenergo.</p>
         <div class="modes" role="group" aria-label="Engineering examples">
           <button type="button" aria-pressed="true">Events</button>
           <button type="button" aria-pressed="false">AI tools</button>
@@ -631,7 +632,7 @@ setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")}
         </div>
         <div class="lesson" hidden>
           <h3>A tool needs <br>permission.</h3>
-          <p>Simulated assistant. A local rule selects a tool and checks permission before it can change a booking.</p>
+          <p>A simulated assistant selects a tool by a local rule. Reading is automatic. Writing needs your approval.</p>
           <div class="commands">
             <button type="button" data-count>Check seats</button>
             <button type="button" data-ask>Request a seat</button>
@@ -686,7 +687,37 @@ setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")}
           <path d="M320 135V411" stroke="#173ed0" stroke-dasharray="4 5"/>
           <circle class="packet" cx="320" cy="134" r="10" fill="#113dd4" stroke="white" stroke-width="3"/>
         </svg>
-        <ol><li>Command</li><li>Event stream</li><li>Read model</li></ol>
+        <ol><li>Command</li><li>Event stream <span data-version></span></li><li>Read model</li></ol>
+      </div>
+      <div class="routing" aria-hidden="true">
+        <svg viewBox="0 0 640 540" fill="none">
+          <g stroke="currentColor">
+            <path class="read" d="M56 270 C145 270 130 106 244 106 H398 C510 106 495 270 584 270"/>
+            <path class="write" d="M56 270 C145 270 130 435 244 435 H301"/>
+            <path class="permit" d="M339 435 H398 C510 435 495 270 584 270"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="56" cy="270" r="13"/><circle cx="584" cy="270" r="13"/>
+            <circle cx="320" cy="106" r="10"/>
+            <path class="gate" d="M320 412 343 435 320 458 297 435Z"/>
+          </g>
+          <g font-size="26" fill="currentColor" text-anchor="middle">
+            <text x="320" y="79">readAvailability()</text>
+            <text x="320" y="493">bookSeat()</text>
+            <text x="56" y="318">Intent</text><text x="584" y="318">Result</text>
+            <text x="320" y="281" font-size="128" letter-spacing="-8" data-free></text>
+            <text x="320" y="319">seats free</text>
+            <text x="320" y="391" data-stage></text>
+          </g>
+        </svg>
+      </div>
+      <div class="release" aria-hidden="true">
+        <div class="ticket">
+          <div><span>Box office</span><span data-phase></span></div>
+          <b data-proof></b>
+          <div><span data-left></span><span data-right></span></div>
+          <div class="stub"><i></i><span>Seat 12</span></div>
+        </div>
       </div>
     </div>
   </section></template>

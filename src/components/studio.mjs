@@ -2,9 +2,10 @@ import { html } from "../lib/html.mjs";
 
 // A miniature box office. Both the event and tool examples use the same local seats.
 export function studio(){
-  return html`<section class="studio" aria-label="Engineering examples" hidden>
+  return html`<section class="studio" data-mode="0" aria-label="Engineering examples" hidden>
     <div class="wrap studio__grid">
       <div class="studio__copy">
+        <p class="studio__note">I’ve worked on services, AI tools and product features. Try those ideas in a fictional box office, independent of Fenergo.</p>
         <div class="modes" role="group" aria-label="Engineering examples">
           <button type="button" aria-pressed="true">Events</button>
           <button type="button" aria-pressed="false">AI tools</button>
@@ -23,7 +24,7 @@ export function studio(){
         </div>
         <div class="lesson" hidden>
           <h3>A tool needs <br>permission.</h3>
-          <p>Simulated assistant. A local rule selects a tool and checks permission before it can change a booking.</p>
+          <p>A simulated assistant selects a tool by a local rule. Reading is automatic. Writing needs your approval.</p>
           <div class="commands">
             <button type="button" data-count>Check seats</button>
             <button type="button" data-ask>Request a seat</button>
@@ -78,7 +79,37 @@ export function studio(){
           <path d="M320 135V411" stroke="#173ed0" stroke-dasharray="4 5"/>
           <circle class="packet" cx="320" cy="134" r="10" fill="#113dd4" stroke="white" stroke-width="3"/>
         </svg>
-        <ol><li>Command</li><li>Event stream</li><li>Read model</li></ol>
+        <ol><li>Command</li><li>Event stream <span data-version></span></li><li>Read model</li></ol>
+      </div>
+      <div class="routing" aria-hidden="true">
+        <svg viewBox="0 0 640 540" fill="none">
+          <g stroke="currentColor">
+            <path class="read" d="M56 270 C145 270 130 106 244 106 H398 C510 106 495 270 584 270"/>
+            <path class="write" d="M56 270 C145 270 130 435 244 435 H301"/>
+            <path class="permit" d="M339 435 H398 C510 435 495 270 584 270"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="56" cy="270" r="13"/><circle cx="584" cy="270" r="13"/>
+            <circle cx="320" cy="106" r="10"/>
+            <path class="gate" d="M320 412 343 435 320 458 297 435Z"/>
+          </g>
+          <g font-size="26" fill="currentColor" text-anchor="middle">
+            <text x="320" y="79">readAvailability()</text>
+            <text x="320" y="493">bookSeat()</text>
+            <text x="56" y="318">Intent</text><text x="584" y="318">Result</text>
+            <text x="320" y="281" font-size="128" letter-spacing="-8" data-free></text>
+            <text x="320" y="319">seats free</text>
+            <text x="320" y="391" data-stage></text>
+          </g>
+        </svg>
+      </div>
+      <div class="release" aria-hidden="true">
+        <div class="ticket">
+          <div><span>Box office</span><span data-phase></span></div>
+          <b data-proof></b>
+          <div><span data-left></span><span data-right></span></div>
+          <div class="stub"><i></i><span>Seat 12</span></div>
+        </div>
       </div>
     </div>
   </section>`;
