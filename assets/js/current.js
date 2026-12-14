@@ -345,8 +345,10 @@ function installation(scene) {
   const note = scene.querySelector("p");
   const initial = note.textContent;
   let visible = false, art, failed = false;
+  let start=null;
   let heightAtTouch=.5, pressure=0, lag=0, speed=0, held=false, last=0;
   function relax(){
+    start=null;
     held=false;
     request(paint);
   }
@@ -429,7 +431,6 @@ function installation(scene) {
     update();
   }
   // Let vertical touch gestures scroll without snapping the boundary.
-  let start=null;
   panel.addEventListener("pointerdown",e=>{
     if (!e.isPrimary || e.button!==0) return;
     input.focus({preventScroll:true});

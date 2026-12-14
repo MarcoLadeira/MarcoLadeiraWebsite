@@ -5,7 +5,7 @@ export function studio(){
   return html`<section class="studio" data-mode="0" aria-label="Engineering examples" hidden>
     <div class="wrap studio__grid">
       <div class="studio__copy">
-        <p class="studio__note">I’ve worked on services, AI tools and product features. Try those ideas in a fictional box office, independent of Fenergo.</p>
+        <p class="studio__note">My work spans services, AI and product delivery. Try each in a fictional box office independent of Fenergo.</p>
         <div class="modes" role="group" aria-label="Engineering examples">
           <button type="button" aria-pressed="true">Events</button>
           <button type="button" aria-pressed="false">AI tools</button>

@@ -49,7 +49,7 @@
   .menu[data-folding][hidden] {display:block !important;pointer-events:none;}
   html[data-menu-open],html:has(.menu[data-folding]) {overflow-anchor:none;}
   .menu {position:relative;overflow:clip;pointer-events:auto;background:var(--paper);color:var(--text);}
-  .menu__inner {min-height:min(780px,calc(92svh - var(--masthead)));padding-block:3vh max(3vh,env(safe-area-inset-bottom));display:grid;
+  .menu__inner {min-height:calc(100svh - var(--masthead) - env(safe-area-inset-top));padding-block:3vh max(3vh,env(safe-area-inset-bottom));display:grid;
     grid-template-columns:minmax(0,51fr) minmax(0,46fr);gap:2rem 3%;grid-template-rows:auto 1fr auto;align-items:center;}
   .menu__list,.menu__meta {display:flex;align-items:center;gap:2.5rem;grid-column:1/-1;flex-wrap:wrap;}
   .menu__meta {justify-content:space-between;}
@@ -61,11 +61,11 @@
   .collection li[data-active] {color:var(--accent);}
   .peek {font:500 1rem var(--sans);color:inherit;border:0;background:none;cursor:pointer;width:44px;min-height:44px;flex-shrink:0;}
   .peek[aria-pressed=true] {text-decoration:underline;text-underline-offset:.35em;}
-  .edition {display:flex;align-items:center;gap:.1em;min-height:48px;font:550 min(5.5vw,5.7rem)/1.18 var(--display);letter-spacing:-.073em;}
+  .edition {display:flex;align-items:center;gap:.1em;min-height:48px;font:550 min(5.5vw,5.7rem)/1.18 var(--display);letter-spacing:-.06em;}
   .edition .icon {flex:none;width:.49em;height:.49em;opacity:0;}
   [data-active] .edition .icon {opacity:1;}
   .edition span {display:block;max-width:100%;}
-  .edition {letter-spacing:-.06em;}
+
   .spreads {position:relative;isolation:isolate;}
   .spreads .outgoing {position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;}
   .spreads {min-width:0;}
@@ -88,14 +88,21 @@
     .menu__link {font-size:.96rem;}
     .collection>p {margin:0 0 .4rem;font-size:.9rem;}
      .edition {font-size:9.55vw;line-height:1.18;}
-    .peek {padding:0;}
-    .peek {font-size:.88rem;margin-left:-.6rem;}
+    .peek {padding:0;font-size:.88rem;margin-left:-.6rem;}
     .spread__image {aspect-ratio:1.87;}
     .spread img {top:9%;width:83%;left:10%;}
     :is(.spread,.outgoing)[data-scene=nasa] img {width:100%;left:0;top:-19%;}
     .spread__caption {padding-top:.6rem;}
     .menu__meta {display:grid;grid-template-columns:1fr auto;gap:0 .5rem;font-size:.88rem;}
     .menu__meta a:nth-child(2) {grid-column:1/-1;grid-row:2;}
+  }
+  @media(min-width:761px) and (max-width:959px) and (orientation:portrait) {
+    .menu__inner {grid-template-columns:100%;grid-template-rows:auto auto 1fr auto;gap:1rem;}
+    .collection ol {display:grid;grid-template-columns:1fr 1fr;gap:.45rem 0;}
+    .menu .edition {font-size:4.7vw;}
+    .spread__image {aspect-ratio:1.75;}
+    .spread img {top:8%;width:86%;}
+    :is(.spread,.outgoing)[data-scene=nasa] img {top:-24%;}
   }
   @media(max-width:355px) {
     .menu__meta {display:flex;gap:0 1rem;}

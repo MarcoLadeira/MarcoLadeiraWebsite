@@ -14,11 +14,22 @@ try {
   const page = await setup({viewport:{width:1440,height:900}});
   await page.goto(url);
   await page.keyboard.press("Escape");
+  for(const [width,height] of [[320,568],[375,667],[390,844],[768,1024],[820,1180]]) {
+    await page.setViewportSize({width,height});
+    const tab=await page.locator(".reel-link").boundingBox();
+    const word=await page.locator(".hero__word").first().boundingBox();
+    assert.ok(tab.y+tab.height<=word.y,"Film tab covers the name at "+width);
+  }
+  await page.setViewportSize({width:1440,height:900});
   const reel = page.locator(".cinema video");
   assert.equal(await reel.getAttribute("src"), null);
   await page.locator(".reel-link").click();
   await page.waitForFunction(()=>document.querySelector(".cinema video").currentTime>.08);
+  await page.locator(".cinema__cuts button").nth(2).click();
+  await page.locator('.cinema[data-scene="2"]').waitFor();
   await page.keyboard.press("Escape");
+  await page.locator(".cinema").waitFor({state:"hidden"});
+  assert.ok(await page.locator(".reel-link").evaluate(el=>document.activeElement===el));
   await page.waitForFunction(()=>document.querySelector(".cinema video").paused);
   const menu = page.locator("[data-menu-toggle]");
   const close = async ()=>{

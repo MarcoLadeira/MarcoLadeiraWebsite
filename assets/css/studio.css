@@ -42,7 +42,7 @@
   .modes {gap:1.5rem;margin-block:.6rem 1rem;}
   .lesson h3 {font-size:min(12vw,4rem);}
   .lesson h3 br {display:none;} .lesson h3 {text-wrap:balance;}
-  .lesson p {margin-block:1rem;}
+
   .lesson p,.studio__log {max-width:54ch;}
   .cutaway {width:min(100%,29rem);margin:0;}
   .cutaway__count,.cutaway ol {font-size:.82rem;}
@@ -54,7 +54,7 @@
   .studio button {font-size:.95rem;}
   .commands {gap:.7rem;}
   .commands button:first-child {padding-inline:.75rem;}
-  .studio__log {min-height:4.7rem;}
+
 }
 @media(prefers-reduced-motion:no-preference) {
   .lesson:not([hidden]) h3 {animation:edition-in .46s var(--ease-out);}
@@ -83,6 +83,7 @@
 @media(max-width:860px) {
   .routing,.release {width:min(100%,29rem);}
   .studio__note {max-width:54ch;}
+  .lesson p {margin-block:.75rem;}
   .studio__log {margin-top:.7rem;min-height:0;}
   .studio__grid {gap:.6rem;}
   .routing text:not([data-free]) {font-size:29px;}

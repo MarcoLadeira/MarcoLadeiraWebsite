@@ -308,7 +308,7 @@ main { padding-bottom: clamp(4rem, 3rem + 5vw, 8.5rem); }
   :is(.hero__actions a,.epic,.closer .email__address,.show__go,.swap-control):active { transform:scale(.976); }
   .epic .icon, .hero__actions .icon { transition: translate 220ms var(--ease-out); }
   :is(.epic,.hero__actions a):hover .icon { translate: 2px -2px; }
-  .closer .email__copy { transition:translate 210ms var(--ease-out),transform 150ms ease; translate:var(--pull-x,0) var(--pull-y,0); }
+  .closer .email__copy-icon { transition:translate 250ms var(--ease-out); translate:var(--pull-x,0) var(--pull-y,0); }
 }
 .page-home :is(a,button,select):focus-visible { outline:2px solid currentColor; outline-offset:5px; }
 .page-home .handset .pair button:focus-visible { outline-color:#fffa8b; }
@@ -1313,6 +1313,11 @@ html:has(.exposure[open]) { overflow:hidden; }
 }
 @media(prefers-reduced-motion:no-preference) {
   .closer__title { translate:0 calc(-2svh * var(--pass,0)); }
+  .closer .email__address {text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) no-repeat var(--origin,left) bottom/0 2px;
+    transition:background-size .43s var(--ease-out);box-shadow:0 1px var(--line-3);padding-bottom:.09em;}
+  .closer .email__address:is(:hover,:focus-visible) {background-size:100% 2px;}
+  .closer__more a {transition:text-underline-offset .25s var(--ease-out);}
+  .closer__more a:is(:hover,:focus-visible) {text-underline-offset:.42em;}
   .closer .email__copy.is-copied::before { animation:confirmed .36s var(--ease-out); }
   @keyframes confirmed { from { opacity:0; transform:translateY(.4rem) scale(.5); } }
 }
@@ -1587,7 +1592,7 @@ html:has(.exposure[open]) { overflow:hidden; }
 
 .closer__text { max-width: 44ch; color: var(--muted); font-size: var(--fs-lead); line-height: 1.45; margin-bottom: var(--s-5); }
 .closer__more { margin-top: var(--s-6); color: var(--muted); }
-.closer__more a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 0.25em; display: inline-block; padding-block: 0.35rem; }
+.closer__more a { min-height:44px; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-3); text-underline-offset: 0.25em; display: inline-block; padding-block: 0.35rem; }
 @media (hover: hover) { .closer__more a:hover { text-decoration-color: var(--accent); } }
 .email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
 .email__address {

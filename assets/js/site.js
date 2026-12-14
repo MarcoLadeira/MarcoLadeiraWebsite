@@ -9,7 +9,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 function initMasthead() {
   const head = document.querySelector("[data-masthead]");
   if (!head || !("IntersectionObserver" in window)) return;
-  for(const link of document.querySelectorAll(".menu__link,.show__go,.next__link,.hero__actions a,.epic")) {
+  for(const link of document.querySelectorAll(".menu__link,.show__go,.next__link,.hero__actions a,.epic,.closer .email__address")) {
     link.addEventListener("pointerenter",event=>{
       if(reduceMotion.matches || event.pointerType!=="mouse") return;
       const rect=link.getBoundingClientRect();
@@ -63,6 +63,7 @@ function initMenu() {
       last.className = "outgoing";
       last.dataset.scene = previous.dataset.scene;
       const frame = previous.firstElementChild.cloneNode(true);
+      last.setAttribute("aria-hidden","true");
       frame.removeAttribute("data-vt");
       last.append(frame);
       stack.append(last);
