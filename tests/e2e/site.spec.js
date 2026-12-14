@@ -435,6 +435,26 @@ test("charging and forecast controls show the corresponding evidence",async ({pa
   await expect(page.locator(".charge")).toBeHidden();
 });
 
+test("a late charging decode cannot blank or replace a newer comparison",async ({page})=>{
+  let release;
+  const gate=new Promise(resolve=>{ release=resolve; });
+  await page.route("**/img/savetheplanet/charging*", async route=>{
+    await gate;
+    await route.continue();
+  });
+  await page.goto("#show-savetheplanet",{waitUntil:"domcontentloaded"});
+  const plan=page.locator(".plan");
+  await plan.click();
+  await expect(plan).toHaveAttribute("aria-busy","true");
+  await expect(page.locator(".forecast > img")).toBeVisible();
+  await expect(page.locator(".charge")).toBeHidden();
+  await page.locator(".study").click();
+  release();
+  await page.locator(".charge img").evaluate(image=>image.decode());
+  await expect(page.locator(".charge")).toBeHidden();
+  await expect(page.locator(".week")).toBeVisible();
+});
+
 test("observation time, image and source stay matched on rapid keyboard changes",async ({page})=>{
   await page.goto("#show-nasa");
   await page.locator("[data-epic]").press("Enter");

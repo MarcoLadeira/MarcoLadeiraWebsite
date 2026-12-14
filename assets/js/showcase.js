@@ -539,14 +539,44 @@ function compare(scene) {
   const plan=scene.querySelector(".plan");
   const charge=scene.querySelector(".charge");
   plan.hidden=button.hidden=false;
-  function openPlan(open){
+  const image=charge.querySelector("img");
+  const forecast=scene.querySelector(".forecast > img");
+  let generation=0, requested=false;
+  const prepare=()=>{
+    image.loading="eager";
+    return image.decode();
+  };
+  const approaching=new IntersectionObserver(entries=>{
+    if (!entries.some(e=>e.isIntersecting)) return;
+    approaching.disconnect();
+    prepare().catch(()=>{}); // Opening retries decode and reports a failure.
+  },{rootMargin:"80% 0px"});
+  approaching.observe(scene);
+  async function openPlan(open){
+    const id=++generation;
+    requested=open;
+    plan.setAttribute("aria-busy",String(open));
+    if(open) {
+      try { await prepare(); }
+      catch {
+        if(id!==generation) return;
+        requested=false;
+        plan.textContent="Charging plan unavailable";
+        plan.setAttribute("aria-busy","false");
+        return;
+      }
+    }
+    if(id!==generation) return;
+    plan.textContent="Charging plan";
+    plan.setAttribute("aria-busy","false");
     scene.toggleAttribute("data-plan",open);
     plan.setAttribute("aria-pressed",String(open));
+    forecast.setAttribute("aria-hidden",String(open));
     charge.hidden=!open;
   }
   plan.addEventListener("click",()=>{
     if(scene.hasAttribute("data-comparing")) button.click();
-    openPlan(charge.hidden);
+    openPlan(!requested);
   });
   button.addEventListener("click",()=>{
     openPlan(false);
