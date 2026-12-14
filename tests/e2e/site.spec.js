@@ -304,10 +304,14 @@ test("copy email button announces success", async ({ page, context, isMobile, br
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("marcoladeirawork@gmail.com");
 });
 
-test("the wordmark is always visible and always leads home", async ({ page }) => {
+test("the homepage wordmark stays docked until Menu opens and always leads home", async ({ page }) => {
   for (const path of ["", "work/", "work/vesta/", "experience/"]) {
     await page.goto(path);
     const brand = page.locator(".masthead__brand");
+    if (!path) {
+      await expect(brand).toBeHidden();
+      await page.locator("[data-menu-toggle]").click();
+    }
     await expect(brand).toBeVisible();
     await expect(brand).toHaveAttribute("href", "/MarcoLadeiraWebsite/");
   }

@@ -186,7 +186,6 @@ function nasa(p, H) {
         <p>Browse EPIC Earth images, Mars rover photos, near-Earth objects, Astronomy Picture of the Day and NASA’s media library.</p>
         <p>My Express server validates React requests and handles API errors.</p>
         ${go(p)}
-        <p class="caption">Demo retired · Source available</p>
       </div>
     </div>
 </article>`;

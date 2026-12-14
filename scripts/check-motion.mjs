@@ -129,6 +129,7 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await cut.waitFor({ state: "hidden" });
   const picker = page.locator(".chapters");
+  await page.locator("[data-menu-toggle]").click();
   await picker.selectOption("show-oddlings");
   assert.equal(await page.evaluate(() => document.activeElement.id), "show-oddlings");
   assert.equal(await flow.count(), 0);

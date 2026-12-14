@@ -5,7 +5,6 @@ export function studio(){
   return html`<section class="studio" aria-label="Engineering examples" hidden>
     <div class="wrap studio__grid">
       <div class="studio__copy">
-        <p class="studio__note">Independent demos · Fictional cinema, no Fenergo systems or data</p>
         <div class="modes" role="group" aria-label="Engineering examples">
           <button type="button" aria-pressed="true">Events</button>
           <button type="button" aria-pressed="false">AI tools</button>

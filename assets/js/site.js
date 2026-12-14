@@ -143,11 +143,22 @@ function initMenu() {
     }
   }
   function adapt() {
+    if (document.body.classList.contains("page-home")) {
+      label.textContent = menu.hidden ? "Menu" : "Close";
+      toggle.setAttribute("aria-label",menu.hidden ? "Menu" : "Close menu");
+      return;
+    }
     label.textContent = menu.hidden ? narrow.matches ? "Menu" : "Explore" : "Close";
     toggle.setAttribute("aria-label",menu.hidden ? narrow.matches ? "Menu" : "Explore selected work" : "Close menu");
   }
   adapt();
   narrow.addEventListener("change", adapt);
+  head.addEventListener("change",event=>{
+    if (!menu.hidden && event.target.matches(".chapters")) {
+      change(false,false);
+      adapt();
+    }
+  },true);
   toggle.addEventListener("click",()=>{ change(menu.hidden);adapt(); });
   head.addEventListener("keydown",event=>{
     if (menu.hidden) return;

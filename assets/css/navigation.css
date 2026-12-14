@@ -1,3 +1,17 @@
+/* One button on the cover. The full header stays available without JS. */
+@media screen {
+  .page-home .masthead[data-enhanced]:not([data-exploring]) :is(.masthead__brand,.nav__list,.traveller,.nav__cv,.chapter-control),
+  .page-home .masthead[data-enhanced]:not([data-exploring])::before,
+  .page-home .masthead[data-enhanced]:not([data-exploring])::after {display:none;}
+  .page-home .masthead[data-enhanced]:not([data-exploring]) .masthead__inner {justify-content:flex-end;pointer-events:none;animation:none;}
+  .page-home .masthead[data-enhanced]:not([data-exploring]) .nav__toggle {
+    pointer-events:auto;min-height:44px;min-width:48px;justify-content:center;
+    padding:0 1rem;background:var(--paper);color:var(--text);border-radius:24px;
+    box-shadow:0 0 0 1px #84889355;
+  }
+  .page-home .masthead[data-exploring] .chapter-control {display:flex;}
+  @media(max-width:760px){.page-home .masthead[data-exploring] .chapter-control {display:grid;}}
+}
 /* Reserve the header slot. Only the painted bar and its contents contract. */
 @media screen {
   body {padding-top:calc(var(--masthead) + env(safe-area-inset-top));}

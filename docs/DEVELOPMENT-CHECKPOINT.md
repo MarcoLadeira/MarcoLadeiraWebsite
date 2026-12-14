@@ -2,11 +2,13 @@
 
 ## 14 December 2026 · Creative Quality Pass 11
 
-Local branch `pass-11`, validated site `5f6c2bb`. The branch `checkpoint/before-pass-11` preserves `25ab66f`, the starting master and Pages version. The site and review have stayed local. The entries below Pass 11 describe earlier releases.
+Publication update · The homepage now keeps navigation behind Menu until opened. The two requested captions were removed. The checks and recordings below describe the preceding local revision.
+
+Local branch `pass-11`, validated site `5f6c2bb`. The branch `checkpoint/before-pass-11` preserves `25ab66f`, the starting master and Pages version. The review stays local. The entries below Pass 11 describe earlier releases.
 
 - Four project stills unfold into the studio portrait. The title clears the larger preview, and a lighter shirt crop keeps the name readable on phones. The 11.67 s silent film uses the project material and loads when requested. Preserve skip, revisit, deep link, missing image and reduced motion behavior.
 - Keep native scrolling. The adaptive masthead, full-screen explorer, reading progress, pointer hints and case entrances share the site's existing assets. Numbers preview on touch, links navigate and Escape returns focus. Cross-document transitions depend on browser support.
-- Role dates lead to the professional case. The fictional box office demonstrates event replay, supervised tools and product delivery locally. Keep the disclaimer. It uses no employer systems, private data or live AI.
+- Role dates lead to the professional case. The fictional box office demonstrates event replay, supervised tools and product delivery locally. It uses no employer systems, private data or live AI.
 - Under the hood reuses the Vesta to Oddlings shader. Keyboard and drag input also work on the split fallback. Preserve the playable board, Vesta inspection, EPIC dates and the existing Say hello closing portrait.
 
 ### Validation and evidence
