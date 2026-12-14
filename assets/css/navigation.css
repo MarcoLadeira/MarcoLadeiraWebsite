@@ -1,16 +1,30 @@
-/* One button on the cover. The full header stays available without JS. */
+/* The same dock and hit target stay in place as the sheet opens. */
 @media screen {
-  .page-home .masthead[data-enhanced]:not([data-exploring]) :is(.masthead__brand,.nav__list,.traveller,.nav__cv,.chapter-control),
-  .page-home .masthead[data-enhanced]:not([data-exploring])::before,
-  .page-home .masthead[data-enhanced]:not([data-exploring])::after {display:none;}
-  .page-home .masthead[data-enhanced]:not([data-exploring]) .masthead__inner {justify-content:flex-end;pointer-events:none;animation:none;}
-  .page-home .masthead[data-enhanced]:not([data-exploring]) .nav__toggle {
-    pointer-events:auto;min-height:44px;min-width:48px;justify-content:center;
-    padding:0 1rem;background:var(--paper);color:var(--text);border-radius:24px;
+  html.js:not([data-ready]) .masthead:not([data-enhanced]) {visibility:hidden;}
+  .masthead[data-enhanced]:not([data-exploring]) :is(.masthead__brand,.nav__list,.traveller,.nav__cv,.chapter-control,.reading-title),
+  .masthead[data-enhanced]:not([data-exploring])::before,
+  .masthead[data-enhanced]:not([data-exploring])::after {display:none;}
+  .masthead[data-enhanced] .masthead__inner {animation:none;height:var(--masthead);}
+  .masthead[data-enhanced]:not([data-exploring]) .masthead__inner {justify-content:flex-end;pointer-events:none;}
+  .masthead[data-enhanced] .nav__toggle {
+    pointer-events:auto;position:relative;overflow:hidden;height:44px;min-height:44px;width:108px;
+    justify-content:space-between;padding:0 15px;background:var(--paper);color:var(--text);border-radius:24px;
     box-shadow:0 0 0 1px #84889355;
   }
+  .masthead[data-enhanced] .nav__toggle-label {font-size:.96rem;display:block;}
+  .masthead[data-enhanced] .nav__toggle::after {
+    content:"";position:absolute;inset:auto 16px 3px;height:2px;transform-origin:left;
+    background:var(--accent);transform:scaleX(var(--progress,0));
+  }
+  .masthead[data-exploring] .nav__toggle::after {display:none;}
+  .masthead[data-exploring] .nav__toggle {background:#163ebd;color:white;}
+  .masthead .menu__link[aria-current] {color:var(--accent);text-decoration:underline;text-underline-offset:.4em;}
   .page-home .masthead[data-exploring] .chapter-control {display:flex;}
   @media(max-width:760px){.page-home .masthead[data-exploring] .chapter-control {display:grid;}}
+  @media(max-width:355px){.masthead[data-enhanced] .nav__toggle{width:48px;padding:0;justify-content:center;}
+    .masthead[data-enhanced] .nav__toggle-label{display:none;}}
+  .masthead[data-enhanced] .menu {top:calc(var(--masthead) + env(safe-area-inset-top));}
+  .menu[data-folding][hidden] {display:block !important;pointer-events:none;--text:#10121a;--accent:#2044c9;}
 }
 /* Reserve the header slot. Only the painted bar and its contents contract. */
 @media screen {
@@ -136,7 +150,7 @@
   .masthead[data-theme="vesta"],.masthead[data-theme="nasa"],.masthead[data-theme="mechanism-title"] {--light:#293866;}
   /* The outgoing menu belongs to the old page, not the persistent header snapshot. */
   .masthead[data-exploring] {view-transition-name:none;}
-  .masthead[data-exploring]::before {animation:none;}
+
   :root:active-view-transition .case :is(.case__title,.case__stage>.wrap) {animation:none;}
   ::view-transition-old(vt-vesta-title),::view-transition-old(vt-oddlings-title),
   ::view-transition-old(vt-savetheplanet-title),::view-transition-old(vt-nasa-title),
@@ -153,12 +167,24 @@
   .nav__link>span {transition:translate .34s cubic-bezier(.25,1.6,.4,1);}
   .nav__link>span span {transition:transform .32s var(--ease);}
   .nav__link:is(:hover,:focus-visible)>span span {transform:translateY(-100%);}
-  .menu:not([hidden]) {animation:aperture .45s var(--ease) both;}
-  .menu:not([hidden]) .collection li {animation:edition-in .47s var(--ease) calc(var(--i)*48ms) both;}
-  .spread:not([hidden]) .spread__image {animation:lift-in .54s var(--ease);}
+  .masthead[data-exploring]::before {animation:bar-reveal .38s var(--ease) both;}
+  @keyframes bar-reveal {from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+  .masthead[data-enhanced] .nav__toggle {transition:background .28s,color .28s,box-shadow .3s;}
+  .masthead[data-enhanced] .nav__toggle:active {scale:.97;}
+  .nav__toggle-bars {transition:rotate .46s var(--ease);}
+  [aria-expanded=true] .nav__toggle-bars {rotate:90deg;}
+  @media(hover:hover) {
+    .masthead[data-enhanced] .nav__toggle:hover {background:#173db5;color:white;box-shadow:0 6px 20px #142b7026;}
+    .nav__toggle[aria-expanded=false]:hover .nav__toggle-bars span:last-child {transform:translateX(6px) scaleX(.55);}
+  }
+  .masthead[data-exploring] :is(.masthead__brand,.chapter-control,.menu__list) {animation:ink-in .42s .07s var(--ease) both;}
+  .menu:not([hidden]) .menu__meta {animation:ink-in .44s .25s var(--ease) both;}
+  .menu:not([hidden]) .collection li {animation:edition-in .53s var(--ease) calc(.09s + var(--i)*48ms) both;}
+  .menu:not([hidden]) .spread:not([hidden]) .spread__image {animation:lift-in .58s var(--ease) both;}
+  @keyframes ink-in {from{opacity:0;translate:0 9px;}}
   .spread img {transition:scale .55s var(--ease);}
   .spread:hover img {scale:1.06;}
-  @keyframes aperture {from{clip-path:inset(0 0 98% round 0 0 50% 50%)}to{clip-path:inset(0)}}
-  @keyframes edition-in {from{clip-path:inset(0 0 100%);translate:0 .9rem;}to{clip-path:inset(0)}}
-  @keyframes lift-in {from{clip-path:inset(25% 0);translate:0 calc(6% * var(--side));}to{clip-path:inset(0)}}
+  @keyframes edition-in {from{clip-path:inset(0 0 100%);translate:0 1.1em;opacity:.1;}to{clip-path:inset(0);translate:0;}}
+  @keyframes lift-in {from{clip-path:inset(0 0 0 95%);translate:0 calc(5% * var(--side));scale:.94;rotate:calc(3deg * var(--side));}to{clip-path:inset(0);}}
+
 }

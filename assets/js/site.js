@@ -120,14 +120,49 @@ function initMenu() {
     row.addEventListener("focusin",()=>preview(i));
     row.addEventListener("click",()=>preview(i));
   });
-  const narrow = matchMedia("(max-width:760px)");
+  const current = list.querySelector("[aria-current]");
+  for (const link of menu.querySelectorAll(".menu__link")) {
+    if (link.href === current?.href) link.setAttribute("aria-current","page");
+  }
+  // Start reversals at the current edge, even if the previous sweep is unfinished.
+  let sweep, fade;
+  function reveal(open, animate) {
+    const button = toggle.getBoundingClientRect();
+    const x = button.left + button.width/2;
+    const origin = " at " + x + "px 0px)";
+    const folded = "circle(0px" + origin;
+    const full = "circle(" + Math.ceil(Math.hypot(innerWidth,innerHeight)) + "px" + origin;
+    const from = sweep ? getComputedStyle(menu).clipPath : open ? folded : full;
+    sweep?.cancel();
+    sweep = null;
+    menu.removeAttribute("data-folding");
+    fade?.cancel();
+    menu.inert = !open;
+    menu.hidden = !open;
+    if (!animate || reduceMotion.matches || !menu.animate) return;
+    if (!open) {
+      menu.setAttribute("data-folding","");
+      fade = menu.firstElementChild.animate([{opacity:1},{opacity:0,translate:"0 -12px"}],{
+        duration:155,easing:"ease-in",fill:"forwards"
+      });
+    }
+    const motion = sweep = menu.animate([{clipPath:from},{clipPath:open ? full : folded}],{
+      duration:open ? 540 : 320, easing:open ? "cubic-bezier(.16,.83,.21,1)" : "cubic-bezier(.53,.04,.32,1)"
+    });
+    motion.onfinish = ()=>{
+      if (motion !== sweep) return;
+      menu.removeAttribute("data-folding");
+      fade?.cancel();
+      sweep = null;
+    };
+  }
   function change(open,restore=true) {
     if (menu.hidden === !open) return;
     toggle.setAttribute("aria-expanded",String(open));
-    label.textContent = open ? "Close" : narrow.matches ? "Menu" : "Explore";
+    label.textContent = open ? "Close" : "Menu";
     head.toggleAttribute("data-exploring",open);
     root.toggleAttribute("data-menu-open",open);
-    menu.hidden = !open;
+    reveal(open,restore);
     for (const el of rest) el.inert = open;
     if (open) {
       head.setAttribute("role","dialog");
@@ -143,16 +178,9 @@ function initMenu() {
     }
   }
   function adapt() {
-    if (document.body.classList.contains("page-home")) {
-      label.textContent = menu.hidden ? "Menu" : "Close";
-      toggle.setAttribute("aria-label",menu.hidden ? "Menu" : "Close menu");
-      return;
-    }
-    label.textContent = menu.hidden ? narrow.matches ? "Menu" : "Explore" : "Close";
-    toggle.setAttribute("aria-label",menu.hidden ? narrow.matches ? "Menu" : "Explore selected work" : "Close menu");
+    toggle.setAttribute("aria-label",menu.hidden ? "Menu" : "Close menu");
   }
   adapt();
-  narrow.addEventListener("change", adapt);
   head.addEventListener("change",event=>{
     if (!menu.hidden && event.target.matches(".chapters")) {
       change(false,false);

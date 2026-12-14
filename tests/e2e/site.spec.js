@@ -138,9 +138,10 @@ test("homepage: the completed AI initiative is shown as completed and the curren
 test("primary navigation marks the current section and the CV is a separate action", async ({ page, isMobile }) => {
   test.skip(isMobile, "Desktop navigation");
   await page.goto("work/vesta/");
-  const nav = page.getByRole("navigation", { name: "Main" });
+  await page.getByRole("button",{name:"Menu",exact:true}).click();
+  const nav = page.locator("[data-menu]");
   await expect(nav.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "page");
-  await expect(nav.getByRole("link", { name: "Download CV (PDF)" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Download CV" })).toBeVisible();
 });
 
 test("mobile menu opens, focuses the first link, closes with Escape and returns focus", async ({ page, isMobile }) => {
@@ -304,14 +305,12 @@ test("copy email button announces success", async ({ page, context, isMobile, br
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("marcoladeirawork@gmail.com");
 });
 
-test("the homepage wordmark stays docked until Menu opens and always leads home", async ({ page }) => {
+test("the wordmark stays docked on every page until Menu opens and always leads home", async ({ page }) => {
   for (const path of ["", "work/", "work/vesta/", "experience/"]) {
     await page.goto(path);
     const brand = page.locator(".masthead__brand");
-    if (!path) {
-      await expect(brand).toBeHidden();
-      await page.locator("[data-menu-toggle]").click();
-    }
+    await expect(brand).toBeHidden();
+    await page.getByRole("button",{name:"Menu",exact:true}).click();
     await expect(brand).toBeVisible();
     await expect(brand).toHaveAttribute("href", "/MarcoLadeiraWebsite/");
   }
@@ -337,14 +336,10 @@ test("focus moving into the masthead never scrolls the page", async ({ page, isM
   await page.evaluate(() => window.scrollTo(0, 1200));
   await page.waitForTimeout(100);
   const before = await page.evaluate(() => window.scrollY);
-  if (isMobile) {
-    await page.locator(".nav__toggle").click();
-    await page.locator(".nav__toggle").click();
-  } else {
-    await page.locator(".nav__list a").first().focus();
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Shift+Tab");
-  }
+  await page.locator(".nav__toggle").click();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Escape");
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
