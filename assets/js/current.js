@@ -102,13 +102,9 @@ const plate = source.querySelector(".run__screen > img");
 const phone = target.querySelector(".handset > img");
 let controller;
 
-function mount() {
-  if (controller || reduced.matches || !window.ResizeObserver) return;
-  const canvas = document.createElement("canvas");
-  canvas.setAttribute("aria-hidden","true");
-  canvas.className = "current";
+function surface(canvas) {
   const gl = canvas.getContext("webgl2",{alpha:false, antialias:false,depth:false,powerPreference:"low-power"});
-  if (!gl) return stop();
+  if (!gl) return null;
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]) {
     const shader = gl.createShader(type);
@@ -120,7 +116,7 @@ function mount() {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
     gl.deleteProgram(program);
-    return stop();
+    return null;
   }
   gl.useProgram(program);
   const u = Object.fromEntries(["plate","phone","time","aspect","fromImage","toImage"]
@@ -136,6 +132,17 @@ function mount() {
   });
   gl.uniform1i(u.fromImage,0);
   gl.uniform1i(u.toImage,1);
+  return {gl,program,u,images,maps};
+}
+
+function mount() {
+  if (controller || reduced.matches || !window.ResizeObserver) return;
+  const canvas = document.createElement("canvas");
+  canvas.setAttribute("aria-hidden","true");
+  canvas.className = "current";
+  const art = surface(canvas);
+  if (!art) return stop();
+  const {gl,program,u,images,maps} = art;
   controller = new AbortController();
   const {signal} = controller;
   let width, height, lastPaint=0, slow=0, limited=false;
@@ -277,3 +284,105 @@ if (window.IntersectionObserver) {
 reduced.addEventListener("change",()=>reduced.matches ? stop() : mount());
 window.addEventListener("pagehide",stop);
 window.addEventListener("pageshow",e=>{ if(e.persisted) mount(); });
+
+// The last print uses the same shader, textures and timeline as the project handoff.
+// The extra surface is allocated on approach and renders only when the input changes.
+function installation(scene) {
+  const panel = scene.querySelector(".emulsion");
+  const input = scene.querySelector("input");
+  const note = scene.querySelector("p");
+  const initial = note.textContent;
+  let visible = false, art, failed = false;
+  function dispose() {
+    cancel(paint);
+    if (!art) return;
+    const {gl,maps,program} = art;
+    art = null;
+    gl.canvas.remove();
+    for (const map of maps) gl.deleteTexture(map);
+    gl.deleteProgram(program);
+    note.textContent = initial;
+  }
+  function fallback() {
+    failed = true;
+    dispose();
+    note.textContent = "Compare the two source images with a straight cut.";
+  }
+  function paint() {
+    if (!visible || failed || !art || document.hidden) return;
+    const {gl,u} = art;
+    const canvas = gl.canvas;
+    const aspect = panel.clientWidth / Math.max(1,panel.clientHeight);
+    const ratio = Math.min(1.6,devicePixelRatio,1100/panel.clientWidth);
+    const width = Math.round(panel.clientWidth*ratio);
+    const height = Math.round(panel.clientHeight*ratio);
+    if (canvas.width!==width || canvas.height!==height) {
+      canvas.width=width;
+      canvas.height=height;
+      gl.viewport(0,0,width,height);
+    }
+    const w = Math.min(aspect*.84,1.3);
+    gl.uniform4fv(u.plate,[aspect*.5,.5,w,w*760/1200]);
+    gl.uniform4fv(u.phone,[aspect*.5,.5,.4,.85]);
+    gl.uniform1f(u.time,input.valueAsNumber/100);
+    gl.uniform1f(u.aspect,aspect);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  function prepare() {
+    if (!visible || failed || art || reduced.matches || document.hidden) return;
+    if (![plate,phone].every(img=>img.complete && img.naturalWidth)) return;
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden","true");
+    art = surface(canvas);
+    if (!art) return fallback();
+    const {gl} = art;
+    canvas.addEventListener("webglcontextlost",fallback,{once:true});
+    try {
+      [plate,phone].forEach((img,i)=>{
+        gl.activeTexture(gl.TEXTURE0+i);
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+        gl.generateMipmap(gl.TEXTURE_2D);
+      });
+      paint();
+    } catch { return fallback(); }
+    panel.append(canvas);
+    note.textContent="Drag to bend the boundary between the same two images used in the scroll transition.";
+  }
+  function update() {
+    panel.style.setProperty("--cut",input.value+"%");
+    input.setAttribute("aria-valuetext",input.value+"% toward ONE Oddlings");
+    request(paint);
+  }
+  function drag(e) {
+    const rect=panel.getBoundingClientRect();
+    input.value=Math.round(100*clamp((e.clientX-rect.x)/rect.width));
+    update();
+  }
+  panel.addEventListener("pointerdown",e=>{
+    if (!e.isPrimary || e.button!==0) return;
+    input.focus({preventScroll:true});
+    panel.setPointerCapture(e.pointerId);
+    drag(e);
+  });
+  panel.addEventListener("pointermove",e=>{ if (panel.hasPointerCapture(e.pointerId)) drag(e); });
+  input.addEventListener("input",update);
+  input.parentElement.hidden=false;
+  update();
+  if (!window.IntersectionObserver || !window.ResizeObserver) return;
+  for (const img of [plate,phone]) {
+    img.addEventListener("load",prepare);
+    img.addEventListener("error",fallback);
+  }
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if (!visible) return dispose();
+    plate.loading=phone.loading="eager";
+    prepare();
+  },{rootMargin:"140px"}).observe(panel);
+  new ResizeObserver(()=>request(paint)).observe(panel);
+  reduced.addEventListener("change",()=>reduced.matches?dispose():prepare());
+  window.addEventListener("pagehide",dispose);
+  window.addEventListener("pageshow",prepare);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden){prepare();request(paint);} });
+}
+installation(document.querySelector(".mechanism"));

@@ -128,6 +128,7 @@ ${(p.preload || []).map((src) => html`<link rel="preload" href="${url(src)}" as=
 <link rel="stylesheet" href="${v("assets/css/site.css")}">
 ${p.path === "" ? html`<link rel="stylesheet" href="${v("assets/css/folio.css")}">` : ""}
 <link rel="stylesheet" href="${v("assets/css/navigation.css")}">
+${p.path==="" || p.path.startsWith("work/") ? html`<link rel="stylesheet" href="${v("assets/css/editions.css")}">` : ""}
 ${exhibits ? html`<link rel="stylesheet" href="${v("assets/css/studio.css")}">
 <script type="module" src="${v("assets/js/studio.js")}"></script>` : ""}
 <script type="module" src="${v("assets/js/site.js")}"></script>

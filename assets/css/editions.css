@@ -1,0 +1,98 @@
+/* Two exposures in the last print. Its bevel and resting angle match the cover. */
+.mechanism {position:relative;background:#173db5;color:#fff;overflow:clip;isolation:isolate;}
+.mechanism__grid {display:grid;grid-template-columns:37% 56%;gap:7%;min-height:89svh;align-items:center;padding-block:8vw;}
+.mechanism h2 {color:white;font:540 clamp(3rem,8vw,8.35rem)/.93 var(--display);letter-spacing:-.071em;}
+.mechanism p {margin-block:2rem 1.65rem;max-width:31ch;font-size:clamp(1.05rem,1.42vw,1.45rem);line-height:1.43;text-wrap:pretty;}
+.mechanism label {display:grid;grid-template-columns:1fr auto;font-weight:540;max-width:24rem;}
+.mechanism input {grid-column:span 2;width:100%;height:44px;accent-color:white;cursor:ew-resize;margin:0;}
+.mechanism input:focus-visible {outline-color:white;}
+.print-holder {position:relative;transform:perspective(1200px) rotateY(-12deg) rotateZ(5deg);transform-style:preserve-3d; margin-right:4%;}
+.print-holder::before {content:"";position:absolute;inset:-1px;transform:translate3d(6px,7px,-5px);background:#8aa7ff; box-shadow:0 35px 75px -24px #010f46bf;}
+.emulsion {position:relative;aspect-ratio:1.35;isolation:isolate;overflow:clip;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;}
+.emulsion>* {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.emulsion span {background:#e2e8f2;display:grid;place-items:center;}
+.emulsion span:first-child img {width:86%;}
+.emulsion span+span {background:#fbeaca;clip-path:inset(0 0 0 calc(100% - var(--cut,50%)));}
+.emulsion span+span img {position:absolute;height:87%;width:auto;right:12%;}
+@media(max-width:860px) {
+  .mechanism__grid {grid-template-columns:100%;min-height:0;padding-block:3rem 4rem;gap:1.25rem;}
+  .mechanism__words {display:contents;}
+  .mechanism h2 {font-size:clamp(2.5rem,12.55vw,6.8rem);}
+  .mechanism h2 br {display:none;}
+  .mechanism p {margin:0; max-width:42ch;}
+  .mechanism label {grid-row:4;width:100%;margin:auto;}
+  .print-holder {margin:5% 7% 5% 3%;}
+  .emulsion {aspect-ratio:1.13;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .studio .cutaway {transform:translateY(calc(10% * var(--exit-print,0))) rotate(calc(-8deg * var(--exit-print,0)));}
+  .studio .layer {translate:0 calc((2 - var(--index,1)) * 35px * var(--exit-print,0));}
+  .studio .layer:nth-of-type(3) {--index:0;}
+  .studio .layer:first-of-type {--index:4;}
+  .work-section__head {background:linear-gradient(#e2ebfb,#edf1f9);}
+  .show--vesta .bench {scale:calc(.83 + .17 * var(--enter-print,1));}
+  .mission .show__screen {rotate:calc(6deg * var(--exit-print,0));scale:calc(1 - .16 * var(--exit-print,0));}
+  .caps-section .tracks {transform-origin:right;rotate:calc((1 - var(--enter-print,1))*-14deg);}
+  .caps-section .evidence {translate:0 calc(12% * var(--exit-print,0));}
+  .print-holder {
+    --approach:calc(1 - var(--enter-print,1)); --depart:var(--exit-print,0);
+    transform:perspective(1200px) rotateY(calc(-12deg + 48deg * var(--approach) - 48deg * var(--depart)))
+      rotateZ(calc(5deg + 9deg * var(--approach) - 19deg * var(--depart)));
+    translate:calc(-43% * var(--depart)) calc(20% * var(--depart) - 11% * var(--approach));
+  }
+  .mechanism:focus-within .print-holder,.print-holder:has(.emulsion:active) {--approach:0;--depart:0;}
+  .closer__portrait {clip-path:inset(0 calc(36% * (1 - var(--enter-print,1))) 0);rotate:calc(-6deg * (1 - var(--enter-print,1)));}
+  @media(max-width:860px) { .print-holder {translate:0; } }
+}
+
+/* Each project uses its own stage and type treatment, with the same reading measure below. */
+.case {--paper:#e4edfc;--ink:#123b9e;}
+.case--vesta {--paper:#e6eaf2;--ink:#14213e;}
+.case--oddlings {--paper:#fff1d2;--ink:#253781;}
+.case--savetheplanet {--paper:#dcece1;--ink:#0b4933;}
+.case--nasa {--paper:#e0eaf7;--ink:#0c2952;}
+.case .case__head {background:var(--paper);padding-top:clamp(2rem,5.5vw,7.2rem);}
+.case .case__title {font:560 min(11vw,12rem)/.98 var(--display);color:var(--ink);letter-spacing:-.072em;}
+.case--fenergo .case__title {font-size:min(8.65vw,9.1rem);}
+.case--nasa .case__title {font-size:min(8.35vw,8.85rem);}
+.case--vesta .case__title {font-size:min(16vw,16.5rem);}
+.case--oddlings .case__title {font-weight:690;}
+.case .case__lede {letter-spacing:-.024em;text-wrap:pretty;line-height:1.36;max-width:50ch;}
+.case .case__stage {overflow-x:clip;margin-top:clamp(2rem,4vw,4.7rem);border:0;}
+.case--vesta .case__stage {background:#10182b;color:white;}
+.case--vesta .case__stage .caption,.case--vesta .clip__toggle {color:#e1e9fa;}
+.case--oddlings .case__stage {background:#f8eaca;}
+.case--nasa .case__stage {background:#061427;}
+.case .case__head>.wrap:last-child {padding-bottom:2rem;}
+.case--fenergo .case__stage {background:var(--bg);padding-block:3rem;}
+.case .next {overflow:clip;}
+.case .next__preview {aspect-ratio:1.72;}
+.case .next__preview.evidence--nasa {background:#061427;}
+.case .next__preview.evidence--nasa img {transform:rotate(5deg);top:7%;}
+@media(min-width:960px) {
+  .case--vesta .case__head>.wrap:first-child {display:grid;grid-template-columns:1.02fr 1fr;gap:1.2rem 6%;align-items:end;}
+  .case--vesta .case__head .crumb {grid-column:span 2;margin-bottom:0;}
+  .case--vesta .case__lede {padding-bottom:.65em;}
+  .case--nasa .case__title {max-width:12ch;}
+  .case--nasa .case__head>.wrap:first-child {display:grid;grid-template-columns:51fr 45fr;gap:0 4%;align-items:end;}
+  .case--nasa .crumb {grid-column:span 2;}
+  .case--nasa .case__lede {padding-bottom:.3em;}
+}
+@media(max-width:760px) {
+  .case .case__title {font-size:13.6vw;}
+  .case--vesta .case__title {font-size:26vw;}
+  .case--savetheplanet .case__title {font-size:11.85vw;}
+  .case--nasa .case__title,.case--fenergo .case__title {font-size:15vw;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .case {--gate:inset(0 0 45% 0);--angle:-4deg;}
+  .case--vesta {--gate:inset(0 34%);--angle:4deg;}
+  .case--savetheplanet {--gate:inset(65% 0 0 round 50% 50% 0 0);--angle:0deg;}
+  .case--nasa {--gate:inset(0 26% 0 26% round 50%);--angle:8deg;}
+  .case .case__stage>.wrap {animation:develop .8s var(--ease-out) both;}
+  .case .case__title {animation:headline .62s var(--ease-out);}
+  .case .next__preview {transition:rotate .62s var(--ease-out);}
+  .case .next__link:is(:hover,:focus-visible) .next__preview {rotate:-2deg;}
+  @keyframes headline {from{clip-path:inset(0 0 80%);translate:0 .18em;}to{clip-path:inset(0 0 -12%);}}
+  @keyframes develop {from{clip-path:var(--gate);rotate:var(--angle);scale:.94;}to{clip-path:inset(-20%);}}
+}

@@ -56,6 +56,7 @@
   .menu__meta {justify-content:space-between;}
   .menu__meta a,.menu__link {display:flex;min-height:44px;align-items:center;gap:.45rem;letter-spacing:-.02em;font-weight:530;}
   .menu a:hover,.menu__link:hover {color:var(--accent);}
+  .collection ol {list-style:none;padding:0;}
   .collection>p {font-size:1.12rem;color:var(--muted);margin:0 0 1.5rem .35em;}
   .collection li {display:flex;align-items:center;gap:1vw;}
   .collection li[data-active] {color:var(--accent);}
@@ -118,6 +119,9 @@
   .masthead::before { transition:height .32s var(--ease),box-shadow .3s ease; }
   .masthead[data-scrolled]::before {box-shadow:0 1px 0 #55607526;}
   /* Switch light and dark inks atomically. Ease the lit edge in the new palette. */
+  .masthead[data-enter-tone]::before {animation:paper-in .48s ease-out;}
+  .masthead[data-theme="vesta"],.masthead[data-theme="nasa"],.masthead[data-theme="mechanism-title"] {--light:#293866;}
+  @keyframes paper-in {from {background-color:var(--light,#e1e7eb);}to{background-color:var(--paper);}}
   .masthead[data-theme]::after {transition:top .32s var(--ease),height .32s var(--ease),background-color .42s ease;}
   @media(min-width:761px) and (max-width:940px) { .edition {font-size:5.1vw;} }
   @media(max-width:355px) { .edition {font-size:9.1vw;} }

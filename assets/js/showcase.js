@@ -555,6 +555,11 @@ function chapters() {
       const section = sections[index];
       const slug = targets[index].id.replace(/^show-/, "");
       header.parentElement.dataset.theme = section.matches(".fen") ? "fenergo" : slug;
+      const mast = header.parentElement;
+      if (!reduced.matches && scrollY > 0) {
+        mast.removeAttribute("data-enter-tone");
+        request(() => mast.setAttribute("data-enter-tone",""));
+      }
       const active = section.matches(".fen") ? "Experience" : section.matches(".show") ? "Work" :
         section.matches(".closer") ? "Contact" : "";
       for(const link of header.querySelectorAll(".nav__link")) {
@@ -689,6 +694,23 @@ if (window.IntersectionObserver && window.ResizeObserver) {
     copy.style.removeProperty("--pull-x");
     copy.style.removeProperty("--pull-y");
   });
+  // Match the position of each physical print to the next chapter.
+  const joins = [
+    [".studio", ".show--vesta"],
+    [".mission", ".caps-section"],
+    [".caps-section", ".mechanism"],
+    [".mechanism", ".closer"]
+  ];
+  for (const [from,to] of joins) {
+    const outgoing=document.querySelector(from);
+    const incoming=document.querySelector(to);
+    if (!outgoing || !incoming) continue;
+    watch(incoming,rect=>{
+      const phase=ease((innerHeight-rect.top)/innerHeight).toFixed(3);
+      outgoing.style.setProperty("--exit-print",phase);
+      incoming.style.setProperty("--enter-print",phase);
+    });
+  }
   indexEvidence();
   inspectEarth();
   chapters();
@@ -897,7 +919,7 @@ function actionHints() {
   document.body.append(hint);
   const clear=()=>{hint.hidden=true;};
   for(const [selector,action] of [
-    [".reel-link","Play"],[".globe.inspectable","Inspect"],[".evidence","View case"],
+    [".emulsion","Drag"],[".reel-link","Play"],[".globe.inspectable","Inspect"],[".evidence","View case"],
     [".show--vesta video","Play"],[".run__view","Inspect"]
   ]){
     document.querySelectorAll(selector).forEach(el=>{

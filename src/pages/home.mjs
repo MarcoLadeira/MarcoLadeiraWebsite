@@ -175,6 +175,24 @@ ${fenergoSummary()}
 
 ${capabilityList()}
 
+<section class="mechanism" aria-labelledby="mechanism-title">
+  <div class="wrap mechanism__grid">
+    <div class="mechanism__words">
+      <h2 id="mechanism-title">Under <br>the hood</h2>
+      <p>Two project images, one transition. Compare the source frames.</p>
+      <label hidden><span>Vesta</span><span>ONE Oddlings</span>
+        <input type="range" min="0" max="100" value="48" aria-label="Blend Vesta into ONE Oddlings">
+      </label>
+    </div>
+    <div class="print-holder">
+      <div class="emulsion" aria-hidden="true">
+        <span aria-hidden="true"><img src="${url(srcFor(byslug.vesta.stage.main,720))}" alt="" width="720" height="456" loading="lazy"></span>
+        <span aria-hidden="true"><img src="${url(srcFor(byslug.oddlings.stage.hero.phone,390))}" alt="" width="390" height="844" loading="lazy"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section class="section closer" id="contact" aria-labelledby="contact-title">
   <div class="wrap closer__grid">
