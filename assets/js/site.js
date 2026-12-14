@@ -1,3 +1,5 @@
+import { request, clamp } from "./director.js?v=7";
+
 // Progressive enhancement for every page. The site is fully usable without this file:
 // content is visible by default, links are real links and the menu is reachable.
 const root = document.documentElement;
@@ -29,53 +31,146 @@ function initMasthead() {
   new IntersectionObserver(([e]) => head.toggleAttribute("data-scrolled", !e.isIntersecting)).observe(sentinel);
 }
 
-/* ---------- Mobile menu: disclosure with Escape, focus return and no trap ---------- */
+/* One scroll clock, one header. Compression changes its paint, never the document height. */
 function initMenu() {
-  const toggle = document.querySelector("[data-menu-toggle]");
-  const menu = document.querySelector("[data-menu]");
-  if (!toggle || !menu) return;
+  const head = document.querySelector("[data-masthead]");
+  const menu = head.querySelector("[data-menu]");
+  const toggle = head.querySelector("[data-menu-toggle]");
   const label = toggle.querySelector(".nav__toggle-label");
-  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
-  let closing;
-  const open = () => {
-    clearTimeout(closing);
-    menu.hidden = false;
-    menu.removeAttribute("data-closing");
-    menu.setAttribute("data-open", "");
-    toggle.setAttribute("aria-expanded", "true");
-    label.textContent = "Close";
-    document.body.style.overflow = "hidden";
-    menu.querySelector("a")?.focus({ preventScroll: true });
-  };
-  const close = ({ restoreFocus = true } = {}) => {
-    if (!isOpen()) return;
-    toggle.setAttribute("aria-expanded", "false");
-    label.textContent = "Menu";
-    document.body.style.overflow = "";
-    menu.removeAttribute("data-open");
-    const done = () => {
-      menu.hidden = true;
-      menu.removeAttribute("data-closing");
-    };
-    if (reduceMotion.matches) done();
-    else {
-      menu.setAttribute("data-closing", "");
-      closing = setTimeout(done, 200);
+  const list = head.querySelector(".nav__list");
+  const links = [...list.querySelectorAll("a")];
+  const article = document.querySelector(".case");
+  const screens = [...menu.querySelectorAll(".spread")];
+  const rows = [...menu.querySelectorAll(".collection li")];
+  const rest = [...document.querySelectorAll("main, .footer, .skip")];
+  const bar = document.createElement("i");
+  bar.className = "traveller";
+  bar.setAttribute("aria-hidden", "true");
+  list.after(bar);
+  if (article) {
+    const title = document.createElement("span");
+    title.className = "reading-title";
+    title.textContent = article.querySelector("h1").textContent;
+    head.querySelector(".masthead__brand").after(title);
+  }
+  let pivot = 0;
+  function paint() {
+    const y = Math.max(0,scrollY);
+    const total = document.documentElement.scrollHeight - innerHeight;
+    if (menu.hidden && (y < 50 || y - pivot > 26 || y - pivot < -32)) {
+      head.dataset.size = y < 50 ? "full" : y > pivot ? "small" : "return";
+      pivot = y;
     }
-    if (restoreFocus) toggle.focus({ preventScroll: true });
-  };
-  toggle.addEventListener("click", () => (isOpen() ? close() : open()));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen()) close();
+    head.style.setProperty("--progress",clamp(y/Math.max(1,total)));
+  }
+  function queue() { request(paint); }
+  paint();
+  addEventListener("scroll",queue,{passive:true});
+  addEventListener("resize",queue);
+  addEventListener("pageshow",queue);
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+
+  function slide(link) {
+    if (!link) return bar.style.opacity = "0";
+    bar.style.width = link.firstElementChild.offsetWidth + "px";
+    bar.style.transform = "translateX(" + (link.offsetLeft + link.firstElementChild.offsetLeft) + "px)";
+    bar.style.opacity = "1";
+  }
+  for (const link of links) {
+    link.dataset.label = link.textContent;
+    const mask = document.createElement("span");
+    const text = document.createElement("span");
+    text.textContent = link.dataset.label;
+    const twin = text.cloneNode(true);
+    twin.setAttribute("aria-hidden","true");
+    mask.append(text,twin);
+    link.replaceChildren(mask);
+    link.addEventListener("pointerenter",()=>slide(link));
+    link.addEventListener("focus",()=>slide(link));
+    link.addEventListener("pointermove",e=>{
+      if (e.pointerType !== "mouse" || reduceMotion.matches) return;
+      const r = link.getBoundingClientRect();
+      mask.style.translate = (e.clientX-r.left-r.width/2)*.08+"px 0";
+    });
+    link.addEventListener("pointerleave",()=>mask.style.removeProperty("translate"));
+  }
+  list.addEventListener("pointerleave",()=>slide(null));
+  list.addEventListener("focusout",()=>slide(null));
+
+  let selected = -1;
+  function preview(i) {
+    if (selected === i) return;
+    menu.style.setProperty("--side",i < selected ? "-1" : "1");
+    selected = i;
+    const screen = screens[i];
+    const picture = screen.querySelector("img");
+    if (!picture.hasAttribute("src")) {
+      picture.addEventListener("error",()=>{picture.hidden=true;screen.setAttribute("data-missing","");});
+      picture.src = picture.dataset.src;
+    }
+    screens.forEach((s,j)=>{
+      s.hidden = i!==j;
+      rows[j].toggleAttribute("data-active",i===j);
+      rows[j].querySelector("button").setAttribute("aria-pressed",String(i===j));
+    });
+    menu.dataset.theme = screen.dataset.scene;
+  }
+  rows.forEach((row,i)=>{
+    row.addEventListener("pointerenter",e=>{ if (e.pointerType==="mouse") preview(i); });
+    row.addEventListener("focusin",()=>preview(i));
+    row.addEventListener("click",()=>preview(i));
   });
-  // Keyboard focus leaving the menu (and the toggle) closes it rather than trapping it.
-  menu.addEventListener("focusout", (e) => {
-    if (isOpen() && e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) close({ restoreFocus: false });
+  const narrow = matchMedia("(max-width:760px)");
+  function change(open,restore=true) {
+    if (menu.hidden === !open) return;
+    toggle.setAttribute("aria-expanded",String(open));
+    label.textContent = open ? "Close" : narrow.matches ? "Menu" : "Explore";
+    head.toggleAttribute("data-exploring",open);
+    root.toggleAttribute("data-menu-open",open);
+    menu.hidden = !open;
+    for (const el of rest) el.inert = open;
+    if (open) {
+      head.setAttribute("role","dialog");
+      head.setAttribute("aria-modal","true");
+      head.setAttribute("aria-label","Site and project navigation");
+      const i = screens.findIndex(s=>s.dataset.scene===head.dataset.theme);
+      preview(Math.max(i,0));
+      menu.scrollTop = 0;
+      menu.querySelector(".menu__link").focus({preventScroll:true});
+    } else {
+      for (const a of ["role","aria-modal","aria-label"]) head.removeAttribute(a);
+      if (restore) toggle.focus({preventScroll:true});
+    }
+  }
+  function adapt() {
+    label.textContent = menu.hidden ? narrow.matches ? "Menu" : "Explore" : "Close";
+    toggle.setAttribute("aria-label",menu.hidden ? narrow.matches ? "Menu" : "Explore selected work" : "Close menu");
+  }
+  adapt();
+  narrow.addEventListener("change", adapt);
+  toggle.addEventListener("click",()=>{ change(menu.hidden);adapt(); });
+  head.addEventListener("keydown",event=>{
+    if (menu.hidden) return;
+    if (event.key==="Escape") { event.preventDefault();change(false);adapt(); }
+    if (event.key!=="Tab") return;
+    const focusable = [...head.querySelectorAll("button,a,select")].filter(el=>el.getClientRects().length);
+    const edge = event.shiftKey ? focusable[0] : focusable.at(-1);
+    if (document.activeElement===edge) {
+      event.preventDefault();
+      (event.shiftKey ? focusable.at(-1) : focusable[0]).focus();
+    }
   });
-  menu.addEventListener("click", (e) => {
-    if (e.target.closest("a")) close({ restoreFocus: false });
+  head.addEventListener("click",event=>{
+    const a=event.target.closest("a");
+    if (!a || menu.hidden || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    if (a.hasAttribute("download") || a.protocol==="mailto:" || a.href===location.href) {
+      change(false);
+      adapt();
+    }
   });
-  window.matchMedia("(min-width: 761px)").addEventListener?.("change", (e) => e.matches && close({ restoreFocus: false }));
+  addEventListener("pageshow",()=>{change(false);adapt();});
+  addEventListener("pagehide",()=>{change(false,false);adapt();});
+  head.setAttribute("data-enhanced","");
 }
 
 /* ---------- Reveals: once, only below the fold, never hiding content without JS ---------- */
@@ -237,8 +332,10 @@ function initTransitions() {
     if (!transition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const slug = (entry?.url || "").match(/\/work\/([a-z]+)\/?(?:[?#].*)?$/)?.[1];
     if (!slug) return;
-    const pic = [...document.querySelectorAll(`[data-vt="${slug}"]`)].find(visible);
-    const title = [...document.querySelectorAll(`[data-vt-title="${slug}"]`)].find(visible);
+    if (document.querySelector(".case--"+slug)) return;
+    const scope = document.querySelector('.menu:not([hidden])') || document;
+    const pic = [...scope.querySelectorAll(`[data-vt="${slug}"]`)].find(visible);
+    const title = [...scope.querySelectorAll(`[data-vt-title="${slug}"]`)].find(visible);
     for (const [el, name] of [[pic && (pic.querySelector(".clip__frame") || pic), `vt-${slug}`], [title, `vt-${slug}-title`]]) {
       if (!el) continue;
       el.style.viewTransitionName = name;

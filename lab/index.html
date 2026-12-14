@@ -47,15 +47,16 @@ try {
   }
 } catch {}
 setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")},2500)})();</script>
-<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=cdf9bb9ee9">
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/site.css?v=8d6ddef611">
 
-<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=3e503800a2"></script>
+<link rel="stylesheet" href="/MarcoLadeiraWebsite/assets/css/navigation.css?v=f6d3e8b8c9">
+<script type="module" src="/MarcoLadeiraWebsite/assets/js/site.js?v=9e6c899061"></script>
 <script type="module" src="/MarcoLadeiraWebsite/assets/js/lab.js?v=175e79c62f"></script>
 
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead" data-masthead>
+<header class="masthead" data-masthead data-theme="">
   <div class="wrap masthead__inner">
     <a class="masthead__brand" href="/MarcoLadeiraWebsite/" aria-label="Marco Ladeira, home"><span class="wordmark" aria-hidden="true">MARCO LADEIRA</span></a>
     <nav class="nav" aria-label="Main">
@@ -70,19 +71,60 @@ setTimeout(function(){if(!d.hasAttribute("data-ready"))d.classList.remove("js")}
       <a class="nav__fallback" href="#site-links">Menu</a>
     </nav>
   </div>
-</header>
   <div class="menu" id="menu" data-menu hidden>
-  <div class="wrap menu__inner">
-    <ul class="menu__list">
-      <li style="--i:0"><a class="menu__link" href="/MarcoLadeiraWebsite/work/" aria-current="page">Work</a></li><li style="--i:1"><a class="menu__link" href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li style="--i:2"><a class="menu__link" href="/MarcoLadeiraWebsite/about/">About</a></li><li style="--i:3"><a class="menu__link" href="/MarcoLadeiraWebsite/contact/">Contact</a></li>
-    </ul>
-    <ul class="menu__meta">
-      <li><a href="/MarcoLadeiraWebsite/assets/marco-ladeira-cv.pdf" download><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg> Download CV (PDF)</a></li>
-      <li><a href="mailto:marcoladeirawork@gmail.com">marcoladeirawork@gmail.com</a></li>
-      <li><a href="https://www.linkedin.com/in/marco-ladeira/" rel="me noopener">LinkedIn</a> · <a href="https://github.com/MarcoLadeira" rel="me noopener">GitHub</a></li>
-    </ul>
+    <div class="wrap menu__inner">
+      <ul class="menu__list">
+        <li><a class="menu__link" href="/MarcoLadeiraWebsite/work/">Work</a></li><li><a class="menu__link" href="/MarcoLadeiraWebsite/experience/">Experience</a></li><li><a class="menu__link" href="/MarcoLadeiraWebsite/about/">About</a></li><li><a class="menu__link" href="/MarcoLadeiraWebsite/contact/">Contact</a></li>
+      </ul>
+      <div class="collection">
+        <p>Selected work</p>
+        <ol>
+          <li style="--i:0">
+            <button type="button" class="peek" aria-label="Preview Vesta" aria-pressed="true">01</button>
+            <a class="edition" href="/MarcoLadeiraWebsite/work/vesta/">
+              <span data-vt-title="vesta">Vesta</span><svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg>
+            </a>
+          </li><li style="--i:1">
+            <button type="button" class="peek" aria-label="Preview ONE Oddlings" aria-pressed="false">02</button>
+            <a class="edition" href="/MarcoLadeiraWebsite/work/oddlings/">
+              <span data-vt-title="oddlings">ONE Oddlings</span><svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg>
+            </a>
+          </li><li style="--i:2">
+            <button type="button" class="peek" aria-label="Preview SaveThePlanet" aria-pressed="false">03</button>
+            <a class="edition" href="/MarcoLadeiraWebsite/work/savetheplanet/">
+              <span data-vt-title="savetheplanet">SaveThePlanet</span><svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg>
+            </a>
+          </li><li style="--i:3">
+            <button type="button" class="peek" aria-label="Preview NASA" aria-pressed="false">04</button>
+            <a class="edition" href="/MarcoLadeiraWebsite/work/nasa/">
+              <span data-vt-title="nasa">NASA</span><svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg>
+            </a>
+          </li>
+        </ol>
+      </div>
+      <div class="spreads">
+        <a href="/MarcoLadeiraWebsite/work/vesta/" class="spread" data-scene="vesta">
+          <span class="spread__image" data-vt="vesta" aria-hidden="true"><img width="1200" height="760" data-src="/MarcoLadeiraWebsite/assets/img/vesta/running-1200-a402907e35.webp" alt=""></span>
+          <span class="spread__caption"><span>Desktop AI workspace</span><span>Open case study <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </a><a href="/MarcoLadeiraWebsite/work/oddlings/" class="spread" data-scene="oddlings" hidden>
+          <span class="spread__image" data-vt="oddlings" aria-hidden="true"><img width="1320" height="840" data-src="/MarcoLadeiraWebsite/assets/img/oddlings/run-1320-3729d89447.webp" alt=""></span>
+          <span class="spread__caption"><span>One-swap puzzle game</span><span>Open case study <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </a><a href="/MarcoLadeiraWebsite/work/savetheplanet/" class="spread" data-scene="savetheplanet" hidden>
+          <span class="spread__image" data-vt="savetheplanet" aria-hidden="true"><img width="1080" height="685" data-src="/MarcoLadeiraWebsite/assets/img/savetheplanet/forecast-1080-87f00ba4ec.webp" alt=""></span>
+          <span class="spread__caption"><span>Renewable energy forecast</span><span>Open case study <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </a><a href="/MarcoLadeiraWebsite/work/nasa/" class="spread" data-scene="nasa" hidden>
+          <span class="spread__image" data-vt="nasa" aria-hidden="true"><img width="1080" height="1080" data-src="/MarcoLadeiraWebsite/assets/img/nasa/epic-20150706111135.jpg" alt=""></span>
+          <span class="spread__caption"><span>Space Explorer · DSCOVR</span><span>Open case study <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </a>
+      </div>
+      <div class="menu__meta">
+        <a href="/MarcoLadeiraWebsite/work/fenergo/">Engineering at Fenergo <svg class="icon" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        <a href="mailto:marcoladeirawork@gmail.com">marcoladeirawork@gmail.com</a>
+        <a href="/MarcoLadeiraWebsite/assets/marco-ladeira-cv.pdf" download>Download CV <svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg></a>
+      </div>
+    </div>
   </div>
-</div>
+</header>
 <main id="main" tabindex="-1">
 
 <section class="page-head">

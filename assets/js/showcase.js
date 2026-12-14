@@ -515,7 +515,7 @@ function devices(scene) {
 }
 
 function chapters() {
-  const sections = [...document.querySelectorAll(".hero,.fen,.show,.caps-section,.closer")];
+  const sections = [...document.querySelectorAll(".hero,.fen,.show,.caps-section,.mechanism,.closer")];
   const header = document.querySelector(".masthead__inner");
   const picker = document.createElement("select");
   picker.className = "chapters";
@@ -523,7 +523,7 @@ function chapters() {
   const targets = sections.map((section,i) => {
     const title = document.getElementById(section.getAttribute("aria-labelledby"));
     const name = section.classList.contains("show") ? title.textContent.trim().replace(/\s+/g," ").replace("NASA Space Explorer","NASA") : {
-      "hero-name":"Intro","fen-title":"Fenergo","caps-title":"Skills","contact-title":"Contact",
+      "hero-name":"Intro","fen-title":"Fenergo","caps-title":"Skills","mechanism-title":"Under the hood","contact-title":"Contact",
     }[title.id];
     picker.add(new Option(String(i).padStart(2,"0")+"   /   "+name, title.id));
     return title;
@@ -541,7 +541,7 @@ function chapters() {
     target.focus({preventScroll:true});
     // Frame the chapter, including any artwork above its heading. Keep the
     // real heading in the hash and focused for history and screen readers.
-    const chapter=target.closest(".hero,.valley,.orbit,.closer,.caps-section,.show__top")
+    const chapter=target.closest(".hero,.valley,.orbit,.closer,.caps-section,.mechanism,.show__top")
       || target.closest(".show--oddlings")?.querySelector(".show__media");
     if (chapter) chapter.scrollIntoView({block:"center",behavior:"instant"});
   });
@@ -552,12 +552,15 @@ function chapters() {
     if (label.textContent !== number) {
       label.textContent = number;
       header.parentElement.dataset.chapter=number;
-      const active=["","Experience","Work","Work","Work","Work","","Contact"][index];
+      const section = sections[index];
+      const slug = targets[index].id.replace(/^show-/, "");
+      header.parentElement.dataset.theme = section.matches(".fen") ? "fenergo" : slug;
+      const active = section.matches(".fen") ? "Experience" : section.matches(".show") ? "Work" :
+        section.matches(".closer") ? "Contact" : "";
       for(const link of header.querySelectorAll(".nav__link")) {
-        link.toggleAttribute("data-here",link.textContent.trim()===active);
+        link.toggleAttribute("data-here",link.dataset.label===active);
       }
     }
-    header.parentElement.style.setProperty("--progress",clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
   }
   function queue() { request(refresh); }
   refresh();
@@ -894,7 +897,7 @@ function actionHints() {
   document.body.append(hint);
   const clear=()=>{hint.hidden=true;};
   for(const [selector,action] of [
-    [".globe.inspectable","Inspect"],[".evidence","View case"],
+    [".reel-link","Play"],[".globe.inspectable","Inspect"],[".evidence","View case"],
     [".show--vesta video","Play"],[".run__view","Inspect"]
   ]){
     document.querySelectorAll(selector).forEach(el=>{

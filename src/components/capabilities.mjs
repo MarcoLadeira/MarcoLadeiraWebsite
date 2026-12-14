@@ -5,22 +5,22 @@ import { url } from "../data/site.mjs";
 export const capabilities = [
   {
     title: "Enterprise software engineering",
-    text: "Event-driven C#/.NET services for regulated financial software, and full-stack product work at Fenergo.",
+    text: "Event-driven services for financial software.",
     seen: [["Fenergo", "work/fenergo/"]],
   },
   {
     title: "AI systems and developer tooling",
-    text: "Fenergo SaaS and AI integration work, including Fenergo's AI transformation, and coding agents you can watch, budget and stop in Vesta.",
+    text: "Model routing, spending limits and cancellation.",
     seen: [["Fenergo", "work/fenergo/"], ["Vesta", "work/vesta/"]],
   },
   {
     title: "Full-stack and product development",
-    text: "React and TypeScript front ends, Python back ends and a desktop app, in products of my own.",
+    text: "React, TypeScript and Python across web and desktop.",
     seen: [["ONE Oddlings", "work/oddlings/"], ["Vesta", "work/vesta/"]],
   },
   {
     title: "Engineering quality and collaboration",
-    text: "Tests at several layers, independent checkers for generated content, and leading a team to a demo.",
+    text: "Puzzle verification and leading a four-person hackathon team.",
     seen: [["SaveThePlanet", "work/savetheplanet/"], ["ONE Oddlings", "work/oddlings/"]],
   },
 ];

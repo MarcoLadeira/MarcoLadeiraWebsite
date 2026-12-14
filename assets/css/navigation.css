@@ -1,0 +1,133 @@
+/* Keep the sticky slot fixed. Only the painted bar and its contents contract. */
+@media screen {
+  .masthead, .masthead[data-scrolled] {
+    --paper:#f7f6f2; --bar:var(--masthead); --ease:cubic-bezier(.22,.78,.26,1);
+    height:var(--masthead); background:none; border:0; backdrop-filter:none;
+    color:var(--text); pointer-events:none; padding-top:env(safe-area-inset-top);
+  }
+  .masthead[data-size=small] { --bar:48px; }
+  .masthead[data-size=return] { --bar:57px; }
+  @media(min-width:960px) {
+    .masthead { --bar:68px; }
+    .hero {padding-top:10px}
+    .hero__stage { min-height:max(33rem,calc(100svh - var(--masthead) - var(--strip) - 10px)); }
+  }
+  .masthead::before,.masthead::after,.page-home .masthead::after {content:"";position:absolute;inset:env(safe-area-inset-top) 0 auto;height:var(--bar);background:var(--paper);}
+  .masthead::after,.page-home .masthead::after {height:2px; top:calc(env(safe-area-inset-top) + var(--bar) - 2px); background:var(--accent);transform-origin:left;transform:scaleX(var(--progress,0));}
+  .masthead__inner {position:relative;pointer-events:auto;height:var(--bar);gap:.5rem;}
+  .masthead[data-theme="fenergo"] {--paper:#e5edfc;--accent:#10399e}
+  .masthead[data-theme="vesta"],.masthead[data-theme="nasa"] {
+    --paper:#0e1527;--text:#fff;--muted:#e4ebff;--accent:#9dc4ff;--line-3:#c8dafb;
+  }
+  .masthead[data-theme="nasa"] {--paper:#07203c;--accent:#a9deff}
+  .masthead[data-theme="oddlings"] {--paper:#fff1d2;--text:#241d18;--accent:#8f3807}
+  .masthead[data-theme="savetheplanet"] {--paper:#e3f0e2;--text:#0a2c20;--accent:#125738}
+  .masthead[data-theme="mechanism-title"] {--paper:#163cac;--text:white;--muted:#edf2ff;--accent:white}
+  .masthead .wordmark {font-size:clamp(.83rem,1.05vw,1.12rem);letter-spacing:.055em;color:inherit;}
+  .masthead .chapters option {background:var(--paper);color:var(--text);}
+  .reading-title {font-weight:550;letter-spacing:-.03em;color:var(--accent);font-size:1.04rem;}
+  .nav {position:relative;}
+  .nav__list {position:relative;gap:0;}
+  .nav__link {font-size:1rem;font-weight:510;padding-inline:.74rem;letter-spacing:-.02em;color:var(--text);}
+  .nav__link>span {display:block;position:relative;overflow:clip;height:1.32em;line-height:1.32;}
+  .nav__link>span span {display:block;}
+  .nav__link>span span+span {position:absolute;top:100%;color:var(--accent);}
+  .nav__link::after,.nav__link:hover::after {display:none;}
+  .nav__link:is([aria-current],[data-here]) {color:var(--accent);font-weight:650;}
+  .traveller {position:absolute;left:0;bottom:6px;opacity:0;height:2px;background:var(--accent);pointer-events:none;}
+  .masthead .nav__cv {margin-left:0;min-height:44px;padding-inline:.5rem;}
+  [data-enhanced] .nav__toggle {display:inline-flex;font-size:.965rem;padding-inline:.6rem 0;}
+  .masthead .nav__toggle-bars {width:23px;}
+  .masthead:not([data-enhanced]) .nav__toggle {display:none;}
+  .masthead:not([data-enhanced]) .nav__fallback {display:inline-flex;}
+  .masthead[data-exploring] {--paper:#f7f6f2;--text:#10121a;--muted:#323842;--accent:#2044c9;--bar:var(--masthead);}
+  .masthead[data-exploring] :is(.nav__list,.traveller,.chapter-control,.reading-title,.nav__cv),
+  .masthead[data-exploring]::after {display:none;}
+  html[data-menu-open] { overflow:hidden; }
+  .menu { position:fixed;inset:calc(var(--bar) + env(safe-area-inset-top)) 0 0;background:var(--bg);color:var(--text);
+    overflow-y:auto; overscroll-behavior:contain; pointer-events:auto; }
+  .menu__inner {min-height:100%;padding-block:3vh max(3vh,env(safe-area-inset-bottom));display:grid;
+    grid-template-columns:minmax(0,51fr) minmax(0,46fr);gap:2rem 3%;grid-template-rows:auto 1fr auto;align-items:center;}
+  .menu__list,.menu__meta {display:flex;align-items:center;gap:2.5rem;grid-column:1/-1;flex-wrap:wrap;}
+  .menu__meta {justify-content:space-between;}
+  .menu__meta a,.menu__link {display:flex;min-height:44px;align-items:center;gap:.45rem;letter-spacing:-.02em;font-weight:530;}
+  .menu a:hover,.menu__link:hover {color:var(--accent);}
+  .collection>p {font-size:1.12rem;color:var(--muted);margin:0 0 1.5rem .35em;}
+  .collection li {display:flex;align-items:center;gap:1vw;}
+  .collection li[data-active] {color:var(--accent);}
+  .peek {font:500 1rem var(--sans);color:inherit;border:0;background:none;cursor:pointer;width:44px;min-height:44px;flex-shrink:0;}
+  .peek[aria-pressed=true] {text-decoration:underline;text-underline-offset:.35em;}
+  .edition {display:flex;align-items:center;gap:.1em;min-height:48px;font:550 min(5.5vw,5.7rem)/1.18 var(--display);letter-spacing:-.073em;}
+  .edition .icon {flex:none;width:.49em;height:.49em;opacity:0;}
+  [data-active] .edition .icon {opacity:1;}
+  .edition span {max-width:100%;}
+  
+  .spreads {min-width:0;}
+  .spread,.spread__image {display:block;}
+  .spread__image {position:relative;overflow:clip; aspect-ratio:1.16; background:#0b0f1b; isolation:isolate;}
+  .spread img {position:absolute;left:6%;top:17%;width:92%;height:auto;transform:perspective(920px) rotateY(-16deg) rotateZ(5deg);box-shadow:0 16px 38px #09102838;}
+  .spread[data-scene=oddlings] .spread__image {background:#fff0cc;}
+  .spread[data-scene=oddlings] img {transform:perspective(900px) rotateY(12deg) rotateZ(-9deg) scale(1.14);}
+  .spread[data-scene=savetheplanet] .spread__image {background:#c9e2d5;}
+  .spread[data-scene=nasa] .spread__image {background:black;}
+  .spread[data-scene=nasa] img {width:117%;top:0;left:-9%;transform:none;}
+  [data-missing] .spread__image::after {content:"Open the project";position:absolute;inset:0;display:grid;place-items:center;background:var(--text);color:var(--bg);}
+  .spread__caption {display:flex;justify-content:space-between;align-items:center;padding-top:1rem;gap:1rem;font-size:clamp(.875rem,1.1vw,1.12rem);}
+  .spread__caption span:last-child {display:flex;align-items:center;gap:.5rem;}
+  @media(max-width:1100px) {
+    .reading-title {display:none;}
+    .nav__link {font-size:.92rem;padding-inline:.5rem;}
+    .chapter-control::before {display:none;}
+    .chapters {width:9.75rem;}
+    .nav {gap:.35rem;}
+  }
+  @media(max-width:940px) { .nav__toggle-label {font-size:0;} .nav__toggle {gap:0;} .chapters {width:100%;} }
+  @media(max-width:760px) {
+    .nav__toggle-label {font-size:.93rem;}
+    .masthead .nav__toggle {gap:.4rem;padding:0;}
+    .masthead .nav__cv {display:inline-flex;padding:0 .25rem;justify-content:center;min-width:40px;}
+    .masthead .nav__cv .icon {display:none;}
+    .masthead .wordmark {font-size:clamp(.7rem,3.2vw,.91rem);}
+    .masthead__inner.wrap {padding-inline:clamp(.6rem,4vw,1.4rem);}
+    .menu__inner {display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:1rem;padding-top:0;}
+    .menu__list {gap:.4rem;justify-content:space-between;}
+    .menu__link {font-size:.96rem;}
+    .collection>p {margin:0 0 .4rem;font-size:.9rem;}
+     .edition {font-size:9.55vw;line-height:1.18;}
+    .peek {padding:0;}
+    .peek {font-size:.88rem;margin-left:-.6rem;}
+    .spread__image {aspect-ratio:1.87;}
+    .spread img {top:9%;width:83%;left:10%;}
+    .spread[data-scene=nasa] img {width:100%;left:0;top:-19%;}
+    .spread__caption {padding-top:.6rem;}
+    .menu__meta {display:grid;grid-template-columns:1fr auto;gap:0 .5rem;font-size:.88rem;}
+    .menu__meta a:nth-child(2) {grid-column:1/-1;grid-row:2;}
+  }
+  @media(max-width:355px) {
+    .masthead .nav__toggle-label {display:none;}
+    .masthead .nav__toggle {width:44px;justify-content:center;}
+    .menu__meta {display:flex;gap:0 1rem;}
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .masthead__inner,.masthead::before,.masthead::after,.page-home .masthead::after {transition:height .32s var(--ease),top .32s var(--ease);}
+  .masthead::before { transition:height .32s var(--ease),box-shadow .3s ease; }
+  .masthead[data-scrolled]::before {box-shadow:0 1px 0 #55607526;}
+  /* Switch light and dark inks atomically. Ease the lit edge in the new palette. */
+  .masthead[data-theme]::after {transition:top .32s var(--ease),height .32s var(--ease),background-color .42s ease;}
+  @media(min-width:761px) and (max-width:940px) { .edition {font-size:5.1vw;} }
+  @media(max-width:355px) { .edition {font-size:9.1vw;} }
+  .masthead .nav__link {transition:none;}
+  .traveller {transition:width .32s var(--ease),transform .32s var(--ease),opacity .18s;}
+  .nav__link>span {transition:translate .34s cubic-bezier(.25,1.6,.4,1);}
+  .nav__link>span span {transition:transform .32s var(--ease);}
+  .nav__link:is(:hover,:focus-visible)>span span {transform:translateY(-100%);}
+  .menu:not([hidden]) {animation:aperture .45s var(--ease) both;}
+  .menu:not([hidden]) .collection li {animation:edition-in .47s var(--ease) calc(var(--i)*48ms) both;}
+  .spread:not([hidden]) .spread__image {animation:lift-in .54s var(--ease);}
+  .spread img {transition:scale .55s var(--ease);}
+  .spread:hover img {scale:1.06;}
+  @keyframes aperture {from{clip-path:inset(0 0 98% round 0 0 50% 50%)}to{clip-path:inset(0)}}
+  @keyframes edition-in {from{clip-path:inset(0 0 100%);translate:0 .9rem;}to{clip-path:inset(0)}}
+  @keyframes lift-in {from{clip-path:inset(25% 0);translate:0 calc(6% * var(--side));}to{clip-path:inset(0)}}
+}
