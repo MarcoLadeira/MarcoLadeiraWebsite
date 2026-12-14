@@ -48,11 +48,12 @@
 }
 
 /* Each project uses its own stage and type treatment, with the same reading measure below. */
-.case {--paper:#e4edfc;--ink:#123b9e;}
-.case--vesta {--paper:#e6eaf2;--ink:#14213e;}
-.case--oddlings {--paper:#fff1d2;--ink:#253781;}
-.case--savetheplanet {--paper:#dcece1;--ink:#0b4933;}
-.case--nasa {--paper:#e0eaf7;--ink:#0c2952;}
+.case,body:has(main .case) .masthead {--paper:#e4edfc;--ink:#123b9e;}
+.case--vesta,body:has(main .case--vesta) .masthead {--paper:#e6eaf2;--ink:#14213e;}
+.case--oddlings,body:has(main .case--oddlings) .masthead {--paper:#fff1d2;--ink:#253781;}
+.case--savetheplanet,body:has(main .case--savetheplanet) .masthead {--paper:#dcece1;--ink:#0b4933;}
+.case--nasa,body:has(main .case--nasa) .masthead {--paper:#e0eaf7;--ink:#0c2952;}
+body:has(main .case) .masthead {background:var(--paper);}
 .case .case__head {background:var(--paper);padding-top:clamp(2rem,5.5vw,7.2rem);}
 .case .case__title {font:560 min(11vw,12rem)/.98 var(--display);color:var(--ink);letter-spacing:-.072em;}
 .case--fenergo .case__title {font-size:min(8.65vw,9.1rem);}
