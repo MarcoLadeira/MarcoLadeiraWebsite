@@ -1,5 +1,5 @@
 // Run after npm run build with npm run serve listening on port 4173.
-// Count actual draws so a static fallback cannot make an animation check pass.
+// Check the photographic opening and count real WebGL draws at the liquid join.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
@@ -28,19 +28,27 @@ try {
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
   await page.goto(url);
-  await canvas.waitFor();
-  await page.waitForTimeout(2000);
-  const assembled = await count();
-  assert.ok(assembled > 1, "The portrait assembled");
-  await page.waitForTimeout(300);
-  assert.equal(await count(), assembled, "The stationary portrait stopped drawing");
-  await portrait.tap();
-  await page.waitForFunction(n => window.draws > n + 2, assembled);
+  await photo.evaluate(img => img.decode());
+  const cut = page.locator(".title-cut");
+  await cut.waitFor();
+  await page.keyboard.press("Escape");
+  assert.equal(await cut.textContent(), "Replay intro");
+  await cut.tap();
+  assert.ok(await page.locator("html[data-opening]").count(), "Replay starts the shutters");
+  await cut.tap();
+  assert.equal(await page.locator("html[data-opening]").count(), 0, "Immediate skip");
+  assert.equal(await canvas.count(), 0);
+  const frames = page.locator(".frames .cover");
+  for (let i = 0; i < 4; i++) {
+    await frames.nth(i).tap();
+    const print = page.locator(".proof:visible");
+    await print.waitFor();
+    assert.match(await print.locator("a").getAttribute("href"), /\/work\//);
+    await print.locator("button").tap();
+    assert.equal(await print.count(), 0);
+  }
+  assert.equal(await count(), 0, "Opening, replay and previews require no WebGL");
   await centre();
-  await page.waitForTimeout(250);
-  const offscreen = await count();
-  await page.waitForTimeout(350);
-  assert.equal(await count(), offscreen, "Leaving the hero paused its spring");
 
   const layers = diagram.locator(".run__cut");
   const buttons = diagram.getByRole("button");
@@ -119,7 +127,7 @@ try {
   assert.ok(actions.y + actions.height <= 390, "Actions stay in the landscape viewport");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await canvas.waitFor({ state: "detached" });
+  await cut.waitFor({ state: "hidden" });
   const picker = page.locator(".chapters");
   await picker.selectOption("show-oddlings");
   assert.equal(await page.evaluate(() => document.activeElement.id), "show-oddlings");
@@ -151,16 +159,15 @@ try {
   assert.equal(await photo.evaluate(el => getComputedStyle(el).opacity), "1");
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await canvas.waitFor();
-  await canvas.evaluate(el => el.getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
-  await canvas.waitFor({ state: "detached" });
+  await cut.waitFor();
+  assert.equal(await canvas.count(), 0);
   await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
   await page.reload();
   await page.waitForTimeout(1100);
   assert.equal(await canvas.count(), 0);
   assert.equal(await photo.evaluate(el => getComputedStyle(el).opacity), "1");
   assert.deepEqual(errors, []);
-  console.log("Passed portrait, touch, seven widths, chapter navigation, liquid reversal, EPIC dialog, both tile orders, replay, reduced motion and WebGL loss/fallback.");
+  console.log("Passed opening credits, project previews, seven widths, chapter navigation, liquid reversal, EPIC dialog, both tile orders, replay, reduced motion and WebGL loss/fallback.");
 } finally {
   await browser.close();
 }

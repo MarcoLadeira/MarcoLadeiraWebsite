@@ -6,10 +6,14 @@ const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] })
 const url = "http://localhost:4173/MarcoLadeiraWebsite/";
 
 function instrument() {
-  const data = window.profile = { lcp: 0, cls: 0, tasks: [], checks: [], uploads: [], portrait: [], lens: [] };
-  for (const type of ["largest-contentful-paint", "layout-shift", "longtask"]) {
+  const data = window.profile = { lcp: 0, cls: 0, tasks: [], checks: [], uploads: [], titleEnd: null, paints: {}, lens: [] };
+  document.addEventListener("animationend", e => {
+    if (e.animationName === "dolly") data.titleEnd = Math.round(performance.now());
+  });
+  for (const type of ["paint", "largest-contentful-paint", "layout-shift", "longtask"]) {
     new PerformanceObserver(list => {
       for (const e of list.getEntries()) {
+        if (type === "paint") data.paints[e.name] = e.startTime;
         if (type === "largest-contentful-paint") data.lcp = e.startTime;
         if (type === "layout-shift" && !e.hadRecentInput) data.cls += e.value;
         if (type === "longtask") data.tasks.push([Math.round(e.startTime), Math.round(e.duration)]);
@@ -18,11 +22,8 @@ function instrument() {
   }
   const gl = WebGL2RenderingContext.prototype;
   const draw = gl.drawArrays;
-  gl.drawArrays = function (mode, first, count) {
-    if (mode === this.POINTS) {
-      data.points = count;
-      data.portrait.push(performance.now());
-    } else data.lens.push(performance.now());
+  gl.drawArrays = function () {
+    data.lens.push(performance.now());
     return draw.apply(this, arguments);
   };
   for (const method of ["texImage2D", "getProgramParameter"]) {
@@ -58,17 +59,23 @@ async function measure(width, height, rate) {
   await page.addInitScript(instrument);
   await page.goto(url);
   await page.waitForTimeout(2300);
-  const opening = await page.evaluate(() => window.profile.portrait);
-  await page.waitForTimeout(400);
-  const idle = await page.evaluate(() => window.profile.portrait.length);
-  const portrait = page.locator(".hero__portrait");
-  if (mobile) await portrait.tap();
-  else {
-    await portrait.hover();
-    await page.mouse.down();
-    await page.mouse.up();
-    await page.mouse.move(900, 600, { steps: 10 });
-  }
+  const opening = await page.evaluate(() => {
+    const { lcp, cls, titleEnd, paints, lens, tasks } = window.profile;
+    const hero = document.querySelector(".hero");
+    const urls = new Set([...hero.querySelectorAll("img")].map(img => img.currentSrc || img.src));
+    const images = performance.getEntriesByType("resource").filter(e => urls.has(e.name));
+    return {
+      ...paints, lcp, cls, titleEnd, longTasks:tasks, webGLDraws:lens.length,
+      runningAnimations:hero.getAnimations({subtree:true}).length,
+      images:images.map(e => [e.name.split("/").pop(), e.encodedBodySize]),
+      imageBytes:images.reduce((sum,e) => sum + e.encodedBodySize, 0)
+    };
+  });
+  const preview = page.locator(".cover").first();
+  if (mobile) await preview.tap();
+  else await preview.hover();
+  await page.locator(".proof:visible").waitFor();
+  await page.keyboard.press("Escape");
   await page.waitForTimeout(1100);
   await page.locator(".run").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
   await page.waitForTimeout(520);
@@ -95,9 +102,9 @@ async function measure(width, height, rate) {
   await page.waitForTimeout(420);
   const settled = await page.evaluate(() => window.profile.lens.length);
   await page.waitForTimeout(450);
-  const { lcp, cls, points, checks, uploads, tasks, lens } = await page.evaluate(() => window.profile);
-  console.log(JSON.stringify({ width, height, rate, lcp, cls, points, linkCheckMs: checks,
-    uploads, longTasks: tasks, portrait: report(opening), portraitIdle: idle - opening.length,
+  const { checks, uploads, tasks, lens } = await page.evaluate(() => window.profile);
+  console.log(JSON.stringify({ width, height, rate, opening, linkCheckMs: checks,
+    uploads, longTasks: tasks,
     sweepStart: sweep.start, lens: report(sweep.times), lensIdle: lens.length - settled }, null, 2));
   await page.close();
 }

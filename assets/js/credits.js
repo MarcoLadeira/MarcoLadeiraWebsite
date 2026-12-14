@@ -40,7 +40,11 @@ const entries = [...hero.querySelectorAll(".frames li")].map(item => {
     if (e.pointerType === "mouse" && !active?.print.contains(document.activeElement)) reveal();
   });
   link.addEventListener("focus", reveal);
-  button.addEventListener("click", () => active === entry ? dismiss() : reveal());
+  button.addEventListener("click", () => {
+    if (active === entry) return dismiss();
+    reveal();
+    print.scrollIntoView({ block:"nearest", behavior:"instant" });
+  });
   print.querySelector("button").addEventListener("click", () => dismiss(true));
   item.addEventListener("focusout", e => {
     if (active === entry && !item.contains(e.relatedTarget)) dismiss();
@@ -63,9 +67,6 @@ touch.addEventListener("change", adapt);
 hero.addEventListener("pointerleave", () => {
   if (!touch.matches && !active?.print.contains(document.activeElement)) dismiss();
 });
-hero.querySelector(".hero__intro").addEventListener("pointerenter", () => {
-  if (!touch.matches && !active?.print.contains(document.activeElement)) dismiss();
-});
 document.addEventListener("pointerdown", e => {
   if (!e.target.closest(".frames li")) dismiss();
 });
@@ -75,13 +76,78 @@ document.addEventListener("keydown", e => {
     dismiss(active?.print.contains(document.activeElement));
   }
 });
+// The head script starts the CSS sequence before paint. All paths out of it
+// (including a cancelled animation or a background tab) yield the same page.
+let safety;
+function finish() {
+  clearTimeout(safety);
+  root.removeAttribute("data-opening");
+  cut.textContent = "Replay intro";
+  cut.hidden = reduced.matches || photo.hidden;
+}
+function start() {
+  if (scrollY > 8 || reduced.matches || photo.hidden) return finish();
+  dismiss();
+  cut.hidden = false;
+  cut.textContent = "Skip intro";
+  root.setAttribute("data-opening", "");
+  safety = setTimeout(finish, 2000);
+}
+function opening() {
+  return root.hasAttribute("data-opening");
+}
+cut.addEventListener("click", () => {
+  if (opening()) return finish();
+  if (scrollY) window.scrollTo({ top:0, behavior:"instant" });
+  start();
+});
+hero.addEventListener("animationend", e => {
+  if (e.animationName === "dolly") finish();
+});
+hero.addEventListener("focusin", e => {
+  if (e.target !== cut && opening()) finish();
+});
 function failed() {
   photo.hidden = true;
   finish();
 }
 photo.addEventListener("error", failed);
 if (photo.complete && !photo.naturalWidth) failed();
-function finish() {
-  root.removeAttribute("data-opening");
+reduced.addEventListener("change", finish);
+window.addEventListener("pagehide", finish);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) finish();
+});
+if (opening()) start();
+else finish();
+
+// Register the aperture with the live timeline, including changes in font
+// size and the maximum-width wrapper. Native scroll is the only playhead.
+const rail = document.querySelector(".fen__teams");
+const index = hero.querySelector(".hero__index");
+const art = hero.querySelector(".exposure-frame");
+const stacked = matchMedia("(max-width:959px)");
+if (window.IntersectionObserver && window.ResizeObserver) {
+  function measure() {
+    const box = hero.getBoundingClientRect();
+    const target = rail.getBoundingClientRect();
+    const narrow = stacked.matches;
+    const axis = narrow ? hero.querySelector(".hero__scroll").getBoundingClientRect().left + 7 : target.left + 4;
+    const end = narrow ? document.querySelector(".fen__head").getBoundingClientRect().top - 14 :
+      target.top + parseFloat(getComputedStyle(rail, "::before").top);
+    hero.style.setProperty("--axis", Math.round(axis - box.left) + "px");
+    hero.style.setProperty("--bridge", Math.max(0, end - box.bottom + (narrow ? 0 : index.offsetHeight)) + "px");
+  }
+  const metrics = new ResizeObserver(measure);
+  for (const element of [hero, rail, index, rail.closest(".fen")]) metrics.observe(element);
+  watch(art, rect => {
+    const travel = -rect.top / rect.height;
+    hero.toggleAttribute("data-leaving", travel > 0);
+    if (travel <= 0) return;
+    hero.style.setProperty("--crop", ease(travel / .89));
+    hero.style.setProperty("--trace", ease((travel - .13) / .55));
+  });
 }
-finish();
+window.addEventListener("scroll", () => {
+  if (opening() && scrollY > 8) finish();
+}, { passive:true });
