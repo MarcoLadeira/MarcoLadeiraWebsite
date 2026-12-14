@@ -175,9 +175,9 @@ ${capabilityList()}
 <section class="mechanism" aria-labelledby="mechanism-title">
   <div class="wrap mechanism__grid">
     <div class="mechanism__words">
-      <h2 id="mechanism-title">Under <br>the hood</h2>
-      <p>Compare the two images behind the Vesta and Oddlings transition.</p>
-      <label hidden><span>Vesta</span><span>ONE Oddlings</span>
+      <h2 id="mechanism-title">Under <em>the hood</em></h2>
+      <p>The Vesta and Oddlings transition blends these images. Here you can compare them with a straight cut.</p>
+      <label hidden><span>← Vesta</span><span>ONE Oddlings →</span><i aria-hidden="true">↔</i>
         <input type="range" min="0" max="100" value="48" aria-label="Blend Vesta into ONE Oddlings">
       </label>
     </div>
@@ -195,7 +195,7 @@ ${capabilityList()}
   <div class="wrap closer__grid">
     <div class="closer__head">
       <div class="closer__top"><span>Contact</span><a href="#intro">Back to top ↑</a></div>
-      <div class="closer__portrait" aria-hidden="true"><img src="${url("assets/img/marco/relief.webp")}" alt="" width="1150" height="1150" loading="lazy"></div>
+      <div class="closer__portrait" aria-hidden="true"><span><img src="${url("assets/img/marco/studio.webp")}" alt="" width="1536" height="1024" loading="lazy"></span></div>
       <h2 class="closer__title" id="contact-title">Say <em>hello.</em></h2>
     </div>
     <div class="closer__main">

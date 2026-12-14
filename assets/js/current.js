@@ -15,6 +15,11 @@ out vec4 color;
 uniform sampler2D fromImage, toImage;
 uniform vec4 plate, phone;
 uniform float time, aspect;
+#ifdef LAB
+// Pointer height, elastic deflection and indentation. The scroll edition
+// has no interactive uniforms and keeps its original camera and front.
+uniform vec3 touch;
+#endif
 
 mat2 turn(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
 float box(vec2 p,vec2 size,float r){
@@ -56,7 +61,18 @@ void main(){
   float wet=smoothstep(.09,.44,t)*(1.-smoothstep(.53,.87,t));
   vec2 extent=vec2(aspect,1.);
   vec2 p=uv*extent;
+#ifdef LAB
+  wet=smoothstep(0.,.26,t)*(1.-smoothstep(.74,1.,t));
+  float y=uv.y-touch.x;
+  float pressure=exp(-19.*y*y);
+  float sweep=front(uv,t,wet)-mix(-1.04,1.04,smoothstep(.15,.83,t));
+  float wave=.105*sin(6.7*uv.y-1.6+t*3.)+.044*sin(12.*uv.y+t*9.)-.245*sweep;
+  // Follow the finger at its point of contact. The two shoulders lag behind.
+  float bend=wave*(1.-pressure*touch.z)+touch.y*(1.-pressure);
+  float edge=(t-uv.x)*aspect+wet*bend*min(aspect,1.4);
+#else
   float edge=front(uv,t,wet);
+#endif
   float aa=max(.0006,fwidth(edge));
   vec2 normal=normalize(vec2(dFdx(edge),dFdy(edge))+vec2(.000001));
   float seam=abs(edge)/max(1.,aa*430.);
@@ -81,8 +97,33 @@ void main(){
   vec3 porcelain=mix(vec3(.86,.89,.92),vec3(.98,.985,.99),uv.y);
   porcelain-=band*vec3(.26,.17,.025);
   vec3 paper=mix(vec3(.94,.878,.764),vec3(1.,.992,.944),1.-smoothstep(.05,1.,length(uv-.59)));
+#ifdef LAB
+  // A second curved surface behind the first one, offset along its normal.
+  float radius=(.12+.043*sin(uv.y*8.+t*7.)+.068*pressure*touch.z)*min(1.,aspect*.84);
+  float distanceToLip=edge/max(.5,length(vec2(dFdx(edge),dFdy(edge)))/fwidth(uv.y));
+  float q=distanceToLip/radius;
+  float glass=wet*exp(-q*q);
+  float ridge=exp(-abs(q-.51)*14.)*wet;
+  float back=exp(-abs(q+.67)*9.)*wet;
+  normal.y=-normal.y;
+  tangent=vec2(-normal.y,normal.x);
+  ray=p+glass*(normal*(q*.31+.063)+tangent*(.113*curl+touch.y*.66))
+        +normal*(ridge*.12-back*.07)+.055*wet*(uv-.5);
+  float portrait=1.-smoothstep(.8,1.6,aspect);
+  a.xy=vec2(aspect*(.5+.22*wet),.51+.055*wet);
+  b.xy=vec2(aspect*(.5-.218*wet),.5-.042*wet);
+  a.z=min(aspect*(.81+.38*portrait*wet),1.46);
+  a.w=a.z*760./1200.;
+  b.w=min(.91,aspect*(1.46-.18*wet));
+  b.z=b.w*390./844.;
+  porcelain=mix(vec3(.30,.46,.85),vec3(.93,.96,1.),smoothstep(-.4,.85,uv.x-.4*uv.y));
+  paper=mix(vec3(1.,.79,.49),vec3(1.,.973,.901),smoothstep(.0,.82,uv.y+uv.x*.54));
+  vec3 old=surface(fromImage,ray,a,1.+.04*wet,.22*wet,.017,porcelain);
+  vec3 next=surface(toImage,ray,b,1.+.18*wet,-.27*wet,.124,paper);
+#else
   vec3 old=surface(fromImage,ray,a,1.+.38*wet,.17*wet,.017,porcelain);
   vec3 next=surface(toImage,ray-drift*1.25,b,1.+.64*wet,-.25*wet,.124,paper);
+#endif
   float mixIn=smoothstep(-aa*1.4,aa*1.4,edge);
   vec3 ink=mix(old,next,mixIn);
   // Translucent meniscus, lit only on the edge facing the key.
@@ -92,6 +133,15 @@ void main(){
   ink+=vec3(.09,.08,.063)*band*mixIn*key;
   ink+=caustic*(vec3(.18,.19,.23)*key-vec3(.079,.067,.041));
   ink=mix(ink,vec3(.83,.94,1.),lip*.42*key);
+#ifdef LAB
+  // Stylised Fresnel falloff and thin spectral reflections, not a fluid solver.
+  float grazing=pow(1.-sqrt(max(0.,1.-min(1.,glass*glass))),2.);
+  vec3 sky=mix(vec3(.095,.20,.53),vec3(.76,.93,1.),.5+.5*normal.y);
+  ink=mix(ink,sky,.33*glass+.31*back);
+  ink+=ridge*vec3(.65,.83,1.)+grazing*vec3(1.,.97,.92)*.49;
+  ink+=glass*(.5+.5*cos(q*19.+uv.y*5.+vec3(.1,2.1,4.2)))*.21;
+  ink+=wet*exp(-abs(q+.29)*56.)*vec3(.92,.97,1.);
+#endif
   color=vec4(ink,1.);
 }`;
 
@@ -102,13 +152,14 @@ const plate = source.querySelector(".run__screen > img");
 const phone = target.querySelector(".handset > img");
 let controller;
 
-function surface(canvas) {
+function surface(canvas, lab=false) {
   const gl = canvas.getContext("webgl2",{alpha:false, antialias:false,depth:false,powerPreference:"low-power"});
   if (!gl) return null;
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]) {
     const shader = gl.createShader(type);
-    gl.shaderSource(shader,source);
+    gl.shaderSource(shader,lab && type===gl.FRAGMENT_SHADER ?
+      source.replace("#version 300 es","#version 300 es\n#define LAB") : source);
     gl.compileShader(shader);
     gl.attachShader(program,shader);
     gl.deleteShader(shader);
@@ -121,6 +172,7 @@ function surface(canvas) {
   gl.useProgram(program);
   const u = Object.fromEntries(["plate","phone","time","aspect","fromImage","toImage"]
     .map(name => [name,gl.getUniformLocation(program,name)]));
+  if(lab) u.touch=gl.getUniformLocation(program,"touch");
   const images = [plate,phone];
   const maps = images.map((img,i) => {
     const texture = gl.createTexture();
@@ -286,18 +338,26 @@ window.addEventListener("pagehide",stop);
 window.addEventListener("pageshow",e=>{ if(e.persisted) mount(); });
 
 // The last print uses the same shader, textures and timeline as the project handoff.
-// The extra surface is allocated on approach and renders only when the input changes.
+// Allocate on approach and stop drawing when the last gesture settles.
 function installation(scene) {
   const panel = scene.querySelector(".emulsion");
   const input = scene.querySelector("input");
   const note = scene.querySelector("p");
   const initial = note.textContent;
   let visible = false, art, failed = false;
+  let heightAtTouch=.5, pressure=0, lag=0, speed=0, held=false, last=0;
+  function relax(){
+    held=false;
+    request(paint);
+  }
   function dispose() {
+    held=false;
+    pressure=lag=speed=last=0;
     cancel(paint);
     if (!art) return;
     const {gl,maps,program} = art;
     art = null;
+    gl.canvas.removeEventListener("webglcontextlost",fallback);
     gl.canvas.remove();
     for (const map of maps) gl.deleteTexture(map);
     gl.deleteProgram(program);
@@ -306,14 +366,22 @@ function installation(scene) {
   function fallback() {
     failed = true;
     dispose();
-    note.textContent = "Compare the two source images with a straight cut.";
+    note.textContent = "Drag to compare the original images with a straight cut.";
   }
-  function paint() {
+  function paint(now=performance.now()) {
     if (!visible || failed || !art || document.hidden) return;
+    const dt=Math.min(.032,Math.max(0,(now-last)/1000));
+    last=now;
+    // Damped spring in seconds. No idle animation or offscreen simulation.
+    speed+=(-180*lag-18*speed)*dt;
+    lag+=speed*dt;
+    pressure+=((held?1:0)-pressure)*(1-Math.exp(-dt*17));
+    if (Math.abs(lag)+Math.abs(speed)+Math.abs(pressure-Number(held))>.001) request(paint);
+    else { lag=speed=0; pressure=Number(held); }
     const {gl,u} = art;
     const canvas = gl.canvas;
     const aspect = panel.clientWidth / Math.max(1,panel.clientHeight);
-    const ratio = Math.min(1.6,devicePixelRatio,1100/panel.clientWidth);
+    const ratio = Math.min(1.6,devicePixelRatio,1800/panel.clientWidth,1200/panel.clientHeight);
     const width = Math.round(panel.clientWidth*ratio);
     const height = Math.round(panel.clientHeight*ratio);
     if (canvas.width!==width || canvas.height!==height) {
@@ -321,9 +389,7 @@ function installation(scene) {
       canvas.height=height;
       gl.viewport(0,0,width,height);
     }
-    const w = Math.min(aspect*.84,1.3);
-    gl.uniform4fv(u.plate,[aspect*.5,.5,w,w*760/1200]);
-    gl.uniform4fv(u.phone,[aspect*.5,.5,.4,.85]);
+    gl.uniform3f(u.touch,heightAtTouch,lag,pressure);
     gl.uniform1f(u.time,input.valueAsNumber/100);
     gl.uniform1f(u.aspect,aspect);
     gl.drawArrays(gl.TRIANGLES,0,3);
@@ -333,7 +399,7 @@ function installation(scene) {
     if (![plate,phone].every(img=>img.complete && img.naturalWidth)) return;
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden","true");
-    art = surface(canvas);
+    art = surface(canvas,true);
     if (!art) return fallback();
     const {gl} = art;
     canvas.addEventListener("webglcontextlost",fallback,{once:true});
@@ -346,25 +412,44 @@ function installation(scene) {
       paint();
     } catch { return fallback(); }
     panel.append(canvas);
-    note.textContent="Drag to bend the boundary between the same two images used in the scroll transition.";
+    note.textContent="Drag the glass. The shader behind the Vesta to Oddlings transition bends two images around your touch to imitate refraction.";
   }
   function update() {
     panel.style.setProperty("--cut",input.value+"%");
+    scene.style.setProperty("--cut",input.value+"%");
     input.setAttribute("aria-valuetext",input.value+"% toward ONE Oddlings");
     request(paint);
   }
   function drag(e) {
     const rect=panel.getBoundingClientRect();
-    input.value=Math.round(100*clamp((e.clientX-rect.x)/rect.width));
+    const next=clamp((e.clientX-rect.x)/rect.width);
+    heightAtTouch=clamp((e.clientY-rect.y)/rect.height);
+    if(art) lag=Math.max(-.32,Math.min(.32,lag+(input.valueAsNumber/100-next)*1.5));
+    input.value=Math.round(100*next);
     update();
   }
+  // Let vertical touch gestures scroll without snapping the boundary.
+  let start=null;
   panel.addEventListener("pointerdown",e=>{
     if (!e.isPrimary || e.button!==0) return;
     input.focus({preventScroll:true});
     panel.setPointerCapture(e.pointerId);
+    start=e.pointerType==="touch" ? {x:e.clientX,y:e.clientY} : null;
+    if (!start) { held=true; drag(e); }
+  });
+  panel.addEventListener("pointermove",e=>{
+    if (!panel.hasPointerCapture(e.pointerId)) return;
+    if(start && Math.abs(e.clientX-start.x)<Math.max(6,Math.abs(e.clientY-start.y))) return;
+    start=null;
+    held=true;
     drag(e);
   });
-  panel.addEventListener("pointermove",e=>{ if (panel.hasPointerCapture(e.pointerId)) drag(e); });
+  panel.addEventListener("pointerup",e=>{
+    if(start && panel.hasPointerCapture(e.pointerId) && Math.abs(e.clientY-start.y)<6) drag(e);
+    start=null;
+  });
+  panel.addEventListener("lostpointercapture",relax);
+  panel.addEventListener("pointercancel",relax);
   input.addEventListener("input",update);
   input.parentElement.hidden=false;
   update();
